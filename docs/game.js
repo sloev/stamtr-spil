@@ -10,7 +10,7 @@ const world={platforms:[{x:0,y:FLOOR,w:WORLD,h:100},{x:1050,y:300,w:300,h:18},{x
 const actors=[
 {id:'maren',type:'person',x:420,y:FLOOR,label:'Maren',radius:72},
 {id:'beam',type:'beam',x:755,y:FLOOR,label:'En løs egetræsbjælke',radius:54},
-{id:'barn-door',type:'door',x:965,y:FLOOR,label:'Den fastklemte stalddør',radius:72},
+{id:'barn-door',type:'door',x:1040,y:FLOOR,label:'Den fastklemte stalddør',radius:72},
 {id:'pulley',type:'pulley',x:1150,y:300,label:'Loftets hejseværk',radius:70},
 {id:'secret',type:'secret',x:1515,y:300,label:'En løs gulvplanke',radius:48},
 {id:'reveal',type:'reveal',x:1645,y:300,label:'Noget gemt bag brædderne',radius:65},
