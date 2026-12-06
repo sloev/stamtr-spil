@@ -138,6 +138,36 @@ The remaining entries form the future art backlog. A tileset and a focused UI/jo
 - All source, license, attribution and historical provenance fields are complete.
 - The full vertical slice works offline with all required art cached.
 
-## 9. Reference file
 
-- `grok_1796558297779.jpg` — expanded character, environment and artifact concept board, stored at repository root.
+## 10. Newly added art boards (December 2026)
+
+Six additional image files have now been found in the repository root and visually reviewed. They are preserved as reference boards; none has been sliced or wired into the game runtime.
+
+| File | Contents | Intended use |
+|---|---|---|
+| `grok_1796558803290.jpg` | Outdoor terrain, grass/soil/stone/sand/water edges, flowers, shrubs, stumps, logs, fences, walls, timber framing, roofs, doors, windows, ladders and floor tiles | Farmstead/outdoor environment tileset reference |
+| `grok_1796558814256.jpg` | Player explorer in front/side/back views, walk poses, crouch, reading/writing, lantern, climbing, surprise and thinking | Player character and animation reference |
+| `grok_1796558862038.jpg` | Timber and stone interior pieces, doors, windows, curtains, shelves, cupboards, stove/fireplace, bed, desk, tables, chairs, stairs, crates and barrels | Interior/farmhouse/archive prop atlas reference |
+| `grok_1796558865865.jpg` | Sealed letters, books, keys, lanterns, magnifiers, satchel, map, family tree, records, camera, shovel, rope, stamps, watch, compass and emigration ticket | Investigation and inventory prop reference |
+| `grok_1796558869140.jpg` | Journal cover/open pages, parchment panels, dialogue boxes, buttons, status icons and decorative UI frames | Journal, dialogue and interface reference |
+| `grok_1796558872569.jpg` | Older male character in several poses and young woman/servant character with basket and work poses | Sophus/Else-era character reference; confirm identities and period details before production |
+
+### Technical inspection notes
+
+- The six new boards appear to be 1280 × 720 JPEG images. Their original files are retained unchanged.
+- The checkerboard visible behind characters and objects is part of the JPEG artwork, not a transparent alpha channel. These images therefore cannot be used directly as transparent runtime sprites.
+- The sheets are visual concept boards, not guaranteed grid-aligned atlases. Objects and poses have differing bounds, spacing and scale. Do not slice them using guessed uniform cells.
+- The art has a detailed, painterly pixel-art look. Before integration, establish a consistent in-game pixel density, character height, tile size, outline/shading treatment and camera scale so assets from different boards feel like one game.
+- The outdoor sheet is the strongest environment starting point; the player sheet, interior sheet, props sheet and UI sheet provide a useful first production set. Still create clean transparent exports (PNG), named frames, source files and atlas metadata from the artist's editable masters.
+- The UI board contains decorative frames but not production-ready Danish typography, responsive layouts, accessibility states or complete interaction behaviour. Treat it as visual direction only.
+- Historical-looking documents and symbols remain fictional props unless separately matched to cited, rights-cleared archival sources. In particular, do not treat the drawn family tree, seals, letters or ticket as evidence.
+
+## 11. Complete repository reference set
+
+- `grok_1796558297779.jpg` — earlier expanded character, environment and artifact concept board.
+- `grok_1796558803290.jpg` — outdoor terrain/building tiles reference.
+- `grok_1796558814256.jpg` — player explorer poses and states.
+- `grok_1796558862038.jpg` — interior architecture and furniture props.
+- `grok_1796558865865.jpg` — investigation, inventory and document props.
+- `grok_1796558869140.jpg` — journal and UI components.
+- `grok_1796558872569.jpg` — historical character pose references.
