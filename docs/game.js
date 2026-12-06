@@ -149,6 +149,9 @@ document.querySelectorAll('[data-key]').forEach(b=>{
  b.addEventListener('touchend',release,{passive:false});
  b.addEventListener('touchcancel',release,{passive:false});
 });
+// Suppress the native long-press selection/copy menu on interactive controls.
+document.addEventListener('contextmenu',e=>{if(e.target.closest('button,a,[role="button"],input,select,summary,[tabindex]:not([tabindex="-1"])'))e.preventDefault()});
+document.addEventListener('selectstart',e=>{if(e.target.closest('button,a,[role="button"],input,select,summary,[tabindex]:not([tabindex="-1"])'))e.preventDefault()});
 $('start-btn').onclick=start;$('transition-btn').onclick=enterFarmstead;$('next').onclick=advance;$('journal-btn').onclick=toggleJournal;$('close').onclick=toggleJournal;
 $('reset').onclick=()=>{if(confirm('Begynd eventyret forfra?')){localStorage.removeItem('spor-adventure-v1');location.reload()}};
 if(started){$('start').hidden=true;$('hud').hidden=false;$('game-controls').hidden=false;$('objective').textContent=state.revealFound?'Du har fundet fotografiet.':'Fortsæt din udforskning af gården.'}
