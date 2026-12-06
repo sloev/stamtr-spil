@@ -1,5 +1,5 @@
-const CACHE='spor-shell-v1';
-const CORE=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icon.svg'];
+const CACHE='spor-shell-v2';
+const CORE=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icon.svg','./assets/processed/player/player_001.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });
