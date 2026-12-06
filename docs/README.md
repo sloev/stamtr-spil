@@ -27,4 +27,4 @@ Prototypen bruger ikke CORVAX, netværk, konti, analyse eller spilservere. Googl
 
 ## Artwork
 
-See the [game asset library](ASSET_LIBRARY.md) for runtime integration status, review contact sheets, source provenance rules and the processed asset manifest. The first extracted player pose is now used by the prototype and precached for offline play; it remains a static, unapproved review asset rather than a finished animation.
+See the [game asset library](ASSET_LIBRARY.md) for runtime integration status, review contact sheets, source provenance rules and the processed asset manifest. The extracted idle pose and six-frame walking loop are now used by the prototype and precached for offline play. These remain review assets pending final visual QA.
