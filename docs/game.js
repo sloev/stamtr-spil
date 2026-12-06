@@ -10,6 +10,9 @@ const world={...scene.world,beam:{...scene.world.beam,held:!!state.beamPlaced,pl
 const CONTENT=window.SPOR_CONTENT;
 const chapter=CONTENT.chapters.chapter01;
 const scene=CONTENT.scenes[chapter.scene];
+$('chapter-label').textContent='✳ '+chapter.title.toUpperCase();
+$('next-chapter-title').textContent=chapter.next.title.toUpperCase();
+$('next-chapter-status').textContent=chapter.next.status.toUpperCase();
 const FLOOR=scene.floor,WORLD=scene.width;
 const signalPuzzle=CONTENT.puzzles.signal;
 const actors=scene.actors.map(a=>({...a,y:a.y===scene.floor?FLOOR:a.y}));
