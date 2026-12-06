@@ -417,7 +417,7 @@ The game remains enjoyable even if the genealogy repository, update service and 
 
 Den første spilbare prøve er lagt direkte i `docs/` og serveres statisk fra GitHub Pages (`main` / `docs`). Den bruger Canvas 2D uden build-trin for at holde publicering og offline-cache enkel. Den er et teknisk gameplay-skelet, ikke den endelige enginebeslutning; før større indholdsproduktion skal vi måle touch/input, animation, kollisionssystem og asset-workflow og derefter beslutte, om vi bliver på Canvas eller flytter til Phaser.
 
-Implementeret: dansk intro, pixel-art scene tegnet i kode, gå/hop, touch-knapper, NPC-dialog, tre fiktive spor, journal, localStorage-save, JSON-import/-eksport, PWA-manifest og service worker. Historien er bevidst fiktiv indtil genealogisk materiale er gennemgået og godkendt. CORVAX og multiplayer er ikke implementeret.
+Implementeret: dansk intro, pixel-art scene tegnet i kode, gå/hop, touch-knapper, guide-dialog, tre kildekort baseret på offentlige forskningsspor i `sloev/tree`, kildekritisk konklusionsspørgsmål, arkivstrategi-spørgsmål, journal, localStorage-save, JSON-import/-eksport, PWA-manifest og service worker. Scenens geometri er skematisk illustration; historiske oplysninger skal være sporbare til godkendte tree-poster. CORVAX og multiplayer er ikke implementeret.
 
 GitHub Pages skal være sat til **Deploy from a branch → main → /docs** i repository Settings → Pages. `docs/.nojekyll` er medtaget.
 
