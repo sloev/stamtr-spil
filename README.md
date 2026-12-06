@@ -6,8 +6,8 @@ Explore atmospheric farms, villages, roads, houses and landscapes. Meet memorabl
 
 ## The experience
 
-- **Adventure first:** exploration, platforming, secrets, satisfying discoveries and story-led progression.
-- **A world with a sense of place:** detailed Danish environments, expressive pixel art, weather, lighting and sound.
+- **Adventure first:** exploration, satisfying discoveries and story-led progression.
+- **A world with a sense of place:** detailed Danish environments, expressive pixel art, weather and lighting.
 - **People who feel alive:** ancestors and historically inspired characters with distinct presence, humour and everyday lives.
 - **Johannes at the centre:** a living descendant whose connection to the past drives the adventure.
 - **History handled honestly:** research grounds the world and story. Uncertain details stay uncertain; invented scenes and dialogue are treated as fiction, never as historical testimony.
@@ -16,9 +16,19 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 
 ## Project status
 
-**Direction reset in progress.** The existing browser prototype is an earlier, schematic Nybøl/Lorenz investigation and does not yet represent the intended Johannes-led adventure. The next vertical slice will replace the research-task loop with a small, atmospheric adventure chapter. The current build is still available at [SPOR prototype](https://sloev.github.io/stamtr-spil/); see [the current build notes](docs/README.md) for its limitations.
+**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Four chapters ship, gated one story at a time:
 
-See [the product and technical plan](docs/PLAN.md) and [the adventure vertical-slice plan](docs/VERTICAL_SLICE_PLAN.md) for the new direction, priorities and acceptance criteria. The [asset inventory](docs/ASSET_INVENTORY.md) records concept material and production requirements.
+1. **En pige på avlsgården** — Nybøl, 5 November 1930 (the census day)
+2. **Klokken halv seks om morgenen** — Egernsund, 12 January 1932 (the birth and the civil register)
+3. **Tre datoer** — spring/summer 1932 (declaration, court decision, marginal note)
+4. **Hvor sagerne bor** — the present day (the archive search, ending honestly open)
+
+All art is procedural pixel art drawn at native resolution — no vector or smooth-scaled assets. Progress saves locally; the game is installable and playable offline (PWA).
+
+**Play it:** [sloev.github.io/stamtr-spil](https://sloev.github.io/stamtr-spil/)
+**How it works and how to write a new chapter:** [docs/README.md](docs/README.md) and [docs/chapters/TEMPLATE.md](docs/chapters/TEMPLATE.md) — the chapter pipeline validates research integrity and rebuilds the game content from markdown sources.
+
+See [the product and technical plan](docs/PLAN.md) and [the adventure vertical-slice plan](docs/VERTICAL_SLICE_PLAN.md) for direction and acceptance criteria. The [asset inventory](docs/ASSET_INVENTORY.md) records concept material and production requirements.
 
 ## Related projects
 
@@ -37,7 +47,7 @@ See [the product and technical plan](docs/PLAN.md) and [the adventure vertical-s
 
 ## Development
 
-The current delivery baseline is a static Canvas 2D/PWA implementation in `docs/`. The next slice will first validate the adventure experience, art direction and responsive gameplay in this baseline before any large engine migration is considered.
+The delivery baseline is a static Canvas 2D/PWA implementation in `docs/`: `sprites.js` + `rooms.js` (pixel art), `content.js` (generated chapters), `engine.js` (fullscreen adventure engine), and `tools/build_chapters.py` (the chapter pipeline). Validate new chapters against this baseline before considering any engine migration.
 
 ## License
 
