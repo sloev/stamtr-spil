@@ -15,7 +15,7 @@ Når Pages er aktiveret, er adressen https://sloev.github.io/stamtr-spil/.
 
 ## Kontroller
 - Desktop: A/D eller piletaster, mellemrum for hop, E for at undersøge, J for journal.
-- Mobil/tablet: touch-knapper. Ved stigen bruges ↑ til at klatre og ↓ til at gå ned.
+- Mobil/tablet: touch-knapper. Hold ↑ ved stigen for at klatre op og ↓ for at klatre ned; slip knappen for at standse. Touch-rækken respekterer enhedens safe area.
 - Fund gemmes i localStorage.
 - Journalen kan eksporteres og importeres som JSON-spilfil.
 - Manifest og service worker cacher spillets kernefiler efter første besøg.
@@ -32,3 +32,8 @@ Den første landsby er integreret direkte i canvas-rendereren med huse, vinduer,
 ## Artwork
 
 See the [game asset library](ASSET_LIBRARY.md) for runtime integration status, review contact sheets, source provenance rules and the processed asset manifest. The extracted idle pose and six-frame walking loop are now used by the prototype and precached for offline play. These remain review assets pending final visual QA.
+
+
+## Aktuel gameplay-status
+
+Kapitel 01 har en evidensvurdering med tre mulige konklusioner og en separat arkiv-ruteudfordring med tre søgeveje. Begge udfordringer bevarer den åbne historiske konklusion: biologisk faderskab er ikke fastslået, og den konkrete 1932-sag er ikke fundet. Bevægelseskoden har jump-buffer/coyote-time, kantregistrering af hop og en stigeafstigning; disse ændringer er endnu ikke bekræftet gennem manuel browser- og enhedstest.
