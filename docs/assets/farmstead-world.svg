@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#526d70"/><stop offset=".48" stop-color="#9aa18a"/><stop offset="1" stop-color="#d0ae7d"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff0c7" stop-opacity=".92"/><stop offset=".22" stop-color="#f0c98e" stop-opacity=".48"/><stop offset="1" stop-color="#e7bd7e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#74876c"/><stop offset="1" stop-color="#526c55"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#87906a"/><stop offset=".5" stop-color="#63734f"/><stop offset="1" stop-color="#43533d"/></linearGradient>
+ <linearGradient id="plaster" x2="0" y2="1"><stop stop-color="#d6b98d"/><stop offset=".58" stop-color="#b98f68"/><stop offset="1" stop-color="#8d694f"/></linearGradient>
+ <linearGradient id="timber" x2="0" y2="1"><stop stop-color="#9a6948"/><stop offset=".5" stop-color="#754d38"/><stop offset="1" stop-color="#543c30"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#68716a"/><stop offset=".45" stop-color="#46564e"/><stop offset="1" stop-color="#303d39"/></linearGradient>
+ <linearGradient id="path" x2="0" y2="1"><stop stop-color="#bba17b"/><stop offset="1" stop-color="#79664e"/></linearGradient>
+ <radialGradient id="window"><stop stop-color="#fff0b5"/><stop offset=".6" stop-color="#edc078"/><stop offset="1" stop-color="#a56d43"/></radialGradient>
+ <pattern id="roofTiles" width="46" height="22" patternUnits="userSpaceOnUse"><path d="M0 1H46M23 1v10M0 11h46" fill="none" stroke="#b3aa8b" stroke-opacity=".23" stroke-width="2"/></pattern>
+ <pattern id="planks" width="28" height="34" patternUnits="userSpaceOnUse"><path d="M1 0V34M25 0V34" stroke="#3d3028" stroke-opacity=".3" stroke-width="2"/><path d="M3 9h17m-14 17h12" stroke="#e1b080" stroke-opacity=".13"/></pattern>
+ <pattern id="wallgrain" width="72" height="35" patternUnits="userSpaceOnUse"><path d="M0 7h30m18 19h24" stroke="#fff0d3" stroke-opacity=".13" stroke-width="2"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="mist"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<!-- late afternoon sky and distant landscape -->
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<circle cx="1420" cy="360" r="390" fill="url(#sun)"/>
+<path d="M0 520 180 435 360 485 540 398 760 478 960 400 1190 468 1400 385 1600 470 1790 405 1920 445V790H0Z" fill="#75816b" opacity=".8"/>
+<path d="M0 590Q250 495 490 570T970 550T1440 545T1920 555V880H0Z" fill="url(#hill)"/>
+<path d="M0 675Q260 570 530 640T1020 610T1500 635T1920 610V930H0Z" fill="#8d936a"/>
+<!-- far tree lines -->
+<g fill="#4a664c" opacity=".8">
+ <path d="M0 690V510h26v180z"/><circle cx="15" cy="500" r="92"/><circle cx="80" cy="550" r="76"/>
+ <path d="M810 690V475h25v215z"/><circle cx="820" cy="455" r="105"/><circle cx="760" cy="510" r="65"/><circle cx="885" cy="515" r="75"/>
+ <path d="M1770 700V465h28v235z"/><circle cx="1785" cy="450" r="118"/><circle cx="1690" cy="510" r="78"/><circle cx="1870" cy="520" r="86"/>
+</g>
+<g fill="#9ba476" opacity=".55"><circle cx="44" cy="470" r="28"/><circle cx="111" cy="500" r="22"/><circle cx="778" cy="428" r="24"/><circle cx="868" cy="440" r="29"/><circle cx="1730" cy="415" r="30"/><circle cx="1845" cy="438" r="25"/></g>
+<!-- foreground meadow -->
+<path d="M0 730Q260 650 540 700T1030 680T1510 700T1920 670V1080H0Z" fill="url(#grass)"/>
+<path d="M0 815Q340 735 650 780T1280 760T1920 785V1080H0Z" fill="#69764f"/>
+<path d="M0 900Q330 830 700 870T1390 850T1920 875V1080H0Z" fill="#526444"/>
+<!-- old farmhouse with timber details -->
+<g>
+ <path d="M220 750V550L475 390 735 550V760Z" fill="url(#plaster)" stroke="#654b39" stroke-width="12"/>
+ <path d="M220 550 475 390 735 550" fill="none" stroke="#e1c49a" stroke-width="12"/>
+ <path d="M192 557 475 352 764 557 744 585 475 410 211 585Z" fill="url(#roof)" stroke="#35443d" stroke-width="11"/>
+ <path d="M207 557 475 369 747 557" fill="none" stroke="#a9aa8c" stroke-width="5" opacity=".6"/>
+ <path d="M210 557 475 369 744 557 728 572 475 394 225 572Z" fill="url(#roofTiles)" opacity=".8"/>
+ <path d="M245 570V738M704 570V738M475 415V748" stroke="#78563f" stroke-width="12"/>
+ <path d="M245 574H704M245 728H704" stroke="#e2c39a" stroke-width="8" opacity=".65"/>
+ <rect x="280" y="588" width="100" height="126" fill="#76533c" stroke="#5a4031" stroke-width="8"/>
+ <rect x="289" y="597" width="82" height="108" fill="url(#window)"/>
+ <path d="M330 597v108m-41-55h82" stroke="#795b40" stroke-width="7"/>
+ <path d="M274 583h112v9H274z" fill="#554232"/>
+ <rect x="558" y="588" width="100" height="126" fill="#76533c" stroke="#5a4031" stroke-width="8"/>
+ <rect x="567" y="597" width="82" height="108" fill="url(#window)"/>
+ <path d="M608 597v108m-41-55h82" stroke="#795b40" stroke-width="7"/>
+ <path d="M552 583h112v9H552z" fill="#554232"/>
+ <rect x="420" y="596" width="112" height="164" fill="#513b2e" stroke="#d0aa7c" stroke-width="8"/>
+ <rect x="432" y="608" width="88" height="152" fill="#684833"/>
+ <path d="M476 608v152m-44-78h88" stroke="#b58a5d" stroke-width="7"/>
+ <circle cx="505" cy="687" r="5" fill="#e3c18a"/>
+ <path d="M218 750h520" stroke="#d4b28a" stroke-width="13"/>
+ <path d="M255 566h440" stroke="#604938" stroke-width="7"/>
+ <!-- roof chimney -->
+ <path d="M615 421V315h62v145l-18 10v-49Z" fill="#8a654d" stroke="#514136" stroke-width="8"/>
+ <path d="M606 319h80v17h-80z" fill="#55483d"/>
+ <path d="M637 302q-24-36 6-54q-6 28 20 33q-9 12-4 21" fill="#e6d9bf" opacity=".35" filter="url(#soft)"/>
+ <!-- wall plaster texture -->
+ <path d="M232 570h490v170H232z" fill="url(#wallgrain)" opacity=".8"/>
+ <g fill="#78563f"><rect x="245" y="580" width="12" height="166"/><rect x="695" y="580" width="12" height="166"/><rect x="398" y="580" width="8" height="168"/></g>
+</g>
+<!-- farmhouse side shed -->
+<g>
+ <path d="M60 770V655L160 590 255 655V775Z" fill="#987653" stroke="#604a37" stroke-width="8"/>
+ <path d="m45 660 115-88 112 88-10 15-102-75-105 75Z" fill="#46544b"/>
+ <path d="M80 675h155v92H80z" fill="#79563c"/><path d="M80 675h155v92H80z" fill="url(#planks)"/>
+ <rect x="117" y="692" width="70" height="75" fill="#4a3b2e"/><path d="M117 692l70 75m0-75-70 75" stroke="#a77c51" stroke-width="6"/>
+</g>
+<!-- barn farther down the yard -->
+<g>
+ <path d="M1010 790V470L1350 260 1695 470V795Z" fill="#97694a" stroke="#4a3b30" stroke-width="15"/>
+ <path d="m965 478 385-245 390 245-26 35-364-225-359 225Z" fill="url(#roof)" stroke="#34433c" stroke-width="13"/>
+ <path d="M990 474 1350 250 1710 474" fill="none" stroke="#b6ae8f" stroke-width="6" opacity=".65"/>
+ <path d="m985 478 365-232 367 232" fill="none" stroke="url(#roofTiles)" stroke-width="3"/>
+ <path d="M1034 486V778M1665 486V778M1350 283V785" stroke="#4b392d" stroke-width="13"/>
+ <path d="M1025 510h650M1025 770h650" stroke="#c28e5e" stroke-width="10" opacity=".75"/>
+ <rect x="1080" y="520" width="238" height="268" fill="#4c382d" stroke="#583f2e" stroke-width="12"/>
+ <rect x="1092" y="532" width="214" height="244" fill="url(#timber)"/>
+ <rect x="1382" y="520" width="238" height="268" fill="#4c382d" stroke="#583f2e" stroke-width="12"/>
+ <rect x="1394" y="532" width="214" height="244" fill="url(#timber)"/>
+ <path d="M1092 532h214v244h-214zM1394 532h214v244h-214z" fill="url(#planks)"/>
+ <path d="M1199 532v244m-107-120h214m195-124v244m-107-120h214" stroke="#c09364" stroke-width="10"/>
+ <path d="m1096 770 103-117 107 117m88 0 103-117 107 117" fill="none" stroke="#49372b" stroke-width="13"/>
+ <rect x="1300" y="360" width="100" height="65" fill="#3c4840" stroke="#594d3d" stroke-width="8"/>
+ <rect x="1310" y="371" width="80" height="44" fill="url(#window)"/>
+ <path d="M1350 371v44m-40-22h80" stroke="#75543c" stroke-width="5"/>
+ <path d="M1018 792h667" stroke="#d0a477" stroke-width="14"/>
+ <path d="M1030 488h640" stroke="#d1a477" stroke-width="7"/>
+</g>
+<!-- warm light spilling from barn loft -->
+<ellipse cx="1350" cy="595" rx="300" ry="260" fill="url(#sun)" opacity=".35"/>
+<!-- winding packed-earth track -->
+<path d="M780 1080Q870 930 1025 845Q1160 770 1190 695Q1220 625 1115 570Q1050 535 1010 510Q1150 575 1300 665Q1350 755 1250 870Q1110 1010 1100 1080Z" fill="url(#path)" opacity=".88"/>
+<path d="M895 1080Q980 945 1105 850Q1240 748 1225 690" fill="none" stroke="#e2c59b" stroke-width="18" opacity=".28"/>
+<!-- stone wall, fence and gate -->
+<g fill="#817c61"><path d="M0 792h475v38H0z"/><path d="M0 835h475v20H0z"/></g>
+<g fill="#a69b78"><rect x="25" y="780" width="55" height="21"/><rect x="100" y="783" width="62" height="18"/><rect x="187" y="777" width="52" height="24"/><rect x="265" y="783" width="64" height="18"/><rect x="355" y="778" width="57" height="23"/></g>
+<g stroke="#594b37" stroke-width="12" fill="none"><path d="M0 887 520 854M0 925 520 892M35 850v105m110-112v105m110-120v105m110-112v105m110-116v105"/></g>
+<g fill="#ad8b60"><rect x="850" y="806" width="205" height="14" rx="4"/><rect x="872" y="756" width="15" height="65"/><rect x="1022" y="756" width="15" height="65"/></g>
+<!-- well, woodpile, barrels and scattered yard detail -->
+<g>
+ <rect x="535" y="790" width="55" height="37" fill="#75624a"/><path d="M530 789h65v8h-65z" fill="#d0b18a"/>
+ <path d="M540 788v-54h7v54m30 0v-54h7v54" stroke="#674a33" stroke-width="8"/>
+ <path d="M532 737h62v8h-62z" fill="#76573d"/><path d="M544 748h39v35h-39z" fill="#9a7956"/>
+ <ellipse cx="563" cy="748" rx="18" ry="5" fill="#c6a477"/>
+ <rect x="760" y="794" width="50" height="35" rx="4" fill="#916c49"/><path d="M760 802h50m-50 20h50" stroke="#d0a87b" stroke-width="4"/>
+ <rect x="824" y="780" width="43" height="50" rx="5" fill="#80563c"/><path d="M824 793h43m-43 24h43" stroke="#c39a6c" stroke-width="4"/>
+ <path d="M700 813l42-22 41 22" fill="none" stroke="#73543b" stroke-width="9"/>
+</g>
+<!-- meadow flowers and detailed grasses -->
+<g fill="#e8d2a0" opacity=".75"><circle cx="95" cy="895" r="4"/><circle cx="145" cy="920" r="3"/><circle cx="325" cy="875" r="4"/><circle cx="590" cy="930" r="3"/><circle cx="715" cy="900" r="4"/><circle cx="930" cy="950" r="3"/><circle cx="1550" cy="900" r="4"/><circle cx="1800" cy="875" r="3"/></g>
+<g stroke="#b4b17d" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85">
+ <path d="M0 1080q28-125 52-190m-6 190q10-83 40-140m170 140q-8-94 27-148m0 148q32-94 68-126m380 126q-10-120 26-180m0 180q33-88 62-125m510 125q-10-98 25-150m-5 150q35-85 68-116m240 116q-10-116 26-178m-4 178q35-84 70-120"/>
+</g>
+<!-- soft drifting haze, not a dark overlay -->
+<g fill="#fff0d2" opacity=".17" filter="url(#mist)"><ellipse cx="350" cy="760" rx="410" ry="62"/><ellipse cx="1200" cy="810" rx="480" ry="65"/><ellipse cx="1710" cy="720" rx="320" ry="58"/></g>
+<rect width="1920" height="1080" fill="url(#wallgrain)" opacity=".14"/>
+<rect width="1920" height="1080" fill="#25342a" opacity=".035"/>
+</svg>
