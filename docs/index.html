@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111a1d"><meta name="description" content="SPOR — et eventyr med Johannes gennem familiens fortid.">
+<meta name="theme-color" content="#0c0c14"><meta name="description" content="SPOR — et eventyr med Johannes gennem familiens fortid.">
 <title>SPOR — Nogle historier forsvinder aldrig</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="preload" href="./assets/farmstead-title.svg" as="image"><link rel="stylesheet" href="./style.css">
 </head>
@@ -10,7 +10,7 @@
 <main class="game-shell">
   <header class="topbar"><a class="wordmark" href="./" aria-label="SPOR"><span class="mark">✳</span><span>SPOR<small>ET EVENTYR GENNEM FAMILIENS FORTID</small></span></a><div class="top-actions"><span id="save-status" class="save-status"> </span><button id="journal-btn" class="journal-button">Lommebog <kbd>J</kbd></button></div></header>
   <section class="game-frame" aria-label="SPOR eventyrspil">
-    <canvas id="game" width="960" height="540" aria-label="Johannes udforsker en gammel gård. Gå med A og D eller piletasterne, hop med mellemrum, klatr med op og ned, og undersøg med E."></canvas>
+    <canvas id="game" width="960" height="540" style="image-rendering:pixelated;image-rendering:crisp-edges" aria-label="Johannes udforsker en gammel gård. Gå med A og D eller piletasterne, hop med mellemrum, klatr med op og ned, og undersøg med E."></canvas>
     <div id="start" class="title-screen">
       <div class="title-art" aria-hidden="true"><img src="./assets/farmstead-title.svg" alt="" fetchpriority="high"></div>
       <div class="title-copy">
@@ -23,18 +23,29 @@
       <a class="legacy-access" href="./legacy-index.html">Tidligere spilprototype</a>
     </div>
     <div id="transition" class="transition-screen" hidden>
-      <div class="transition-mark">✳</div>
-      <p class="eyebrow">ET STED I ET GAMMELT FOTOGRAFI</p>
-      <h2>En knap i hånden.<br>En stemme i stilheden.</h2>
-      <p>Metallet bliver varmt. Vinden forsvinder. Et sted, Johannes aldrig har besøgt, føles pludselig som noget, han har savnet.</p>
-      <button id="transition-btn" class="begin-button"><span>Træd ind</span><b>↗</b></button>
+      <div>
+        <div class="transition-mark">✳</div>
+        <h2>Kapitel 01 · Gården</h2>
+        <p>Du står ved kanten af noget, der føles som et hjem. Luften smager af vådt træ og jord.</p>
+        <button id="transition-btn" class="begin-button"><span>Gå ind på gården</span><b>↗</b></button>
+      </div>
     </div>
-    <div id="hud" class="hud" hidden><span>✳ KAPITEL 01 <i>·</i> GÅRDEN</span><span id="objective">Følg forbindelsen ind i fortiden.</span></div>
-    <div id="dialog" class="dialog" hidden><small id="speaker">JOHANNES</small><p id="line"></p><button id="next">Videre <span>↗</span></button></div>
-    <div id="journal" class="journal" hidden><button id="close" class="close" aria-label="Luk">×</button><small>JOHANNES' LOMMEBOG</small><h2 id="journal-title">Det Johannes har fundet</h2><p id="journal-copy" class="intro"></p><button id="reset" class="secondary">Begynd forfra</button></div>
-    <div id="complete" class="ending-screen" hidden><div><small>ET NYT SPOR ER FUNDET</small><h2>Historien er<br><em>kun lige begyndt.</em></h2><p>Klokken har vækket et minde. Fotografiet peger mod mosen — og mod en historie, Johannes endnu ikke kender.</p><p class="chapter-next"><strong id="next-chapter-title">KAPITEL 02 · MOSEN</strong><br><span id="next-chapter-status">KOMMER SNART</span></p><button class="begin-button" onclick="document.getElementById('complete').hidden=true"><span>Bliv lidt endnu</span><b>↗</b></button></div></div>
+    <div id="hud" class="hud" hidden><span>✳ KAPITEL 01 · GÅRDEN</span><span id="objective">Find ud af, hvem der kalder fra gården.</span></div>
+    <div id="dialog" class="dialog" hidden><small id="speaker"> </small><p id="line"> </p><button id="next">Videre ↗</button></div>
+    <div id="journal" class="journal" hidden><h3 id="journal-title">Lommebog</h3><pre id="journal-copy"></pre><button id="close">Luk</button></div>
+    <div id="complete" class="complete-banner" hidden><h3 id="next-chapter-title">KAPITEL 02</h3><p id="next-chapter-status">Kommer snart</p></div>
+    <div id="game-controls" class="game-controls" hidden>
+      <div class="dpad">
+        <div class="dpad-row"><button class="ctrl-btn" data-key="up" aria-label="Op">▲</button></div>
+        <div class="dpad-row"><button class="ctrl-btn" data-key="left" aria-label="Venstre">◀</button><button class="ctrl-btn" data-key="down" aria-label="Ned">▼</button><button class="ctrl-btn" data-key="right" aria-label="Højre">▶</button></div>
+      </div>
+      <div class="action-pad"><button class="ctrl-btn use" data-key="use" aria-label="Brug">E</button></div>
+    </div>
   </section>
-  <div id="game-controls" class="game-controls" hidden><div class="desktop-hints"><span><kbd>A</kbd><kbd>D</kbd> Gå</span><span><kbd>SPACE</kbd> Hop</span><span><kbd>↑</kbd><kbd>↓</kbd> Klatr</span><span><kbd>E</kbd> Undersøg</span></div><div class="touch"><button data-key="left">←</button><button data-key="right">→</button><button data-key="jump">↑</button><button data-key="down">↓</button><button data-key="use">E</button></div><span id="network" class="world-note">EN FORTÆLLING, DER LEVER VIDERE</span></div>
+  <p id="network" style="text-align:center;font:14px VT323,monospace;color:#5a5a6a;margin:8px 0 0">● Online</p>
+  <button id="reset" style="display:block;margin:8px auto;background:transparent;border:0;color:#5a5a6a;font:14px VT323,monospace;cursor:pointer">Nulstil save</button>
 </main>
-<script src="./content.js" defer></script><script src="./game.js" defer></script>
-</body></html>
+<script src="./content.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
