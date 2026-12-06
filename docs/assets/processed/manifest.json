@@ -9,15 +9,15 @@
       "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_001.png",
       "source": "grok_1796558803290.jpg",
       "source_bbox_xywh": [
-        0,
-        0,
-        1280,
-        720
+        20,
+        18,
+        97,
+        95
       ],
-      "source_component_area": 870098,
+      "source_component_area": 8831,
       "output_size": [
-        1290,
-        730
+        107,
+        105
       ],
       "review_status": "auto_extracted_needs_visual_QA"
     },
@@ -26,15 +26,15 @@
       "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_002.png",
       "source": "grok_1796558803290.jpg",
       "source_bbox_xywh": [
-        1261,
-        219,
-        19,
-        40
+        123,
+        18,
+        97,
+        96
       ],
-      "source_component_area": 312,
+      "source_component_area": 9006,
       "output_size": [
-        29,
-        50
+        107,
+        106
       ],
       "review_status": "auto_extracted_needs_visual_QA"
     },
@@ -43,15 +43,15 @@
       "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_003.png",
       "source": "grok_1796558803290.jpg",
       "source_bbox_xywh": [
-        1254,
-        667,
-        26,
-        53
+        228,
+        18,
+        95,
+        94
       ],
-      "source_component_area": 872,
+      "source_component_area": 8185,
       "output_size": [
-        36,
-        63
+        105,
+        104
       ],
       "review_status": "auto_extracted_needs_visual_QA"
     },
@@ -60,15 +60,15 @@
       "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_004.png",
       "source": "grok_1796558803290.jpg",
       "source_bbox_xywh": [
-        79,
-        693,
-        26,
-        27
+        434,
+        18,
+        95,
+        95
       ],
-      "source_component_area": 474,
+      "source_component_area": 8818,
       "output_size": [
-        36,
-        37
+        105,
+        105
       ],
       "review_status": "auto_extracted_needs_visual_QA"
     },
@@ -77,15 +77,15 @@
       "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_005.png",
       "source": "grok_1796558803290.jpg",
       "source_bbox_xywh": [
-        407,
-        700,
-        32,
-        20
+        537,
+        18,
+        97,
+        95
       ],
-      "source_component_area": 349,
+      "source_component_area": 8977,
       "output_size": [
-        42,
-        30
+        107,
+        105
       ],
       "review_status": "auto_extracted_needs_visual_QA"
     },
@@ -94,15 +94,15 @@
       "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_006.png",
       "source": "grok_1796558803290.jpg",
       "source_bbox_xywh": [
-        594,
-        700,
-        46,
-        20
+        642,
+        18,
+        94,
+        95
       ],
-      "source_component_area": 449,
+      "source_component_area": 8614,
       "output_size": [
-        56,
-        30
+        104,
+        105
       ],
       "review_status": "auto_extracted_needs_visual_QA"
     },
@@ -111,15 +111,15 @@
       "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_007.png",
       "source": "grok_1796558803290.jpg",
       "source_bbox_xywh": [
-        105,
-        706,
-        19,
-        14
+        744,
+        18,
+        96,
+        95
       ],
-      "source_component_area": 146,
+      "source_component_area": 8687,
       "output_size": [
-        29,
-        24
+        106,
+        105
       ],
       "review_status": "auto_extracted_needs_visual_QA"
     },
@@ -128,15 +128,15 @@
       "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_008.png",
       "source": "grok_1796558803290.jpg",
       "source_bbox_xywh": [
-        131,
-        706,
-        29,
-        14
+        848,
+        18,
+        95,
+        95
       ],
-      "source_component_area": 166,
+      "source_component_area": 8947,
       "output_size": [
-        39,
-        24
+        105,
+        105
       ],
       "review_status": "auto_extracted_needs_visual_QA"
     },
@@ -145,15 +145,4622 @@
       "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_009.png",
       "source": "grok_1796558803290.jpg",
       "source_bbox_xywh": [
-        440,
-        706,
-        44,
-        14
+        951,
+        18,
+        97,
+        94
       ],
-      "source_component_area": 354,
+      "source_component_area": 8575,
+      "output_size": [
+        107,
+        104
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_010",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_010.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1056,
+        18,
+        94,
+        94
+      ],
+      "source_component_area": 8004,
+      "output_size": [
+        104,
+        104
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_011",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_011.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1158,
+        18,
+        91,
+        94
+      ],
+      "source_component_area": 8314,
+      "output_size": [
+        101,
+        104
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_012",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_012.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        330,
+        19,
+        96,
+        94
+      ],
+      "source_component_area": 8699,
+      "output_size": [
+        106,
+        104
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_013",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_013.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        20,
+        120,
+        97,
+        96
+      ],
+      "source_component_area": 8738,
+      "output_size": [
+        107,
+        106
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_014",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_014.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        124,
+        120,
+        96,
+        96
+      ],
+      "source_component_area": 8918,
+      "output_size": [
+        106,
+        106
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_015",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_015.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        434,
+        121,
+        95,
+        95
+      ],
+      "source_component_area": 8724,
+      "output_size": [
+        105,
+        105
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_016",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_016.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        537,
+        121,
+        97,
+        95
+      ],
+      "source_component_area": 8961,
+      "output_size": [
+        107,
+        105
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_017",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_017.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        642,
+        121,
+        94,
+        95
+      ],
+      "source_component_area": 8569,
+      "output_size": [
+        104,
+        105
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_018",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_018.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        228,
+        122,
+        95,
+        94
+      ],
+      "source_component_area": 7895,
+      "output_size": [
+        105,
+        104
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_019",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_019.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        330,
+        122,
+        96,
+        93
+      ],
+      "source_component_area": 8564,
+      "output_size": [
+        106,
+        103
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_020",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_020.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        745,
+        122,
+        95,
+        94
+      ],
+      "source_component_area": 7724,
+      "output_size": [
+        105,
+        104
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_021",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_021.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1158,
+        126,
+        32,
+        31
+      ],
+      "source_component_area": 364,
+      "output_size": [
+        42,
+        41
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_022",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_022.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1206,
+        126,
+        40,
+        39
+      ],
+      "source_component_area": 575,
+      "output_size": [
+        50,
+        49
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_023",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_023.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1060,
+        128,
+        24,
+        37
+      ],
+      "source_component_area": 399,
+      "output_size": [
+        34,
+        47
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_024",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_024.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        851,
+        130,
+        35,
+        37
+      ],
+      "source_component_area": 406,
+      "output_size": [
+        45,
+        47
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_025",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_025.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        914,
+        132,
+        27,
+        28
+      ],
+      "source_component_area": 309,
+      "output_size": [
+        37,
+        38
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_026",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_026.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1106,
+        132,
+        42,
+        30
+      ],
+      "source_component_area": 485,
+      "output_size": [
+        52,
+        40
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_027",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_027.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        968,
+        141,
+        15,
+        17
+      ],
+      "source_component_area": 137,
+      "output_size": [
+        25,
+        27
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_028",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_028.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1054,
+        174,
+        44,
+        40
+      ],
+      "source_component_area": 627,
       "output_size": [
         54,
+        50
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_029",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_029.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1107,
+        176,
+        40,
+        33
+      ],
+      "source_component_area": 535,
+      "output_size": [
+        50,
+        43
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_030",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_030.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        899,
+        177,
+        37,
+        36
+      ],
+      "source_component_area": 457,
+      "output_size": [
+        47,
+        46
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_031",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_031.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1206,
+        177,
+        44,
+        36
+      ],
+      "source_component_area": 722,
+      "output_size": [
+        54,
+        46
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_032",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_032.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        862,
+        178,
+        30,
+        34
+      ],
+      "source_component_area": 395,
+      "output_size": [
+        40,
+        44
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_033",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_033.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        953,
+        178,
+        40,
+        37
+      ],
+      "source_component_area": 521,
+      "output_size": [
+        50,
+        47
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_034",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_034.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1002,
+        178,
+        39,
+        33
+      ],
+      "source_component_area": 532,
+      "output_size": [
+        49,
+        43
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_035",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_035.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1157,
+        178,
+        41,
+        36
+      ],
+      "source_component_area": 528,
+      "output_size": [
+        51,
+        46
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_036",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_036.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        20,
+        223,
+        96,
+        87
+      ],
+      "source_component_area": 3232,
+      "output_size": [
+        106,
+        97
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_037",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_037.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        641,
+        227,
+        94,
+        83
+      ],
+      "source_component_area": 3107,
+      "output_size": [
+        104,
+        93
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_038",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_038.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1115,
+        231,
+        65,
+        60
+      ],
+      "source_component_area": 2057,
+      "output_size": [
+        75,
+        70
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_039",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_039.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        330,
+        232,
+        95,
+        77
+      ],
+      "source_component_area": 3039,
+      "output_size": [
+        105,
+        87
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_040",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_040.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1045,
+        232,
+        65,
+        59
+      ],
+      "source_component_area": 1969,
+      "output_size": [
+        75,
+        69
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_041",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_041.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        124,
+        233,
+        96,
+        77
+      ],
+      "source_component_area": 3376,
+      "output_size": [
+        106,
+        87
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_042",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_042.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        848,
+        233,
+        56,
+        57
+      ],
+      "source_component_area": 1406,
+      "output_size": [
+        66,
+        67
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_043",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_043.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        980,
+        233,
+        56,
+        55
+      ],
+      "source_component_area": 1562,
+      "output_size": [
+        66,
+        65
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_044",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_044.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        745,
+        234,
+        93,
+        76
+      ],
+      "source_component_area": 3313,
+      "output_size": [
+        103,
+        86
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_045",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_045.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        918,
+        234,
+        57,
+        52
+      ],
+      "source_component_area": 1332,
+      "output_size": [
+        67,
+        62
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_046",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_046.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1188,
+        235,
+        61,
+        50
+      ],
+      "source_component_area": 1608,
+      "output_size": [
+        71,
+        60
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_047",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_047.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        229,
+        237,
+        92,
+        73
+      ],
+      "source_component_area": 3255,
+      "output_size": [
+        102,
+        83
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_048",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_048.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        537,
+        239,
+        89,
+        70
+      ],
+      "source_component_area": 2356,
+      "output_size": [
+        99,
+        80
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_049",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_049.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        441,
+        240,
+        83,
+        55
+      ],
+      "source_component_area": 1568,
+      "output_size": [
+        93,
+        65
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_050",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_050.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        440,
+        246,
+        26,
+        18
+      ],
+      "source_component_area": 257,
+      "output_size": [
+        36,
+        28
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_051",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_051.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        87,
+        250,
+        28,
+        31
+      ],
+      "source_component_area": 280,
+      "output_size": [
+        38,
+        41
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_052",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_052.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        400,
+        253,
+        24,
+        26
+      ],
+      "source_component_area": 279,
+      "output_size": [
+        34,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_053",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_053.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        704,
+        259,
+        31,
+        26
+      ],
+      "source_component_area": 331,
+      "output_size": [
+        41,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_054",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_054.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        847,
+        264,
+        22,
+        18
+      ],
+      "source_component_area": 161,
+      "output_size": [
+        32,
+        28
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_055",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_055.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        435,
+        272,
+        94,
+        38
+      ],
+      "source_component_area": 990,
+      "output_size": [
+        104,
+        48
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_056",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_056.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1198,
+        280,
+        32,
+        19
+      ],
+      "source_component_area": 178,
+      "output_size": [
+        42,
+        29
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_057",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_057.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        268,
+        325,
+        13,
+        44
+      ],
+      "source_component_area": 364,
+      "output_size": [
+        23,
+        54
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_058",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_058.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        331,
+        331,
+        12,
+        53
+      ],
+      "source_component_area": 466,
+      "output_size": [
+        22,
+        63
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_059",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_059.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        388,
+        331,
+        11,
+        53
+      ],
+      "source_component_area": 415,
+      "output_size": [
+        21,
+        63
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_060",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_060.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        23,
+        332,
+        13,
+        49
+      ],
+      "source_component_area": 413,
+      "output_size": [
+        23,
+        59
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_061",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_061.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        184,
+        332,
+        13,
+        49
+      ],
+      "source_component_area": 431,
+      "output_size": [
+        23,
+        59
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_062",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_062.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        645,
+        332,
+        17,
+        27
+      ],
+      "source_component_area": 429,
+      "output_size": [
+        27,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_063",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_063.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        715,
+        332,
+        17,
+        26
+      ],
+      "source_component_area": 401,
+      "output_size": [
+        27,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_064",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_064.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        747,
+        332,
+        17,
+        27
+      ],
+      "source_component_area": 402,
+      "output_size": [
+        27,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_065",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_065.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        820,
+        332,
+        17,
+        26
+      ],
+      "source_component_area": 392,
+      "output_size": [
+        27,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_066",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_066.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        850,
+        332,
+        18,
+        26
+      ],
+      "source_component_area": 414,
+      "output_size": [
+        28,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_067",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_067.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        922,
+        332,
+        18,
+        27
+      ],
+      "source_component_area": 434,
+      "output_size": [
+        28,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_068",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_068.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        955,
+        332,
+        17,
+        27
+      ],
+      "source_component_area": 407,
+      "output_size": [
+        27,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_069",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_069.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1027,
+        332,
+        17,
+        27
+      ],
+      "source_component_area": 421,
+      "output_size": [
+        27,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_070",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_070.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1059,
+        332,
+        17,
+        27
+      ],
+      "source_component_area": 436,
+      "output_size": [
+        27,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_071",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_071.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1128,
+        332,
+        19,
+        27
+      ],
+      "source_component_area": 453,
+      "output_size": [
+        29,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_072",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_072.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1161,
+        332,
+        19,
+        27
+      ],
+      "source_component_area": 447,
+      "output_size": [
+        29,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_073",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_073.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1232,
+        332,
+        18,
+        27
+      ],
+      "source_component_area": 453,
+      "output_size": [
+        28,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_074",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_074.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        36,
+        333,
+        48,
+        48
+      ],
+      "source_component_area": 682,
+      "output_size": [
+        58,
+        58
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_075",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_075.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        126,
+        333,
+        12,
+        49
+      ],
+      "source_component_area": 443,
+      "output_size": [
+        22,
+        59
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_076",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_076.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        154,
+        333,
+        13,
+        48
+      ],
+      "source_component_area": 434,
+      "output_size": [
+        23,
+        58
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_077",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_077.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        664,
+        334,
+        49,
+        21
+      ],
+      "source_component_area": 817,
+      "output_size": [
+        59,
+        31
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_078",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_078.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        766,
+        334,
+        52,
+        40
+      ],
+      "source_component_area": 920,
+      "output_size": [
+        62,
+        50
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_079",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_079.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        802,
+        334,
+        17,
+        21
+      ],
+      "source_component_area": 306,
+      "output_size": [
+        27,
+        31
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_080",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_080.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        975,
+        334,
+        22,
+        23
+      ],
+      "source_component_area": 387,
+      "output_size": [
+        32,
+        33
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_081",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_081.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        998,
+        334,
+        27,
+        25
+      ],
+      "source_component_area": 564,
+      "output_size": [
+        37,
+        35
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_082",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_082.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1182,
+        334,
+        48,
+        23
+      ],
+      "source_component_area": 627,
+      "output_size": [
+        58,
+        33
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_083",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_083.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        238,
+        335,
+        30,
+        17
+      ],
+      "source_component_area": 193,
+      "output_size": [
+        40,
+        27
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_084",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_084.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        870,
+        335,
+        50,
+        23
+      ],
+      "source_component_area": 874,
+      "output_size": [
+        60,
+        33
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_085",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_085.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1078,
+        335,
+        49,
+        23
+      ],
+      "source_component_area": 879,
+      "output_size": [
+        59,
+        33
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_086",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_086.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        224,
+        336,
+        12,
+        46
+      ],
+      "source_component_area": 398,
+      "output_size": [
+        22,
+        56
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_087",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_087.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        401,
+        336,
+        35,
+        48
+      ],
+      "source_component_area": 586,
+      "output_size": [
+        45,
+        58
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_088",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_088.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        281,
+        337,
+        21,
+        15
+      ],
+      "source_component_area": 139,
+      "output_size": [
+        31,
+        25
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_089",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_089.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        304,
+        337,
+        12,
+        44
+      ],
+      "source_component_area": 379,
+      "output_size": [
+        22,
+        54
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_090",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_090.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        505,
+        337,
+        13,
+        46
+      ],
+      "source_component_area": 422,
+      "output_size": [
+        23,
+        56
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_091",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_091.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        457,
+        338,
+        12,
+        44
+      ],
+      "source_component_area": 412,
+      "output_size": [
+        22,
+        54
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_092",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_092.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        550,
+        338,
+        12,
+        43
+      ],
+      "source_component_area": 403,
+      "output_size": [
+        22,
+        53
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_093",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_093.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        603,
+        338,
+        13,
+        45
+      ],
+      "source_component_area": 446,
+      "output_size": [
+        23,
+        55
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_094",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_094.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        344,
+        340,
+        43,
+        10
+      ],
+      "source_component_area": 301,
+      "output_size": [
+        53,
+        20
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_095",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_095.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        85,
+        344,
+        40,
+        8
+      ],
+      "source_component_area": 283,
+      "output_size": [
+        50,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_096",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_096.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        471,
+        349,
+        34,
+        8
+      ],
+      "source_component_area": 227,
+      "output_size": [
+        44,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_097",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_097.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1184,
+        349,
+        39,
+        10
+      ],
+      "source_component_area": 310,
+      "output_size": [
+        49,
+        20
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_098",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_098.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        564,
+        350,
+        39,
+        8
+      ],
+      "source_component_area": 264,
+      "output_size": [
+        49,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_099",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_099.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        344,
+        351,
+        43,
+        25
+      ],
+      "source_component_area": 442,
+      "output_size": [
+        53,
+        35
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_100",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_100.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        237,
+        354,
+        31,
+        17
+      ],
+      "source_component_area": 164,
+      "output_size": [
+        41,
+        27
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_101",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_101.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        665,
+        354,
+        19,
+        16
+      ],
+      "source_component_area": 245,
+      "output_size": [
+        29,
+        26
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_102",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_102.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        686,
+        355,
+        14,
+        15
+      ],
+      "source_component_area": 171,
+      "output_size": [
+        24,
+        25
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_103",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_103.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        990,
+        356,
+        14,
+        14
+      ],
+      "source_component_area": 164,
+      "output_size": [
+        24,
         24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_104",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_104.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1109,
+        356,
+        17,
+        14
+      ],
+      "source_component_area": 196,
+      "output_size": [
+        27,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_105",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_105.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        890,
+        358,
+        17,
+        14
+      ],
+      "source_component_area": 200,
+      "output_size": [
+        27,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_106",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_106.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1094,
+        358,
+        13,
+        12
+      ],
+      "source_component_area": 132,
+      "output_size": [
+        23,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_107",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_107.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1006,
+        359,
+        18,
+        12
+      ],
+      "source_component_area": 162,
+      "output_size": [
+        28,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_108",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_108.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        645,
+        360,
+        17,
+        13
+      ],
+      "source_component_area": 185,
+      "output_size": [
+        27,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_109",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_109.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        716,
+        360,
+        16,
+        12
+      ],
+      "source_component_area": 169,
+      "output_size": [
+        26,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_110",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_110.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        747,
+        360,
+        16,
+        12
+      ],
+      "source_component_area": 169,
+      "output_size": [
+        26,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_111",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_111.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        778,
+        360,
+        18,
+        13
+      ],
+      "source_component_area": 188,
+      "output_size": [
+        28,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_112",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_112.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        821,
+        360,
+        16,
+        12
+      ],
+      "source_component_area": 169,
+      "output_size": [
+        26,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_113",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_113.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        850,
+        360,
+        18,
+        24
+      ],
+      "source_component_area": 371,
+      "output_size": [
+        28,
+        34
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_114",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_114.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        923,
+        360,
+        17,
+        12
+      ],
+      "source_component_area": 181,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_115",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_115.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        955,
+        360,
+        16,
+        12
+      ],
+      "source_component_area": 182,
+      "output_size": [
+        26,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_116",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_116.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1027,
+        360,
+        17,
+        12
+      ],
+      "source_component_area": 193,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_117",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_117.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1059,
+        360,
+        17,
+        12
+      ],
+      "source_component_area": 185,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_118",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_118.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1129,
+        360,
+        17,
+        12
+      ],
+      "source_component_area": 192,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_119",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_119.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1162,
+        360,
+        17,
+        12
+      ],
+      "source_component_area": 184,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_120",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_120.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1198,
+        360,
+        23,
+        23
+      ],
+      "source_component_area": 293,
+      "output_size": [
+        33,
+        33
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_121",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_121.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1233,
+        360,
+        17,
+        12
+      ],
+      "source_component_area": 198,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_122",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_122.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        37,
+        364,
+        35,
+        8
+      ],
+      "source_component_area": 241,
+      "output_size": [
+        45,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_123",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_123.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        86,
+        364,
+        39,
+        8
+      ],
+      "source_component_area": 264,
+      "output_size": [
+        49,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_124",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_124.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        677,
+        370,
+        19,
+        13
+      ],
+      "source_component_area": 193,
+      "output_size": [
+        29,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_125",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_125.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        985,
+        370,
+        13,
+        13
+      ],
+      "source_component_area": 145,
+      "output_size": [
+        23,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_126",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_126.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1000,
+        370,
+        14,
+        13
+      ],
+      "source_component_area": 133,
+      "output_size": [
+        24,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_127",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_127.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        698,
+        371,
+        15,
+        11
+      ],
+      "source_component_area": 141,
+      "output_size": [
+        25,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_128",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_128.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        767,
+        371,
+        20,
+        12
+      ],
+      "source_component_area": 157,
+      "output_size": [
+        30,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_129",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_129.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        789,
+        371,
+        17,
+        12
+      ],
+      "source_component_area": 145,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_130",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_130.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        903,
+        371,
+        17,
+        12
+      ],
+      "source_component_area": 155,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_131",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_131.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1089,
+        371,
+        14,
+        12
+      ],
+      "source_component_area": 135,
+      "output_size": [
+        24,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_132",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_132.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1059,
+        372,
+        17,
+        12
+      ],
+      "source_component_area": 165,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_133",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_133.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        716,
+        373,
+        15,
+        11
+      ],
+      "source_component_area": 153,
+      "output_size": [
+        25,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_134",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_134.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        747,
+        373,
+        16,
+        11
+      ],
+      "source_component_area": 160,
+      "output_size": [
+        26,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_135",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_135.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        821,
+        373,
+        16,
+        11
+      ],
+      "source_component_area": 158,
+      "output_size": [
+        26,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_136",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_136.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        923,
+        373,
+        17,
+        11
+      ],
+      "source_component_area": 167,
+      "output_size": [
+        27,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_137",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_137.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        955,
+        373,
+        16,
+        11
+      ],
+      "source_component_area": 148,
+      "output_size": [
+        26,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_138",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_138.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1027,
+        373,
+        17,
+        11
+      ],
+      "source_component_area": 174,
+      "output_size": [
+        27,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_139",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_139.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1129,
+        373,
+        17,
+        11
+      ],
+      "source_component_area": 175,
+      "output_size": [
+        27,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_140",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_140.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1233,
+        373,
+        17,
+        11
+      ],
+      "source_component_area": 172,
+      "output_size": [
+        27,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_141",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_141.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        646,
+        374,
+        16,
+        10
+      ],
+      "source_component_area": 151,
+      "output_size": [
+        26,
+        20
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_142",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_142.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1162,
+        374,
+        17,
+        10
+      ],
+      "source_component_area": 145,
+      "output_size": [
+        27,
+        20
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_143",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_143.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        554,
+        402,
+        74,
+        13
+      ],
+      "source_component_area": 591,
+      "output_size": [
+        84,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_144",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_144.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        939,
+        404,
+        90,
+        80
+      ],
+      "source_component_area": 6322,
+      "output_size": [
+        100,
+        90
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_145",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_145.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1044,
+        404,
+        100,
+        82
+      ],
+      "source_component_area": 6966,
+      "output_size": [
+        110,
+        92
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_146",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_146.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1160,
+        404,
+        91,
+        80
+      ],
+      "source_component_area": 6438,
+      "output_size": [
+        101,
+        90
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_147",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_147.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        743,
+        405,
+        89,
+        86
+      ],
+      "source_component_area": 6806,
+      "output_size": [
+        99,
+        96
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_148",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_148.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        844,
+        405,
+        81,
+        86
+      ],
+      "source_component_area": 5715,
+      "output_size": [
+        91,
+        96
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_149",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_149.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        23,
+        406,
+        79,
+        8
+      ],
+      "source_component_area": 569,
+      "output_size": [
+        89,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_150",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_150.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        117,
+        406,
+        74,
+        82
+      ],
+      "source_component_area": 1021,
+      "output_size": [
+        84,
+        92
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_151",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_151.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        206,
+        406,
+        69,
+        8
+      ],
+      "source_component_area": 493,
+      "output_size": [
+        79,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_152",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_152.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        290,
+        406,
+        71,
+        9
+      ],
+      "source_component_area": 495,
+      "output_size": [
+        81,
+        19
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_153",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_153.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        376,
+        406,
+        73,
+        8
+      ],
+      "source_component_area": 521,
+      "output_size": [
+        83,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_154",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_154.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        465,
+        406,
+        72,
+        82
+      ],
+      "source_component_area": 1011,
+      "output_size": [
+        82,
+        92
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_155",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_155.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        646,
+        406,
+        86,
+        85
+      ],
+      "source_component_area": 6414,
+      "output_size": [
+        96,
+        95
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_156",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_156.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        376,
+        415,
+        8,
+        73
+      ],
+      "source_component_area": 548,
+      "output_size": [
+        18,
+        83
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_157",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_157.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        554,
+        415,
+        8,
+        73
+      ],
+      "source_component_area": 568,
+      "output_size": [
+        18,
+        83
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_158",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_158.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        23,
+        416,
+        8,
+        72
+      ],
+      "source_component_area": 547,
+      "output_size": [
+        18,
+        82
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_159",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_159.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        32,
+        416,
+        70,
+        72
+      ],
+      "source_component_area": 2917,
+      "output_size": [
+        80,
+        82
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_160",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_160.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        125,
+        416,
+        66,
+        72
+      ],
+      "source_component_area": 4413,
+      "output_size": [
+        76,
+        82
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_161",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_161.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        214,
+        416,
+        61,
+        72
+      ],
+      "source_component_area": 2637,
+      "output_size": [
+        71,
+        82
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_162",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_162.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        299,
+        416,
+        61,
+        72
+      ],
+      "source_component_area": 2630,
+      "output_size": [
+        71,
+        82
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_163",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_163.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        385,
+        416,
+        64,
+        72
+      ],
+      "source_component_area": 2723,
+      "output_size": [
+        74,
+        82
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_164",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_164.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        473,
+        416,
+        64,
+        72
+      ],
+      "source_component_area": 2698,
+      "output_size": [
+        74,
+        82
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_165",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_165.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        563,
+        416,
+        65,
+        72
+      ],
+      "source_component_area": 4194,
+      "output_size": [
+        75,
+        82
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_166",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_166.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        299,
+        459,
+        53,
+        29
+      ],
+      "source_component_area": 1374,
+      "output_size": [
+        63,
+        39
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_167",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_167.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        385,
+        459,
+        56,
+        29
+      ],
+      "source_component_area": 1505,
+      "output_size": [
+        66,
+        39
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_168",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_168.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        474,
+        459,
+        55,
+        29
+      ],
+      "source_component_area": 1305,
+      "output_size": [
+        65,
+        39
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_169",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_169.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        32,
+        460,
+        61,
+        28
+      ],
+      "source_component_area": 1678,
+      "output_size": [
+        71,
+        38
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_170",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_170.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        214,
+        460,
+        53,
+        28
+      ],
+      "source_component_area": 1366,
+      "output_size": [
+        63,
+        38
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_171",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_171.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        122,
+        504,
+        58,
+        79
+      ],
+      "source_component_area": 991,
+      "output_size": [
+        68,
+        89
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_172",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_172.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        25,
+        508,
+        67,
+        8
+      ],
+      "source_component_area": 516,
+      "output_size": [
+        77,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_173",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_173.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        210,
+        508,
+        58,
+        8
+      ],
+      "source_component_area": 431,
+      "output_size": [
+        68,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_174",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_174.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        294,
+        508,
+        62,
+        75
+      ],
+      "source_component_area": 1002,
+      "output_size": [
+        72,
+        85
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_175",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_175.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        376,
+        508,
+        70,
+        66
+      ],
+      "source_component_area": 880,
+      "output_size": [
+        80,
+        76
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_176",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_176.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        467,
+        508,
+        65,
+        66
+      ],
+      "source_component_area": 943,
+      "output_size": [
+        75,
+        76
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_177",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_177.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        560,
+        508,
+        61,
+        74
+      ],
+      "source_component_area": 995,
+      "output_size": [
+        71,
+        84
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_178",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_178.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1040,
+        508,
+        34,
+        14
+      ],
+      "source_component_area": 232,
+      "output_size": [
+        44,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_179",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_179.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        650,
+        509,
+        75,
+        73
+      ],
+      "source_component_area": 1520,
+      "output_size": [
+        85,
+        83
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_180",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_180.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        752,
+        510,
+        68,
+        8
+      ],
+      "source_component_area": 533,
+      "output_size": [
+        78,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_181",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_181.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        852,
+        510,
+        59,
+        73
+      ],
+      "source_component_area": 958,
+      "output_size": [
+        69,
+        83
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_182",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_182.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        944,
+        511,
+        60,
+        8
+      ],
+      "source_component_area": 433,
+      "output_size": [
+        70,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_183",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_183.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1107,
+        512,
+        54,
+        62
+      ],
+      "source_component_area": 790,
+      "output_size": [
+        64,
+        72
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_184",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_184.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1187,
+        514,
+        9,
+        26
+      ],
+      "source_component_area": 215,
+      "output_size": [
+        19,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_185",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_185.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1198,
+        514,
+        36,
+        13
+      ],
+      "source_component_area": 402,
+      "output_size": [
+        46,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_186",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_186.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1198,
+        514,
+        46,
+        39
+      ],
+      "source_component_area": 577,
+      "output_size": [
+        56,
+        49
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_187",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_187.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        25,
+        517,
+        9,
+        65
+      ],
+      "source_component_area": 454,
+      "output_size": [
+        19,
+        75
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_188",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_188.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        83,
+        517,
+        8,
+        65
+      ],
+      "source_component_area": 477,
+      "output_size": [
+        18,
+        75
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_189",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_189.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        211,
+        517,
+        56,
+        49
+      ],
+      "source_component_area": 546,
+      "output_size": [
+        66,
+        59
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_190",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_190.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        293,
+        517,
+        9,
+        65
+      ],
+      "source_component_area": 464,
+      "output_size": [
+        19,
+        75
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_191",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_191.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        438,
+        517,
+        8,
+        45
+      ],
+      "source_component_area": 338,
+      "output_size": [
+        18,
+        55
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_192",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_192.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        467,
+        517,
+        55,
+        65
+      ],
+      "source_component_area": 860,
+      "output_size": [
+        65,
+        75
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_193",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_193.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        35,
+        518,
+        18,
+        60
+      ],
+      "source_component_area": 355,
+      "output_size": [
+        28,
+        70
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_194",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_194.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        560,
+        518,
+        8,
+        64
+      ],
+      "source_component_area": 459,
+      "output_size": [
+        18,
+        74
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_195",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_195.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        662,
+        519,
+        54,
+        53
+      ],
+      "source_component_area": 1493,
+      "output_size": [
+        64,
+        63
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_196",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_196.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        753,
+        519,
+        8,
+        49
+      ],
+      "source_component_area": 359,
+      "output_size": [
+        18,
+        59
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_197",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_197.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        811,
+        519,
+        9,
+        49
+      ],
+      "source_component_area": 332,
+      "output_size": [
+        19,
+        59
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_198",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_198.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        902,
+        519,
+        9,
+        64
+      ],
+      "source_component_area": 501,
+      "output_size": [
+        19,
+        74
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_199",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_199.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        136,
+        520,
+        33,
+        45
+      ],
+      "source_component_area": 1059,
+      "output_size": [
+        43,
+        55
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_200",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_200.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        660,
+        520,
+        11,
+        35
+      ],
+      "source_component_area": 242,
+      "output_size": [
+        21,
+        45
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_201",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_201.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        944,
+        520,
+        60,
+        48
+      ],
+      "source_component_area": 1315,
+      "output_size": [
+        70,
+        58
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_202",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_202.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        414,
+        522,
+        18,
+        25
+      ],
+      "source_component_area": 165,
+      "output_size": [
+        28,
+        35
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_203",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_203.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        572,
+        522,
+        38,
+        27
+      ],
+      "source_component_area": 316,
+      "output_size": [
+        48,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_204",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_204.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1040,
+        523,
+        34,
+        13
+      ],
+      "source_component_area": 198,
+      "output_size": [
+        44,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_205",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_205.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1117,
+        523,
+        45,
+        51
+      ],
+      "source_component_area": 806,
+      "output_size": [
+        55,
+        61
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_206",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_206.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        224,
+        524,
+        17,
+        28
+      ],
+      "source_component_area": 168,
+      "output_size": [
+        27,
+        38
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_207",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_207.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        485,
+        524,
+        16,
+        28
+      ],
+      "source_component_area": 153,
+      "output_size": [
+        26,
+        38
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_208",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_208.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        242,
+        525,
+        16,
+        24
+      ],
+      "source_component_area": 134,
+      "output_size": [
+        26,
+        34
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_209",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_209.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        770,
+        525,
+        33,
+        13
+      ],
+      "source_component_area": 260,
+      "output_size": [
+        43,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_210",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_210.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        45,
+        526,
+        35,
+        48
+      ],
+      "source_component_area": 1192,
+      "output_size": [
+        45,
+        58
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_211",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_211.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        760,
+        526,
+        52,
+        41
+      ],
+      "source_component_area": 804,
+      "output_size": [
+        62,
+        51
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_212",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_212.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        871,
+        526,
+        28,
+        50
+      ],
+      "source_component_area": 663,
+      "output_size": [
+        38,
+        60
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_213",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_213.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        305,
+        528,
+        41,
+        17
+      ],
+      "source_component_area": 349,
+      "output_size": [
+        51,
+        27
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_214",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_214.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        572,
+        528,
+        37,
+        31
+      ],
+      "source_component_area": 220,
+      "output_size": [
+        47,
+        41
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_215",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_215.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        172,
+        533,
+        10,
+        50
+      ],
+      "source_component_area": 397,
+      "output_size": [
+        20,
+        60
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_216",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_216.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1040,
+        537,
+        34,
+        13
+      ],
+      "source_component_area": 204,
+      "output_size": [
+        44,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_217",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_217.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        385,
+        538,
+        52,
+        26
+      ],
+      "source_component_area": 662,
+      "output_size": [
+        62,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_218",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_218.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        306,
+        542,
+        40,
+        26
+      ],
+      "source_component_area": 483,
+      "output_size": [
+        50,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_219",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_219.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        478,
+        551,
+        44,
+        9
+      ],
+      "source_component_area": 251,
+      "output_size": [
+        54,
+        19
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_220",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_220.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1040,
+        551,
+        34,
+        33
+      ],
+      "source_component_area": 464,
+      "output_size": [
+        44,
+        43
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_221",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_221.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1199,
+        555,
+        35,
+        12
+      ],
+      "source_component_area": 249,
+      "output_size": [
+        45,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_222",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_222.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        579,
+        560,
+        23,
+        15
+      ],
+      "source_component_area": 286,
+      "output_size": [
+        33,
+        25
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_223",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_223.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        135,
+        566,
+        34,
+        8
+      ],
+      "source_component_area": 217,
+      "output_size": [
+        44,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_224",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_224.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        211,
+        568,
+        56,
+        8
+      ],
+      "source_component_area": 324,
+      "output_size": [
+        66,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_225",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_225.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        956,
+        572,
+        36,
+        11
+      ],
+      "source_component_area": 249,
+      "output_size": [
+        46,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_226",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_226.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1047,
+        593,
+        27,
+        14
+      ],
+      "source_component_area": 148,
+      "output_size": [
+        37,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_227",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_227.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1106,
+        596,
+        56,
+        13
+      ],
+      "source_component_area": 470,
+      "output_size": [
+        66,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_228",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_228.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1187,
+        597,
+        9,
+        45
+      ],
+      "source_component_area": 370,
+      "output_size": [
+        19,
+        55
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_229",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_229.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1235,
+        597,
+        10,
+        44
+      ],
+      "source_component_area": 371,
+      "output_size": [
+        20,
+        54
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_230",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_230.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        376,
+        598,
+        72,
+        77
+      ],
+      "source_component_area": 5349,
+      "output_size": [
+        82,
+        87
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_231",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_231.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1198,
+        598,
+        36,
+        14
+      ],
+      "source_component_area": 412,
+      "output_size": [
+        46,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_232",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_232.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        22,
+        599,
+        78,
+        80
+      ],
+      "source_component_area": 5705,
+      "output_size": [
+        88,
+        90
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_233",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_233.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        116,
+        599,
+        74,
+        76
+      ],
+      "source_component_area": 5483,
+      "output_size": [
+        84,
+        86
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_234",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_234.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        205,
+        599,
+        70,
+        79
+      ],
+      "source_component_area": 5113,
+      "output_size": [
+        80,
+        89
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_235",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_235.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        290,
+        599,
+        70,
+        76
+      ],
+      "source_component_area": 5210,
+      "output_size": [
+        80,
+        86
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_236",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_236.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        464,
+        599,
+        73,
+        76
+      ],
+      "source_component_area": 4898,
+      "output_size": [
+        83,
+        86
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_237",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_237.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        553,
+        599,
+        75,
+        75
+      ],
+      "source_component_area": 4777,
+      "output_size": [
+        85,
+        85
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_238",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_238.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        647,
+        599,
+        83,
+        79
+      ],
+      "source_component_area": 4266,
+      "output_size": [
+        93,
+        89
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_239",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_239.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        691,
+        599,
+        19,
+        14
+      ],
+      "source_component_area": 259,
+      "output_size": [
+        29,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_240",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_240.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        711,
+        599,
+        19,
+        14
+      ],
+      "source_component_area": 248,
+      "output_size": [
+        29,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_241",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_241.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        745,
+        599,
+        83,
+        80
+      ],
+      "source_component_area": 5531,
+      "output_size": [
+        93,
+        90
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_242",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_242.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        843,
+        599,
+        19,
+        15
+      ],
+      "source_component_area": 281,
+      "output_size": [
+        29,
+        25
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_243",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_243.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        864,
+        599,
+        21,
+        16
+      ],
+      "source_component_area": 312,
+      "output_size": [
+        31,
+        26
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_244",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_244.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        886,
+        599,
+        17,
+        15
+      ],
+      "source_component_area": 230,
+      "output_size": [
+        27,
+        25
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_245",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_245.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        904,
+        599,
+        17,
+        14
+      ],
+      "source_component_area": 230,
+      "output_size": [
+        27,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_246",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_246.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        936,
+        599,
+        16,
+        15
+      ],
+      "source_component_area": 225,
+      "output_size": [
+        26,
+        25
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_247",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_247.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        953,
+        599,
+        14,
+        16
+      ],
+      "source_component_area": 219,
+      "output_size": [
+        24,
+        26
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_248",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_248.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        959,
+        599,
+        52,
+        61
+      ],
+      "source_component_area": 2392,
+      "output_size": [
+        62,
+        71
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_249",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_249.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1106,
+        606,
+        8,
+        50
+      ],
+      "source_component_area": 379,
+      "output_size": [
+        18,
+        60
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_250",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_250.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1040,
+        608,
+        34,
+        13
+      ],
+      "source_component_area": 198,
+      "output_size": [
+        44,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_251",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_251.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        464,
+        612,
+        31,
+        11
+      ],
+      "source_component_area": 322,
+      "output_size": [
+        41,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_252",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_252.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1116,
+        613,
+        37,
+        9
+      ],
+      "source_component_area": 299,
+      "output_size": [
+        47,
+        19
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_253",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_253.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        843,
+        614,
+        78,
+        65
+      ],
+      "source_component_area": 3028,
+      "output_size": [
+        88,
+        75
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_254",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_254.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1198,
+        614,
+        36,
+        8
+      ],
+      "source_component_area": 274,
+      "output_size": [
+        46,
+        18
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_255",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_255.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        843,
+        615,
+        20,
+        14
+      ],
+      "source_component_area": 255,
+      "output_size": [
+        30,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_256",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_256.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        936,
+        615,
+        38,
+        23
+      ],
+      "source_component_area": 735,
+      "output_size": [
+        48,
+        33
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_257",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_257.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1040,
+        621,
+        34,
+        13
+      ],
+      "source_component_area": 188,
+      "output_size": [
+        44,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_258",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_258.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1116,
+        626,
+        37,
+        10
+      ],
+      "source_component_area": 275,
+      "output_size": [
+        47,
+        20
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_259",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_259.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1198,
+        628,
+        36,
+        13
+      ],
+      "source_component_area": 298,
+      "output_size": [
+        46,
+        23
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_260",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_260.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        904,
+        633,
+        17,
+        12
+      ],
+      "source_component_area": 202,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_261",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_261.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1040,
+        635,
+        34,
+        12
+      ],
+      "source_component_area": 208,
+      "output_size": [
+        44,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_262",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_262.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1116,
+        639,
+        37,
+        10
+      ],
+      "source_component_area": 271,
+      "output_size": [
+        47,
+        20
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_263",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_263.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        936,
+        640,
+        22,
+        38
+      ],
+      "source_component_area": 532,
+      "output_size": [
+        32,
+        48
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_264",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_264.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1199,
+        643,
+        35,
+        11
+      ],
+      "source_component_area": 290,
+      "output_size": [
+        45,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_265",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_265.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        904,
+        646,
+        17,
+        12
+      ],
+      "source_component_area": 189,
+      "output_size": [
+        27,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_266",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_266.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1040,
+        649,
+        34,
+        12
+      ],
+      "source_component_area": 208,
+      "output_size": [
+        44,
+        22
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_267",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_267.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1117,
+        654,
+        45,
+        16
+      ],
+      "source_component_area": 338,
+      "output_size": [
+        55,
+        26
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_268",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_268.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        674,
+        657,
+        37,
+        22
+      ],
+      "source_component_area": 657,
+      "output_size": [
+        47,
+        32
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_269",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_269.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1187,
+        657,
+        9,
+        20
+      ],
+      "source_component_area": 150,
+      "output_size": [
+        19,
+        30
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_270",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_270.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1199,
+        657,
+        35,
+        11
+      ],
+      "source_component_area": 283,
+      "output_size": [
+        45,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_271",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_271.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        810,
+        658,
+        17,
+        21
+      ],
+      "source_component_area": 306,
+      "output_size": [
+        27,
+        31
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_272",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_272.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        904,
+        658,
+        17,
+        20
+      ],
+      "source_component_area": 307,
+      "output_size": [
+        27,
+        30
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_273",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_273.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        843,
+        659,
+        15,
+        18
+      ],
+      "source_component_area": 235,
+      "output_size": [
+        25,
+        28
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_274",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_274.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        712,
+        660,
+        18,
+        19
+      ],
+      "source_component_area": 283,
+      "output_size": [
+        28,
+        29
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_275",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_275.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        978,
+        660,
+        16,
+        16
+      ],
+      "source_component_area": 246,
+      "output_size": [
+        26,
+        26
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_276",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_276.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        995,
+        660,
+        16,
+        17
+      ],
+      "source_component_area": 236,
+      "output_size": [
+        26,
+        27
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_277",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_277.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        945,
+        661,
+        32,
+        18
+      ],
+      "source_component_area": 449,
+      "output_size": [
+        42,
+        28
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_278",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_278.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1047,
+        662,
+        27,
+        18
+      ],
+      "source_component_area": 166,
+      "output_size": [
+        37,
+        28
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_279",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_279.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        589,
+        663,
+        39,
+        11
+      ],
+      "source_component_area": 411,
+      "output_size": [
+        49,
+        21
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_280",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_280.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1117,
+        666,
+        35,
+        9
+      ],
+      "source_component_area": 200,
+      "output_size": [
+        45,
+        19
       ],
       "review_status": "auto_extracted_needs_visual_QA"
     },
