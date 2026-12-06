@@ -1,0 +1,34 @@
+# Stamtr-spil
+
+An offline-first, installable pixel-art adventure game built from carefully curated historical and genealogical research in [sloev/tree](https://github.com/sloev/tree).
+
+The game combines free exploration and platforming with character-led stories, historical mysteries, artifacts and multi-step puzzles. Its world is inspired by the spirit of classic exploration adventures, while its people, places and historical claims are grounded in documented research.
+
+## Project status
+
+**Planning / repository initialization.** The first milestone is a playable, single-player vertical slice that works offline on mobile, tablet and desktop. Multiplayer is optional and must never be required to play or save.
+
+See [the product and technical plan](docs/PLAN.md) for the architecture, milestones, content pipeline, release cadence and acceptance criteria.
+
+## Related projects
+
+- **[tree](https://github.com/sloev/tree):** public, curated genealogy and historical research; the source of truth for published facts and provenance.
+- **[CORVAX](https://github.com/sloev/CORVAX):** optional peer discovery and peer-to-peer networking for co-op, multiplayer and content exchange.
+
+## Guiding principles
+
+1. Offline-first: the installed game remains playable without a network connection.
+2. Research-first: facts, interpretations, hypotheses and fictional connective material are clearly distinguished.
+3. Privacy by design: consume only the public, curated tree publication; never ingest private research, living-person identifiers, DNA/match data, private vault material, raw captures or unreviewed OCR.
+4. Content as data: stories, quests, maps, dialogue and puzzles ship as versioned extension packs, independently of the game engine.
+5. Local ownership: saves live on the device and can be exported to and restored from a file.
+6. Progressive enhancement: CORVAX multiplayer is an optional layer over a complete local single-player game.
+7. Safe updates: signed/verified manifests, staged installation, compatibility checks and rollback protect the base game and player saves.
+
+## Development
+
+The implementation stack and commands will be finalized in the first engineering milestone. The proposed baseline is TypeScript, Vite, Phaser and a standards-based PWA with IndexedDB-backed saves and content storage.
+
+## License
+
+To be decided before public distribution. Game code, original art, third-party assets and historical source material may have different rights and attribution requirements.
