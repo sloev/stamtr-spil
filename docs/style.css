@@ -38,3 +38,30 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rend
  .game-controls{padding-left:8px;padding-right:8px}
  .touch{gap:4px}.touch button{width:34px;height:34px}
 }
+
+
+/* Mobile play layout: the world fills the space between the compact header and controls. */
+@media(max-width:720px){
+ html,body{height:100%;min-height:100%;overscroll-behavior:none}
+ body{min-height:100svh;height:100svh;padding:0;display:block}
+ .game-shell{height:100svh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+ .topbar{height:46px;min-height:46px;flex:0 0 46px;padding:0 13px}
+ .game-frame,.game-frame:has(#hud:not([hidden])){flex:1 1 0;min-height:0;height:auto;max-height:none;aspect-ratio:auto;margin:0;border:0;border-top:1px solid #465148;border-bottom:1px solid #59604a;box-shadow:none}
+ canvas{width:100%;height:100%;object-fit:fill}
+ .game-controls:not([hidden]){flex:0 0 auto;min-height:64px;height:auto;padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#1c2921 0%,#111b17 100%);border-top:1px solid #7d805e;box-shadow:0 -8px 28px #080f0c66}
+ .touch{display:flex;align-items:center;justify-content:center;gap:9px}
+ .touch button{width:43px;height:42px;border-radius:4px;background:linear-gradient(145deg,#435640,#263a2d);border-color:#9a9a70;box-shadow:0 3px 8px #080f0c88,inset 0 1px #ffffff25;font-size:18px}
+ .touch button[data-key="use"]{width:48px;height:44px;background:linear-gradient(145deg,#e4cb98,#b99560);border-color:#f0d8a8;box-shadow:0 3px 10px #080f0c88;color:#20271e}
+ .dialog{bottom:12px}
+ .hud{padding:12px 14px}
+}
+@media(max-width:380px){
+ .topbar{height:43px;min-height:43px;flex-basis:43px}
+ .game-controls:not([hidden]){min-height:58px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+ .touch{gap:7px}.touch button{width:39px;height:38px}.touch button[data-key="use"]{width:44px;height:40px}
+}
+@media(max-height:620px) and (max-width:720px){
+ .topbar{height:40px;min-height:40px;flex-basis:40px}
+ .game-controls:not([hidden]){min-height:54px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+ .touch button{height:36px;width:38px}.touch button[data-key="use"]{height:38px;width:42px}
+}
