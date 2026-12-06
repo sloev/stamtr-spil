@@ -67,14 +67,25 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rend
 }
 
 
-/* Touch controls must behave like game controls, never selectable page text. */
-.game-controls,.game-controls button,.game-controls .touch,.game-controls .touch button,
-.game-controls .desktop-hints,.game-controls kbd{
+/* Mobile interaction safety: prevent selection/callouts on every control surface, not only the HUD. */
+button,a,[role="button"],input,select,summary,[tabindex]:not([tabindex="-1"]),
+.title-screen,.transition-screen,.dialog,.journal,.ending-screen,.topbar,.game-controls,
+.title-screen *,.transition-screen *,.dialog *,.journal *,.ending-screen *,.topbar *,.game-controls *{
  -webkit-user-select:none!important;-moz-user-select:none!important;user-select:none!important;
- -webkit-touch-callout:none!important;touch-action:manipulation;
+ -webkit-touch-callout:none!important;
 }
-.game-controls button{-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;}
-.game-controls{-webkit-touch-callout:none;}
+button,a,[role="button"],input,select,summary,[tabindex]:not([tabindex="-1"]){
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+button{-webkit-user-drag:none;}
+img,canvas{-webkit-user-select:none!important;-webkit-user-drag:none!important;-webkit-touch-callout:none!important;}
+
 
 /* Chapter handoff card */
 .chapter-next{margin:1.5rem 0;padding:1rem 1.2rem;border:1px solid #b99a69;background:#172b32aa;letter-spacing:.08em}.chapter-next strong{color:#f1d49b;font-size:.82rem}.chapter-next span{display:inline-block;margin-top:.35rem;color:#c2b89e;font-size:.68rem}
+
+/* Make the primary title action a reliable touch target on iOS and Android. */
+.begin-button,.journal-button,.dialog button,.close,.secondary,.touch button{
+ -webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;
+ touch-action:manipulation;
+}
