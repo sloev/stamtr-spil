@@ -15,13 +15,15 @@ This page is the runtime-facing index for the first processed concept-board asse
 | Asset | Runtime path | Use | Status |
 |---|---|---|---|
 | Player poses 001 and 005–010 | `assets/processed/player/player_*.png` | Idle and walking animation | Integrated; 6-frame walk loop, horizontal flip for left movement |
-| Outdoor atlas grass tile | `assets/processed/outdoor_tiles/outdoor_tiles_atlas.png` | Repeating ground-surface texture | Integrated via runtime atlas crop; full atlas still needs deliberate slicing |
+| Outdoor atlas grass tile | `assets/processed/outdoor_tiles/outdoor_tiles_atlas.png` | Repeating ground-surface texture | Integrated via runtime atlas crop |
+| Procedural village scenery | `game.js` drawing primitives | Houses, roofs, windows, doors, pond, fences, stone boundary, trees and flower beds | Integrated as first village environment |
+| Wooden ladder and upper landing | `game.js` world geometry | Climbable route to raised storehouse platform | Integrated; use Up/Space to climb and Down to descend while aligned
 | Interior props | `assets/processed/interior_props/` | Future interiors | Review required |
 | Investigation props | `assets/processed/investigation_props/` | Future clues and inventory | Review required |
 | Journal/UI | `assets/processed/journal_ui/` | Future interface illustrations | Review required |
 | Historical characters | `assets/processed/historical_characters/` | Future story characters | Identity and period research required |
 
-The service worker precaches the idle pose, six walking frames and outdoor atlas. The prototype samples the first grass tile from the atlas for its ground edge; terrain variants, water, fences, buildings and props remain to be sliced and placed. Other crops are fetched and cached on demand when later integrated; the whole library is intentionally not forced into the initial offline download.
+The service worker precaches the idle pose, six walking frames and outdoor atlas. The prototype samples the first grass tile from the atlas for its ground edge; the rest of the atlas still needs deliberate slicing; current village buildings, pond, fences and vegetation are drawn as lightweight runtime pixel shapes while art review continues. Other crops are fetched and cached on demand when later integrated; the whole library is intentionally not forced into the initial offline download.
 
 ## Review sheets
 
