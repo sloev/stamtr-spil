@@ -4,6 +4,8 @@ window.SPOR_CONTENT = {
     chapter01: {
       title: "Kapitel 01 · Gården", scene: "farmstead",
       startObjective: "Find ud af, hvem der kalder fra gården.",
+      opening: {speaker:"Johannes",lines:["Det var bare en gammel knap. Men da jeg holdt den mod fotografiet, blev lyden fra huset pludselig helt tæt på.","Som om nogen stod på den anden side af døren. Og ventede."]},
+      endingLines: ["Der er et fotografi bag brædderne. En ung mand står ved gårdens port — med hånden på skulderen af en dreng.","På bagsiden står der: “Til den, der kommer efter os. Se efter stjernen, når huset tier.”","Det er Ane. Hun ventede på, at nogen i familien skulle høre klokken igen. Og nu ved jeg, at billedet viser min egen familie."],
       endFlag: "chapter01Complete",
       completionObjective: "Et nyt spor peger videre mod Kapitel 02.",
       completionPrerequisites: ["signalPulled", "ancestorRevealed"],
