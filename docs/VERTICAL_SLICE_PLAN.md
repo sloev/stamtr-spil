@@ -1,6 +1,6 @@
 # Vertical Slice Plan — SPOR
 
-**Status:** Proposed next milestone; planning only  
+**Status:** Active design and implementation; research-first Lorenz chapter prototype  
 **Target experience:** One polished, self-contained 30-minute adventure  
 **Audience:** Danish-speaking players aged 10–16  
 **Platform:** Installable, offline-first browser game  
@@ -492,3 +492,40 @@ This is a catalogue of candidate visual material, not confirmation of the people
 
 For the 30-minute slice, use the board to choose only the player animations, 3–5 characters, one region, essential props and a small set of journal illustrations that the approved story needs. Do not expand the slice to include all pictured places or migration/colonial storylines. Build a proper tileset and separate parallax layers from scratch; the location vignettes are not tile maps. See the asset inventory for production breakdown and acceptance checks.
 
+
+
+## 13. Review response: make the investigation playable
+
+The current chapter is a research-led investigation, not a fictional adventure. Keep its historical question and the distinction between legal registration, census context, family testimony and biological proof. The village remains explicitly schematic. Do not introduce invented witnesses, documents, quotations, discoveries or a resolved paternity conclusion.
+
+### Chapter sequence
+
+1. **Inspect the dossier.** Collect the three existing source cards, each with a concise “what it says” and “what it cannot establish” explanation.
+2. **Assess the evidence.** The player must recognize that a legal registration records an administrative/legal process, a census supplies household context, and family testimony records a family account. None of these, as currently documented, establishes biological paternity.
+3. **Choose the archival route.** The player selects county alimentation records as the starting point for the 1919–1970 period, then accounts for the 1 April 1932 administrative transition by checking both Sønderborg Amt and Aabenraa-Sønderborg Amt.
+4. **Follow references.** Only after the county records route is checked should the player follow the documented Gråsten police and court leads.
+5. **Record the research state.** The journal must say that the next searches are planned, not that a missing case has been found. A negative search result is scoped to the collection, index, dates and terms actually searched.
+
+### Mechanics to prototype
+
+- Replace passive clue collection as the only journal interaction with a compact comparison activity: claims on one axis, source cards on the other, and player-selected classifications (documented / interpretation / hypothesis / not established).
+- Make the player distinguish event dates from document/annotation dates where those dates are explicitly present in the dossier.
+- Model archive routing as sequential decisions with feedback at each level: archive/administrative jurisdiction, record family, then follow-up institution.
+- Preserve a reversible working theory. If the player overstates what a source proves, explain the evidentiary gap and let them revise without losing progress.
+- Use concise Danish in short beats. Explain terms such as “alimentationssag” in context rather than stacking administrative vocabulary into a paragraph.
+
+### Controls and interaction regression list
+
+- Jump input is edge-triggered; holding a jump button does not cause automatic repeated jumps on landing.
+- A short jump buffer and coyote-time window forgive timing imprecision.
+- Jump remains available on ordinary ground near the ladder.
+- The ladder has a reachable top exit and bottom exit; it is not a dead end.
+- Every interactable object has a proximity cue and a consistent interaction response.
+- Keyboard and touch release/cancel/blur paths clear held inputs.
+- Gate-choice dialogs cannot be advanced by the general interact key while the answer choices are active.
+- Canvas rendering preserves the logical aspect ratio; touch controls respect device safe areas.
+- Collision boundaries are tested against the actual level geometry rather than inferred from decorative art.
+
+### Test and release gates
+
+Do not mark this slice complete based only on JavaScript syntax or HTML checks. Record separate results for static checks, browser gameplay, keyboard, touch, save continuity, offline reload and Pages deployment. Keep the offline cache version synchronized whenever a cached runtime file changes.
