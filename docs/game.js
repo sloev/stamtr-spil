@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
-const W=960,H=540,FLOOR=438,WORLD=1840;
+let W=960;const H=540,FLOOR=438,WORLD=1840;
 const keys={left:false,right:false,jump:false,up:false,down:false},touch={left:false,right:false,jump:false,down:false};
 const farmsteadArt=new Image();farmsteadArt.src='./assets/farmstead-world.svg';
 const images={};[1,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.src='./assets/processed/player/player_'+String(n).padStart(3,'0')+'.png';images[n]=im});
@@ -18,7 +18,7 @@ const actors=[
 ];
 function loadSave(){try{const s=JSON.parse(localStorage.getItem('spor-adventure-v1'));if(s&&s.version===1)return s}catch(e){}return{version:1,started:false,x:105,beamPlaced:false,barnDoorOpen:false,secretFound:false,revealFound:false}}
 function save(){state.x=Math.round(player.x);state.started=started;state.updated=Date.now();try{localStorage.setItem('spor-adventure-v1',JSON.stringify(state));$('save-status').textContent='Gemt lokalt'}catch(e){$('save-status').textContent='Kunne ikke gemme'}}
-function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));const s=Math.min(canvas.width/W,canvas.height/H);ctx.setTransform(s,0,0,s,(canvas.width-W*s)/2,(canvas.height-H*s)/2);ctx.imageSmoothingEnabled=false}
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));const s=canvas.height/H;W=canvas.width/s;ctx.setTransform(s,0,0,s,0,0);ctx.imageSmoothingEnabled=false}
 new ResizeObserver(resize).observe(canvas);resize();
 function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function path(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
