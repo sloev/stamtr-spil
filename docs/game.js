@@ -53,7 +53,7 @@ function draw(){drawBackground();drawProps();
  // upper loft and ladder
  const lx=sx(world.ladder.x);rect(lx-9,world.ladder.top,5,FLOOR-world.ladder.top,'#775438');rect(lx+8,world.ladder.top,5,FLOOR-world.ladder.top,'#775438');for(let y=world.ladder.top+10;y<FLOOR;y+=17)rect(lx-9,y,22,4,'#bd9461');
  rect(sx(1050),300,300,9,'#76563e');rect(sx(1050),309,300,5,'#a17a52');rect(sx(1420),300,250,9,'#76563e');
- drawCharacter(420,FLOOR-41,'maren');if(!world.beam.held&&!world.beam.placed)drawProps();
+ drawCharacter(420,FLOOR-41,'maren');
  if(world.beam.held){const bx=sx(player.x+player.w/2+player.face*23);rect(bx-25,player.y+9,50,8,'#79543a');rect(bx-19,player.y+11,38,2,'#b18a60')}
  if(world.barnDoorOpen){rect(sx(972),325,6,105,'#604632');}
  drawPlayer();
