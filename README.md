@@ -1,47 +1,44 @@
-# Stamtr-spil
+# SPOR
 
-An offline-first, installable Danish-language pixel-art adventure game for players aged 10–16 built from carefully curated historical and genealogical research in [sloev/tree](https://github.com/sloev/tree).
+SPOR is an offline-first, Danish-language pixel-art adventure for players aged 10–16. Play as **Johannes, a living descendant**, and step into the places, lives and stories of the family who came before him.
 
-The game combines free exploration and platforming with character-led stories, historical mysteries, artifacts and multi-step puzzles. Its world is inspired by the spirit of classic exploration adventures, while its people, places and historical claims are grounded in documented research.
+Explore atmospheric farms, villages, roads, houses and landscapes. Meet memorable characters, uncover hidden places, solve playful environmental puzzles and follow mysteries through a world inspired by real family history. The goal is to make the past feel like somewhere you can visit—not a lesson you have to complete.
 
-## Audience and language
+## The experience
 
-Designed for Danish-speaking players aged 10–16. Danish (da-DK) is the default language for the interface, dialogue, quests, journal and historical explanations. The tone is curious, funny and adventurous; history is discovered through play rather than presented as homework.
+- **Adventure first:** exploration, platforming, secrets, satisfying discoveries and story-led progression.
+- **A world with a sense of place:** detailed Danish environments, expressive pixel art, weather, lighting and sound.
+- **People who feel alive:** ancestors and historically inspired characters with distinct presence, humour and everyday lives.
+- **Johannes at the centre:** a living descendant whose connection to the past drives the adventure.
+- **History handled honestly:** research grounds the world and story. Uncertain details stay uncertain; invented scenes and dialogue are treated as fiction, never as historical testimony.
+
+The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is the default language for the interface, dialogue, quests and journal.
 
 ## Project status
 
-**Playable prototype.** The first single-player vertical slice is live in `docs/` and works offline on mobile, tablet and desktop. The current build includes player movement and animation, investigation and journal systems, local save import/export, the outdoor grass atlas, and the first explorable village environment. Multiplayer is optional and must never be required to play or save.
+**Direction reset in progress.** The existing browser prototype is an earlier, schematic Nybøl/Lorenz investigation and does not yet represent the intended Johannes-led adventure. The next vertical slice will replace the research-task loop with a small, atmospheric adventure chapter. The current build is still available at [SPOR prototype](https://sloev.github.io/stamtr-spil/); see [the current build notes](docs/README.md) for its limitations.
 
-See [the product and technical plan](docs/PLAN.md) for the architecture, milestones, content pipeline, release cadence and acceptance criteria. Play the [SPOR prototype](https://sloev.github.io/stamtr-spil/) or read the [game setup and controls](docs/README.md). The [asset inventory](docs/ASSET_INVENTORY.md) records the ingested concept boards and art-production requirements. The [processed art library](docs/assets/processed/) contains first-pass transparent PNG extractions, contact sheets and a source-coordinate manifest; the repeatable processor is in [tools/process_art.py](tools/process_art.py).
+See [the product and technical plan](docs/PLAN.md) and [the adventure vertical-slice plan](docs/VERTICAL_SLICE_PLAN.md) for the new direction, priorities and acceptance criteria. The [asset inventory](docs/ASSET_INVENTORY.md) records concept material and production requirements.
 
 ## Related projects
 
-- **[tree](https://github.com/sloev/tree):** public, curated genealogy and historical research; the source of truth for published facts and provenance.
-- **[CORVAX](https://github.com/sloev/CORVAX):** optional peer discovery and peer-to-peer networking for co-op, multiplayer and content exchange.
+- **[tree](https://github.com/sloev/tree):** curated genealogy and historical research used as an editorial source for the game's historical grounding.
+- **[CORVAX](https://github.com/sloev/CORVAX):** a possible future optional networking layer. Multiplayer is not part of the current slice.
 
 ## Guiding principles
 
-1. Offline-first: the installed game remains playable without a network connection.
-2. Research-first: facts, interpretations, hypotheses and fictional connective material are clearly distinguished.
-3. Privacy by design: consume only the public, curated tree publication; never ingest private research, living-person identifiers, DNA/match data, private vault material, raw captures or unreviewed OCR.
-4. Content as data: stories, quests, maps, dialogue and puzzles ship as versioned extension packs, independently of the game engine.
-5. Local ownership: saves live on the device and can be exported to and restored from a file.
-6. Progressive enhancement: CORVAX multiplayer is an optional layer over a complete local single-player game.
-7. Safe updates: signed/verified manifests, staged installation, compatibility checks and rollback protect the base game and player saves.
+1. **Adventure before explanation:** the player should want to explore, meet people and see what lies beyond the next path.
+2. **Place and atmosphere matter:** locations should feel specific, beautiful, lived-in and worth exploring.
+3. **Johannes is the protagonist:** he is a living descendant encountering his family's past.
+4. **Historical integrity:** documented facts, interpretations and unknowns are kept distinct in production. Fictional dialogue and connective scenes are never passed off as fact.
+5. **Privacy by design:** use only reviewed public research; do not expose private information about living people.
+6. **Offline-first and player-owned saves:** single-player remains playable offline and progress belongs to the player.
+7. **Content as story:** research informs authored characters, places and adventures; it is not turned into classification homework.
 
 ## Development
 
-The implementation stack and commands will be finalized in the first engineering milestone. The proposed baseline is TypeScript, Vite, Phaser and a standards-based PWA with IndexedDB-backed saves and content storage.
+The current delivery baseline is a static Canvas 2D/PWA implementation in `docs/`. The next slice will first validate the adventure experience, art direction and responsive gameplay in this baseline before any large engine migration is considered.
 
 ## License
 
 To be decided before public distribution. Game code, original art, third-party assets and historical source material may have different rights and attribution requirements.
-
-
-## Spillet
-
-Den aktuelle browserprototype ligger i [docs/](docs/) og er designet til GitHub Pages fra `main` / `docs`:
-
-**https://sloev.github.io/stamtr-spil/**
-
-Se [spillets README](docs/README.md) for kontroller, offline-brug og lokal test. Aktivér Pages under **Settings → Pages → Deploy from a branch → main → /docs**, hvis det ikke allerede er slået til.
