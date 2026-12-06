@@ -171,3 +171,30 @@ Six additional image files have now been found in the repository root and visual
 - `grok_1796558865865.jpg` — investigation, inventory and document props.
 - `grok_1796558869140.jpg` — journal and UI components.
 - `grok_1796558872569.jpg` — historical character pose references.
+
+
+## 12. First automated processing pass
+
+The six detailed boards have now been processed in GitHub Actions by `tools/process_art.py`. The original JPEGs remain unchanged. The output is stored under `docs/assets/processed/` and includes transparent PNG cut-outs, full-sheet transparent previews, contact sheets and a source-coordinate manifest.
+
+| Group | Output | Count |
+|---|---|---:|
+| Outdoor tiles | One intact transparent atlas; deliberately not auto-sliced because connected terrain edges and shadows make automatic component slicing unsafe | 1 |
+| Player | Individual transparent pose crops | 19 |
+| Interior props | Individual transparent object crops | 79 |
+| Investigation props | Individual transparent object/document crops | 69 |
+| Journal/UI | Individual transparent frame and icon crops | 19 |
+| Historical characters | Individual transparent pose crops | 8 |
+| **Total** | **Reviewable output regions/assets** | **195** |
+
+### Processing and quality notes
+
+- The checkerboard is removed only where neutral background pixels connect to the image border. Enclosed white/light details are preserved by design.
+- The outdoor atlas is retained as one transparent image; it needs deliberate tile slicing rather than guessed component boundaries.
+- The extracted PNGs are first-pass cut-outs, not final approved game sprites. JPEG edge contamination can leave faint halos; connected components can split tiny details or merge touching objects. Contact sheets and individual PNGs must be visually checked before runtime integration.
+- Character crops are still pose illustrations, not animation strips with verified frame timing. The player sheet's repeated front-facing poses and side-walk poses need to be grouped into named animation states manually.
+- Some source sheets contain duplicate or alternate-size representations of the same prop. Keep all crops for now; deduplicate only after reviewing their visual quality and intended use.
+- Documents, seals, maps, family trees and tickets are illustrative game props unless individually tied to verified source material. Do not present their generated writing or symbols as authentic archival evidence.
+- The processing script is repeatable and runs when source boards or the script change. See `tools/process_art.py` and `.github/workflows/process-art.yml`.
+
+**Processed output:** [Browse transparent PNGs, contact sheets and manifest](https://github.com/sloev/stamtr-spil/tree/main/docs/assets/processed)
