@@ -585,3 +585,15 @@ The first external gameplay review identified a mismatch between the product pro
 ### Change discipline
 
 Treat review findings as test hypotheses, not unquestionable facts about the latest build. Re-check each reported defect against the current commit before editing. Keep fixes narrow, add regression checks where practical, and report separately what was statically checked, browser-tested, device-tested and deployed.
+
+
+## 15. Evidence-board implementation checkpoint (December 2026)
+
+The current Canvas prototype now has a first player-operated investigation board:
+- Every discovered source can be classified as documented, interpretation, hypothesis or not established by that source.
+- Players can pin/unpin source cards, or drag a card onto the board, to compare selected material.
+- Comparison text explains the different evidentiary roles of the register, census and family account. It explicitly does not manufacture a contradiction where the reviewed summaries do not establish one.
+- A free-text working theory is saved locally and can be revised.
+- A chronology separates the 1930 census date, Lorenz' birth date and the later 1932 dates mentioned in the register note, identifying whether each is an event date, a source date or a date reported by a note.
+
+This is a first interaction prototype, not yet a full visual node board: there is no arbitrary spatial arrangement, connecting lines, contradiction-detection engine or source-level quotation viewer. Those require a reviewed structured evidence dataset and further usability testing. The board remains limited to the three existing public research summaries. It must not be used to infer that a primary document has been independently inspected when only a published summary is available.
