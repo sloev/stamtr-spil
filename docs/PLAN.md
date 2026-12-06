@@ -28,6 +28,9 @@ This is a game first, not a genealogy database or school assignment. Historical 
 Curious, adventurous, warm, occasionally funny and mysterious without becoming excessively frightening or violent. Characters should have motives, flaws, humour and agency.
 
 ### Historical integrity
+
+**Binding editorial rule:** Every historical person, place, event, object, document, clue and substantive story claim must be grounded in research published in `github.com/sloev/tree`. The tree's public Markdown records and approved media are the source of truth. Do not invent historical evidence, events, relationships, quotations, locations or outcomes to fill gameplay gaps. If research is incomplete, the game must preserve that uncertainty. Fictional framing may be used only for clearly labelled game mechanics (for example, an archivist who guides the player) and schematic scenery; it must not be presented as historical fact. A scene inspired by a real place must be labelled as illustrative unless its layout is documented.
+
 Classify every story element:
 - documented: supported by cited, reviewed evidence.
 - interpretation: a reasoned reading of evidence.
