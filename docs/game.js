@@ -4,7 +4,7 @@ let W=960;const H=540,FLOOR=438,WORLD=1840;
 const keys={left:false,right:false,jump:false,up:false,down:false},touch={left:false,right:false,jump:false,down:false};
 const farmsteadArt=new Image();farmsteadArt.src='./assets/farmstead-world.svg';
 const images={};[1,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.src='./assets/processed/player/player_'+String(n).padStart(3,'0')+'.png';images[n]=im});
-const state=loadSave();let camera=0,last=0,tick=0,dialog=null,dialogIndex=0,near=null,started=!!state.started,journal=false,toast='',toastUntil=0;
+const state=loadSave();let camera=0,last=0,tick=0,dialog=null,dialogIndex=0,near=null,started=!!state.started,journal=false,toast='',toastUntil=0,discoveryUntil=0,discoveryX=0,discoveryY=0;
 const player={x:state.x||105,y:FLOOR-44,w:27,h:44,vx:0,vy:0,face:1,grounded:false,climbing:false};
 const world={platforms:[{x:0,y:FLOOR,w:WORLD,h:100},{x:1050,y:300,w:300,h:18},{x:1420,y:300,w:250,h:18}],ladder:{x:1090,top:300,bottom:FLOOR},beam:{x:755,y:FLOOR-13,w:74,h:13,held:!!state.beamPlaced,placed:!!state.beamPlaced},barnDoorOpen:!!state.barnDoorOpen,secretFound:!!state.secretFound,revealFound:!!state.revealFound};
 const actors=[
@@ -14,7 +14,7 @@ const actors=[
 {id:'pulley',type:'pulley',x:1150,y:300,label:'Loftets hejseværk',radius:70},
 {id:'secret',type:'secret',x:1515,y:300,label:'En løs gulvplanke',radius:48},
 {id:'reveal',type:'reveal',x:1645,y:300,label:'Noget gemt bag brædderne',radius:65},
-{id:'keepsake',type:'keepsake',x:270,y:FLOOR,label:'Johannes’ messingknap',radius:48},{id:'herbs',type:'detail',x:165,y:FLOOR,label:'Urtebedet',radius:48},{id:'lantern',type:'detail',x:610,y:FLOOR,label:'Den gamle lygte',radius:48},{id:'tracks',type:'detail',x:875,y:FLOOR,label:'Sporene i mudderet',radius:48},{id:'nest',type:'detail',x:1265,y:300,label:'Reden under tagskægget',radius:52},{id:'trough',type:'detail',x:1580,y:300,label:'Vandtruget',radius:52}
+{id:'keepsake',type:'keepsake',x:270,y:FLOOR,label:'Johannes’ messingknap',radius:48},{id:'herbs',type:'detail',x:165,y:FLOOR,label:'Urtebedet',radius:48},{id:'lantern',type:'detail',x:610,y:FLOOR,label:'Den gamle lygte',radius:48},{id:'tracks',type:'detail',x:875,y:FLOOR,label:'Sporene i mudderet',radius:48},{id:'nest',type:'detail',x:1265,y:300,label:'Reden under tagskægget',radius:52},{id:'trough',type:'detail',x:1580,y:FLOOR,label:'Vandtruget',radius:78}
 ];
 function loadSave(){try{const s=JSON.parse(localStorage.getItem('spor-adventure-v1'));if(s&&s.version===1)return s}catch(e){}return{version:1,started:false,x:105,beamPlaced:false,barnDoorOpen:false,secretFound:false,revealFound:false}}
 function save(){state.x=Math.round(player.x);state.started=started;state.updated=Date.now();try{localStorage.setItem('spor-adventure-v1',JSON.stringify(state));$('save-status').textContent='Gemt lokalt'}catch(e){$('save-status').textContent='Kunne ikke gemme'}}
@@ -42,7 +42,33 @@ function drawBackground(){
  // Ambient drifting leaves and warm motes
  for(let i=0;i<13;i++){const x=((i*113+tick*.24)%1020)-30,y=270+Math.sin(tick*.018+i)*58;rect(x,y,3,2,i%2?'#d9b982':'#a9b78a')}
 }
-function drawInterestProps(){let x=sx(165);rect(x-34,418,72,8,'#76563c');rect(x-30,409,64,7,'#594a35');for(let i=0;i<7;i++){const px=x-25+i*8;rect(px,397-(i%3)*3,3,15,'#52734a');rect(px-3,397-(i%3)*3,5,4,i%2?'#b8a16b':'#d0b77a')}x=sx(610);rect(x-2,365,5,68,'#694c34');rect(x-10,370,20,4,'#a17a4f');rect(x-7,376,14,21,'#b68b52');rect(x-4,379,8,15,'#f3c878');rect(x-9,374,18,3,'#554637');const glow=ctx.createRadialGradient(x,387,2,x,387,43);glow.addColorStop(0,'#ffd77b35');glow.addColorStop(1,'#ffd77b00');ctx.fillStyle=glow;ctx.fillRect(x-45,342,90,90);x=sx(875);ctx.strokeStyle='#66543d88';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x-45,427);ctx.quadraticCurveTo(x-12,415,x+18,427);ctx.stroke();ctx.beginPath();ctx.moveTo(x-42,436);ctx.quadraticCurveTo(x-5,425,x+25,436);ctx.stroke();for(let i=0;i<6;i++)rect(x-42+i*16,430+(i%2)*7,7,3,i%2?'#a99a78':'#82775f');x=sx(1265);rect(x-14,286,29,6,'#75533a');rect(x-10,279,22,8,'#98734b');rect(x-6,275,14,6,'#c1a06b');rect(x-3,271,8,5,'#4e4938');x=sx(1580);rect(x-27,405,54,10,'#684a35');rect(x-23,395,46,12,'#8a6847');rect(x-20,398,40,6,'#76918a');rect(x-4,399,9,2,'#c0c99a');for(const [wx,wy] of [[350,427],[392,431],[720,425],[990,429],[1375,428],[1715,427]]){const px=sx(wx);rect(px,wy,3,8,'#c5b18a');rect(px-4,wy-3,11,4,'#b97859');rect(px-2,wy-5,6,3,'#d69a6b')}for(const [wx,wy] of [[305,434],[535,430],[790,438],[1195,433],[1460,436],[1790,430]]){const px=sx(wx);rect(px,wy,10,4,'#8c8065');rect(px+2,wy-2,5,2,'#b5a27e')}}
+function drawInterestProps(){
+ let x=sx(165);
+ // Herb bed: keep the original readable landmark.
+ rect(x-38,418,80,10,'#76563c');rect(x-34,408,72,8,'#594a35');
+ for(let i=0;i<7;i++){const px=x-29+i*9;rect(px,393-(i%3)*5,4,22,'#52734a');rect(px-4,391-(i%3)*5,8,6,i%2?'#d1b16d':'#e0c47e')}
+ // Lantern: taller frame, broad warm glass and a stronger pool of light.
+ x=sx(610);const glow=ctx.createRadialGradient(x,390,3,x,390,76);glow.addColorStop(0,'#ffd77b70');glow.addColorStop(.5,'#ffd77b28');glow.addColorStop(1,'#ffd77b00');ctx.fillStyle=glow;ctx.fillRect(x-80,310,160,150);
+ rect(x-4,357,8,80,'#694c34');rect(x-17,362,34,6,'#a17a4f');rect(x-14,369,28,37,'#b68b52');rect(x-9,373,18,28,'#f6d58a');rect(x-6,376,12,22,'#ffe9a8');rect(x-19,366,38,5,'#554637');rect(x-14,407,28,6,'#554637');rect(x-9,350,18,7,'#554637');rect(x-5,343,10,8,'#9b764c');rect(x-3,338,6,7,'#554637');
+ // Muddy tracks: wider, darker ruts with raised wet edges and wheel impressions.
+ x=sx(875);ctx.strokeStyle='#51432f';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(x-65,426);ctx.quadraticCurveTo(x-18,407,x+53,427);ctx.stroke();ctx.strokeStyle='#a18a65';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-61,422);ctx.quadraticCurveTo(x-18,405,x+49,423);ctx.stroke();ctx.strokeStyle='#51432f';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x-57,442);ctx.quadraticCurveTo(x-8,423,x+59,442);ctx.stroke();ctx.strokeStyle='#b4a078';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-53,439);ctx.quadraticCurveTo(x-8,422,x+54,438);ctx.stroke();
+ for(let i=0;i<7;i++){rect(x-53+i*16,429+(i%2)*8,9,4,i%2?'#c2ae88':'#8c8065');}
+ // Nest: enlarged, with a clear rim, woven twigs and three eggs.
+ x=sx(1265);rect(x-27,291,56,7,'#5b4432');rect(x-23,282,48,11,'#8c6745');rect(x-19,278,40,7,'#bd9866');rect(x-17,274,35,5,'#5b4432');rect(x-11,269,25,7,'#9b784d');rect(x-7,266,16,6,'#d2b37b');rect(x-8,276,6,5,'#e6d5aa');rect(x+3,275,7,5,'#e6d5aa');rect(x+12,276,6,5,'#e6d5aa');rect(x-24,286,49,3,'#c39a63');
+ // Trough: larger timber basin with visible water, rim, legs and ripple.
+ x=sx(1580);rect(x-37,414,74,8,'#513d2d');rect(x-31,421,8,17,'#684a35');rect(x+23,421,8,17,'#684a35');rect(x-39,395,78,23,'#8a6847');rect(x-34,398,68,15,'#76918a');rect(x-32,395,64,5,'#c29b68');rect(x-30,415,60,4,'#5e4937');rect(x-8,401,18,2,'#d8dfb0');rect(x+12,405,9,2,'#c0c99a');ctx.strokeStyle='#c9d6b0';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x-2,406,15,3,0,0,Math.PI*2);ctx.stroke();
+ // Small ground-level colour and texture.
+ for(const [wx,wy] of [[350,427],[392,431],[720,425],[990,429],[1375,428],[1715,427]]){const px=sx(wx);rect(px,wy,3,8,'#c5b18a');rect(px-4,wy-3,11,4,'#b97859');rect(px-2,wy-5,6,3,'#d69a6b')}
+ for(const [wx,wy] of [[305,434],[535,430],[790,438],[1195,433],[1460,436],[1790,430]]){const px=sx(wx);rect(px,wy,10,4,'#8c8065');rect(px+2,wy-2,5,2,'#b5a27e')}
+}
+function drawInterestCue(){
+ if(!near||near.type!=='detail'||dialog||journal)return;
+ const x=sx(near.x),t=performance.now()/240,pulse=1+Math.sin(t)*.12;
+ const y=near.id==='nest'?282:near.id==='trough'?407:near.id==='lantern'?388:near.id==='tracks'?426:402;
+ ctx.save();ctx.globalAlpha=.72;ctx.strokeStyle='#ffe2a0';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y,25*pulse,13*pulse,0,0,Math.PI*2);ctx.stroke();
+ ctx.globalAlpha=.9;ctx.fillStyle='#ffe8ae';for(let i=0;i<3;i++){const a=t+i*Math.PI*2/3,px=x+Math.cos(a)*31,py=y-17+Math.sin(a)*13;rect(px-1,py-3,2,6,'#ffe8ae');rect(px-3,py-1,6,2,'#ffe8ae')}
+ ctx.restore();
+}
 function drawCharacter(x,y,kind){const a=sx(x);if(kind==='maren'){// warm, sturdy silhouette, headscarf and apron
  rect(a-10,y-2,20,26,'#6d5943');rect(a-9,y+22,7,17,'#453d35');rect(a+2,y+22,7,17,'#453d35');rect(a-10,y-20,20,19,'#d7a47b');rect(a-12,y-25,24,8,'#6a493c');rect(a-13,y-25,26,5,'#b96e54');rect(a-7,y-14,3,3,'#302f2a');rect(a+4,y-14,3,3,'#302f2a');rect(a-9,y+1,18,16,'#b6a17d');rect(a-13,y+4,5,17,'#6d5943');rect(a+9,y+4,5,17,'#6d5943');rect(a-2,y-3,4,4,'#f0d7a6');
  }else{rect(a-9,y-2,18,25,'#384e4c');rect(a-9,y+22,7,17,'#4d453d');rect(a+2,y+22,7,17,'#4d453d');rect(a-9,y-20,18,19,'#d6a77f');rect(a-11,y-25,22,7,'#4c4037');rect(a-5,y-14,3,3,'#293c3a');rect(a+4,y-14,3,3,'#293c3a');rect(a-8,y+1,16,16,'#d6b36f')}}
@@ -58,10 +84,12 @@ function draw(){drawBackground();drawProps();drawInterestProps();
  if(world.beam.held){const bx=sx(player.x+player.w/2+player.face*23);rect(bx-25,player.y+9,50,8,'#79543a');rect(bx-19,player.y+11,38,2,'#b18a60')}
  if(world.barnDoorOpen){rect(sx(972),325,6,105,'#604632');}
  drawPlayer();
- if(near&&!dialog&&!journal){ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.fillStyle='#172c2a';ctx.fillText('E',sx(near.x),player.y-15);ctx.fillStyle='#f8e6bd';ctx.fillText('E  '+near.label.toUpperCase(),sx(near.x),player.y-30);ctx.textAlign='left'}
+ drawInterestCue();
+ if(near&&!dialog&&!journal){const px=Math.max(94,Math.min(W-94,sx(player.x+player.w/2))),py=Math.max(34,player.y-57);ctx.fillStyle='#172b32eF';ctx.fillRect(px-91,py-13,182,30);ctx.strokeStyle=near.type==='detail'?'#e6c27f':'#9eaa8d';ctx.lineWidth=1;ctx.strokeRect(px-91,py-13,182,30);ctx.textAlign='center';ctx.font='bold 11px monospace';ctx.fillStyle='#ffe5ad';ctx.fillText('E  /  TRYK BRUG',px,py-1);ctx.font='10px monospace';ctx.fillStyle='#f4e8cf';ctx.fillText(near.label.toUpperCase(),px,py+11);ctx.textAlign='left'}
  // atmospheric vignette and warm edge
  const vg=ctx.createRadialGradient(W/2,H/2,120,W/2,H/2,620);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#15231d24');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
- if(toast&&performance.now()<toastUntil){ctx.fillStyle='#172b32dd';ctx.fillRect(300,24,360,34);ctx.fillStyle='#f0d5a0';ctx.font='12px monospace';ctx.textAlign='center';ctx.fillText(toast,480,46);ctx.textAlign='left'}
+ if(performance.now()<discoveryUntil){const p=(discoveryUntil-performance.now())/850;ctx.save();ctx.globalAlpha=p;ctx.strokeStyle='#ffe6a4';ctx.lineWidth=2;for(let i=0;i<8;i++){const a=i*Math.PI/4,r=17+(1-p)*25;const dx=discoveryX+Math.cos(a)*r,dy=discoveryY+Math.sin(a)*r;ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx+Math.cos(a)*7,dy+Math.sin(a)*7);ctx.stroke()}ctx.restore()}
+ if(toast&&performance.now()<toastUntil){ctx.font='11px monospace';const tw=Math.min(W-24,Math.max(230,ctx.measureText(toast).width+28)),tx=(W-tw)/2;ctx.fillStyle='#172b32ed';ctx.fillRect(tx,18,tw,36);ctx.strokeStyle='#d8b779';ctx.strokeRect(tx,18,tw,36);ctx.fillStyle='#f6dfad';ctx.textAlign='center';ctx.fillText(toast,W/2,40);ctx.textAlign='left'}
 }
 function openDialog(speaker,lines,onDone){dialog={speaker,lines,onDone};dialogIndex=0;$('speaker').textContent=speaker.toUpperCase();$('line').textContent=lines[0];$('next').textContent='Videre ↗';$('dialog').hidden=false}
 function advance(){if(!dialog)return;if(dialogIndex<dialog.lines.length-1){dialogIndex++;$('line').textContent=dialog.lines[dialogIndex];return}const done=dialog.onDone;dialog=null;$('dialog').hidden=true;if(done)done()}
@@ -69,7 +97,7 @@ function start(){if(started)return;$('start').hidden=true;$('transition').hidden
 function interact(){if(dialog){advance();return}if(journal){toggleJournal();return}near=findNear();if(!near)return;
  switch(near.id){
  case'keepsake':openDialog('Johannes',['Messingknappen er varm. På bagsiden er der ridset et lille mærke: en stjerne med fem skæve takker.','Det samme mærke kan anes på fotografiets hjørne. Jeg må finde ud af, hvor jeg er.']);break;
- case'herbs':case'lantern':case'tracks':case'nest':case'trough':state['found_'+near.id]=true;save();const observations={herbs:'Der vokser timian og salvie mellem stenene. Nogen har passet bedet for nylig.',lantern:'Der er stadig olie i lygten. Glasset er varmt, selv om ingen har tændt den.',tracks:'Hjulsporene er dybere her. En vogn er kørt gennem gården efter regnen.',nest:'En lille rede ligger trygt under bjælken. Der er stadig varme i stråene.',trough:'Vandet står helt stille. Et lille blad drejer rundt, selv om luften er rolig.'};toast=observations[near.id];toastUntil=performance.now()+3600;break;
+ case'herbs':case'lantern':case'tracks':case'nest':case'trough':{const found=near;state['found_'+found.id]=true;save();const observations={herbs:'Timian og salvie. Nogen har passet bedet for nylig.',lantern:'Der er stadig olie — og varme — i den gamle lygte.',tracks:'Friske hjulspor. Vognen er kommet efter regnen.',nest:'Tre små æg ligger lunt i reden under bjælken.',trough:'Vandet er stille, men bladet drejer stadig rundt.'};toast='✦  '+observations[found.id];toastUntil=performance.now()+3900;discoveryX=sx(found.x);discoveryY=found.id==='nest'?280:found.id==='trough'?405:found.id==='lantern'?385:found.id==='tracks'?425:400;discoveryUntil=performance.now()+850;break;}
  case'maren':if(!state.metMaren){state.metMaren=true;openDialog('Maren',['Nå! Der er du jo. Jeg troede næsten, du var stukket af med vinden.','Hvis du er kommet for at hjælpe, så kig på stalddøren. Den har sat sig fast igen.','Der ligger en bjælke ved vognen. Vi kan bruge den som vægtstang. Men pas på tæerne — de er sværere at erstatte end en dør.'],()=>{$('objective').textContent='Hent bjælken ved vognen, og brug den ved stalddøren.';save()})}else if(!world.barnDoorOpen)openDialog('Maren',['En bjælke under kanten — så kan vi løfte døren fri.','Jeg ville selv gøre det, men nogen skal jo holde øje med, at du ikke får storhedsvanvid.']);else openDialog('Maren',['Se dér! Det var bedre end at sparke til den.','Loftet har ikke været åbnet i årevis. Hvis du hører noget deroppe, så er det nok bare huset, der sukker.']);break;
  case'beam':world.beam.held=true;state.beamPicked=true;toast='BJÆLKEN ER SAMLET OP';toastUntil=performance.now()+1800;$('objective').textContent='Placér bjælken under stalddørens kant.';save();break;
  case'barn-door':if(world.beam.held){world.beam.held=false;world.beam.placed=true;world.barnDoorOpen=true;state.beamPlaced=true;state.barnDoorOpen=true;save();openDialog('Johannes',['Den passer. Hvis jeg trykker her…','Træet giver sig med et langt knirk. Døren løfter sig lige nok til, at jeg kan komme ind.']);$('objective').textContent='Gå ind i laden, og find vej op på loftet.'}else openDialog('Stalddøren',['Den nederste kant sidder fast i jorden. Der skal noget solidt ind under den.']);break;
