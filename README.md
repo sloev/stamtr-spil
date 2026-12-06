@@ -10,9 +10,9 @@ Designed for Danish-speaking players aged 10–16. Danish (da-DK) is the default
 
 ## Project status
 
-**Planning / repository initialization.** The first milestone is a playable, single-player vertical slice that works offline on mobile, tablet and desktop. Multiplayer is optional and must never be required to play or save.
+**Playable prototype.** The first single-player vertical slice is live in `docs/` and works offline on mobile, tablet and desktop. The current build includes player movement and animation, investigation and journal systems, local save import/export, the outdoor grass atlas, and the first explorable village environment. Multiplayer is optional and must never be required to play or save.
 
-See [the product and technical plan](docs/PLAN.md) for the architecture, milestones, content pipeline, release cadence and acceptance criteria. The [asset inventory](docs/ASSET_INVENTORY.md) records the ingested concept boards and art-production requirements. The [processed art library](docs/assets/processed/) contains first-pass transparent PNG extractions, contact sheets and a source-coordinate manifest; the repeatable processor is in [tools/process_art.py](tools/process_art.py).
+See [the product and technical plan](docs/PLAN.md) for the architecture, milestones, content pipeline, release cadence and acceptance criteria. Play the [SPOR prototype](https://sloev.github.io/stamtr-spil/) or read the [game setup and controls](docs/README.md). The [asset inventory](docs/ASSET_INVENTORY.md) records the ingested concept boards and art-production requirements. The [processed art library](docs/assets/processed/) contains first-pass transparent PNG extractions, contact sheets and a source-coordinate manifest; the repeatable processor is in [tools/process_art.py](tools/process_art.py).
 
 ## Related projects
 
