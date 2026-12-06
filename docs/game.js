@@ -2,11 +2,11 @@
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let W=960;const H=540;
 const keys={left:false,right:false,jump:false,up:false,down:false},touch={left:false,right:false,jump:false,down:false};
-const farmsteadArt=new Image();farmsteadArt.src='./assets/farmstead-world.svg';
+const farmsteadArt=new Image();farmsteadArt.src=window.SPOR_CONTENT.scenes[window.SPOR_CONTENT.chapters.chapter01.scene].background;
 const images={};[1,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.src='./assets/processed/player/player_'+String(n).padStart(3,'0')+'.png';images[n]=im});
 const state=loadSave();let camera=0,last=0,tick=0,dialog=null,dialogIndex=0,near=null,started=!!state.started,journal=false,toast='',toastUntil=0,discoveryUntil=0,discoveryX=0,discoveryY=0;
 const player={x:state.x||105,y:FLOOR-44,w:27,h:44,vx:0,vy:0,face:1,grounded:false,climbing:false};
-const world={platforms:[{x:0,y:FLOOR,w:WORLD,h:100},{x:1050,y:300,w:300,h:18},{x:1420,y:300,w:250,h:18}],ladder:{x:1090,top:300,bottom:FLOOR},beam:{x:755,y:FLOOR-13,w:74,h:13,held:!!state.beamPlaced,placed:!!state.beamPlaced},barnDoorOpen:!!state.barnDoorOpen,secretFound:!!state.secretFound,revealFound:!!state.revealFound};
+const world={...scene.world,beam:{...scene.world.beam,held:!!state.beamPlaced,placed:!!state.beamPlaced},barnDoorOpen:!!state.barnDoorOpen,secretFound:!!state.secretFound,revealFound:!!state.revealFound};
 const CONTENT=window.SPOR_CONTENT;
 const chapter=CONTENT.chapters.chapter01;
 const scene=CONTENT.scenes[chapter.scene];
