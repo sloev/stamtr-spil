@@ -4,7 +4,7 @@
 **Audience:** Danish-speaking players aged 10–16  
 **Primary language:** Danish (da-DK)  
 **Product:** Offline-first, installable pixel-art adventure PWA  
-**Status:** Initial plan; validate technical choices in a playable prototype.
+**Status:** Active prototype; research-first chapter and gameplay-quality work in progress. The static Canvas 2D/PWA implementation in `docs/` is the current delivery baseline; proposed future architecture remains subject to measured validation.
 
 ## 1. Product vision
 
@@ -549,3 +549,39 @@ The expanded concept board `grok_1796558297779.jpg` has been inspected and catal
 
 Treat the image as a visual reference only—not a production-ready atlas, verified portrait set, historical source or license grant. Extract and rebuild individual assets on consistent grids, verify historical details and rights, and record provenance in the asset manifest. Use separate character, animation, tileset, backdrop, prop and journal/document deliverables. The first slice should commission only the assets required by its approved story and mechanics.
 
+
+
+## 14. Review-informed product priorities (December 2026)
+
+The first external gameplay review identified a mismatch between the product promise and the current prototype: source criticism is explained in prose more often than it is performed by the player. This section supersedes any implied priority to expand the village or add collectible volume before the core investigation loop works.
+
+### Priority order
+
+1. **Control correctness and feedback.** Resolve input edge cases, jump buffering/coyote time, ladder entry and exit, interaction affordances, responsive scaling and touch safe areas. Add collision only where the current level geometry requires it. Do not describe a control as fixed until it has been exercised in a browser on keyboard and touch.
+2. **Player-operated evidence comparison.** The journal must let players compare claims against individual sources, not merely read three isolated cards. Use explicit classifications: documented, interpretation, hypothesis and not established. Make contradictions and unsupported inferences visible.
+3. **Chronology as two separate tasks.** Where supported by the source dossier, distinguish the date an event occurred from the date a document was created or annotated. Do not invent dates to fill an empty timeline.
+4. **Archival routing.** Turn archive → record group/series → journal/register/case file into a staged choice with explanatory feedback. For the 1932 administrative transition, the research route must check both Sønderborg Amt and Aabenraa-Sønderborg Amt before following the Gråsten police and court leads. An empty result means “not located in this search,” never “the event did not happen.”
+5. **Revision without punishment.** Let players test a tempting but unsupported conclusion, explain exactly which source does not support it, and allow revision. Avoid arbitrary lives, timers or irreversible failure.
+6. **Only then expand content and environments.** A compact, replayable research sequence is more valuable than more schematic scenery or collectible cards.
+
+### Evidence and archival integrity
+
+- Legal registration is evidence of an administrative/legal act and its recorded content; it is not biological proof by itself.
+- Family testimony is important evidence of what a family reported or remembered; do not silently upgrade it to independently verified biological fact.
+- Census entries provide dated household and residence context; they do not establish biological parentage unless the source explicitly and appropriately does so.
+- Keep source transcription, researcher interpretation and game feedback distinct.
+- Every player-facing historical statement must resolve to a reviewed public source record in `sloev/tree` at a pinned commit.
+- Preserve the unresolved status of Lorenz’ biological paternity unless new, reviewed evidence changes it. The game must never imply that the missing 1932 case file has been found.
+
+### Vertical-slice acceptance gates
+
+- A player can complete the evidence assessment and archival-route challenge without relying on a guessable two-option quiz alone.
+- The journal exposes the source behind every historical statement and labels the evidentiary limit.
+- The player can distinguish event date from document date when the dossier supports both.
+- A wrong route returns a plausible, clearly scoped empty-search explanation and a hint to reconsider the archive transition.
+- No required puzzle depends on colour alone, pixel-perfect movement, a live network connection or an unverified historical discovery.
+- Keyboard, touch, resize, reload, save/export/import and offline paths are checked before calling the slice ready.
+
+### Change discipline
+
+Treat review findings as test hypotheses, not unquestionable facts about the latest build. Re-check each reported defect against the current commit before editing. Keep fixes narrow, add regression checks where practical, and report separately what was statically checked, browser-tested, device-tested and deployed.
