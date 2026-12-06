@@ -538,3 +538,11 @@ Do not build the entire catalogue before the story is selected. For the 30-minut
 
 Add other historical characters, distant locations and decorative artifacts to the later content backlog. This keeps art production aligned with the approved story and avoids creating assets for content that may not ship.
 
+
+
+## 18. Expanded art-reference ingestion
+
+The expanded concept board `grok_1796558297779.jpg` has been inspected and catalogued in [the asset inventory](ASSET_INVENTORY.md). It adds character states and supporting historical figures, Paakjær/Nybøl/Bogensholm and international location vignettes, seasonal/night/parallax studies, and a larger set of document and investigation props.
+
+Treat the image as a visual reference only—not a production-ready atlas, verified portrait set, historical source or license grant. Extract and rebuild individual assets on consistent grids, verify historical details and rights, and record provenance in the asset manifest. Use separate character, animation, tileset, backdrop, prop and journal/document deliverables. The first slice should commission only the assets required by its approved story and mechanics.
+
