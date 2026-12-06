@@ -15,7 +15,7 @@ const farmsteadArt=new Image();farmsteadArt.src=window.SPOR_CONTENT.scenes[windo
 const images={};[1,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.src='./assets/processed/player/player_'+String(n).padStart(3,'0')+'.png';images[n]=im});
 const state=loadSave();let camera=0,last=0,tick=0,dialog=null,dialogIndex=0,near=null,started=!!state.started,journal=false,toast='',toastUntil=0,discoveryUntil=0,discoveryX=0,discoveryY=0;
 const player={x:state.x??105,y:FLOOR-44,w:27,h:44,vx:0,vy:0,face:1,grounded:false,climbing:false};
-const world={...scene.world,beam:{...scene.world.beam,held:!!state.beamPlaced,placed:!!state.beamPlaced},barnDoorOpen:!!state.barnDoorOpen,secretFound:!!state.secretFound,revealFound:!!state.revealFound};
+const world={...scene.world,beam:{...scene.world.beam,held:!!state.beamPicked&&!state.beamPlaced,placed:!!state.beamPlaced},barnDoorOpen:!!state.barnDoorOpen,secretFound:!!state.secretFound,revealFound:!!state.revealFound};
 
 function loadSave(){try{const s=JSON.parse(localStorage.getItem('spor-adventure-v1'));if(s&&s.version===1)return s}catch(e){}return{version:1,started:false,x:105,beamPlaced:false,barnDoorOpen:false,secretFound:false,revealFound:false}}
 function save(){state.x=Math.round(player.x);state.started=started;state.updated=Date.now();try{localStorage.setItem('spor-adventure-v1',JSON.stringify(state));$('save-status').textContent='Gemt lokalt'}catch(e){$('save-status').textContent='Kunne ikke gemme'}}
@@ -82,7 +82,7 @@ function drawInterestCue(){
  ctx.globalAlpha=.9;ctx.fillStyle='#ffe8ae';for(let i=0;i<3;i++){const a=t+i*Math.PI*2/3,px=x+Math.cos(a)*31,py=y-17+Math.sin(a)*13;rect(px-1,py-3,2,6,'#ffe8ae');rect(px-3,py-1,6,2,'#ffe8ae')}
  ctx.restore();
 }
-function drawCharacter(x,y,kind){const a=sx(x);if(kind==='maren'){// warm, sturdy silhouette, headscarf and apron
+function drawCharacter(x,y,kind){const a=sx(x);if(kind==='ancestor'){ctx.save();ctx.globalAlpha=.78;rect(a-9,y-2,18,25,'#b7c8b3');rect(a-9,y+22,7,17,'#8fa99b');rect(a+2,y+22,7,17,'#8fa99b');rect(a-9,y-20,18,19,'#d7c6a4');rect(a-11,y-25,22,7,'#a5bba8');rect(a-5,y-14,3,3,'#33483e');rect(a+4,y-14,3,3,'#33483e');rect(a-8,y+1,16,16,'#c4b38e');ctx.restore()}else if(kind==='maren'){// warm, sturdy silhouette, headscarf and apron
  rect(a-10,y-2,20,26,'#6d5943');rect(a-9,y+22,7,17,'#453d35');rect(a+2,y+22,7,17,'#453d35');rect(a-10,y-20,20,19,'#d7a47b');rect(a-12,y-25,24,8,'#6a493c');rect(a-13,y-25,26,5,'#b96e54');rect(a-7,y-14,3,3,'#302f2a');rect(a+4,y-14,3,3,'#302f2a');rect(a-9,y+1,18,16,'#b6a17d');rect(a-13,y+4,5,17,'#6d5943');rect(a+9,y+4,5,17,'#6d5943');rect(a-2,y-3,4,4,'#f0d7a6');
  }else{rect(a-9,y-2,18,25,'#384e4c');rect(a-9,y+22,7,17,'#4d453d');rect(a+2,y+22,7,17,'#4d453d');rect(a-9,y-20,18,19,'#d6a77f');rect(a-11,y-25,22,7,'#4c4037');rect(a-5,y-14,3,3,'#293c3a');rect(a+4,y-14,3,3,'#293c3a');rect(a-8,y+1,16,16,'#d6b36f')}}
 function drawPlayer(){const moving=Math.abs(player.vx)>8,frame=moving?[5,6,7,8,9,10][Math.floor(tick/8)%6]:1,im=images[frame],x=sx(player.x+(player.w-21)/2),y=player.y+player.h-44;if(im&&im.complete&&im.naturalWidth){ctx.save();if(player.face<0){ctx.translate(x+21,0);ctx.scale(-1,1);ctx.drawImage(im,0,y,21,44)}else ctx.drawImage(im,x,y,21,44);ctx.restore()}else drawCharacter(player.x+13,player.y+player.h-40,'johannes')}
