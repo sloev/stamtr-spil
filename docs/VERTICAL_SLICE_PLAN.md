@@ -1,0 +1,304 @@
+# Vertical Slice Plan — SPOR
+
+**Status:** Proposed next milestone; planning only  
+**Target experience:** One polished, self-contained 30-minute adventure  
+**Audience:** Danish-speaking players aged 10–16  
+**Platform:** Installable, offline-first browser game  
+**Implementation baseline:** Existing static Canvas 2D prototype in `docs/`
+
+## 1. Purpose
+
+Prove that SPOR is enjoyable as an adventure game—not merely a technical demo—before scaling up world size, content production or release cadence.
+
+The slice should demonstrate the complete player experience:
+
+1. Arrive in a distinctive, atmospheric place.
+2. Learn movement and interaction naturally.
+3. Meet memorable characters and discover a mystery.
+4. Explore optional routes and inspect meaningful objects.
+5. Collect and compare clues in a useful journal.
+6. Make a deduction and solve the mystery.
+7. Unlock a satisfying conclusion and understand what was historical inspiration versus invented storytelling.
+8. Save, leave the game, and continue later, including offline.
+
+The target is approximately 30 minutes on a first playthrough. This is a design target to validate with playtests, not a hard timer.
+
+## 2. Scope and non-goals
+
+### Included in this slice
+
+- One compact, connected region with a strong sense of place.
+- A memorable opening and clear first objective.
+- Approximately 3–5 characters with distinct voices and motivations.
+- One central mystery with more than one plausible interpretation before the evidence is compared.
+- Approximately 8–12 discoverable clues, including optional clues.
+- A journal that separates **what the player discovered in the fiction** from **what the historical sources actually support**.
+- A small range of platforming challenges, exploration secrets and one or more deduction puzzles.
+- Graduated hints and a satisfying way forward if a player misses an optional clue.
+- A polished visual and audio identity.
+- Reliable local saving, export/import and offline reload.
+- Visible accessibility and control settings.
+
+### Explicitly out of scope
+
+- CORVAX, multiplayer, public discovery, chat or accounts.
+- Open-world scale, multiple chapters or a weekly content release cadence.
+- An autonomous pipeline that turns new genealogy records directly into game stories.
+- Large-scale engine migration before a measured technical decision.
+- Live services, analytics requiring personal data, advertising or monetization.
+- Any use of private genealogy material, DNA/match data, unreviewed OCR or identifying information about living people.
+
+## 3. Story and historical-content approach
+
+### Story premise
+
+Create a fictional adventure inspired by a carefully selected historical place, period or documented research question. Use a fictional young protagonist. Supporting characters may be fictional composites. Do not make a living relative or an identifiable real child into a character.
+
+The mystery should be emotionally engaging but safe for the target age range: curiosity, a puzzle, a forgotten object, conflicting accounts or an unexplained change—not graphic violence or frightening peril.
+
+### Editorial rules
+
+Every story element must be classified internally as one of:
+
+- **Documented:** supported by reviewed, cited evidence.
+- **Interpretation:** a reasoned explanation of evidence.
+- **Hypothesis:** unresolved or contested.
+- **Fiction:** invented for gameplay, dialogue, characters or connective narrative.
+
+Never invent a quotation and attribute it to a real person. Reconstructed dialogue is fictional and must not be presented as a transcript. Do not turn uncertain claims into definitive plot facts.
+
+### Two-layer journal
+
+The journal must make a visible distinction between:
+
+1. **Eventyrets spor** — clues, character statements and deductions that exist inside the fictional game.
+2. **Historisk baggrund** — age-appropriate notes explaining which real sources or documented details inspired the material, what they support, and what remains uncertain.
+
+A fictional clue must never look like a primary historical source. Historical references should identify source records in a readable way without exposing unnecessary personal data.
+
+### Research selection gate
+
+Before story production, choose one candidate theme from the curated public material in `sloev/tree`. Read and follow that repository's current research protocol before touching its contents. Use only approved public, reviewed material. Do not modify the tree repository as part of this milestone.
+
+If a suitable, privacy-safe and well-supported historical anchor is not ready, build the slice around a wholly fictional mystery and label its historical context honestly. Do not force real genealogy into the story to meet the milestone.
+
+## 4. Experience design
+
+### Suggested 30-minute rhythm
+
+| Segment | Approx. time | Player experience |
+|---|---:|---|
+| Opening | 3–5 min | Strong visual hook, controls introduced through play, first character |
+| Exploration | 7–9 min | Traverse the region, meet characters, find initial clues |
+| Investigation | 8–10 min | Compare evidence, revisit places, discover optional clues |
+| Deduction | 5–7 min | Solve the central puzzle with optional hints |
+| Resolution | 2–3 min | Reveal, consequence, journal reflection and next-story hook |
+
+Timing is provisional. The slice should remain understandable for slower readers and players who need hints.
+
+### Region structure
+
+Build one cohesive location with a few visually distinct sub-areas connected by short routes. Include:
+
+- A safe starting area where controls can be learned.
+- A recognizable landmark that helps players orient themselves.
+- At least one optional exploration route.
+- A central investigation location.
+- A final route or interaction unlocked by the player's deduction.
+
+Avoid a maze-like layout. Important paths and interactable objects must be legible without relying on colour alone.
+
+### Character and dialogue design
+
+Each character should have a clear role in the mystery, a distinct speaking style and a reason to know only part of the story. Dialogue should be concise, natural Danish and readable at a comfortable pace. Important information must also be recoverable in the journal.
+
+### Puzzle design
+
+Use a mixture of observation, comparison and simple logic. Avoid arbitrary pixel hunting, obscure external knowledge and time pressure. Optional clues may deepen the interpretation but must not block completion. Hints should progress from a gentle nudge to a more explicit explanation.
+
+## 5. Art, animation and sound direction
+
+### Visual target
+
+Establish a small, consistent pixel-art style before producing many assets.
+
+- Use a tile and sprite scale that remains crisp on mobile and desktop; test 16×16 environment tiles and approximately 32×32 character frames as starting points, not immutable rules.
+- Define a compact palette inspired by the selected setting and season.
+- Create a one-page art guide covering palette, outline rules, lighting, tile edges, character proportions, animation timing and UI treatment.
+- Give the region strong silhouettes and a few memorable landmarks.
+- Use subtle environmental animation to make the world feel alive without distracting from clues.
+
+### Character animation
+
+Prioritize readable, expressive states over a large animation count: idle, walk/run, jump/fall, interact and a small set of dialogue/emotion poses. Avoid animation that obscures collision or makes interaction timing unclear.
+
+### Sound
+
+Create a restrained sound identity: ambient regional sound, short interaction feedback, a few character cues and a simple musical theme. All essential information conveyed by sound must also be available visually or through captions. Include independent music, effects and master volume controls. Confirm licenses and attribution for every external asset.
+
+## 6. Technical decisions and implementation sequence
+
+### Keep Canvas for the next slice, then reassess
+
+Do not migrate to Phaser as a reflex. First improve the current Canvas prototype enough to build the slice and record where it becomes difficult: scene management, collision, animation, input, asset loading, debugging and performance.
+
+At a short technical checkpoint, compare the cost of continuing with Canvas against a small Phaser spike. Choose based on measured implementation speed, maintainability, accessibility, mobile performance and asset workflow. Record the decision in the architecture documentation before expanding production.
+
+### Save-system upgrade
+
+Move durable game progress from localStorage to IndexedDB before the slice is considered complete.
+
+Store versioned player progress, quest flags, inventory, clue discoveries and settings. Add schema migrations and safe transactional writes. Keep localStorage for small preferences only. Retain manual JSON export/import with validation, clear overwrite confirmation and a recoverable previous save. Never place private genealogy data in a save file.
+
+### Offline and PWA
+
+Verify that the installed app starts and the complete slice remains playable after the first successful load with the network disabled. Cache the app shell and required slice assets. An update failure must not block play or damage saves. Do not replace active content during a session.
+
+### Quality automation
+
+Add lightweight automated checks appropriate to the static prototype or chosen stack:
+
+- JavaScript/TypeScript syntax and build checks.
+- Content schema and broken-reference validation.
+- Save export/import and migration tests.
+- A basic playable-path / soft-lock checklist.
+- Asset existence, dimensions and licensing metadata checks.
+- PWA manifest and service-worker checks.
+
+Keep the deployment path compatible with GitHub Pages from `main` / `docs` unless a deliberate, documented change is approved.
+
+## 7. Accessibility and usability
+
+Make accessibility discoverable from the title/pause menu, not hidden in documentation.
+
+Minimum slice settings:
+
+- Text size adjustment.
+- Sound, music and effects volume.
+- Reduced motion.
+- Clear control guide and configurable or at least well-sized touch controls.
+- Puzzle hint level.
+- Readable contrast and interaction indicators.
+- No essential clue communicated by colour or sound alone.
+
+Test keyboard-only use, touch use, different screen sizes and browser zoom. Ensure dialogue and journal text can be read without rushing.
+
+## 8. Milestones and deliverables
+
+### V0 — Story brief and research gate
+
+Deliver:
+- One-page story brief and mystery solution.
+- Selected research anchor or an explicit decision to use a fully fictional premise.
+- Evidence ledger mapping documented details, interpretations, hypotheses and fiction.
+- Privacy, age-suitability and rights review.
+- Character list, region sketch and clue dependency map.
+
+**Exit criteria:** The mystery is coherent on paper; every historical assertion has a traceable reviewed source; fiction is clearly marked; no disallowed personal data is used.
+
+### V1 — Greybox playable path
+
+Deliver:
+- One connected region using placeholder art.
+- Opening, traversal, NPC interaction and complete mystery path.
+- All essential clues and journal entries.
+- Hint path and a completable ending.
+
+**Exit criteria:** A new player can complete the mystery without developer intervention; no soft locks; optional exploration is genuinely optional.
+
+### V2 — Visual and audio pass
+
+Deliver:
+- Art guide and consistent environment/character assets.
+- Character movement and interaction animations.
+- Environmental ambience and sound feedback.
+- Readable UI, journal and dialogue presentation.
+
+**Exit criteria:** The region is visually coherent at target device sizes; clues remain legible; licensed assets are documented.
+
+### V3 — Persistence, offline and accessibility
+
+Deliver:
+- IndexedDB saves and tested migration path.
+- Export/import with validation and recovery behaviour.
+- Offline cache for all slice assets.
+- Visible accessibility settings and control help.
+
+**Exit criteria:** A player can save, close, reopen offline and continue; import/export works on supported browsers; accessibility settings are usable.
+
+### V4 — Playtest and polish
+
+Deliver:
+- Structured playtests with a small, appropriately consented group spanning the target age range.
+- Observations on comprehension, navigation, puzzle difficulty, reading load and enjoyment.
+- Prioritized fixes and a retested build.
+
+**Exit criteria:** Players understand their objective, can find the necessary clues, can finish without hints if they wish (or use hints successfully), and can explain the distinction between fictional events and historical background.
+
+### V5 — Slice release candidate
+
+Deliver:
+- Versioned, tested slice build.
+- Danish proofreading.
+- Privacy, historical integrity, licensing and accessibility sign-off.
+- Known-issues list and rollback-ready deployment artifact.
+
+**Exit criteria:** All release gates below pass. Only then plan the next region or content pack.
+
+## 9. Playtest questions and success measures
+
+Observe rather than over-explain. Ask players afterwards:
+
+- What did you think the mystery was?
+- Which clue changed your understanding?
+- Did you know where you could go and what you could interact with?
+- Were any conversations or journal entries too long or confusing?
+- Did hints help without spoiling too much?
+- Which character or place do you remember?
+- What parts were historical background, and what parts were fictional?
+- Could you save and resume without help?
+
+Success is not defined by a single completion-time number. The slice succeeds when players can independently understand the goal, make progress, complete the mystery, recall at least one meaningful clue and distinguish fiction from historical context. Record completion, stuck points and qualitative feedback without collecting unnecessary personal information.
+
+## 10. Release gates
+
+Do not call the slice complete until:
+
+- The central mystery is completable and has no known soft lock.
+- All historical claims have reviewed provenance and correct evidence labels.
+- Fictional composites and invented dialogue are not mistaken for historical records.
+- Living-person privacy and child-safety review passes.
+- All assets have documented rights and attribution.
+- Danish language review passes.
+- Save, export, import and recovery tests pass.
+- Offline startup and offline play pass on real devices.
+- Keyboard and touch controls pass.
+- Accessibility settings are visible and functional.
+- No account, public chat, multiplayer or personal-data collection is required.
+
+## 11. Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Scope expands before the core loop is fun | Freeze scope to one region and one mystery until V5 |
+| Historical evidence is too thin for a compelling plot | Use a fictional mystery; do not overstate uncertain research |
+| Canvas becomes difficult to maintain | Benchmark a focused Phaser spike before committing to migration |
+| Save loss or incompatible updates | IndexedDB transactions, versioned migrations, export and recovery tests |
+| Players miss a critical clue | Journal reminders, multiple clue routes and graduated hints |
+| Art production consumes the schedule | Small palette, reusable tiles and a limited animation set |
+| Audio excludes some players | Captions and visual equivalents for every essential cue |
+| Offline cache is incomplete | Explicit asset inventory and real-device offline test |
+| Child privacy risk in future co-op | Keep CORVAX and all public communication out of this milestone |
+
+## 12. Immediate next actions
+
+1. Review and approve this scope before implementation.
+2. Select the story anchor through the approved public research process, or explicitly choose a fully fictional premise.
+3. Write the mystery solution, clue dependency map and character briefs.
+4. Sketch the region and define the visual guide.
+5. Build the greybox path in the current prototype.
+6. Reassess Canvas versus Phaser using the greybox as the benchmark.
+7. Implement the journal distinction and IndexedDB persistence.
+8. Polish, test offline on real devices and playtest before expanding scope.
+
+**Working rule:** Finish one small adventure that feels complete. Do not start a content treadmill, multiplayer implementation or broad engine rewrite until this slice proves the experience.
