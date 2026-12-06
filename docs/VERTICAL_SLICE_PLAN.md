@@ -533,7 +533,7 @@ Do not mark this slice complete based only on JavaScript syntax or HTML checks. 
 
 ## 14. Evidence board and chronology: first playable implementation
 
-The journal now includes a first interactive evidence-board pass. Players classify each discovered card, pin or drag cards onto the comparison area, compare the documented scope of source pairs, and save a revisable working theory. A compact chronology explicitly separates event dates from dates recorded or mentioned in the register.
+The journal now includes a first interactive evidence-board pass. Players classify each discovered card, move cards from the loose-clue area onto a separate comparison board by dragging or using the pin button, compare the documented scope of source pairs, and save a revisable working theory. A compact chronology explicitly separates event dates from dates recorded or mentioned in the register.
 
 The first version deliberately labels the three source types as different evidentiary roles rather than claiming they contradict one another. The published summaries do not currently justify a reliable contradiction graph. Do not add red conflict markers, choose a winning parent, or claim a source disproves another unless a reviewed source-level comparison supports that exact relationship.
 
