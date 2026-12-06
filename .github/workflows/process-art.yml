@@ -1,0 +1,37 @@
+name: Process SPOR art boards
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "grok_*.jpg"
+      - "tools/process_art.py"
+      - ".github/workflows/process-art.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image processing dependencies
+        run: python -m pip install --upgrade pip pillow numpy opencv-python-headless
+      - name: Extract art regions and build contact sheets
+        run: python tools/process_art.py
+      - name: Commit processed assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/assets/processed
+          if git diff --cached --quiet; then
+            echo "No processed asset changes."
+          else
+            git commit -m "Process SPOR concept art into reviewable PNG assets"
+            git push
+          fi
