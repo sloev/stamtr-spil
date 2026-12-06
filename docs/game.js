@@ -132,7 +132,7 @@ document.querySelectorAll('[data-key]').forEach(b=>{
  const release=e=>{if(e.cancelable)e.preventDefault();touch[k]=false};
  b.addEventListener('contextmenu',e=>e.preventDefault());
  b.addEventListener('selectstart',e=>e.preventDefault());
- b.addEventListener('pointerdown',e=>{press(e);if(b.setPointerCapture&&e.pointerId!==undefined){try{b.setPointerCapture(e.pointerId)}catch(_){}}});
+ b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){if(e.cancelable)e.preventDefault();return}press(e);if(b.setPointerCapture&&e.pointerId!==undefined){try{b.setPointerCapture(e.pointerId)}catch(_){}}});
  ['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,release));
  b.addEventListener('touchstart',press,{passive:false});
  b.addEventListener('touchend',release,{passive:false});
