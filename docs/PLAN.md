@@ -469,3 +469,72 @@ Before approving a story involving sensitive historical matters, confirm:
 
 **Rule:** Do not avoid difficult history simply because it is sensitive. Tell it accurately, distinguish evidence from interpretation and fiction, and protect living people.
 
+## 17. Visual asset concept board and sprite production plan
+
+The supplied **“Karakterer / Steder & Omgivelser / Genstande & Rekvisitter”** image is an art-direction and asset-inventory reference for SPOR. It demonstrates the agreed warm, aged, Danish adventure aesthetic: dark umber framing, muted gold/ochre lettering, parchment, terracotta, dusty greens and warm highlights. Treat it as a concept board, not as a production-ready sprite atlas. Its panels are not guaranteed to have uniform cell dimensions, transparent backgrounds, consistent pivots or complete animation frames; do not slice it directly into game assets without inspection and cleanup.
+
+### Character inventory
+
+Use the supplied board and accompanying list as a candidate cast/visual brief:
+- Player explorer/researcher: idle, walk, examine/inspect and write in journal.
+- Claus Gaardsted; Jochum Gaardsted; Sophus Petersen.
+- Else Gedde Jensen; Wilhelm Krogh.
+- Emil/Eduardo Gedde; Ove Samuel Gedde; Hans Christopher Gedde.
+- Christian Gedde; Charlotte von Geidem; Major Knud Giedde.
+- Marius “Kongen af Langø”; Laurits Larsen; Kresten.
+- Young Fischer (Kimberley); Olaf Gedde (Shanghai).
+- Archivist/guide as a helper role.
+
+The names, dates, roles, spellings and historical relationships are research labels, not verified by the concept image. Confirm each against approved, cited tree material before presenting it as historical fact. Visual appearance, clothing, pose, personality and animation are artistic interpretation unless supported by evidence; do not imply that a portrait is an authentic likeness.
+
+### Location and environment inventory
+
+Candidate visual vignettes from the board:
+- Bogensholm: garden/approach and main farmstead.
+- Nybøl / Paakjær farm; Vosnæsgaard.
+- Møn fortress.
+- Langeland and Langø: coast, harbour and countryside.
+- St Croix experimental station / plantation and church; Eldorado.
+- Shanghai (historic urban street / houses).
+- Kimberley diggings.
+- Parish archive interior; officer's study/interior.
+- Marked-stone path, transport/hedge, coastal dunes and scrub.
+
+These are a visual backlog, not a commitment to include every place in the first adventure. Historical names, period, architecture and geography must be checked against sources before detailed environment production.
+
+### Artifact and prop inventory
+
+Candidate reusable props:
+- Research journal, sealed/old letter, map with two routes, marked stone.
+- Iron key ring, military/chancery letter, baptism record, probate document.
+- Silver pocket watch, compass, inkpot and quill.
+- Carpenter's tools, travel satchel, lantern.
+- Plant sample / experimental planting, small Dannebrog.
+- Courland-inspired jewellery (only if the research supports its relevance; otherwise label as fictional visual shorthand).
+- Rough diamond, ship silhouette, official stamp/seal and framed family photograph.
+
+Treat every document, seal, map and photograph as a designed game prop unless it reproduces a verified source with permission and provenance. Do not fabricate a document and present it as an archival original.
+
+### Asset production standards
+
+For production, split the concept into separate sheets by asset class rather than one crowded board:
+1. Characters and animation.
+2. Environment tiles, architecture and location vignettes.
+3. Interactive objects and inventory props.
+4. UI/journal/document illustrations.
+
+Each production sheet should use a documented grid, fixed cell dimensions, transparent background where appropriate, consistent pixel scale, palette and lighting, named asset IDs, and clear margins. Character animation strips need explicit frame order and a consistent feet/baseline pivot. Specify idle, walk, inspect/interact and journal-writing states separately; do not infer missing frames from a static pose. Keep source art, cleaned sprites and game exports separate.
+
+Maintain an asset manifest with ID, category, dimensions, frame count/order, pivot, palette, source/creator, license/permission, attribution and intended use. Verify that every asset is legible at the actual in-game scale and does not obscure clue interactions.
+
+### First-slice prioritization
+
+Do not build the entire catalogue before the story is selected. For the 30-minute slice, commission only:
+- One player character with the minimum readable movement and interaction states.
+- The small set of characters required by the chosen mystery.
+- One cohesive region with a few connected sub-areas and a small number of landmarks.
+- The journal, a small set of essential documents/clues, and reusable interaction props.
+- A limited environment tile set and essential UI icons.
+
+Add other historical characters, distant locations and decorative artifacts to the later content backlog. This keeps art production aligned with the approved story and avoids creating assets for content that may not ship.
+
