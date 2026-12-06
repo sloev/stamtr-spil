@@ -4,7 +4,7 @@ window.SPOR_CONTENT = {
     chapter01: {
       title: "Kapitel 01 · Gården", scene: "farmstead",
       startObjective: "Find ud af, hvem der kalder fra gården.",
-      endFlag: "chapter01Complete",\n      completionObjective: "Et nyt spor peger videre mod Kapitel 02.",
+      endFlag: "chapter01Complete",\n      completionObjective: "Et nyt spor peger videre mod Kapitel 02.",\n      completionPrerequisites: ["signalPulled", "ancestorRevealed"],
       next: { title: "Kapitel 02 · Mosen", status: "Kommer snart" }
     }
   },
@@ -50,7 +50,7 @@ window.SPOR_CONTENT = {
     nest:{observation:"Tre små æg ligger lunt i reden under bjælken.",journal:"En rede med tre æg under loftets bjælke."},
     trough:{observation:"Vandet er stille, men bladet drejer stadig rundt.",journal:"Vandet i truget bevæger sig uden vind."}
   },
-  puzzles: {
+  secrets: {\n    loft: {speaker:"Johannes",lines:["Brættet er løst. Under det ligger en lille stofpose.","En messingnøgle og en lap papir med den samme skæve stjerne. Det må være gemt med vilje."]}\n  },\n  puzzles: {
     signal:{
       title:"Gårdens kald", objective:"Tænd lygten, og aktivér hejseværket på loftet.",
       requirements:["lanternLit","signalPulled"],
