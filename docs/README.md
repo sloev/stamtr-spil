@@ -24,3 +24,7 @@ Når Pages er aktiveret, er adressen https://sloev.github.io/stamtr-spil/.
 Dette første kapitel og alle tre spor er fiktive spilelementer, ikke dokumenterede personer eller hændelser fra slægtsprojektet. Virkeligt historisk indhold skal gennemgå kildekritisk, redaktionel og privatlivsmæssig kontrol som beskrevet i ../docs/PLAN.md.
 
 Prototypen bruger ikke CORVAX, netværk, konti, analyse eller spilservere. Google Fonts er kun en visuel forbedring; systemfonte er fallback. Selve spillet kræver ikke skrifttype-download.
+
+## Artwork
+
+See the [game asset library](ASSET_LIBRARY.md) for runtime integration status, review contact sheets, source provenance rules and the processed asset manifest. The first extracted player pose is now used by the prototype and precached for offline play; it remains a static, unapproved review asset rather than a finished animation.
