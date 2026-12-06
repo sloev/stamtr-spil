@@ -1,4 +1,4 @@
-const CACHE = 'spor-v2';
+const CACHE = 'spor-v3';
 const ASSETS = ['./', './index.html', './style.css', './sprites.js', './rooms.js', './content.js', './engine.js', './icon.svg', './manifest.webmanifest'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {})); });
 self.addEventListener('activate', e => {
