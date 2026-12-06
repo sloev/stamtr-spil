@@ -1,0 +1,410 @@
+# Product & Technical Plan
+
+**Project:** Stamtr-spil  
+**Audience:** Danish-speaking players aged 10–16  
+**Primary language:** Danish (da-DK)  
+**Product:** Offline-first, installable pixel-art adventure PWA  
+**Status:** Initial plan; validate technical choices in a playable prototype.
+
+## 1. Product vision
+
+Build a Danish-language 2D pixel-art platform adventure in which players explore a connected world, meet memorable characters, uncover historical mysteries and solve environmental, conversational and logic puzzles.
+
+The experience combines free exploration, classic adventure-game clue gathering and dialogue, platforming, secrets, artifacts and interconnected levels. Real, carefully researched Danish and family history provides the source of people, places, events and story inspiration.
+
+This is a game first, not a genealogy database or school assignment. Historical learning should emerge through play, curiosity and discovery.
+
+## 2. Audience, language and safeguarding
+
+### Target audience
+- Core audience: 10–16 years.
+- Danish (da-DK) is the default language for UI, dialogue, narration, quests, journals, help and content metadata.
+- Use contemporary, accessible Danish. Explain historical vocabulary in context.
+- Introduce mechanics progressively: visual clues and short puzzles early; longer clue chains, conflicting testimony and open-ended investigation later.
+- Let players choose difficulty and hints rather than locking content by age.
+- Provide adjustable text size, readable contrast, subtitles and reduced-motion options.
+
+### Tone
+Curious, adventurous, warm, occasionally funny and mysterious without becoming excessively frightening or violent. Characters should have motives, flaws, humour and agency.
+
+### Historical integrity
+Classify every story element:
+- documented: supported by cited, reviewed evidence.
+- interpretation: a reasoned reading of evidence.
+- hypothesis: unresolved research.
+- fictional: invented for gameplay or connective storytelling.
+
+Never present a hypothesis as fact. Never invent quotations and attribute them to real historical people. Reconstructed dialogue must be identified as fictional interpretation, not a historical transcript.
+
+### Child safety and privacy
+- No public chat, direct messages, user-generated public content or stranger contact in the initial release.
+- No real names, exact identifying details or private stories about living relatives.
+- Use only the public, curated tree repository. Never ingest tree_private, private vault material, DNA/match data, raw captures or unreviewed OCR.
+- Add a game-specific privacy and age-appropriateness review.
+- Multiplayer defaults to invite-only / known friends and requires safety review before broader release.
+- No behavioural advertising, manipulative streaks, loot boxes or purchases aimed at children.
+- Minimize telemetry; offline play needs no personal data collection.
+
+## 3. Core gameplay loop
+
+1. Explore a platforming area and find a person, object, document or unusual place.
+2. Talk to characters and inspect objects.
+3. Collect clues in a journal.
+4. Compare evidence, timelines, maps, relationships or contradictory accounts.
+5. Solve a mystery or environmental puzzle.
+6. Unlock a route, story chapter, ability, artifact or new location.
+7. Record discoveries and optionally inspect real-world historical context.
+
+### Game systems
+- 2D platform movement: run, jump, climb, swim or other abilities where appropriate.
+- Connected regions with secrets, shortcuts and optional paths.
+- NPC dialogue with choices and stateful quest outcomes.
+- Inventory and artifact inspection.
+- Journal, clue board, timeline and map.
+- Environmental, logic, cipher/letter and dialogue-deduction puzzles.
+- Optional graduated hints; essential progress must not depend on pixel-perfect guessing.
+- Accessibility options for controls, puzzle hints, text and movement.
+
+## 4. Technical architecture
+
+### Proposed stack
+Validate in a short prototype:
+- TypeScript.
+- Vite for development and production bundling.
+- Phaser 3 for the 2D game runtime and input/rendering.
+- PWA service worker and Web App Manifest for installability and offline app shell.
+- IndexedDB for structured saves, settings, installed content packs and asset metadata.
+- LocalStorage only for small preferences or boot flags, not as the primary save database.
+- File System Access API where supported, with download/upload fallback for save files.
+- Web Workers for larger parsing, hashing or content validation tasks where useful.
+- CORVAX as an optional networking adapter, isolated behind a multiplayer interface.
+
+Keep game logic, rendering, content, persistence, updates and networking separate. The game must boot and remain playable if CORVAX, the update server or internet is unavailable.
+
+### Suggested repository layout
+    public/
+      icons/
+      base-content/
+      manifest.webmanifest
+    src/
+      app/
+      game/
+        scenes/
+        entities/
+        systems/
+        input/
+      content/
+        schema/
+        loader/
+        validation/
+        registry/
+      save/
+        database/
+        migrations/
+        export/
+        import/
+      updates/
+        manifest/
+        verify/
+        install/
+        rollback/
+      multiplayer/
+        adapter/
+        corvax/
+      ui/
+        menus/
+        journal/
+        inventory/
+        dialogue/
+    content-packs/
+      starter/
+    tools/
+      tree-adapter/
+      pack-builder/
+      validators/
+    tests/
+    docs/
+
+## 5. Offline-first PWA and local saves
+
+The installed application should:
+- Load and start without a network connection after first installation.
+- Cache the application shell, engine, fonts, essential audio and base content.
+- Keep the base game playable when update checks fail.
+- Store progress locally and write saves transactionally.
+- Never require an account or online authentication for single-player.
+- Display offline/online state without interrupting play.
+
+Use a service worker to cache versioned static assets and a separate content-pack manager for extensions. Do not silently replace the currently running game in the middle of a session.
+
+### Save design
+IndexedDB stores:
+- Player profile and settings.
+- World and quest flags.
+- Inventory and discovered clues.
+- Character relationships and dialogue choices.
+- Installed pack IDs and versions.
+- Save metadata and migration version.
+
+Save files should be portable, versioned JSON packages, optionally compressed:
+- Export manually to a file.
+- Import with schema validation and a clear overwrite/restore choice.
+- Keep at least one recoverable previous save.
+- Validate checksums and reject malformed files.
+- Never include private genealogy data in player saves.
+
+Use autosaves at safe checkpoints and after meaningful progress. Browser storage can be cleared, so encourage periodic file export and provide clear backup guidance.
+
+## 6. Responsive controls and devices
+
+### Desktop
+- Keyboard controls (WASD/arrows, jump, interact).
+- Optional gamepad support.
+- Mouse for menus, maps and journal.
+
+### Mobile and tablet
+- Touch controls with configurable positions and sizes.
+- Responsive landscape gameplay, with a deliberate portrait-friendly menu/journal experience.
+- Respect safe areas and device rotation.
+- Avoid requiring simultaneous complex multi-finger gestures.
+- Support tablets with touch and keyboard.
+
+Use a logical game resolution and pixel-perfect scaling where possible. Preserve crisp pixel art while adapting UI to screen size. Test real devices, not just browser emulation.
+
+## 7. Tree-to-game content pipeline
+
+The tree repository remains the editorial source of truth; the game consumes a separate, sanitized and versioned publication format.
+
+### Source repository contract
+Read only approved public material from sloev/tree:
+- content/people/<id>.md
+- content/claims/<id>.md
+- content/sources/<id>.md
+- content/places/<id>.md
+- content/media/<id>.md
+- content/unions/<id>.md
+- Relevant approved enrichment and migration data.
+
+The tree repository explicitly treats Markdown and approved media as its editable source of truth. Do not consume generated JSON/site output as authoritative research.
+
+Respect its publication boundary: the public repository is already a curated publication layer. Never ingest private captures, OCR drafts, private vault material, DNA/match data or identifying details about living people. Add an additional game-specific privacy and age-appropriateness review.
+
+### Pipeline stages
+
+1. **Detect:** scheduled job and/or webhook notices new or changed public tree content.
+2. **Fetch:** pin a specific tree commit SHA and retrieve only approved source paths.
+3. **Parse:** parse Markdown front matter and body using the tree's actual schema; preserve stable IDs and references.
+4. **Normalize:** map source records to a stable intermediate model for people, places, periods, events, claims, sources and media.
+5. **Privacy filter:** exclude living people and identifying details, private material and any record failing the game's stricter child-safety policy.
+6. **Evidence review:** retain validation and claim status; distinguish evidence from interpretation and hypothesis. Low-confidence research can inspire clearly fictional stories, but must not be presented as fact.
+7. **Story design:** human editorial process turns approved historical material into a story brief, characters, scenes, dialogue, quests and puzzle concepts.
+8. **Game authoring:** create and review art, maps, scripts, localization and gameplay definitions.
+9. **Validate:** schema, references, asset licensing, accessibility, age suitability, historical citations, gameplay completion and pack compatibility.
+10. **Build:** create a deterministic, versioned content pack and manifest.
+11. **Release:** publish a signed/verified manifest and immutable pack artifacts.
+12. **Install:** clients discover updates, download in the background, verify, stage and activate at a safe checkpoint.
+13. **Monitor:** aggregate privacy-safe release health and error counts; support rollback.
+
+Automation can detect, parse, prepare drafts, validate schemas and build packages. It must not autonomously invent historical facts or turn a new genealogy record directly into a published story. Human editorial review is required for historical accuracy, child suitability, privacy, rights and story quality.
+
+### Content mapping
+
+| Tree material | Game content |
+|---|---|
+| People | Historical character inspiration / NPC profiles |
+| Places | Regions, settlements, buildings and level references |
+| Claims | Mystery leads, clue facts and evidence states |
+| Sources | Journal citations and evidence cards |
+| Unions / relationships | Family connections and relationship puzzles |
+| Media | Approved textures, portraits, document props and illustrations |
+| Migration events | Travel stories, maps and historically grounded routes |
+
+Do not copy an entire genealogy database into the game. Select story-worthy material and include only the minimum safe information needed for the experience.
+
+### Game content pack model
+Each pack should contain:
+- pack_id, version, min_game_version and release_date.
+- source_tree_commit and source record IDs.
+- locale da-DK and age/content notes.
+- historical basis and evidence classifications.
+- characters, locations, quests, dialogue, puzzles and items.
+- assets with hashes, dimensions, licenses and attribution.
+- dependency declarations and compatibility information.
+
+Use stable IDs, not display names, as references. Keep historical source citations accessible in a player-facing journal in age-appropriate Danish.
+
+## 8. Content release strategy
+
+### Initial content creation
+Build a substantial coherent first adventure before moving to the slower ongoing research cadence.
+
+Proposed launch target:
+- One introductory region and 3–5 connected explorable areas.
+- 8–12 memorable characters, mostly fictionalized composites or safely historical figures.
+- 3 major mystery arcs and several optional discoveries.
+- 15–25 puzzles with varied mechanics.
+- Journal, clue board, inventory and map.
+- A complete story arc with a satisfying ending and optional secrets.
+- Initial target of 3–5 hours of play, subject to playtesting.
+
+These are planning targets, not promises. Prioritize a polished vertical slice before scaling asset production.
+
+### Ongoing cadence
+- Monthly minimum: one meaningful, reviewed content pack.
+- Weekly ambition: small discoveries, side quests, artifacts, dialogue or quality improvements when research and review support it.
+- Larger story chapters can arrive less frequently.
+
+Never force a release to meet a calendar date. If evidence, privacy, licensing or playtesting is incomplete, delay it.
+
+### Editorial production rhythm
+- Continuously monitor changes in the public tree repository.
+- Maintain a backlog of candidate stories and source records.
+- Batch candidates into weekly story-design sessions.
+- Build and playtest packs in a staging channel.
+- Publish a monthly stable pack, with smaller weekly packs when ready.
+- Include an in-game Danish "Nyt i eventyret" section describing additions.
+
+## 9. Extension packs and automatic updates
+
+Separate the stable game engine from versioned content packs.
+
+### Update manifest
+Include:
+- Game compatibility range.
+- Pack ID and version.
+- Pack dependencies.
+- Artifact URL and byte size.
+- Cryptographic hash.
+- Signature or trusted release verification metadata.
+- Danish release notes.
+- Source tree commit and editorial release ID.
+
+### Client update flow
+1. Check for updates when online, without blocking startup.
+2. Show what is new and approximate download size.
+3. Download to temporary storage.
+4. Verify signature/hash and schema.
+5. Check compatibility and dependencies.
+6. Stage installation without replacing active content.
+7. Activate at title screen or safe checkpoint.
+8. Retain the previous pack until the new one loads successfully.
+9. Roll back on validation or runtime failure.
+
+No update may delete, reset or silently migrate a player's save. Database migrations must be versioned, tested and recoverable.
+
+Start with static hosting and immutable release assets. GitHub Releases or a static content host can distribute packs; gameplay must not depend on GitHub being reachable.
+
+## 10. CORVAX multiplayer
+
+CORVAX is a promising optional peer-to-peer layer. Its repository describes key-based peer discovery, topics, WebRTC DataChannels and browser support.
+
+Keep CORVAX behind a transport adapter so networking can change without rewriting gameplay.
+
+### Suggested rollout
+- Phase 1: single-player only; local saves and offline play complete.
+- Phase 2: invite-based co-op prototype, shared exploration and puzzle progress, clear host/guest responsibilities, reconnect and safe exit.
+- Phase 3: small private groups and shared discoveries/cooperative puzzles.
+
+### Safeguards
+- Treat all peer messages as untrusted input.
+- Validate message schemas, sizes, rates and state transitions.
+- Never trust another peer to award arbitrary inventory or progress.
+- Decide authoritative ownership of puzzle and quest state.
+- Handle disconnects, duplicate messages and stale sessions.
+- Do not send genealogy records or player personal data over the network.
+- Explain that peer-to-peer connections can expose network metadata such as IP addresses.
+- CORVAX discovery/connectivity may require internet or reachable peers; multiplayer is not promised to work offline.
+
+For a child audience, avoid open discovery and stranger chat. Invite-only sessions, limited preset communication (or no chat), safety design and a clear exit path should precede public multiplayer.
+
+## 11. Accessibility and quality
+
+- Adjustable text size and contrast.
+- Remappable controls and touch control layout.
+- Optional puzzle hints and journal reminders.
+- Avoid time pressure in essential puzzles.
+- Multiple ways to understand important clues.
+- Captions for audio cues and subtitles for dialogue.
+- Reduced motion and audio controls.
+- Avoid colour-only puzzle clues.
+- Playtest with Danish players from both ends of the age range.
+- Test keyboard, touch, gamepad, low-end mobile devices and offline reloads.
+
+## 12. Milestones
+
+### M0 — Repository and product foundation
+- Establish project structure, license decision and contribution conventions.
+- Add plan, architecture, privacy and content-pipeline documents.
+- Confirm stack through a small technical spike.
+- Set up lint, type-check, tests and build CI.
+
+### M1 — Playable platforming prototype
+- Responsive Phaser scene.
+- Movement, jumping, collision, camera and one small level.
+- Keyboard, touch and gamepad basics.
+- Installable PWA shell and offline reload.
+- Prove pixel rendering on phone, tablet and desktop.
+
+### M2 — Adventure systems
+- NPC dialogue, inventory, journal, clues and quest state.
+- One complete mystery with multiple clues and a satisfying solution.
+- IndexedDB saves, autosave, export and import.
+- Danish UI and accessibility options.
+
+### M3 — Tree adapter and first content pack
+- Parse a pinned public tree commit.
+- Create normalized records and privacy filters.
+- Build a reviewed story pack with citations and provenance.
+- Validate pack schema and compatibility.
+- Display historical context clearly in the journal.
+
+### M4 — Vertical slice
+- A polished, self-contained 30–60 minute adventure.
+- Art, sound, story, platforming and puzzles integrated.
+- Offline installation and save recovery tested.
+- Playtest with target age groups and revise.
+
+### M5 — Launch foundation
+- Expand to the planned initial adventure.
+- Stable content pack updater, signature/hash validation and rollback.
+- Device/browser test matrix.
+- Privacy, licensing, accessibility and historical review.
+
+### M6 — Co-op experiment
+- CORVAX adapter and invite-only prototype.
+- Session lifecycle, synchronization and disconnect tests.
+- Child safety review before enabling it for real players.
+
+### M7 — Ongoing content operation
+- Automated tree change detection and pack build.
+- Editorial backlog and release calendar.
+- Weekly small-pack option and monthly stable release.
+- Release notes, compatibility and rollback process.
+
+## 13. Testing and release gates
+
+Every release must pass:
+- Unit tests for game systems, save migrations and content schemas.
+- Content reference and asset integrity checks.
+- Privacy and living-person exclusion checks.
+- Historical provenance and classification review.
+- Danish proofreading and age-appropriateness review.
+- Puzzle completion and soft-lock checks.
+- Desktop, mobile and tablet responsive tests.
+- Offline startup, offline play and offline save/restore tests.
+- Update interruption, corrupt pack and rollback tests.
+- Multiplayer security tests before any multiplayer release.
+
+## 14. Decisions to settle early
+
+1. Is the first story primarily about one branch/family, one historical location, or a fictional adventure connecting several documented family stories?
+2. Should the player character be fictional and customizable rather than a real family member?
+3. Should the world be a connected open map or a set of regions unlocked through exploration?
+4. Is multiplayer a shared co-op adventure, or should it also support competitive mini-games? Start with co-op if uncertain.
+5. Which historical period and geographic area provide the strongest, safest, most visually interesting first chapter?
+
+## 15. Definition of a successful first release
+
+A young Danish player can install the game, start without an account, explore a beautiful pixel-art world, meet interesting characters, solve a properly designed historical mystery, save progress locally, close the browser, return offline and continue where they left off.
+
+The game remains enjoyable even if the genealogy repository, update service and CORVAX network are unavailable.
