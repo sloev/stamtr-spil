@@ -6,10 +6,24 @@
 
   function band(ctx, x0, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(x0, y, w, h); }
 
+  function hexLerp(a, b, t) {
+    const r = Math.round(parseInt(a.slice(1, 3), 16) + (parseInt(b.slice(1, 3), 16) - parseInt(a.slice(1, 3), 16)) * t);
+    const g = Math.round(parseInt(a.slice(3, 5), 16) + (parseInt(b.slice(3, 5), 16) - parseInt(a.slice(3, 5), 16)) * t);
+    const b2 = Math.round(parseInt(a.slice(5, 7), 16) + (parseInt(b.slice(5, 7), 16) - parseInt(a.slice(5, 7), 16)) * t);
+    return '#' + [r, g, b2].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
+  }
+
+  // Sky as a finely banded pixel gradient (~8px bands) so tall phone screens
+  // get a smooth dusk sky instead of six huge stripes.
   function sky(ctx, V, colors) {
-    const n = colors.length, top = 0, bot = V.horizon + 4;
-    const bh = (bot - top) / n;
-    for (let i = 0; i < n; i++) band(ctx, 0, Math.floor(top + i * bh), V.w, Math.ceil(bh) + 1, colors[i]);
+    const bot = V.horizon + 4;
+    const steps = Math.max(colors.length, Math.min(90, Math.floor(bot / 8)));
+    const seg = (colors.length - 1) / steps;
+    const bh = bot / steps;
+    for (let i = 0; i < steps; i++) {
+      const t = i * seg, k = Math.min(colors.length - 2, Math.floor(t));
+      band(ctx, 0, Math.floor(i * bh), V.w, Math.ceil(bh) + 1, hexLerp(colors[k], colors[k + 1], t - k));
+    }
   }
 
   function stars(ctx, V, count, seed, maxY, color, dim) {
@@ -97,18 +111,22 @@
       ctx.fillStyle = palette.wallDark;
       ctx.fillRect(x + Math.floor(n1 * W), wallY + Math.floor(n2 * HH), 1, 1);
     }
-    // roof
-    for (let r = 0; r < 24; r++) {
-      const inset = Math.floor(r * 2.4);
-      band(ctx, x - 10 + inset, wallY - 24 + r, W + 20 - inset * 2, 1, r < 2 ? palette.roofDark : palette.roof);
+    // roof — gable triangle: apex at the top, widening downward over the walls
+    const RH = 26, OVER = 8, CX = x + (W >> 1);
+    const half0 = 7, half1 = (W >> 1) + OVER;
+    for (let r = 0; r < RH; r++) {
+      const half = half0 + Math.round(r * (half1 - half0) / (RH - 1));
+      band(ctx, CX - half, wallY - RH + r, half * 2, 1,
+        (r < 2 || r === RH - 1) ? palette.roofDark : palette.roof);
     }
-    band(ctx, x - 12, wallY - 25, W + 24, 2, palette.roofDark);
-    // chimney
-    band(ctx, x + 14, wallY - 40, 10, 18, palette.roofDark);
-    band(ctx, x + 13, wallY - 42, 12, 3, palette.roof);
+    // shadow line where the roof meets the wall
+    band(ctx, x, wallY, W, 1, palette.roofDark);
+    // chimney rising out of the left roof slope
+    band(ctx, x + 14, wallY - 44, 10, 40, palette.roofDark);
+    band(ctx, x + 13, wallY - 46, 12, 3, palette.roof);
     const puff = (Math.floor(V.t / 3) % 3);
     ctx.save(); ctx.globalAlpha = 0.5;
-    band(ctx, x + 16 + puff, wallY - 48 - puff * 3, 6 - puff, 4 + puff, '#c8c4cc');
+    band(ctx, x + 16 + puff, wallY - 52 - puff * 3, 6 - puff, 4 + puff, '#c8c4cc');
     ctx.restore();
     // door
     band(ctx, x + 50, wl - 26, 14, 26, palette.door);
@@ -141,10 +159,13 @@
     ctx.fillStyle = palette.trim;
     for (let i = 0; i < 16; i++) { ctx.fillRect(x + 8 + i, wallY + 8 + i, 2, 2); ctx.fillRect(x + W - 10 - i, wallY + 8 + i, 2, 2); }
     band(ctx, x, wallY, W, 3, palette.trim);
-    // roof
-    for (let r = 0; r < 20; r++) {
-      const inset = Math.floor(r * 2.6);
-      band(ctx, x - 8 + inset, wallY - 20 + r, W + 16 - inset * 2, 1, r < 2 ? palette.roofDark : palette.roof);
+    // roof — gable triangle widening downward
+    const RH = 20, OVER = 7, CX = x + (W >> 1);
+    const half0 = 6, half1 = (W >> 1) + OVER;
+    for (let r = 0; r < RH; r++) {
+      const half = half0 + Math.round(r * (half1 - half0) / (RH - 1));
+      band(ctx, CX - half, wallY - RH + r, half * 2, 1,
+        (r < 2 || r === RH - 1) ? palette.roofDark : palette.roof);
     }
     // big sliding door
     band(ctx, x + 30, wl - 34, 30, 34, palette.barnDark);
@@ -370,8 +391,9 @@
           ctx.fillRect(offX + Math.floor(n1 * 90), wl - 52 + Math.floor(n2 * 52), 1, 1);
         }
         for (let r = 0; r < 16; r++) {
-          const inset = Math.floor(r * 2.2);
-          band(ctx, offX - 6 + inset, wl - 52 - 16 + r, 102 - inset * 2, 1, r < 2 ? '#3a3a44' : '#4a4a56');
+          const half = 7 + 3 * r;
+          band(ctx, offX + 45 - half, wl - 52 - 16 + r, half * 2, 1,
+            (r < 2 || r === 15) ? '#3a3a44' : '#4a4a56');
         }
         band(ctx, offX + 36, wl - 24, 16, 24, '#3a3028');
         band(ctx, offX + 37, wl - 23, 14, 22, '#52443a');
