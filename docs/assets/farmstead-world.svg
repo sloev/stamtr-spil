@@ -120,4 +120,42 @@
 <g fill="#fff0d2" opacity=".17" filter="url(#mist)"><ellipse cx="350" cy="760" rx="410" ry="62"/><ellipse cx="1200" cy="810" rx="480" ry="65"/><ellipse cx="1710" cy="720" rx="320" ry="58"/></g>
 <rect width="1920" height="1080" fill="url(#wallgrain)" opacity=".14"/>
 <rect width="1920" height="1080" fill="#25342a" opacity=".035"/>
+
+<!-- Foreground framing: nearer hedgerows and branches create a layered, walk-in sense of place -->
+<g opacity=".96">
+ <path d="M0 755Q95 700 180 745T355 748L420 820Q275 795 155 850L0 875Z" fill="#344b38"/>
+ <path d="M0 790Q110 730 205 785T390 780L450 845Q260 825 120 900L0 910Z" fill="#496044"/>
+ <path d="M1490 795Q1605 720 1710 770T1920 740V930Q1780 880 1650 915L1510 875Z" fill="#344a37"/>
+ <path d="M1530 825Q1640 760 1745 820T1920 790V950Q1780 905 1660 945Z" fill="#526846"/>
+</g>
+<!-- foreground tree limbs frame the upper corners without hiding the farm -->
+<g fill="none" stroke-linecap="round">
+ <path d="M-35 0Q120 95 205 205T335 330M70 95Q165 135 205 220M165 165Q245 160 295 205" stroke="#344638" stroke-width="42" opacity=".8"/>
+ <path d="M1955 0Q1805 90 1735 195T1600 315M1850 90Q1765 130 1725 210M1760 155Q1680 160 1635 215" stroke="#344638" stroke-width="38" opacity=".78"/>
+ <path d="M-25 12Q120 105 205 205T335 330M1950 15Q1810 100 1735 195T1600 315" stroke="#70805b" stroke-width="7" opacity=".32"/>
+</g>
+<g fill="#40583d" opacity=".92">
+ <circle cx="18" cy="48" r="68"/><circle cx="90" cy="105" r="49"/><circle cx="174" cy="168" r="36"/>
+ <circle cx="1902" cy="48" r="72"/><circle cx="1825" cy="105" r="52"/><circle cx="1742" cy="170" r="38"/>
+</g>
+<!-- small lit details and age in the farmyard -->
+<g fill="none" stroke-linecap="round">
+ <path d="M260 770h470M1015 805h670" stroke="#d7b78a" stroke-width="5" opacity=".28"/>
+ <path d="M1085 548h220M1398 548h205" stroke="#e1b987" stroke-width="3" opacity=".35"/>
+ <path d="M300 625v72m38-72v72m268-72v72m38-72v72" stroke="#f8d69a" stroke-width="3" opacity=".22"/>
+ <path d="M1110 555v205m35-205v205m180-205v205m90-205v205m145-205v205" stroke="#e4b47d" stroke-width="3" opacity=".18"/>
+</g>
+<!-- stones and weeds closer to the viewer establish foreground scale -->
+<g fill="#a69a78" opacity=".78">
+ <ellipse cx="70" cy="1010" rx="24" ry="9"/><ellipse cx="135" cy="970" rx="15" ry="7"/><ellipse cx="460" cy="1030" rx="30" ry="10"/>
+ <ellipse cx="1460" cy="1018" rx="26" ry="8"/><ellipse cx="1770" cy="990" rx="21" ry="8"/><ellipse cx="1870" cy="1040" rx="34" ry="11"/>
+</g>
+<g stroke="#c1b27b" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7">
+ <path d="M30 1080q-10-72 24-115m18 115q20-65 10-98m1360 98q-12-72 22-112m30 112q24-62 12-102m270 102q-15-80 22-130"/>
+</g>
+<!-- subtle sunlit air -->
+<g fill="#fff0c8" opacity=".28">
+ <circle cx="920" cy="410" r="3"/><circle cx="980" cy="465" r="2"/><circle cx="1210" cy="390" r="3"/>
+ <circle cx="840" cy="525" r="2"/><circle cx="1510" cy="480" r="2"/><circle cx="690" cy="570" r="2"/>
+</g>
 </svg>
