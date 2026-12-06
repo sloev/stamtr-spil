@@ -15,7 +15,7 @@ Når Pages er aktiveret, er adressen https://sloev.github.io/stamtr-spil/.
 
 ## Kontroller
 - Desktop: A/D eller piletaster, mellemrum for hop, E for at undersøge, J for journal.
-- Mobil/tablet: touch-knapper.
+- Mobil/tablet: touch-knapper. Ved stigen bruges ↑ til at klatre og ↓ til at gå ned.
 - Fund gemmes i localStorage.
 - Journalen kan eksporteres og importeres som JSON-spilfil.
 - Manifest og service worker cacher spillets kernefiler efter første besøg.
@@ -24,6 +24,10 @@ Når Pages er aktiveret, er adressen https://sloev.github.io/stamtr-spil/.
 Dette første kapitel og alle tre spor er fiktive spilelementer, ikke dokumenterede personer eller hændelser fra slægtsprojektet. Virkeligt historisk indhold skal gennemgå kildekritisk, redaktionel og privatlivsmæssig kontrol som beskrevet i ../docs/PLAN.md.
 
 Prototypen bruger ikke CORVAX, netværk, konti, analyse eller spilservere. Google Fonts er kun en visuel forbedring; systemfonte er fallback. Selve spillet kræver ikke skrifttype-download.
+
+## Landsby
+
+Den første landsby er integreret direkte i canvas-rendereren med huse, vinduer, døre, vand, hegn, stengærde, træer, blomster og en klatrebar stige med øvre repos. Landsbyens miljøformer tegnes som pixelprimitiver; atlaset er fortsat bevaret og bruges til græsteksturen.
 
 ## Artwork
 
