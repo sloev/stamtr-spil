@@ -14,14 +14,14 @@ This page is the runtime-facing index for the first processed concept-board asse
 
 | Asset | Runtime path | Use | Status |
 |---|---|---|---|
-| Player pose 001 | `assets/processed/player/player_001.png` | Prototype player rendering | Integrated as a single static pose; not an animation |
+| Player poses 001 and 005–010 | `assets/processed/player/player_*.png` | Idle and walking animation | Integrated; 6-frame walk loop, horizontal flip for left movement |
 | Outdoor atlas | `assets/processed/outdoor_tiles/outdoor_tiles_atlas.png` | Future environment tiles | Not yet sliced or integrated |
 | Interior props | `assets/processed/interior_props/` | Future interiors | Review required |
 | Investigation props | `assets/processed/investigation_props/` | Future clues and inventory | Review required |
 | Journal/UI | `assets/processed/journal_ui/` | Future interface illustrations | Review required |
 | Historical characters | `assets/processed/historical_characters/` | Future story characters | Identity and period research required |
 
-The service worker precaches the first integrated player pose. Other crops are fetched and cached on demand when later integrated; the whole library is intentionally not forced into the initial offline download.
+The service worker precaches the idle pose and six walking frames. Other crops are fetched and cached on demand when later integrated; the whole library is intentionally not forced into the initial offline download.
 
 ## Review sheets
 
