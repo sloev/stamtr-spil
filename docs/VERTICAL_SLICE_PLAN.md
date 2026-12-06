@@ -439,3 +439,46 @@ For any candidate involving sensitive history, the story brief must:
 
 **Working rule:** Historical honesty, not avoidance. Difficult history is eligible; unsupported certainty and exposure of living people's private information are not.
 
+## 17. Concept-board asset inventory and art production
+
+The supplied pixel-art board is adopted as a **visual concept and asset-inventory reference**, not as a finished sprite atlas. It establishes a useful visual direction: warm, aged adventure presentation; dark umber framing; muted gold/ochre; parchment; terracotta; dusty greens; expressive, readable character silhouettes; illustrated places and tactile props.
+
+The board's cells are not guaranteed to be uniform or production-ready. Before use in the game, assets must be separated, cleaned and rebuilt on consistent grids. Do not assume that the displayed figures contain complete walk cycles or that the image can be sliced automatically into valid animation frames.
+
+### Candidate cast from the board and accompanying brief
+
+- Player explorer/researcher: idle, walk, examine/inspect and journal-writing states.
+- Claus Gaardsted; Jochum Gaardsted; Sophus Petersen.
+- Else Gedde Jensen; Wilhelm Krogh.
+- Emil/Eduardo Gedde; Ove Samuel Gedde; Hans Christopher Gedde.
+- Christian Gedde; Charlotte von Geidem; Major Knud Giedde.
+- Marius “Kongen af Langø”; Laurits Larsen; Kresten.
+- Young Fischer (Kimberley); Olaf Gedde (Shanghai).
+- Archivist/guide.
+
+These are candidate cast entries. Verify names, spellings, dates, roles and relationships against approved cited research before they become historical assertions in the game. Appearance, clothing, personality and pose are artistic interpretation unless sourced; sprites are not authentic portraits.
+
+### Candidate locations
+
+Bogensholm garden/approach and main farmstead; Nybøl / Paakjær farm; Vosnæsgaard; Møn fortress; Langeland and Langø coast/harbour; St Croix experimental station / plantation and church; Eldorado; Shanghai street and houses; Kimberley diggings; parish archive; officer's study; marked-stone path; transport/hedge; coastal dunes and scrub.
+
+This is a visual backlog, not a requirement to build every location into the slice. Check historical geography, architecture and period details before producing final location art.
+
+### Candidate props and clue objects
+
+Research journal; sealed letter; old map with two routes; marked stone; iron keys; military/chancery letter; baptism record; probate document; silver pocket watch; carpenter's tools; travel satchel; lantern; plant sample; small Dannebrog; Courland-inspired jewellery; rough diamond; ship silhouette; official stamp/seal; family photograph; compass; inkpot and quill.
+
+Documents, maps, seals and photographs must be clearly treated as fictional game props unless they faithfully reproduce a verified source with provenance and permission. Never invent an archival document and imply it is genuine.
+
+### Production-ready sheet requirements
+
+Create separate sheets for (1) characters/animation, (2) environment tiles and location art, (3) interactive objects/inventory, and (4) journal/UI/document illustrations. Define cell dimensions, pixel scale, palette, transparent-background rules, frame order, character baseline/pivot and naming conventions. Keep source art, cleaned master sprites and game exports separate.
+
+Track every asset in a manifest: stable ID, category, dimensions, frame count/order, pivot, source/creator, license/permission, attribution and intended use. Test readability at actual game scale and ensure visual effects do not hide clues or interaction targets.
+
+### Scope for the 30-minute slice
+
+Prioritize only the player character, the characters needed by the selected mystery, one connected region, a small set of landmarks, essential clue/document props, journal visuals and reusable environment tiles. Put the rest of the cast, distant locations and decorative artifacts in the future content backlog. Select the story first; then produce art for what the slice actually needs.
+
+**Art rule:** Use the board to establish a coherent visual language and inventory. Treat it as a starting point for deliberate asset production, not as a batch of ready-to-ship sprites.
+
