@@ -12,7 +12,8 @@ window.SPOR_CONTENT = {
   },
   scenes: {
     farmstead: {
-      width: 1840, floor: 438,
+      width: 1840, floor: 438, background: "./assets/farmstead-world.svg",
+      world: {platforms:[{x:0,y:438,w:1840,h:100},{x:1050,y:300,w:300,h:18},{x:1420,y:300,w:250,h:18}],ladder:{x:1090,top:300,bottom:438},beam:{x:755,y:425,w:74,h:13}},
       actors: [
         {id:"ancestor",type:"person",x:420,y:438,label:"Ane",radius:76},
         {id:"keepsake",type:"keepsake",x:270,y:438,label:"Johannes’ messingknap",radius:48},
