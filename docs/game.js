@@ -87,6 +87,8 @@ function draw(){drawBackground();drawProps();drawInterestProps();drawInterestMar
  const lx=sx(world.ladder.x);rect(lx-9,world.ladder.top,5,FLOOR-world.ladder.top,'#775438');rect(lx+8,world.ladder.top,5,FLOOR-world.ladder.top,'#775438');for(let y=world.ladder.top+10;y<FLOOR;y+=17)rect(lx-9,y,22,4,'#bd9461');
  rect(sx(1050),300,300,9,'#76563e');rect(sx(1050),309,300,5,'#a17a52');rect(sx(1420),300,250,9,'#76563e');
  drawCharacter(420,FLOOR-41,'maren');
+ // Ane is a memory made visible: a soft, translucent silhouette rather than a living NPC.
+ {const ax=sx(420),pulse=.18+Math.sin(tick*.045)*.035;ctx.save();ctx.globalAlpha=pulse;ctx.fillStyle='#b9d8c5';ctx.beginPath();ctx.ellipse(ax,FLOOR-22,24,39,0,0,Math.PI*2);ctx.fill();ctx.restore();}
  if(world.beam.held){const bx=sx(player.x+player.w/2+player.face*23);rect(bx-25,player.y+9,50,8,'#79543a');rect(bx-19,player.y+11,38,2,'#b18a60')}
  if(world.barnDoorOpen){rect(sx(972),325,6,105,'#604632');}
  drawPlayer();
@@ -99,7 +101,7 @@ function draw(){drawBackground();drawProps();drawInterestProps();drawInterestMar
 }
 function openDialog(speaker,lines,onDone){dialog={speaker,lines,onDone};dialogIndex=0;$('speaker').textContent=speaker.toUpperCase();$('line').textContent=lines[0];$('next').textContent='Videre ↗';$('dialog').hidden=false}
 function advance(){if(!dialog)return;if(dialogIndex<dialog.lines.length-1){dialogIndex++;$('line').textContent=dialog.lines[dialogIndex];return}const done=dialog.onDone;dialog=null;$('dialog').hidden=true;if(done)done()}
-function start(){if(started)return;$('start').hidden=true;$('transition').hidden=false;}function enterFarmstead(){if(started)return;$('transition').hidden=true;started=true;save();$('hud').hidden=false;$('game-controls').hidden=false;openDialog('Johannes',['Det var bare en gammel knap. Men da jeg holdt den mod fotografiet, blev lyden fra huset pludselig helt tæt på.','Som om nogen stod på den anden side af døren. Og ventede.'],()=>{toast='GÅ MOD GÅRDEN';toastUntil=performance.now()+2400;$('objective').textContent='Find ud af, hvem der kalder fra gården.'})}
+function start(){if(started)return;$('start').hidden=true;$('transition').hidden=false;}function enterFarmstead(){if(started)return;$('transition').hidden=true;started=true;save();$('hud').hidden=false;$('game-controls').hidden=false;openDialog('Johannes',['Det var bare en gammel knap. Men da jeg holdt den mod fotografiet, blev lyden fra huset pludselig helt tæt på.','Som om nogen stod på den anden side af døren. Og ventede.'],()=>{toast='GÅ MOD GÅRDEN';toastUntil=performance.now()+2400;$('objective').textContent=chapter.startObjective})}
 function interact(){if(dialog){advance();return}if(journal){toggleJournal();return}near=findNear();if(!near)return;
  switch(near.id){
  case'keepsake':openDialog('Johannes',['Messingknappen er varm. På bagsiden er der ridset et lille mærke: en stjerne med fem skæve takker.','Det samme mærke kan anes på fotografiets hjørne. Jeg må finde ud af, hvor jeg er.']);break;
