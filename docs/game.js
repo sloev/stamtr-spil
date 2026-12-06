@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
-let W=960;const H=540,FLOOR=438,WORLD=1840;
+let W=960;const H=540;
 const keys={left:false,right:false,jump:false,up:false,down:false},touch={left:false,right:false,jump:false,down:false};
 const farmsteadArt=new Image();farmsteadArt.src='./assets/farmstead-world.svg';
 const images={};[1,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.src='./assets/processed/player/player_'+String(n).padStart(3,'0')+'.png';images[n]=im});
@@ -9,8 +9,10 @@ const player={x:state.x||105,y:FLOOR-44,w:27,h:44,vx:0,vy:0,face:1,grounded:fals
 const world={platforms:[{x:0,y:FLOOR,w:WORLD,h:100},{x:1050,y:300,w:300,h:18},{x:1420,y:300,w:250,h:18}],ladder:{x:1090,top:300,bottom:FLOOR},beam:{x:755,y:FLOOR-13,w:74,h:13,held:!!state.beamPlaced,placed:!!state.beamPlaced},barnDoorOpen:!!state.barnDoorOpen,secretFound:!!state.secretFound,revealFound:!!state.revealFound};
 const CONTENT=window.SPOR_CONTENT;
 const chapter=CONTENT.chapters.chapter01;
+const scene=CONTENT.scenes[chapter.scene];
+const FLOOR=scene.floor,WORLD=scene.width;
 const signalPuzzle=CONTENT.puzzles.signal;
-const actors=CONTENT.scenes[chapter.scene].actors.map(a=>({...a,y:a.y===438?FLOOR:a.y}));
+const actors=scene.actors.map(a=>({...a,y:a.y===scene.floor?FLOOR:a.y}));
 function loadSave(){try{const s=JSON.parse(localStorage.getItem('spor-adventure-v1'));if(s&&s.version===1)return s}catch(e){}return{version:1,started:false,x:105,beamPlaced:false,barnDoorOpen:false,secretFound:false,revealFound:false}}
 function save(){state.x=Math.round(player.x);state.started=started;state.updated=Date.now();try{localStorage.setItem('spor-adventure-v1',JSON.stringify(state));$('save-status').textContent='Gemt lokalt'}catch(e){$('save-status').textContent='Kunne ikke gemme'}}
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));const s=canvas.height/H;W=canvas.width/s;ctx.setTransform(s,0,0,s,0,0);ctx.imageSmoothingEnabled=false}
