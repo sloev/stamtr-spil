@@ -8,7 +8,8 @@ const state=loadSave();let camera=0,last=0,tick=0,dialog=null,dialogIndex=0,near
 const player={x:state.x||105,y:FLOOR-44,w:27,h:44,vx:0,vy:0,face:1,grounded:false,climbing:false};
 const world={platforms:[{x:0,y:FLOOR,w:WORLD,h:100},{x:1050,y:300,w:300,h:18},{x:1420,y:300,w:250,h:18}],ladder:{x:1090,top:300,bottom:FLOOR},beam:{x:755,y:FLOOR-13,w:74,h:13,held:!!state.beamPlaced,placed:!!state.beamPlaced},barnDoorOpen:!!state.barnDoorOpen,secretFound:!!state.secretFound,revealFound:!!state.revealFound};
 const CONTENT=window.SPOR_CONTENT;
-const chapter=CONTENT.chapters.chapter01;\nconst signalPuzzle=CONTENT.puzzles.signal;
+const chapter=CONTENT.chapters.chapter01;
+const signalPuzzle=CONTENT.puzzles.signal;
 const actors=CONTENT.scenes[chapter.scene].actors.map(a=>({...a,y:a.y===438?FLOOR:a.y}));
 function loadSave(){try{const s=JSON.parse(localStorage.getItem('spor-adventure-v1'));if(s&&s.version===1)return s}catch(e){}return{version:1,started:false,x:105,beamPlaced:false,barnDoorOpen:false,secretFound:false,revealFound:false}}
 function save(){state.x=Math.round(player.x);state.started=started;state.updated=Date.now();try{localStorage.setItem('spor-adventure-v1',JSON.stringify(state));$('save-status').textContent='Gemt lokalt'}catch(e){$('save-status').textContent='Kunne ikke gemme'}}
