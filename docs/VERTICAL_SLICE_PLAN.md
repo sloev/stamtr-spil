@@ -302,3 +302,101 @@ Do not call the slice complete until:
 8. Polish, test offline on real devices and playtest before expanding scope.
 
 **Working rule:** Finish one small adventure that feels complete. Do not start a content treadmill, multiplayer implementation or broad engine rewrite until this slice proves the experience.
+
+
+## 13. Art direction: classic archaeological adventure, localized for SPOR
+
+### Creative reference
+
+Use the investigation craft, atmospheric locations, tactile clue handling, readable character silhouettes and warm adventure tone associated with classic point-and-click archaeological adventures such as *Indiana Jones and the Fate of Atlantis* as a mood reference—not as an asset, story, character or interface template.
+
+The result must have its own identity rooted in Danish places and local/family history. Avoid copying protected characters, compositions, dialogue, music, distinctive interface assets or other recognizable expression from the reference.
+
+### Palette and materials
+
+Push the existing soft green and warm-earth prototype toward a sun-warmed, tactile palette:
+
+- Ochre, terracotta, dusty greens, parchment and muted gold for outdoor scenes.
+- Deep teal and cooler muted shadows for interiors, archives and shaded spaces.
+- Cream paper, ink, worn labels and restrained stamp colours for journal and clue UI.
+- Use stronger gold/green contrast for moments of discovery, without making colour the only clue signal.
+
+Create a compact palette with named roles (ground, foliage, stone, wood, paper, ink, highlight, shadow) and document contrast pairs for readable UI.
+
+### Characters
+
+Replace placeholder stick-like figures with chunky, readable pixel characters. Slightly exaggerated proportions and expressive silhouettes are welcome. Props should communicate role and personality at a glance—such as a satchel, notebook, lantern, scarf or practical hat—without turning the protagonist into a generic pulp-action hero.
+
+Prioritize clear idle, walk, jump/fall, inspect and dialogue poses. Keep animation economical and expressive; the player should understand what a character is doing even at small screen sizes.
+
+### Locations and composition
+
+Locations should feel researched, specific and lived-in rather than like generic platforming backdrops. Depending on the selected story anchor, possible visual vocabulary includes a Danish farmstead, coastal path, churchyard, attic archive, old workshop, overgrown gate or village lane. These are examples, not a commitment to use all of them.
+
+Use layered composition: readable foreground details, a traversable midground and a background with strong landmarks. Each screen should have a small number of memorable visual anchors. Environmental details can imply use and history, but must not fabricate historical evidence.
+
+### Tactile clue presentation
+
+Make important objects feel handled and examined. A clue interaction should reveal an illustrated object, document, map fragment or artifact in a dedicated inspection view or journal spread—not only a generic dialogue popup.
+
+The journal should feel like a modern, usable research notebook: cream pages, ink, small sketches, handwritten-style accents used sparingly, clear navigation and stamped evidence labels such as **Observation**, **Kilde** and **Hypotese**. Body text must remain highly legible; decorative type must never carry essential information.
+
+### Tone and adaptation
+
+Keep the balance of serious curiosity, light adventure humour and occasional quiet wonder. Replace pulp violence, exoticism and colonial-adventure framing with local discovery, environmental puzzles, conflicting testimony and careful investigation. Tension may come from an unstable floor, rising water, a locked room or missing information—not graphic violence or slapstick harm.
+
+## 14. Full-viewport play and mobile orientation
+
+### Layout principle
+
+The game surface is the primary experience while playing. On phones and installed PWA sessions it should use the available viewport, with non-essential interface chrome overlaid or collapsed. Desktop may retain a framed presentation where that is more comfortable.
+
+Use the existing **960×540 logical game space** as the initial reference. Preserve its 16:9 aspect ratio; do not distort pixel art to fill a portrait viewport. The canvas should scale to the largest contained size available. In portrait, accept letterboxing around the landscape playfield while adapting menus, journal and settings to portrait dimensions. Evaluate whether a later portrait-specific camera composition is warranted, but do not silently stretch the world.
+
+### Layout requirements
+
+- Use dynamic viewport sizing (including `100dvh` with a safe fallback) and account for device safe-area insets.
+- Make the play frame flexible rather than locking the outer container to 16:9.
+- Keep the canvas crisp with image smoothing disabled and a consistent logical coordinate system.
+- Render HUD and touch controls as overlays so they do not unexpectedly shrink the playable area.
+- Keep touch controls reachable and large enough in both orientations; avoid covering clue objects or important action areas.
+- In narrow/mobile layouts, move or collapse desktop instructions and footer content.
+- In short landscape viewports, reduce overlay padding and control dimensions without making controls difficult to use.
+- Handle resize and orientation changes while playing without resetting player state, camera state or progress.
+- Respect browser zoom and text scaling. Do not disable user zoom globally; prevent unwanted gestures only on the interactive game surface where appropriate.
+
+### Fullscreen behaviour
+
+Provide a visible fullscreen control where the browser supports the Fullscreen API. Treat fullscreen as an enhancement, not a requirement: iOS Safari and some installed/browser contexts may not permit the same programmatic behaviour. If fullscreen is unavailable or denied, the responsive viewport layout must still work. Reflect the actual fullscreen state in the control and handle exit through browser UI.
+
+Keep the web app manifest's `orientation: any` and `display: standalone` settings unless device testing demonstrates a concrete compatibility issue.
+
+### Orientation test matrix
+
+Test at minimum:
+
+- iPhone Safari portrait and landscape.
+- iPhone installed/home-screen experience where available.
+- Android Chrome portrait and landscape.
+- Android installed PWA in both orientations.
+- Desktop browser at standard and narrow window sizes.
+- Tablet portrait and landscape.
+
+For every case, verify that the player remains visible, controls are reachable, the journal is readable, safe areas are respected, rotation does not break the game, and no essential content is hidden behind overlays. Test offline after the first successful load as well.
+
+## 15. Updated implementation order
+
+The art and layout direction changes the practical order of work:
+
+1. Approve the story premise and clue map before producing location-specific art.
+2. Create the compact palette, pixel-art guide, protagonist silhouette and one representative location screen.
+3. Define canvas scaling, full-viewport frame behaviour and overlay layout in a small responsive layout spike.
+4. Greybox the complete mystery path using the agreed logical resolution and responsive frame.
+5. Build one tactile clue inspection and the two-layer journal treatment.
+6. Reassess Canvas versus Phaser against the now-defined art, animation, responsive layout and asset workflow.
+7. Complete IndexedDB persistence, offline verification and visible accessibility settings.
+8. Produce remaining slice art/audio, playtest on real devices in both orientations, and polish.
+
+**Art-direction rule:** Borrow the feeling of careful investigation and tangible discovery; make the world unmistakably Danish, historically responsible and original to SPOR.
+
+**Responsive rule:** Fill the available device viewport with the game experience, not by stretching the game world. Preserve the logical playfield and adapt overlays and surrounding UI to the device.
