@@ -1,8 +1,12 @@
 # Stamtr-spil
 
-An offline-first, installable pixel-art adventure game built from carefully curated historical and genealogical research in [sloev/tree](https://github.com/sloev/tree).
+An offline-first, installable Danish-language pixel-art adventure game for players aged 10–16 built from carefully curated historical and genealogical research in [sloev/tree](https://github.com/sloev/tree).
 
 The game combines free exploration and platforming with character-led stories, historical mysteries, artifacts and multi-step puzzles. Its world is inspired by the spirit of classic exploration adventures, while its people, places and historical claims are grounded in documented research.
+
+## Audience and language
+
+Designed for Danish-speaking players aged 10–16. Danish (da-DK) is the default language for the interface, dialogue, quests, journal and historical explanations. The tone is curious, funny and adventurous; history is discovered through play rather than presented as homework.
 
 ## Project status
 
