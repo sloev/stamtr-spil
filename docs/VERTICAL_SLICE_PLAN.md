@@ -482,3 +482,13 @@ Prioritize only the player character, the characters needed by the selected myst
 
 **Art rule:** Use the board to establish a coherent visual language and inventory. Treat it as a starting point for deliberate asset production, not as a batch of ready-to-ship sprites.
 
+
+
+## 18. Expanded concept-board ingestion and slice implications
+
+The repository-root image `grok_1796558297779.jpg` has been inspected and added to [the asset inventory](ASSET_INVENTORY.md). It expands the visual backlog with player crouch/climb/lantern/writing poses; Else and Sophus activity/expressions; Peter and Anna Cathrine Petersen; Jørgen Petersen; Edvard Hammer Gedde and Paula Mathilde; Evald Johannes Gaardsted-Jørgensen; Gerda Frederiksen; Axel Erik Holgersen; officer-cadet and Claus gesture studies. It also adds Paakjær farmyard and 1930 kitchen, Nybøl church path, Bogensholm fields/gate, St Croix, Eldorado, Møn fortress, Langeland farm, archive, ship/harbour, Kimberley, night and winter scenes, parallax layers, and new documents/tools/props.
+
+This is a catalogue of candidate visual material, not confirmation of the people’s biographies or a finished asset atlas. Verify names, spellings, relationships, dates, setting details and period clothing against reviewed research. Treat character appearance as artistic interpretation. Distinguish fictional document props from faithful, provenance-backed reproductions; a plausible-looking 1932 paper or 1657 letter must never be passed off as an authentic record. Record creator, license and attribution for every extracted asset.
+
+For the 30-minute slice, use the board to choose only the player animations, 3–5 characters, one region, essential props and a small set of journal illustrations that the approved story needs. Do not expand the slice to include all pictured places or migration/colonial storylines. Build a proper tileset and separate parallax layers from scratch; the location vignettes are not tile maps. See the asset inventory for production breakdown and acceptance checks.
+
