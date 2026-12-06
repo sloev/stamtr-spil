@@ -107,6 +107,20 @@ def main():
         dest.mkdir(parents=True, exist_ok=True)
         regions, labels = components(alpha)
         sheet_items = []
+        if group == "outdoor_tiles":
+            # Tiles intentionally remain a single atlas: their shadows and
+            # adjoining terrain edges make connected-component slicing unsafe.
+            atlas = Image.fromarray(rgba)
+            atlas_path = dest / "outdoor_tiles_atlas.png"
+            atlas.save(atlas_path, optimize=True)
+            sheet_items.append((atlas, "outdoor_tiles_atlas"))
+            manifest["assets"].append({
+                "id": "outdoor_tiles_atlas", "file": atlas_path.relative_to(ROOT).as_posix(),
+                "source": filename, "source_bbox_xywh": [0, 0, rgb.shape[1], rgb.shape[0]],
+                "output_size": [rgb.shape[1], rgb.shape[0]],
+                "review_status": "transparent_atlas_needs_manual_tile_slicing",
+            })
+            regions = []
         for idx, (y, x, w, h, area, label) in enumerate(regions, 1):
             crop = rgba[y:y+h, x:x+w].copy()
             local_labels = labels[y:y+h, x:x+w]
