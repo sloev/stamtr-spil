@@ -21,7 +21,7 @@ Når Pages er aktiveret, er adressen https://sloev.github.io/stamtr-spil/.
 - Manifest og service worker cacher spillets kernefiler efter første besøg.
 
 ## Indhold og sikkerhed
-Dette første kapitel og alle tre spor er fiktive spilelementer, ikke dokumenterede personer eller hændelser fra slægtsprojektet. Virkeligt historisk indhold skal gennemgå kildekritisk, redaktionel og privatlivsmæssig kontrol som beskrevet i ../docs/PLAN.md.
+Kapitel 01 er baseret på offentligt publicerede forskningsspor i sloev/tree. Scenens landsby er en skematisk, ikke-målfast illustration og må ikke læses som et historisk kort. Journalens kildekort linker til de relevante forskningsspor. Biologisk faderskab fremstilles som uafklaret; juridisk registrering, folketællingskontekst og familieoplysning holdes adskilt.
 
 Prototypen bruger ikke CORVAX, netværk, konti, analyse eller spilservere. Google Fonts er kun en visuel forbedring; systemfonte er fallback. Selve spillet kræver ikke skrifttype-download.
 
