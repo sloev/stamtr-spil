@@ -16,3 +16,25 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rend
 @media(max-width:720px){body{padding:0;display:block}.game-shell{width:100%;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start}.topbar{height:54px;min-height:54px;padding:0 15px}.wordmark{font-size:14px;gap:8px}.wordmark small{font-size:7px}.top-actions{gap:8px}.save-status{display:none}.journal-button{font-size:9px;padding:7px 9px}.game-frame{width:100%;aspect-ratio:16/11;max-height:none;min-height:0;margin:0;border-left:0;border-right:0;box-shadow:0 12px 40px #0008}.title-art img{object-position:59% center}.title-screen{padding:22px 23px 28px;align-items:center;background:transparent}.title-screen:after{background:linear-gradient(90deg,#0a1415f2 0%,#0a1415dc 42%,#0a1415a8 72%,#0a14155c 100%),linear-gradient(0deg,#0a1415a8,transparent 58%)}.title-copy{width:min(100%,340px);max-width:340px;transform:none}.eyebrow{font-size:8px;letter-spacing:.15em;gap:8px}.eyebrow span{width:19px}h1{font-size:clamp(32px,8.4vw,43px);line-height:1.02;margin:14px 0 11px;letter-spacing:-.04em}.title-description{max-width:275px;font-size:11px;line-height:1.55;margin:0 0 17px;color:#d6d0c2}.begin-button{min-width:184px;min-height:42px;padding:11px 14px;gap:34px;font-size:11px}.title-bottom,.legacy-access{display:none}.transition-screen{padding:9% 7%}.transition-mark{font-size:27px;margin-bottom:12px}.transition-screen .eyebrow{font-size:8px}.transition-screen h2{font-size:clamp(30px,8vw,42px);margin:14px 0}.transition-screen>p:not(.eyebrow){font-size:12px;line-height:1.65;margin-bottom:19px}.hud{padding:10px 12px;font-size:7px;letter-spacing:.06em}.dialog{left:3%;right:3%;bottom:3%;padding:12px 13px}.dialog p{font-size:15px;line-height:1.45;margin:9px 0}.journal{inset:3%;padding:20px}.journal h2{font-size:29px}.game-controls{padding:9px 13px calc(9px + env(safe-area-inset-bottom))}.desktop-hints{display:none}.touch{display:flex}.touch button{width:40px;height:39px}.world-note{font-size:7px;letter-spacing:.08em}.ending-screen{padding:8%}.ending-screen h2{font-size:38px}}
 @media(max-width:360px){.title-screen{padding:18px}h1{font-size:31px}.title-description{font-size:10px;max-width:245px}.begin-button{min-height:39px}.touch{gap:5px}.touch button{width:36px;height:37px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Chapter 01: keep the playable scene legible and give the world room to breathe */
+@media(max-width:720px){
+ .game-frame:has(#hud:not([hidden])){aspect-ratio:16/9}
+ .hud{padding:9px 11px;font-size:7px;background:linear-gradient(#1b2b25b8,transparent);text-shadow:0 1px 3px #1a251c}
+ .hud span:last-child{max-width:57%;text-align:right;line-height:1.35}
+ .dialog{left:10px;right:10px;bottom:9px;min-height:76px;padding:10px 13px 11px;background:rgba(25,34,29,.94);border:1px solid #c2a678b5;box-shadow:0 5px 24px #17201866;backdrop-filter:blur(5px)}
+ .dialog small{font-size:8px;letter-spacing:.15em}
+ .dialog p{font-size:14px;line-height:1.36;margin:6px 64px 0 0;padding:0;max-width:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:#f5eddb}
+ .dialog button{position:absolute;right:12px;bottom:11px;float:none;padding:7px 0 7px 8px;font-size:9px;background:transparent}
+ .game-controls{min-height:48px;padding:5px 11px calc(5px + env(safe-area-inset-bottom));background:#101a16;border-top:1px solid #4d5948}
+ .touch{gap:6px}
+ .touch button{width:37px;height:36px;font-size:16px;background:linear-gradient(#354b3c,#24382d);border-color:#879174;color:#f3e5c4;box-shadow:inset 0 1px #ffffff18}
+ .touch button[data-key="use"]{background:linear-gradient(#d7bd89,#b89763);border-color:#e4cea3;color:#20281f;font-weight:800}
+ .world-note{display:none}
+}
+@media(max-width:380px){
+ .dialog{min-height:72px;left:7px;right:7px;padding:8px 10px}
+ .dialog p{font-size:12px;line-height:1.3;margin-right:55px}
+ .dialog button{right:9px;bottom:8px;font-size:8px}
+ .game-controls{padding-left:8px;padding-right:8px}
+ .touch{gap:4px}.touch button{width:34px;height:34px}
+}
