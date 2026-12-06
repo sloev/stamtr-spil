@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 const W=960,H=540,FLOOR=438,WORLD=1840;
 const keys={left:false,right:false,jump:false,up:false,down:false},touch={left:false,right:false,jump:false,down:false};
+const farmsteadArt=new Image();farmsteadArt.src='./assets/farmstead-title.svg';
 const images={};[1,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.src='./assets/processed/player/player_'+String(n).padStart(3,'0')+'.png';images[n]=im});
 const state=loadSave();let camera=0,last=0,tick=0,dialog=null,dialogIndex=0,near=null,started=!!state.started,journal=false,toast='',toastUntil=0;
 const player={x:state.x||105,y:FLOOR-44,w:27,h:44,vx:0,vy:0,face:1,grounded:false,climbing:false};
@@ -24,34 +25,14 @@ function path(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((
 function sx(x){return Math.round(x-camera)}
 function tree(x,y,scale=1){const a=sx(x);rect(a-7*scale,y-3*scale,14*scale,43*scale,'#684936');for(const [dx,dy,w,h,col] of [[-36,-43,72,48,'#315b45'],[-28,-68,58,43,'#416c4d'],[-15,-88,35,34,'#547d56'],[-28,-26,20,20,'#527b50'],[8,-37,25,24,'#365f47']])rect(a+dx*scale,y+dy*scale,w*scale,h*scale,col);rect(a-17*scale,y-48*scale,5*scale,4*scale,'#78935c')}
 function house(x,y,w,h){const a=sx(x);rect(a-8,y+h-5,w+16,10,'#4e4033');rect(a,y,w,h,'#b88d65');rect(a+7,y+7,w-14,6,'#d7b78b');path([[a-13,y+8],[a+w*.48,y-42],[a+w+13,y+8]],'#514039');path([[a-5,y+5],[a+w*.48,y-32],[a+w+5,y+5]],'#745346');rect(a+w*.17,y+27,29,30,'#71918a');rect(a+w*.17+12,y+27,4,30,'#b9b08b');rect(a+w*.69,y+27,29,30,'#71918a');rect(a+w*.69+12,y+27,4,30,'#b9b08b');rect(a+w*.43,y+h-48,34,48,'#604533');rect(a+w*.43+25,y+h-23,4,4,'#e4bd72');rect(a+5,y+9,w-10,4,'#e4c69b')}
-function drawBackground(){const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#789a9b');sky.addColorStop(.55,'#b7b995');sky.addColorStop(1,'#e2c18b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- // Distant Danish fields, hedgerows and wind-softened sky
- for(let i=0;i<8;i++){const x=((i*270-camera*.12)%1250+1250)%1250-120;path([[x,295],[x+65,252],[x+138,274],[x+215,238],[x+285,295]],i%2?'#81977d':'#8ba087')}
- rect(0,330,W,110,'#899e77');path([[0,386],[260,350],[490,375],[760,344],[960,366],[960,540],[0,540]],'#a6a17a');
- for(let i=0;i<6;i++){const x=((i*390-camera*.22)%1400+1400)%1400-80;rect(x,324,9,110,'#557457');rect(x-25,308,62,43,'#557457');rect(x-15,288,42,30,'#64845c')}
- // Distant farmhouse and barn
- house(175,274,185,164);house(1190,265,280,173);
- // Main farm buildings
- house(355,292,166,146);const b=sx(855);rect(b,286,360,152,'#826449');rect(b-8,280,376,12,'#b08a61');path([[b-18,288],[b+174,208],[b+376,288]],'#4e423a');path([[b-8,286],[b+174,220],[b+366,286]],'#735442');
- // Barn doors, timber braces and loft windows
- rect(b+28,325,125,113,'#503f35');rect(b+160,325,125,113,'#503f35');rect(b+35,331,111,101,'#79543f');rect(b+167,331,111,101,'#79543f');
- for(let x of [b+48,b+274]){rect(x,330,7,103,'#b18a5e');rect(x+14,330,5,103,'#b18a5e')}
- rect(b+155,263,48,29,'#3e4b43');rect(b+162,269,34,16,'#a8b1a0');
- // Yard path, wheel ruts and flagstones
- path([[0,453],[250,421],[540,432],[760,404],[960,424],[960,540],[0,540]],'#c0a77d');
- for(let i=0;i<22;i++){const x=sx(i*93+25);rect(x,466+(i%3)*8,36,3,'#9b8b68');rect(x+7,472+(i%3)*8,22,2,'#d4bd8e')}
- // Fence and orchard
- for(let x=45;x<760;x+=48){const a=sx(x);rect(a,390,5,53,'#70513b');rect(a+17,390,5,53,'#70513b');rect(a-2,402,26,5,'#98734e');rect(a-2,423,26,5,'#98734e')}
- tree(70,390,.85);tree(590,390,1.15);tree(720,390,.75);tree(1570,390,1.1);tree(1780,390,.8);
- // Garden beds, laundry line and lived-in props
- for(let x=250;x<345;x+=20){const a=sx(x);rect(a,415,13,7,'#506c43');rect(a+5,407,4,9,'#7c9a60');rect(a+8,411,5,5,'#d9b17a')}
- const line=sx(540);rect(line,315,4,112,'#70513b');rect(line+125,315,4,112,'#70513b');rect(line,321,129,2,'#d9d1b6');for(let i=0;i<3;i++){rect(line+20+i*34,323,20,29,i===1?'#a66e58':'#d6c6a2');rect(line+23+i*34,326,14,22,'#e0d1b0')}
- // Windmill silhouette beyond the fields
- const wx=sx(700);rect(wx,195,9,112,'#75614a');path([[wx-17,197],[wx+4,166],[wx+25,197]],'#665542');for(let i=0;i<4;i++){ctx.save();ctx.translate(wx+4,180);ctx.rotate(tick*.001+i*Math.PI/2);rect(-2,-62,4,62,'#d5c7a2');rect(-3,-62,6,19,'#f0dfb8');ctx.restore()}
- // Warm light from windows
- rect(sx(378),326,9,19,'#e9bd73');rect(sx(485),326,9,19,'#e9bd73');
-}
-function drawProps(){const a=sx(world.beam.x);if(!world.beam.placed&&!world.beam.held){rect(a,world.beam.y,world.beam.w,world.beam.h,'#79543a');rect(a+5,world.beam.y+2,world.beam.w-10,3,'#b18a60');rect(a+14,world.beam.y+7,3,3,'#4f3d2e')}
+function drawBackground(){
+ if(farmsteadArt.complete&&farmsteadArt.naturalWidth){
+  ctx.drawImage(farmsteadArt,0,-320,WORLD,1035);
+  const haze=ctx.createLinearGradient(0,0,0,H);haze.addColorStop(0,'#101e23aa');haze.addColorStop(.38,'#263b3540');haze.addColorStop(1,'#111a1740');ctx.fillStyle=haze;ctx.fillRect(0,0,W,H);
+ }else{
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#172b30');sky.addColorStop(.6,'#68725f');sky.addColorStop(1,'#a58a65');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ }
+}function drawProps(){const a=sx(world.beam.x);if(!world.beam.placed&&!world.beam.held){rect(a,world.beam.y,world.beam.w,world.beam.h,'#79543a');rect(a+5,world.beam.y+2,world.beam.w-10,3,'#b18a60');rect(a+14,world.beam.y+7,3,3,'#4f3d2e')}
  // Barn pulley, rope and raised loft silhouette
  const px=sx(1150);rect(px-3,275,6,47,'#654c37');rect(px-19,275,38,5,'#b48b5e');rect(px-7,286,14,13,'#c7a46d');rect(px,299,2,28,'#4b4033');
  if(world.barnDoorOpen){rect(sx(963),325,8,104,'#5e4937');rect(sx(971),325,4,104,'#94704c')}
