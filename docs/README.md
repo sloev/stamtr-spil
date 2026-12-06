@@ -1,42 +1,80 @@
-# SPOR – spillet
+# SPOR — stamtr-spil
 
-Spillet serveres direkte fra denne mappe. Der er ingen build-kommando eller bundler.
+**SPOR — et eventyr gennem familiens fortid.** A fullscreen, late-90s-style pixel-art
+point-and-click adventure in Danish. You are Johannes, a living descendant, and each
+chapter lets you experience one history from the family's past — one history at a time.
 
-## Aktuel status
+Play: https://sloev.github.io/stamtr-spil/ (works offline after first load — PWA).
 
-Den offentligt tilgængelige browserprototype er en **ældre, researchbaseret forsøgsprototype** fra før SPORs nye retning. Den viser en skematisk Nybøl-landsby og Lorenz-sporet med kildekort, evidensvurdering og arkivvalg. Det er ikke den ønskede kerneoplevelse og skal ikke bruges som designmæssig målestok for det kommende spil.
+## The game
 
-Den nye retning er et pixel-art-eventyr med **Johannes, en nulevende efterkommer**, som hovedperson. Han bevæger sig ind i familiens fortid, udforsker virkelige familiesteder som levende spilverden, møder mennesker fra tidligere generationer og løser eventyrlige miljøgåder. Historien og stederne skal være forankret i research, men spilleren skal opleve eventyr, atmosfære og karakterer—not kildekritiske opgaver.
+- **Fullscreen pixel art.** One canvas, logical resolution 320–360 × 180–280 px,
+  integer-scaled with nearest-neighbour. Every scene, sprite and menu is drawn
+  pixel-by-pixel at native resolution — no SVG, no photos, no smooth scaling.
+- **Point-and-click, not platforming.** Tap/click to walk, tap people and objects to
+  interact, dialog boxes, keepsakes, a pocket journal ("Lommebogen") and local saves.
+- **Real puzzles with real stakes** (per the review): match census households,
+  transcribe a birth-register entry, order events vs. documents, and route an archive
+  search where wrong shelves return plausible-but-empty results.
+- **Historical honesty as a rule, not a vibe.** Provenance tags ([DOKUMENTERET] /
+  [FAMILIEOPLYSNING] / [FORTOLKNING]) in the journal; the game never names Lorenz's
+  biological father and ends with the question open, exactly as the research requires.
+- **One history at a time.** The chapter select ("Familiens historier") locks the next
+  chapter until the previous one is completed; completed chapters stay replayable.
 
-Se [produktplanen](PLAN.md) og [planen for adventure-vertical-slice](VERTICAL_SLICE_PLAN.md).
+## Chapters (built from the family research)
 
-## Lokal test
+| # | Kapitel | Tid/sted | Gåde |
+|---|---------|----------|------|
+| 01 | En pige på avlsgården | Nybøl, 5. nov. 1930 | Folketællingen: hvem hører til hvilken husstand |
+| 02 | Klokken halv seks om morgenen | Egernsund, 12. jan. 1932 | Transskribér fødselsindførslen (nr. 4, kl. 05:30) |
+| 03 | Tre datoer | Snogbæk, april–juli 1932 | Sortér hændelser og dokumenter (5.4. / 10.6. / 11.7.) |
+| 04 | Hvor sagerne bor | Arkivet, nutiden | Arkivrouting med ærligt tomt resultat |
 
-Kør fra repository-roden: `python3 -m http.server 8000 --directory docs`. Åbn derefter `http://localhost:8000`. Brug en HTTP-server; service workers virker ikke fra `file://`.
+Source of truth: `docs/chapters/lorenz-1932.md` (pinned to `sloev/tree` commit
+`be10c04ef78e790c7faee348b6e4e10237b81a86`).
 
-## GitHub Pages
+## The chapter pipeline
 
-Repository Settings → Pages → Build and deployment:
-- Source: Deploy from a branch
-- Branch: main
-- Folder: /docs
+Write a new chapter from source material in four steps:
 
-Når Pages er aktiveret, er adressen https://sloev.github.io/stamtr-spil/.
+1. `python3 tools/build_chapters.py --new "mit-emne" --order 5`
+   → scaffolds `docs/chapters/05-mit-emne.md` from `docs/chapters/TEMPLATE.md`.
+2. Fill in the research basis (from `sloev/tree`), the required sections, and the
+   `game` JSON block (rooms, NPCs, hotspots, dialogs, one puzzle, final gate).
+3. `python3 tools/build_chapters.py` — validates everything:
+   - required sections present; room/puzzle/prop/NPC ids valid;
+   - **honesty gates**: a chapter with an open research question must conclude with
+     "uafklaret"/"uopklaret"/"forbliver åben"; definitive father-claims without
+     provenance wording ("familie", "registreret", "føres … som far") fail the build;
+   - puzzle/wiring integrity (final gate requires existing puzzles, etc.).
+4. The script regenerates `docs/content.js` (auto-generated block between
+   `===CHAPTERS:START/END===`). Commit and push — the chapter appears in the game.
 
-## Kontroller i den ældre prototype
+CI-style check only: `python3 tools/build_chapters.py --check`.
 
-- Desktop: A/D eller piletaster, mellemrum for hop, E for at undersøge, J for journal.
-- Mobil/tablet: touch-knapper. Hold ↑ ved stigen for at klatre op og ↓ for at klatre ned.
-- Fund gemmes lokalt i browserens localStorage.
-- Journalen kan eksporteres og importeres som JSON-spilfil.
-- Manifest og service worker cacher spillets kernefiler efter første besøg.
+## Architecture
 
-## Historisk integritet
+```
+docs/
+  index.html      minimal fullscreen shell (no DOM UI)
+  style.css       fullscreen canvas, pixelated, no scroll
+  sprites.js      hand-drawn pixel sprite maps (Johannes + NPC bases)
+  rooms.js        procedural pixel-art room painters + props
+  content.js      AUTO-GENERATED chapters + hand-maintained UI strings
+  engine.js       scaling, input, walk, dialogs, puzzles, journal, save
+  chapters/       research + game data per chapter (source of truth)
+  sw.js           offline cache (spor-v2)
+tools/
+  build_chapters.py   the pipeline (validate + generate, pure stdlib)
+```
 
-Den gamle prototype gengiver Lorenz-sporet som et åbent historisk spørgsmål: biologisk faderskab fremstilles ikke som fastslået, og den konkrete 1932-sag hævdes ikke at være fundet. Den skematiske landsby er ikke et historisk kort.
+- Save: `localStorage` key `spor-adventure-v2` (versioned, no accounts).
+- Scaling: uniform integer device-pixel scale; letterboxed centered canvas;
+  tested at 1280×720, 1920×1080 and 360×800 (portrait).
+- Debug/test hook: `window.SPOR_DEBUG` (mode, dialog index, puzzle state, save).
 
-I den nye version bruges research som grundlag for steder, personer, tidsperioder og fortællinger. Dokumenterede forhold skal fortsat kunne spores internt. Opdigtet dialog, rekonstruerede scener og fiktive forbindelser må ikke fremstilles som historiske fakta. Uafklarede spørgsmål skal forblive uafklarede. Private eller følsomme oplysninger om nulevende personer må ikke indgå.
+## Legacy
 
-## Næste udviklingsfokus
-
-Første nye vertical slice skal etablere Johannes, en stærk overgang til fortiden, ét smukt og detaljeret familiested, et mindeværdigt møde, udforskning, en miljøgåde, en hemmelig passage og en fortællingskrog til næste kapitel. Evidensbordet og kildeklassifikation er ikke en del af den centrale spilsløjfe.
+`legacy-index.html` / `legacy-game.js` / `legacy-style.css` are the old prototype,
+kept for reference and not linked from the new game.

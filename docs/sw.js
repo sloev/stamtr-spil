@@ -1,26 +1,12 @@
-const CACHE='spor-adventure-v20';
-const CORE=['./','./index.html','./style.css','./game.js','./content.js','./assets/farmstead-title.svg','./assets/farmstead-world.svg','./legacy-index.html','./legacy-game.js','./legacy-style.css','./manifest.webmanifest','./icon.svg','./assets/processed/player/player_001.png','./assets/processed/player/player_005.png','./assets/processed/player/player_006.png','./assets/processed/player/player_007.png','./assets/processed/player/player_008.png','./assets/processed/player/player_009.png','./assets/processed/player/player_010.png','./assets/processed/outdoor_tiles/outdoor_tiles_atlas.png'];
-self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
+const CACHE = 'spor-v2';
+const ASSETS = ['./', './index.html', './style.css', './sprites.js', './rooms.js', './content.js', './engine.js', './icon.svg', './manifest.webmanifest'];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {})); });
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-self.addEventListener('activate',event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
-});
-self.addEventListener('fetch',event=>{
-  const request=event.request;
-  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
-  event.respondWith((async()=>{
-    const cached=await caches.match(request);
-    if(cached)return cached;
-    try{
-      const response=await fetch(request);
-      if(response.ok){
-        const cache=await caches.open(CACHE);
-        await cache.put(request,response.clone());
-      }
-      return response;
-    }catch(error){
-      return caches.match('./index.html');
-    }
-  })());
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+    const cl = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cl)); return res;
+  }).catch(() => caches.match('./index.html'))));
 });
