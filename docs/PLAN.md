@@ -408,3 +408,12 @@ Every release must pass:
 A young Danish player can install the game, start without an account, explore a beautiful pixel-art world, meet interesting characters, solve a properly designed historical mystery, save progress locally, close the browser, return offline and continue where they left off.
 
 The game remains enjoyable even if the genealogy repository, update service and CORVAX network are unavailable.
+
+
+## Første implementerede prototype (2026-12)
+
+Den første spilbare prøve er lagt direkte i `docs/` og serveres statisk fra GitHub Pages (`main` / `docs`). Den bruger Canvas 2D uden build-trin for at holde publicering og offline-cache enkel. Den er et teknisk gameplay-skelet, ikke den endelige enginebeslutning; før større indholdsproduktion skal vi måle touch/input, animation, kollisionssystem og asset-workflow og derefter beslutte, om vi bliver på Canvas eller flytter til Phaser.
+
+Implementeret: dansk intro, pixel-art scene tegnet i kode, gå/hop, touch-knapper, NPC-dialog, tre fiktive spor, journal, localStorage-save, JSON-import/-eksport, PWA-manifest og service worker. Historien er bevidst fiktiv indtil genealogisk materiale er gennemgået og godkendt. CORVAX og multiplayer er ikke implementeret.
+
+GitHub Pages skal være sat til **Deploy from a branch → main → /docs** i repository Settings → Pages. `docs/.nojekyll` er medtaget.
