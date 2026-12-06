@@ -12,7 +12,7 @@ Designed for Danish-speaking players aged 10–16. Danish (da-DK) is the default
 
 **Planning / repository initialization.** The first milestone is a playable, single-player vertical slice that works offline on mobile, tablet and desktop. Multiplayer is optional and must never be required to play or save.
 
-See [the product and technical plan](docs/PLAN.md) for the architecture, milestones, content pipeline, release cadence and acceptance criteria.
+See [the product and technical plan](docs/PLAN.md) for the architecture, milestones, content pipeline, release cadence and acceptance criteria. The [asset inventory](docs/ASSET_INVENTORY.md) records the ingested concept boards and art-production requirements.
 
 ## Related projects
 
