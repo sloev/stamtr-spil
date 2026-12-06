@@ -591,7 +591,7 @@ Treat review findings as test hypotheses, not unquestionable facts about the lat
 
 The current Canvas prototype now has a first player-operated investigation board:
 - Every discovered source can be classified as documented, interpretation, hypothesis or not established by that source.
-- Players can pin/unpin source cards, or drag a card onto the board, to compare selected material.
+- Players move source cards from a loose-clue area to a separate comparison board using drag-and-drop or an accessible pin/unpin button.
 - Comparison text explains the different evidentiary roles of the register, census and family account. It explicitly does not manufacture a contradiction where the reviewed summaries do not establish one.
 - A free-text working theory is saved locally and can be revised.
 - A chronology separates the 1930 census date, Lorenz' birth date and the later 1932 dates mentioned in the register note, identifying whether each is an event date, a source date or a date reported by a note.
