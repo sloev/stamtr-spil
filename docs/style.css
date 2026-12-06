@@ -18,7 +18,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rend
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 /* Chapter 01: keep the playable scene legible and give the world room to breathe */
 @media(max-width:720px){
- .game-frame:has(#hud:not([hidden])){aspect-ratio:16/9}
+ .game-frame:has(#hud:not([hidden])){aspect-ratio:16/11}
  .hud{padding:9px 11px;font-size:7px;background:linear-gradient(#1b2b25b8,transparent);text-shadow:0 1px 3px #1a251c}
  .hud span:last-child{max-width:57%;text-align:right;line-height:1.35}
  .dialog{left:10px;right:10px;bottom:9px;min-height:76px;padding:10px 13px 11px;background:rgba(25,34,29,.94);border:1px solid #c2a678b5;box-shadow:0 5px 24px #17201866;backdrop-filter:blur(5px)}
