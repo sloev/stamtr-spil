@@ -400,3 +400,42 @@ The art and layout direction changes the practical order of work:
 **Art-direction rule:** Borrow the feeling of careful investigation and tangible discovery; make the world unmistakably Danish, historically responsible and original to SPOR.
 
 **Responsive rule:** Fill the available device viewport with the game experience, not by stretching the game world. Preserve the logical playfield and adapt overlays and surrounding UI to the device.
+
+
+## 16. Editorial policy for deceased historical people and sensitive mysteries
+
+The first slice is not required to avoid sensitive historical subjects. Deceased historical people may be portrayed using documented information about their lives and relationships, including illegitimacy, disputed parentage, paternity questions, family conflict and unresolved identity. Sensitivity alone is not a reason to reject a candidate.
+
+The privacy safeguard is directed at living people: do not expose private, identifying or sensitive information about living relatives or other living individuals. Check whether a story about deceased people could indirectly identify or reveal sensitive information about someone living; anonymize, generalize or omit collateral details when necessary. This does not change the approved-source boundary: use only reviewed public material from the tree, never private vault material, DNA/match data, private captures or unreviewed OCR.
+
+### How the slice may use unresolved questions
+
+An unresolved historical question may be the central mystery. The slice should let players investigate surviving documents, places, timelines, testimony and competing interpretations. It should not manufacture certainty for the sake of a tidy ending. The player may reach a well-supported understanding of what is known and why the remaining question cannot yet be answered.
+
+Keep four evidence labels visible in the story design and journal:
+
+- **Dokumenteret:** supported by reviewed sources.
+- **Fortolkning:** a reasoned reading of evidence.
+- **Uafklaret hypotese:** a plausible but unresolved explanation.
+- **Fiktion / rekonstruktion:** invented scenes, dialogue, composites or connective material.
+
+Do not invent archival quotations, records, dates or events. Fictional dialogue and reconstructed scenes are allowed when clearly labelled; they are not historical testimony. Preserve conflicting source accounts and explain their limits rather than silently reconciling them.
+
+### Candidate-story example: Sophus, Else and Wilhelm
+
+The paternity question involving Sophus Petersen, Else Gedde Jensen and Wilhelm Krogh remains eligible for consideration as a first-slice story. The 1930 household context, the 1932 registration or case material if it can be recovered, and later family tradition can be presented as distinct evidence streams. If the surviving evidence does not establish biological paternity, the game must leave that conclusion unresolved. It must not turn family tradition into a proven fact or invent a verdict.
+
+The same editorial approach applies to disputed parentage or identity in the Gedde/Giedde officer material and to other candidates in the research backlog. Difficult subjects can be treated seriously and age-appropriately without sensationalizing the people involved.
+
+### V0 research and story approval gate
+
+For any candidate involving sensitive history, the story brief must:
+1. Identify which represented people are deceased and flag any possible living-person collateral exposure.
+2. List the reviewed sources for each factual assertion.
+3. Separate documented facts, interpretations, hypotheses and fiction.
+4. State explicitly which questions remain unresolved and what evidence would be needed to resolve them.
+5. Explain how the story handles uncertainty without forcing a definitive answer.
+6. Confirm respectful treatment, age suitability and clear journal presentation.
+
+**Working rule:** Historical honesty, not avoidance. Difficult history is eligible; unsupported certainty and exposure of living people's private information are not.
+
