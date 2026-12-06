@@ -422,3 +422,50 @@ GitHub Pages skal være sat til **Deploy from a branch → main → /docs** i re
 ## Næste milepæl: 30-minutters vertical slice
 
 Den konkrete afgrænsning, faser, leverancer, testkriterier og release gates for den næste milepæl ligger i [Vertical Slice Plan](VERTICAL_SLICE_PLAN.md). Den plan er den operationelle prioritet før større indholdsproduktion, engine-migrering, automatiske indholdspakker eller CORVAX.
+
+
+## 16. Historical people, sensitive history and unresolved family questions
+
+### Editorial principle
+
+SPOR may portray deceased historical people using relevant, documented information about their lives, relationships and circumstances. This includes subjects that may be sensitive or uncomfortable today, such as illegitimacy, disputed parentage, paternity proceedings, family conflict, social stigma, migration, poverty, illness and contested identity. The fact that a subject is sensitive is not, by itself, a reason to exclude it from the game.
+
+The privacy boundary is primarily about living people. Do not expose private, identifying or sensitive information about living relatives or other living individuals. When a historical story could indirectly identify or reveal sensitive information about a living person, assess that collateral risk and anonymize, generalize or omit the relevant detail where needed. Continue to use only approved public tree material; this policy does not authorize use of private vaults, DNA/match data, private captures or unreviewed research.
+
+### Evidence and uncertainty
+
+- A documented fact may be presented as fact, with a traceable source.
+- A disputed or incomplete relationship may be part of the central mystery. Show what the records establish, what they do not establish, and which interpretations remain possible.
+- Do not turn an unresolved hypothesis into a definitive answer merely to provide a neat ending. A satisfying story can resolve what the player can know while leaving the historical question honestly open.
+- Distinguish source evidence, later testimony, family tradition, scholarly interpretation and game invention. Preserve contradictory records rather than silently reconciling them.
+- Never fabricate a source, archival quotation, document, date or historical event. If a document or scene is reconstructed for gameplay, label it as a reconstruction or fiction.
+- Fictional dialogue and connective scenes are allowed, including for historical characters, but must not be presented as verbatim historical speech or as evidence.
+
+### Storytelling approach
+
+Sensitive historical material should be handled seriously and without sensationalism. Give historical people agency and context; avoid reducing someone to a scandal, a disputed parentage claim or a plot device. Let players investigate documents, places, timelines, testimony and competing interpretations. The journal should make the evidence trail understandable in age-appropriate Danish without hiding difficult facts solely because they are uncomfortable.
+
+The historical/fictional distinction remains explicit throughout the game:
+- **Dokumenteret:** supported by reviewed sources.
+- **Fortolkning:** a reasoned reading of the available evidence.
+- **Uafklaret hypotese:** a plausible but unresolved explanation.
+- **Fiktion / rekonstruktion:** invented material used to make the playable story work.
+
+### Example application to candidate material
+
+The Sophus Petersen–Else Gedde Jensen–Wilhelm Krogh paternity question may be considered as a story candidate. It must be researched from the available records and presented as unresolved if the evidence does not establish the answer. The game may let players compare the 1930 household context, the 1932 registration or case material if recovered, and later family tradition, while clearly distinguishing each source and its limits. It must not invent a verdict or imply that a family tradition is proven fact.
+
+The same standard applies to disputed identities and parentage in the Gedde/Giedde material, and to other candidate stories in the research backlog. A mystery can be compelling because the surviving evidence is incomplete.
+
+### Review checklist
+
+Before approving a story involving sensitive historical matters, confirm:
+1. The people represented are deceased, or any living-person material has been safely excluded or anonymized.
+2. Every factual assertion has a traceable, reviewed source.
+3. Disputed claims and gaps are visibly labelled; no unsupported conclusion is implied.
+4. Reconstructions, composites and invented dialogue are identified as fiction.
+5. The treatment is proportionate, respectful and suitable for the target age range without falsifying the history.
+6. The player-facing journal explains the evidence and uncertainty in clear Danish.
+
+**Rule:** Do not avoid difficult history simply because it is sensitive. Tell it accurately, distinguish evidence from interpretation and fiction, and protect living people.
+
