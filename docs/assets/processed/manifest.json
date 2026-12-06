@@ -1,0 +1,3462 @@
+{
+  "title": "SPOR processed concept-board cut-outs",
+  "status": "automatically extracted; requires visual QA before game integration",
+  "method": "Conservative border-connected neutral checkerboard removal; connected-component crops",
+  "source_images_unchanged": true,
+  "assets": [
+    {
+      "id": "outdoor_tiles_001",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_001.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "source_component_area": 870098,
+      "output_size": [
+        1290,
+        730
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_002",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_002.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1261,
+        219,
+        19,
+        40
+      ],
+      "source_component_area": 312,
+      "output_size": [
+        29,
+        50
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_003",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_003.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        1254,
+        667,
+        26,
+        53
+      ],
+      "source_component_area": 872,
+      "output_size": [
+        36,
+        63
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_004",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_004.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        79,
+        693,
+        26,
+        27
+      ],
+      "source_component_area": 474,
+      "output_size": [
+        36,
+        37
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_005",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_005.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        407,
+        700,
+        32,
+        20
+      ],
+      "source_component_area": 349,
+      "output_size": [
+        42,
+        30
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_006",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_006.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        594,
+        700,
+        46,
+        20
+      ],
+      "source_component_area": 449,
+      "output_size": [
+        56,
+        30
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_007",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_007.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        105,
+        706,
+        19,
+        14
+      ],
+      "source_component_area": 146,
+      "output_size": [
+        29,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_008",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_008.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        131,
+        706,
+        29,
+        14
+      ],
+      "source_component_area": 166,
+      "output_size": [
+        39,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "outdoor_tiles_009",
+      "file": "docs/assets/processed/outdoor_tiles/outdoor_tiles_009.png",
+      "source": "grok_1796558803290.jpg",
+      "source_bbox_xywh": [
+        440,
+        706,
+        44,
+        14
+      ],
+      "source_component_area": 354,
+      "output_size": [
+        54,
+        24
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_001",
+      "file": "docs/assets/processed/player/player_001.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        34,
+        109,
+        75,
+        188
+      ],
+      "source_component_area": 9769,
+      "output_size": [
+        85,
+        198
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_002",
+      "file": "docs/assets/processed/player/player_002.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        129,
+        109,
+        75,
+        188
+      ],
+      "source_component_area": 9581,
+      "output_size": [
+        85,
+        198
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_003",
+      "file": "docs/assets/processed/player/player_003.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        223,
+        110,
+        75,
+        190
+      ],
+      "source_component_area": 9748,
+      "output_size": [
+        85,
+        200
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_004",
+      "file": "docs/assets/processed/player/player_004.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        325,
+        110,
+        78,
+        191
+      ],
+      "source_component_area": 9801,
+      "output_size": [
+        88,
+        201
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_005",
+      "file": "docs/assets/processed/player/player_005.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        424,
+        112,
+        83,
+        189
+      ],
+      "source_component_area": 9660,
+      "output_size": [
+        93,
+        199
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_006",
+      "file": "docs/assets/processed/player/player_006.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        536,
+        115,
+        89,
+        186
+      ],
+      "source_component_area": 9188,
+      "output_size": [
+        99,
+        196
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_007",
+      "file": "docs/assets/processed/player/player_007.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        646,
+        116,
+        90,
+        185
+      ],
+      "source_component_area": 9043,
+      "output_size": [
+        100,
+        195
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_008",
+      "file": "docs/assets/processed/player/player_008.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        764,
+        116,
+        88,
+        186
+      ],
+      "source_component_area": 9067,
+      "output_size": [
+        98,
+        196
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_009",
+      "file": "docs/assets/processed/player/player_009.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        867,
+        117,
+        86,
+        185
+      ],
+      "source_component_area": 9002,
+      "output_size": [
+        96,
+        195
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_010",
+      "file": "docs/assets/processed/player/player_010.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        970,
+        118,
+        84,
+        184
+      ],
+      "source_component_area": 9105,
+      "output_size": [
+        94,
+        194
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_011",
+      "file": "docs/assets/processed/player/player_011.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        1075,
+        118,
+        77,
+        187
+      ],
+      "source_component_area": 9588,
+      "output_size": [
+        87,
+        197
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_012",
+      "file": "docs/assets/processed/player/player_012.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        1171,
+        118,
+        79,
+        187
+      ],
+      "source_component_area": 9803,
+      "output_size": [
+        89,
+        197
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_013",
+      "file": "docs/assets/processed/player/player_013.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        785,
+        332,
+        113,
+        261
+      ],
+      "source_component_area": 21977,
+      "output_size": [
+        123,
+        271
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_014",
+      "file": "docs/assets/processed/player/player_014.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        390,
+        362,
+        144,
+        225
+      ],
+      "source_component_area": 17433,
+      "output_size": [
+        154,
+        235
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_015",
+      "file": "docs/assets/processed/player/player_015.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        971,
+        367,
+        91,
+        225
+      ],
+      "source_component_area": 13359,
+      "output_size": [
+        101,
+        235
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_016",
+      "file": "docs/assets/processed/player/player_016.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        1130,
+        368,
+        81,
+        226
+      ],
+      "source_component_area": 13279,
+      "output_size": [
+        91,
+        236
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_017",
+      "file": "docs/assets/processed/player/player_017.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        221,
+        409,
+        116,
+        176
+      ],
+      "source_component_area": 13596,
+      "output_size": [
+        126,
+        186
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_018",
+      "file": "docs/assets/processed/player/player_018.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        592,
+        415,
+        105,
+        175
+      ],
+      "source_component_area": 13118,
+      "output_size": [
+        115,
+        185
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "player_019",
+      "file": "docs/assets/processed/player/player_019.png",
+      "source": "grok_1796558814256.jpg",
+      "source_bbox_xywh": [
+        40,
+        419,
+        122,
+        166
+      ],
+      "source_component_area": 13604,
+      "output_size": [
+        132,
+        176
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_001",
+      "file": "docs/assets/processed/interior_props/interior_props_001.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        18,
+        19,
+        126,
+        30
+      ],
+      "source_component_area": 3749,
+      "output_size": [
+        136,
+        40
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_002",
+      "file": "docs/assets/processed/interior_props/interior_props_002.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        155,
+        19,
+        108,
+        30
+      ],
+      "source_component_area": 3237,
+      "output_size": [
+        118,
+        40
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_003",
+      "file": "docs/assets/processed/interior_props/interior_props_003.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        273,
+        19,
+        163,
+        30
+      ],
+      "source_component_area": 4875,
+      "output_size": [
+        173,
+        40
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_004",
+      "file": "docs/assets/processed/interior_props/interior_props_004.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        463,
+        19,
+        76,
+        116
+      ],
+      "source_component_area": 8647,
+      "output_size": [
+        86,
+        126
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_005",
+      "file": "docs/assets/processed/interior_props/interior_props_005.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        563,
+        19,
+        74,
+        116
+      ],
+      "source_component_area": 8447,
+      "output_size": [
+        84,
+        126
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_006",
+      "file": "docs/assets/processed/interior_props/interior_props_006.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        668,
+        19,
+        76,
+        116
+      ],
+      "source_component_area": 8670,
+      "output_size": [
+        86,
+        126
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_007",
+      "file": "docs/assets/processed/interior_props/interior_props_007.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1016,
+        19,
+        112,
+        86
+      ],
+      "source_component_area": 8421,
+      "output_size": [
+        122,
+        96
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_008",
+      "file": "docs/assets/processed/interior_props/interior_props_008.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1141,
+        19,
+        112,
+        86
+      ],
+      "source_component_area": 8544,
+      "output_size": [
+        122,
+        96
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_009",
+      "file": "docs/assets/processed/interior_props/interior_props_009.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        777,
+        20,
+        57,
+        67
+      ],
+      "source_component_area": 3770,
+      "output_size": [
+        67,
+        77
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_010",
+      "file": "docs/assets/processed/interior_props/interior_props_010.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        856,
+        20,
+        58,
+        67
+      ],
+      "source_component_area": 3843,
+      "output_size": [
+        68,
+        77
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_011",
+      "file": "docs/assets/processed/interior_props/interior_props_011.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        937,
+        20,
+        58,
+        67
+      ],
+      "source_component_area": 3805,
+      "output_size": [
+        68,
+        77
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_012",
+      "file": "docs/assets/processed/interior_props/interior_props_012.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        18,
+        57,
+        98,
+        35
+      ],
+      "source_component_area": 3318,
+      "output_size": [
+        108,
+        45
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_013",
+      "file": "docs/assets/processed/interior_props/interior_props_013.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        127,
+        57,
+        160,
+        35
+      ],
+      "source_component_area": 5486,
+      "output_size": [
+        170,
+        45
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_014",
+      "file": "docs/assets/processed/interior_props/interior_props_014.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        301,
+        57,
+        135,
+        35
+      ],
+      "source_component_area": 4612,
+      "output_size": [
+        145,
+        45
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_015",
+      "file": "docs/assets/processed/interior_props/interior_props_015.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        18,
+        98,
+        137,
+        44
+      ],
+      "source_component_area": 5860,
+      "output_size": [
+        147,
+        54
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_016",
+      "file": "docs/assets/processed/interior_props/interior_props_016.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        168,
+        98,
+        119,
+        44
+      ],
+      "source_component_area": 5108,
+      "output_size": [
+        129,
+        54
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_017",
+      "file": "docs/assets/processed/interior_props/interior_props_017.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        302,
+        98,
+        133,
+        43
+      ],
+      "source_component_area": 5627,
+      "output_size": [
+        143,
+        53
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_018",
+      "file": "docs/assets/processed/interior_props/interior_props_018.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        774,
+        108,
+        103,
+        85
+      ],
+      "source_component_area": 7774,
+      "output_size": [
+        113,
+        95
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_019",
+      "file": "docs/assets/processed/interior_props/interior_props_019.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        896,
+        117,
+        98,
+        143
+      ],
+      "source_component_area": 13814,
+      "output_size": [
+        108,
+        153
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_020",
+      "file": "docs/assets/processed/interior_props/interior_props_020.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1013,
+        122,
+        111,
+        137
+      ],
+      "source_component_area": 15198,
+      "output_size": [
+        121,
+        147
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_021",
+      "file": "docs/assets/processed/interior_props/interior_props_021.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1139,
+        122,
+        112,
+        138
+      ],
+      "source_component_area": 15344,
+      "output_size": [
+        122,
+        148
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_022",
+      "file": "docs/assets/processed/interior_props/interior_props_022.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        18,
+        149,
+        62,
+        70
+      ],
+      "source_component_area": 4253,
+      "output_size": [
+        72,
+        80
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_023",
+      "file": "docs/assets/processed/interior_props/interior_props_023.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        88,
+        149,
+        58,
+        71
+      ],
+      "source_component_area": 4039,
+      "output_size": [
+        68,
+        81
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_024",
+      "file": "docs/assets/processed/interior_props/interior_props_024.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        154,
+        149,
+        58,
+        71
+      ],
+      "source_component_area": 4042,
+      "output_size": [
+        68,
+        81
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_025",
+      "file": "docs/assets/processed/interior_props/interior_props_025.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        221,
+        149,
+        61,
+        71
+      ],
+      "source_component_area": 4245,
+      "output_size": [
+        71,
+        81
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_026",
+      "file": "docs/assets/processed/interior_props/interior_props_026.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        290,
+        149,
+        65,
+        71
+      ],
+      "source_component_area": 4527,
+      "output_size": [
+        75,
+        81
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_027",
+      "file": "docs/assets/processed/interior_props/interior_props_027.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        363,
+        149,
+        66,
+        71
+      ],
+      "source_component_area": 4596,
+      "output_size": [
+        76,
+        81
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_028",
+      "file": "docs/assets/processed/interior_props/interior_props_028.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        463,
+        149,
+        76,
+        116
+      ],
+      "source_component_area": 8573,
+      "output_size": [
+        86,
+        126
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_029",
+      "file": "docs/assets/processed/interior_props/interior_props_029.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        562,
+        149,
+        85,
+        121
+      ],
+      "source_component_area": 9165,
+      "output_size": [
+        95,
+        131
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_030",
+      "file": "docs/assets/processed/interior_props/interior_props_030.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        668,
+        149,
+        88,
+        122
+      ],
+      "source_component_area": 9657,
+      "output_size": [
+        98,
+        132
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_031",
+      "file": "docs/assets/processed/interior_props/interior_props_031.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        777,
+        209,
+        96,
+        52
+      ],
+      "source_component_area": 4945,
+      "output_size": [
+        106,
+        62
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_032",
+      "file": "docs/assets/processed/interior_props/interior_props_032.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        18,
+        233,
+        307,
+        99
+      ],
+      "source_component_area": 28319,
+      "output_size": [
+        317,
+        109
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_033",
+      "file": "docs/assets/processed/interior_props/interior_props_033.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        350,
+        233,
+        82,
+        99
+      ],
+      "source_component_area": 6759,
+      "output_size": [
+        92,
+        109
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_034",
+      "file": "docs/assets/processed/interior_props/interior_props_034.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1039,
+        272,
+        99,
+        108
+      ],
+      "source_component_area": 10657,
+      "output_size": [
+        109,
+        118
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_035",
+      "file": "docs/assets/processed/interior_props/interior_props_035.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1155,
+        272,
+        96,
+        110
+      ],
+      "source_component_area": 10480,
+      "output_size": [
+        106,
+        120
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_036",
+      "file": "docs/assets/processed/interior_props/interior_props_036.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        847,
+        278,
+        79,
+        102
+      ],
+      "source_component_area": 7933,
+      "output_size": [
+        89,
+        112
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_037",
+      "file": "docs/assets/processed/interior_props/interior_props_037.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        940,
+        278,
+        81,
+        102
+      ],
+      "source_component_area": 8231,
+      "output_size": [
+        91,
+        112
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_038",
+      "file": "docs/assets/processed/interior_props/interior_props_038.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        464,
+        280,
+        69,
+        51
+      ],
+      "source_component_area": 1877,
+      "output_size": [
+        79,
+        61
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_039",
+      "file": "docs/assets/processed/interior_props/interior_props_039.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        559,
+        280,
+        74,
+        51
+      ],
+      "source_component_area": 2060,
+      "output_size": [
+        84,
+        61
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_040",
+      "file": "docs/assets/processed/interior_props/interior_props_040.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        664,
+        280,
+        38,
+        51
+      ],
+      "source_component_area": 1390,
+      "output_size": [
+        48,
+        61
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_041",
+      "file": "docs/assets/processed/interior_props/interior_props_041.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        766,
+        281,
+        63,
+        170
+      ],
+      "source_component_area": 6406,
+      "output_size": [
+        73,
+        180
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_042",
+      "file": "docs/assets/processed/interior_props/interior_props_042.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        652,
+        340,
+        101,
+        112
+      ],
+      "source_component_area": 9166,
+      "output_size": [
+        111,
+        122
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_043",
+      "file": "docs/assets/processed/interior_props/interior_props_043.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        501,
+        341,
+        133,
+        119
+      ],
+      "source_component_area": 14946,
+      "output_size": [
+        143,
+        129
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_044",
+      "file": "docs/assets/processed/interior_props/interior_props_044.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        19,
+        350,
+        61,
+        88
+      ],
+      "source_component_area": 5069,
+      "output_size": [
+        71,
+        98
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_045",
+      "file": "docs/assets/processed/interior_props/interior_props_045.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        105,
+        350,
+        105,
+        92
+      ],
+      "source_component_area": 8859,
+      "output_size": [
+        115,
+        102
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_046",
+      "file": "docs/assets/processed/interior_props/interior_props_046.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        421,
+        362,
+        57,
+        99
+      ],
+      "source_component_area": 3611,
+      "output_size": [
+        67,
+        109
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_047",
+      "file": "docs/assets/processed/interior_props/interior_props_047.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        270,
+        368,
+        140,
+        92
+      ],
+      "source_component_area": 8369,
+      "output_size": [
+        150,
+        102
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_048",
+      "file": "docs/assets/processed/interior_props/interior_props_048.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        861,
+        399,
+        37,
+        86
+      ],
+      "source_component_area": 1985,
+      "output_size": [
+        47,
+        96
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_049",
+      "file": "docs/assets/processed/interior_props/interior_props_049.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1173,
+        401,
+        70,
+        86
+      ],
+      "source_component_area": 5204,
+      "output_size": [
+        80,
+        96
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_050",
+      "file": "docs/assets/processed/interior_props/interior_props_050.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        922,
+        407,
+        59,
+        78
+      ],
+      "source_component_area": 4042,
+      "output_size": [
+        69,
+        88
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_051",
+      "file": "docs/assets/processed/interior_props/interior_props_051.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1092,
+        408,
+        60,
+        74
+      ],
+      "source_component_area": 3304,
+      "output_size": [
+        70,
+        84
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_052",
+      "file": "docs/assets/processed/interior_props/interior_props_052.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        224,
+        409,
+        42,
+        46
+      ],
+      "source_component_area": 1519,
+      "output_size": [
+        52,
+        56
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_053",
+      "file": "docs/assets/processed/interior_props/interior_props_053.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1004,
+        419,
+        64,
+        64
+      ],
+      "source_component_area": 3930,
+      "output_size": [
+        74,
+        74
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_054",
+      "file": "docs/assets/processed/interior_props/interior_props_054.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        18,
+        457,
+        54,
+        76
+      ],
+      "source_component_area": 3739,
+      "output_size": [
+        64,
+        86
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_055",
+      "file": "docs/assets/processed/interior_props/interior_props_055.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        96,
+        457,
+        55,
+        69
+      ],
+      "source_component_area": 3207,
+      "output_size": [
+        65,
+        79
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_056",
+      "file": "docs/assets/processed/interior_props/interior_props_056.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        174,
+        458,
+        61,
+        64
+      ],
+      "source_component_area": 2630,
+      "output_size": [
+        71,
+        74
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_057",
+      "file": "docs/assets/processed/interior_props/interior_props_057.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        664,
+        462,
+        139,
+        127
+      ],
+      "source_component_area": 9703,
+      "output_size": [
+        149,
+        137
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_058",
+      "file": "docs/assets/processed/interior_props/interior_props_058.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        460,
+        468,
+        167,
+        128
+      ],
+      "source_component_area": 17808,
+      "output_size": [
+        177,
+        138
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_059",
+      "file": "docs/assets/processed/interior_props/interior_props_059.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        976,
+        505,
+        81,
+        93
+      ],
+      "source_component_area": 4580,
+      "output_size": [
+        91,
+        103
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_060",
+      "file": "docs/assets/processed/interior_props/interior_props_060.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        348,
+        506,
+        93,
+        72
+      ],
+      "source_component_area": 6384,
+      "output_size": [
+        103,
+        82
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_061",
+      "file": "docs/assets/processed/interior_props/interior_props_061.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1076,
+        506,
+        76,
+        91
+      ],
+      "source_component_area": 5694,
+      "output_size": [
+        86,
+        101
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_062",
+      "file": "docs/assets/processed/interior_props/interior_props_062.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        814,
+        514,
+        147,
+        170
+      ],
+      "source_component_area": 10307,
+      "output_size": [
+        157,
+        180
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_063",
+      "file": "docs/assets/processed/interior_props/interior_props_063.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1177,
+        516,
+        73,
+        80
+      ],
+      "source_component_area": 5155,
+      "output_size": [
+        83,
+        90
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_064",
+      "file": "docs/assets/processed/interior_props/interior_props_064.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        263,
+        526,
+        65,
+        53
+      ],
+      "source_component_area": 3179,
+      "output_size": [
+        75,
+        63
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_065",
+      "file": "docs/assets/processed/interior_props/interior_props_065.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        18,
+        545,
+        61,
+        48
+      ],
+      "source_component_area": 2471,
+      "output_size": [
+        71,
+        58
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_066",
+      "file": "docs/assets/processed/interior_props/interior_props_066.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        96,
+        545,
+        47,
+        43
+      ],
+      "source_component_area": 1379,
+      "output_size": [
+        57,
+        53
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_067",
+      "file": "docs/assets/processed/interior_props/interior_props_067.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        174,
+        545,
+        61,
+        34
+      ],
+      "source_component_area": 2064,
+      "output_size": [
+        71,
+        44
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_068",
+      "file": "docs/assets/processed/interior_props/interior_props_068.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        661,
+        602,
+        131,
+        84
+      ],
+      "source_component_area": 8722,
+      "output_size": [
+        141,
+        94
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_069",
+      "file": "docs/assets/processed/interior_props/interior_props_069.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        574,
+        607,
+        58,
+        79
+      ],
+      "source_component_area": 3998,
+      "output_size": [
+        68,
+        89
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_070",
+      "file": "docs/assets/processed/interior_props/interior_props_070.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        18,
+        609,
+        61,
+        75
+      ],
+      "source_component_area": 4058,
+      "output_size": [
+        71,
+        85
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_071",
+      "file": "docs/assets/processed/interior_props/interior_props_071.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        96,
+        609,
+        47,
+        70
+      ],
+      "source_component_area": 3015,
+      "output_size": [
+        57,
+        80
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_072",
+      "file": "docs/assets/processed/interior_props/interior_props_072.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        347,
+        609,
+        99,
+        74
+      ],
+      "source_component_area": 6998,
+      "output_size": [
+        109,
+        84
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_073",
+      "file": "docs/assets/processed/interior_props/interior_props_073.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        181,
+        610,
+        43,
+        70
+      ],
+      "source_component_area": 2631,
+      "output_size": [
+        53,
+        80
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_074",
+      "file": "docs/assets/processed/interior_props/interior_props_074.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        484,
+        610,
+        61,
+        74
+      ],
+      "source_component_area": 3502,
+      "output_size": [
+        71,
+        84
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_075",
+      "file": "docs/assets/processed/interior_props/interior_props_075.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1177,
+        614,
+        76,
+        75
+      ],
+      "source_component_area": 4936,
+      "output_size": [
+        86,
+        85
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_076",
+      "file": "docs/assets/processed/interior_props/interior_props_076.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        974,
+        615,
+        77,
+        70
+      ],
+      "source_component_area": 4890,
+      "output_size": [
+        87,
+        80
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_077",
+      "file": "docs/assets/processed/interior_props/interior_props_077.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        1075,
+        615,
+        77,
+        74
+      ],
+      "source_component_area": 5072,
+      "output_size": [
+        87,
+        84
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_078",
+      "file": "docs/assets/processed/interior_props/interior_props_078.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        939,
+        616,
+        22,
+        68
+      ],
+      "source_component_area": 1217,
+      "output_size": [
+        32,
+        78
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "interior_props_079",
+      "file": "docs/assets/processed/interior_props/interior_props_079.png",
+      "source": "grok_1796558862038.jpg",
+      "source_bbox_xywh": [
+        247,
+        617,
+        74,
+        66
+      ],
+      "source_component_area": 4619,
+      "output_size": [
+        84,
+        76
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_001",
+      "file": "docs/assets/processed/investigation_props/investigation_props_001.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        729,
+        59,
+        72,
+        133
+      ],
+      "source_component_area": 7124,
+      "output_size": [
+        82,
+        143
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_002",
+      "file": "docs/assets/processed/investigation_props/investigation_props_002.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        826,
+        59,
+        71,
+        134
+      ],
+      "source_component_area": 6983,
+      "output_size": [
+        81,
+        144
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_003",
+      "file": "docs/assets/processed/investigation_props/investigation_props_003.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        643,
+        64,
+        49,
+        124
+      ],
+      "source_component_area": 2920,
+      "output_size": [
+        59,
+        134
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_004",
+      "file": "docs/assets/processed/investigation_props/investigation_props_004.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        171,
+        65,
+        153,
+        125
+      ],
+      "source_component_area": 18266,
+      "output_size": [
+        163,
+        135
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_005",
+      "file": "docs/assets/processed/investigation_props/investigation_props_005.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        345,
+        66,
+        94,
+        131
+      ],
+      "source_component_area": 11090,
+      "output_size": [
+        104,
+        141
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_006",
+      "file": "docs/assets/processed/investigation_props/investigation_props_006.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        456,
+        66,
+        163,
+        127
+      ],
+      "source_component_area": 19583,
+      "output_size": [
+        173,
+        137
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_007",
+      "file": "docs/assets/processed/investigation_props/investigation_props_007.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        18,
+        74,
+        137,
+        108
+      ],
+      "source_component_area": 14531,
+      "output_size": [
+        147,
+        118
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_008",
+      "file": "docs/assets/processed/investigation_props/investigation_props_008.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        914,
+        80,
+        91,
+        112
+      ],
+      "source_component_area": 4828,
+      "output_size": [
+        101,
+        122
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_009",
+      "file": "docs/assets/processed/investigation_props/investigation_props_009.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1110,
+        88,
+        88,
+        103
+      ],
+      "source_component_area": 3836,
+      "output_size": [
+        98,
+        113
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_010",
+      "file": "docs/assets/processed/investigation_props/investigation_props_010.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1007,
+        93,
+        103,
+        96
+      ],
+      "source_component_area": 7914,
+      "output_size": [
+        113,
+        106
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_011",
+      "file": "docs/assets/processed/investigation_props/investigation_props_011.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        938,
+        171,
+        27,
+        29
+      ],
+      "source_component_area": 424,
+      "output_size": [
+        37,
+        39
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_012",
+      "file": "docs/assets/processed/investigation_props/investigation_props_012.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1017,
+        199,
+        76,
+        101
+      ],
+      "source_component_area": 3127,
+      "output_size": [
+        86,
+        111
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_013",
+      "file": "docs/assets/processed/investigation_props/investigation_props_013.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        835,
+        204,
+        53,
+        97
+      ],
+      "source_component_area": 3831,
+      "output_size": [
+        63,
+        107
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_014",
+      "file": "docs/assets/processed/investigation_props/investigation_props_014.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        635,
+        206,
+        80,
+        89
+      ],
+      "source_component_area": 3670,
+      "output_size": [
+        90,
+        99
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_015",
+      "file": "docs/assets/processed/investigation_props/investigation_props_015.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1104,
+        211,
+        83,
+        87
+      ],
+      "source_component_area": 4801,
+      "output_size": [
+        93,
+        97
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_016",
+      "file": "docs/assets/processed/investigation_props/investigation_props_016.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1200,
+        211,
+        65,
+        86
+      ],
+      "source_component_area": 3760,
+      "output_size": [
+        75,
+        96
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_017",
+      "file": "docs/assets/processed/investigation_props/investigation_props_017.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        741,
+        212,
+        49,
+        87
+      ],
+      "source_component_area": 3189,
+      "output_size": [
+        59,
+        97
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_018",
+      "file": "docs/assets/processed/investigation_props/investigation_props_018.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        44,
+        222,
+        73,
+        56
+      ],
+      "source_component_area": 4062,
+      "output_size": [
+        83,
+        66
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_019",
+      "file": "docs/assets/processed/investigation_props/investigation_props_019.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        362,
+        223,
+        55,
+        68
+      ],
+      "source_component_area": 3397,
+      "output_size": [
+        65,
+        78
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_020",
+      "file": "docs/assets/processed/investigation_props/investigation_props_020.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        492,
+        225,
+        87,
+        61
+      ],
+      "source_component_area": 4912,
+      "output_size": [
+        97,
+        71
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_021",
+      "file": "docs/assets/processed/investigation_props/investigation_props_021.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        210,
+        227,
+        64,
+        52
+      ],
+      "source_component_area": 3249,
+      "output_size": [
+        74,
+        62
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_022",
+      "file": "docs/assets/processed/investigation_props/investigation_props_022.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        931,
+        251,
+        52,
+        48
+      ],
+      "source_component_area": 1885,
+      "output_size": [
+        62,
+        58
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_023",
+      "file": "docs/assets/processed/investigation_props/investigation_props_023.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        377,
+        309,
+        22,
+        48
+      ],
+      "source_component_area": 571,
+      "output_size": [
+        32,
+        58
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_024",
+      "file": "docs/assets/processed/investigation_props/investigation_props_024.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        938,
+        309,
+        36,
+        56
+      ],
+      "source_component_area": 970,
+      "output_size": [
+        46,
+        66
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_025",
+      "file": "docs/assets/processed/investigation_props/investigation_props_025.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1028,
+        309,
+        39,
+        56
+      ],
+      "source_component_area": 1017,
+      "output_size": [
+        49,
+        66
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_026",
+      "file": "docs/assets/processed/investigation_props/investigation_props_026.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        520,
+        310,
+        22,
+        47
+      ],
+      "source_component_area": 572,
+      "output_size": [
+        32,
+        57
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_027",
+      "file": "docs/assets/processed/investigation_props/investigation_props_027.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        845,
+        310,
+        34,
+        56
+      ],
+      "source_component_area": 1370,
+      "output_size": [
+        44,
+        66
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_028",
+      "file": "docs/assets/processed/investigation_props/investigation_props_028.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        656,
+        311,
+        20,
+        47
+      ],
+      "source_component_area": 541,
+      "output_size": [
+        30,
+        57
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_029",
+      "file": "docs/assets/processed/investigation_props/investigation_props_029.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        750,
+        311,
+        33,
+        55
+      ],
+      "source_component_area": 1321,
+      "output_size": [
+        43,
+        65
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_030",
+      "file": "docs/assets/processed/investigation_props/investigation_props_030.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1117,
+        315,
+        37,
+        50
+      ],
+      "source_component_area": 1232,
+      "output_size": [
+        47,
+        60
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_031",
+      "file": "docs/assets/processed/investigation_props/investigation_props_031.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1213,
+        315,
+        38,
+        49
+      ],
+      "source_component_area": 1235,
+      "output_size": [
+        48,
+        59
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_032",
+      "file": "docs/assets/processed/investigation_props/investigation_props_032.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        15,
+        396,
+        133,
+        136
+      ],
+      "source_component_area": 16516,
+      "output_size": [
+        143,
+        146
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_033",
+      "file": "docs/assets/processed/investigation_props/investigation_props_033.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        164,
+        397,
+        117,
+        135
+      ],
+      "source_component_area": 15515,
+      "output_size": [
+        127,
+        145
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_034",
+      "file": "docs/assets/processed/investigation_props/investigation_props_034.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        295,
+        401,
+        105,
+        134
+      ],
+      "source_component_area": 13833,
+      "output_size": [
+        115,
+        144
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_035",
+      "file": "docs/assets/processed/investigation_props/investigation_props_035.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        413,
+        401,
+        102,
+        134
+      ],
+      "source_component_area": 13434,
+      "output_size": [
+        112,
+        144
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_036",
+      "file": "docs/assets/processed/investigation_props/investigation_props_036.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        634,
+        404,
+        57,
+        131
+      ],
+      "source_component_area": 3189,
+      "output_size": [
+        67,
+        141
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_037",
+      "file": "docs/assets/processed/investigation_props/investigation_props_037.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        871,
+        406,
+        88,
+        128
+      ],
+      "source_component_area": 8786,
+      "output_size": [
+        98,
+        138
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_038",
+      "file": "docs/assets/processed/investigation_props/investigation_props_038.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        533,
+        416,
+        90,
+        103
+      ],
+      "source_component_area": 8186,
+      "output_size": [
+        100,
+        113
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_039",
+      "file": "docs/assets/processed/investigation_props/investigation_props_039.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1141,
+        427,
+        126,
+        119
+      ],
+      "source_component_area": 14827,
+      "output_size": [
+        136,
+        129
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_040",
+      "file": "docs/assets/processed/investigation_props/investigation_props_040.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        701,
+        434,
+        82,
+        84
+      ],
+      "source_component_area": 5405,
+      "output_size": [
+        92,
+        94
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_041",
+      "file": "docs/assets/processed/investigation_props/investigation_props_041.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        799,
+        438,
+        19,
+        96
+      ],
+      "source_component_area": 1514,
+      "output_size": [
+        29,
+        106
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_042",
+      "file": "docs/assets/processed/investigation_props/investigation_props_042.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        972,
+        440,
+        50,
+        53
+      ],
+      "source_component_area": 2013,
+      "output_size": [
+        60,
+        63
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_043",
+      "file": "docs/assets/processed/investigation_props/investigation_props_043.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1027,
+        440,
+        49,
+        51
+      ],
+      "source_component_area": 1938,
+      "output_size": [
+        59,
+        61
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_044",
+      "file": "docs/assets/processed/investigation_props/investigation_props_044.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1081,
+        440,
+        48,
+        51
+      ],
+      "source_component_area": 1919,
+      "output_size": [
+        58,
+        61
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_045",
+      "file": "docs/assets/processed/investigation_props/investigation_props_045.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        833,
+        444,
+        19,
+        91
+      ],
+      "source_component_area": 1387,
+      "output_size": [
+        29,
+        101
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_046",
+      "file": "docs/assets/processed/investigation_props/investigation_props_046.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        977,
+        500,
+        41,
+        43
+      ],
+      "source_component_area": 1398,
+      "output_size": [
+        51,
+        53
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_047",
+      "file": "docs/assets/processed/investigation_props/investigation_props_047.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1027,
+        500,
+        42,
+        43
+      ],
+      "source_component_area": 1392,
+      "output_size": [
+        52,
+        53
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_048",
+      "file": "docs/assets/processed/investigation_props/investigation_props_048.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1076,
+        500,
+        41,
+        43
+      ],
+      "source_component_area": 1376,
+      "output_size": [
+        51,
+        53
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_049",
+      "file": "docs/assets/processed/investigation_props/investigation_props_049.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        889,
+        549,
+        47,
+        67
+      ],
+      "source_component_area": 2591,
+      "output_size": [
+        57,
+        77
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_050",
+      "file": "docs/assets/processed/investigation_props/investigation_props_050.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        38,
+        551,
+        81,
+        74
+      ],
+      "source_component_area": 5606,
+      "output_size": [
+        91,
+        84
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_051",
+      "file": "docs/assets/processed/investigation_props/investigation_props_051.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        538,
+        551,
+        60,
+        59
+      ],
+      "source_component_area": 3099,
+      "output_size": [
+        70,
+        69
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_052",
+      "file": "docs/assets/processed/investigation_props/investigation_props_052.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        636,
+        551,
+        38,
+        61
+      ],
+      "source_component_area": 1105,
+      "output_size": [
+        48,
+        71
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_053",
+      "file": "docs/assets/processed/investigation_props/investigation_props_053.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        317,
+        554,
+        59,
+        71
+      ],
+      "source_component_area": 4149,
+      "output_size": [
+        69,
+        81
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_054",
+      "file": "docs/assets/processed/investigation_props/investigation_props_054.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        432,
+        554,
+        58,
+        73
+      ],
+      "source_component_area": 4096,
+      "output_size": [
+        68,
+        83
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_055",
+      "file": "docs/assets/processed/investigation_props/investigation_props_055.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        183,
+        555,
+        74,
+        71
+      ],
+      "source_component_area": 5040,
+      "output_size": [
+        84,
+        81
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_056",
+      "file": "docs/assets/processed/investigation_props/investigation_props_056.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        977,
+        560,
+        41,
+        42
+      ],
+      "source_component_area": 1355,
+      "output_size": [
+        51,
+        52
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_057",
+      "file": "docs/assets/processed/investigation_props/investigation_props_057.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1025,
+        560,
+        39,
+        42
+      ],
+      "source_component_area": 1315,
+      "output_size": [
+        49,
+        52
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_058",
+      "file": "docs/assets/processed/investigation_props/investigation_props_058.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1072,
+        560,
+        39,
+        42
+      ],
+      "source_component_area": 1320,
+      "output_size": [
+        49,
+        52
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_059",
+      "file": "docs/assets/processed/investigation_props/investigation_props_059.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        709,
+        562,
+        56,
+        42
+      ],
+      "source_component_area": 1877,
+      "output_size": [
+        66,
+        52
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_060",
+      "file": "docs/assets/processed/investigation_props/investigation_props_060.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1162,
+        564,
+        83,
+        70
+      ],
+      "source_component_area": 5738,
+      "output_size": [
+        93,
+        80
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_061",
+      "file": "docs/assets/processed/investigation_props/investigation_props_061.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        802,
+        568,
+        42,
+        40
+      ],
+      "source_component_area": 840,
+      "output_size": [
+        52,
+        50
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_062",
+      "file": "docs/assets/processed/investigation_props/investigation_props_062.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        985,
+        612,
+        25,
+        26
+      ],
+      "source_component_area": 536,
+      "output_size": [
+        35,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_063",
+      "file": "docs/assets/processed/investigation_props/investigation_props_063.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1032,
+        612,
+        25,
+        26
+      ],
+      "source_component_area": 514,
+      "output_size": [
+        35,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_064",
+      "file": "docs/assets/processed/investigation_props/investigation_props_064.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        1079,
+        612,
+        25,
+        26
+      ],
+      "source_component_area": 521,
+      "output_size": [
+        35,
+        36
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_065",
+      "file": "docs/assets/processed/investigation_props/investigation_props_065.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        645,
+        623,
+        21,
+        35
+      ],
+      "source_component_area": 359,
+      "output_size": [
+        31,
+        45
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_066",
+      "file": "docs/assets/processed/investigation_props/investigation_props_066.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        554,
+        626,
+        32,
+        30
+      ],
+      "source_component_area": 851,
+      "output_size": [
+        42,
+        40
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_067",
+      "file": "docs/assets/processed/investigation_props/investigation_props_067.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        905,
+        630,
+        15,
+        20
+      ],
+      "source_component_area": 196,
+      "output_size": [
+        25,
+        30
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_068",
+      "file": "docs/assets/processed/investigation_props/investigation_props_068.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        727,
+        631,
+        18,
+        17
+      ],
+      "source_component_area": 233,
+      "output_size": [
+        28,
+        27
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "investigation_props_069",
+      "file": "docs/assets/processed/investigation_props/investigation_props_069.png",
+      "source": "grok_1796558865865.jpg",
+      "source_bbox_xywh": [
+        808,
+        632,
+        17,
+        17
+      ],
+      "source_component_area": 209,
+      "output_size": [
+        27,
+        27
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_001",
+      "file": "docs/assets/processed/journal_ui/journal_ui_001.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        850,
+        28,
+        179,
+        167
+      ],
+      "source_component_area": 12562,
+      "output_size": [
+        189,
+        177
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_002",
+      "file": "docs/assets/processed/journal_ui/journal_ui_002.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        336,
+        30,
+        440,
+        268
+      ],
+      "source_component_area": 105720,
+      "output_size": [
+        450,
+        278
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_003",
+      "file": "docs/assets/processed/journal_ui/journal_ui_003.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        61,
+        36,
+        192,
+        225
+      ],
+      "source_component_area": 40259,
+      "output_size": [
+        202,
+        235
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_004",
+      "file": "docs/assets/processed/journal_ui/journal_ui_004.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        1080,
+        39,
+        143,
+        144
+      ],
+      "source_component_area": 6218,
+      "output_size": [
+        153,
+        154
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_005",
+      "file": "docs/assets/processed/journal_ui/journal_ui_005.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        842,
+        209,
+        160,
+        176
+      ],
+      "source_component_area": 25742,
+      "output_size": [
+        170,
+        186
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_006",
+      "file": "docs/assets/processed/journal_ui/journal_ui_006.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        1032,
+        237,
+        196,
+        118
+      ],
+      "source_component_area": 19829,
+      "output_size": [
+        206,
+        128
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_007",
+      "file": "docs/assets/processed/journal_ui/journal_ui_007.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        32,
+        311,
+        148,
+        169
+      ],
+      "source_component_area": 21988,
+      "output_size": [
+        158,
+        179
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_008",
+      "file": "docs/assets/processed/journal_ui/journal_ui_008.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        201,
+        311,
+        149,
+        169
+      ],
+      "source_component_area": 22193,
+      "output_size": [
+        159,
+        179
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_009",
+      "file": "docs/assets/processed/journal_ui/journal_ui_009.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        533,
+        315,
+        136,
+        164
+      ],
+      "source_component_area": 19953,
+      "output_size": [
+        146,
+        174
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_010",
+      "file": "docs/assets/processed/journal_ui/journal_ui_010.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        369,
+        316,
+        145,
+        158
+      ],
+      "source_component_area": 20920,
+      "output_size": [
+        155,
+        168
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_011",
+      "file": "docs/assets/processed/journal_ui/journal_ui_011.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        700,
+        390,
+        531,
+        159
+      ],
+      "source_component_area": 74398,
+      "output_size": [
+        541,
+        169
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_012",
+      "file": "docs/assets/processed/journal_ui/journal_ui_012.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        30,
+        557,
+        158,
+        120
+      ],
+      "source_component_area": 16092,
+      "output_size": [
+        168,
+        130
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_013",
+      "file": "docs/assets/processed/journal_ui/journal_ui_013.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        200,
+        557,
+        156,
+        120
+      ],
+      "source_component_area": 15883,
+      "output_size": [
+        166,
+        130
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_014",
+      "file": "docs/assets/processed/journal_ui/journal_ui_014.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        369,
+        557,
+        158,
+        119
+      ],
+      "source_component_area": 16086,
+      "output_size": [
+        168,
+        129
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_015",
+      "file": "docs/assets/processed/journal_ui/journal_ui_015.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        704,
+        559,
+        114,
+        119
+      ],
+      "source_component_area": 12596,
+      "output_size": [
+        124,
+        129
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_016",
+      "file": "docs/assets/processed/journal_ui/journal_ui_016.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        838,
+        560,
+        114,
+        118
+      ],
+      "source_component_area": 12500,
+      "output_size": [
+        124,
+        128
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_017",
+      "file": "docs/assets/processed/journal_ui/journal_ui_017.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        573,
+        567,
+        111,
+        111
+      ],
+      "source_component_area": 12226,
+      "output_size": [
+        121,
+        121
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_018",
+      "file": "docs/assets/processed/journal_ui/journal_ui_018.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        1002,
+        568,
+        105,
+        106
+      ],
+      "source_component_area": 8571,
+      "output_size": [
+        115,
+        116
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "journal_ui_019",
+      "file": "docs/assets/processed/journal_ui/journal_ui_019.png",
+      "source": "grok_1796558869140.jpg",
+      "source_bbox_xywh": [
+        1129,
+        568,
+        102,
+        106
+      ],
+      "source_component_area": 8293,
+      "output_size": [
+        112,
+        116
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "historical_characters_001",
+      "file": "docs/assets/processed/historical_characters/historical_characters_001.png",
+      "source": "grok_1796558872569.jpg",
+      "source_bbox_xywh": [
+        28,
+        159,
+        138,
+        370
+      ],
+      "source_component_area": 33939,
+      "output_size": [
+        148,
+        380
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "historical_characters_002",
+      "file": "docs/assets/processed/historical_characters/historical_characters_002.png",
+      "source": "grok_1796558872569.jpg",
+      "source_bbox_xywh": [
+        180,
+        159,
+        136,
+        369
+      ],
+      "source_component_area": 32936,
+      "output_size": [
+        146,
+        379
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "historical_characters_003",
+      "file": "docs/assets/processed/historical_characters/historical_characters_003.png",
+      "source": "grok_1796558872569.jpg",
+      "source_bbox_xywh": [
+        331,
+        159,
+        149,
+        369
+      ],
+      "source_component_area": 33337,
+      "output_size": [
+        159,
+        379
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "historical_characters_004",
+      "file": "docs/assets/processed/historical_characters/historical_characters_004.png",
+      "source": "grok_1796558872569.jpg",
+      "source_bbox_xywh": [
+        488,
+        159,
+        136,
+        369
+      ],
+      "source_component_area": 33395,
+      "output_size": [
+        146,
+        379
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "historical_characters_005",
+      "file": "docs/assets/processed/historical_characters/historical_characters_005.png",
+      "source": "grok_1796558872569.jpg",
+      "source_bbox_xywh": [
+        683,
+        168,
+        119,
+        363
+      ],
+      "source_component_area": 30218,
+      "output_size": [
+        129,
+        373
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "historical_characters_006",
+      "file": "docs/assets/processed/historical_characters/historical_characters_006.png",
+      "source": "grok_1796558872569.jpg",
+      "source_bbox_xywh": [
+        811,
+        169,
+        131,
+        364
+      ],
+      "source_component_area": 31482,
+      "output_size": [
+        141,
+        374
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "historical_characters_007",
+      "file": "docs/assets/processed/historical_characters/historical_characters_007.png",
+      "source": "grok_1796558872569.jpg",
+      "source_bbox_xywh": [
+        961,
+        170,
+        120,
+        365
+      ],
+      "source_component_area": 30500,
+      "output_size": [
+        130,
+        375
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    },
+    {
+      "id": "historical_characters_008",
+      "file": "docs/assets/processed/historical_characters/historical_characters_008.png",
+      "source": "grok_1796558872569.jpg",
+      "source_bbox_xywh": [
+        1079,
+        203,
+        172,
+        332
+      ],
+      "source_component_area": 32234,
+      "output_size": [
+        182,
+        342
+      ],
+      "review_status": "auto_extracted_needs_visual_QA"
+    }
+  ],
+  "reference_only": [
+    "grok_1796558297779.jpg"
+  ]
+}
