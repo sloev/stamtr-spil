@@ -36,3 +36,12 @@ The implementation stack and commands will be finalized in the first engineering
 ## License
 
 To be decided before public distribution. Game code, original art, third-party assets and historical source material may have different rights and attribution requirements.
+
+
+## Spillet
+
+Den aktuelle browserprototype ligger i [docs/](docs/) og er designet til GitHub Pages fra `main` / `docs`:
+
+**https://sloev.github.io/stamtr-spil/**
+
+Se [spillets README](docs/README.md) for kontroller, offline-brug og lokal test. Aktivér Pages under **Settings → Pages → Deploy from a branch → main → /docs**, hvis det ikke allerede er slået til.
