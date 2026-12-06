@@ -2,11 +2,6 @@
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let W=960;const H=540;
 const keys={left:false,right:false,jump:false,up:false,down:false},touch={left:false,right:false,jump:false,down:false};
-const farmsteadArt=new Image();farmsteadArt.src=window.SPOR_CONTENT.scenes[window.SPOR_CONTENT.chapters.chapter01.scene].background;
-const images={};[1,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.src='./assets/processed/player/player_'+String(n).padStart(3,'0')+'.png';images[n]=im});
-const state=loadSave();let camera=0,last=0,tick=0,dialog=null,dialogIndex=0,near=null,started=!!state.started,journal=false,toast='',toastUntil=0,discoveryUntil=0,discoveryX=0,discoveryY=0;
-const player={x:state.x||105,y:FLOOR-44,w:27,h:44,vx:0,vy:0,face:1,grounded:false,climbing:false};
-const world={...scene.world,beam:{...scene.world.beam,held:!!state.beamPlaced,placed:!!state.beamPlaced},barnDoorOpen:!!state.barnDoorOpen,secretFound:!!state.secretFound,revealFound:!!state.revealFound};
 const CONTENT=window.SPOR_CONTENT;
 const chapter=CONTENT.chapters.chapter01;
 const scene=CONTENT.scenes[chapter.scene];
@@ -16,6 +11,12 @@ $('next-chapter-status').textContent=chapter.next.status.toUpperCase();
 const FLOOR=scene.floor,WORLD=scene.width;
 const signalPuzzle=CONTENT.puzzles.signal;
 const actors=scene.actors.map(a=>({...a,y:a.y===scene.floor?FLOOR:a.y}));
+const farmsteadArt=new Image();farmsteadArt.src=window.SPOR_CONTENT.scenes[window.SPOR_CONTENT.chapters.chapter01.scene].background;
+const images={};[1,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.src='./assets/processed/player/player_'+String(n).padStart(3,'0')+'.png';images[n]=im});
+const state=loadSave();let camera=0,last=0,tick=0,dialog=null,dialogIndex=0,near=null,started=!!state.started,journal=false,toast='',toastUntil=0,discoveryUntil=0,discoveryX=0,discoveryY=0;
+const player={x:state.x??105,y:FLOOR-44,w:27,h:44,vx:0,vy:0,face:1,grounded:false,climbing:false};
+const world={...scene.world,beam:{...scene.world.beam,held:!!state.beamPlaced,placed:!!state.beamPlaced},barnDoorOpen:!!state.barnDoorOpen,secretFound:!!state.secretFound,revealFound:!!state.revealFound};
+
 function loadSave(){try{const s=JSON.parse(localStorage.getItem('spor-adventure-v1'));if(s&&s.version===1)return s}catch(e){}return{version:1,started:false,x:105,beamPlaced:false,barnDoorOpen:false,secretFound:false,revealFound:false}}
 function save(){state.x=Math.round(player.x);state.started=started;state.updated=Date.now();try{localStorage.setItem('spor-adventure-v1',JSON.stringify(state));$('save-status').textContent='Gemt lokalt'}catch(e){$('save-status').textContent='Kunne ikke gemme'}}
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));const s=canvas.height/H;W=canvas.width/s;ctx.setTransform(s,0,0,s,0,0);ctx.imageSmoothingEnabled=false}
@@ -92,7 +93,7 @@ function draw(){drawBackground();drawProps();drawInterestProps();drawInterestMar
  // upper loft and ladder
  const lx=sx(world.ladder.x);rect(lx-9,world.ladder.top,5,FLOOR-world.ladder.top,'#775438');rect(lx+8,world.ladder.top,5,FLOOR-world.ladder.top,'#775438');for(let y=world.ladder.top+10;y<FLOOR;y+=17)rect(lx-9,y,22,4,'#bd9461');
  rect(sx(1050),300,300,9,'#76563e');rect(sx(1050),309,300,5,'#a17a52');rect(sx(1420),300,250,9,'#76563e');
- drawCharacter(420,FLOOR-41,'maren');
+ drawCharacter(420,FLOOR-41,'ancestor');
  // Ane is a memory made visible: a soft, translucent silhouette rather than a living NPC.
  {const ax=sx(420),pulse=.18+Math.sin(tick*.045)*.035;ctx.save();ctx.globalAlpha=pulse;ctx.fillStyle='#b9d8c5';ctx.beginPath();ctx.ellipse(ax,FLOOR-22,24,39,0,0,Math.PI*2);ctx.fill();ctx.restore();}
  if(world.beam.held){const bx=sx(player.x+player.w/2+player.face*23);rect(bx-25,player.y+9,50,8,'#79543a');rect(bx-19,player.y+11,38,2,'#b18a60')}
