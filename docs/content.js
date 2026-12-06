@@ -4,7 +4,7 @@ window.SPOR_CONTENT = {
     chapter01: {
       title: "Kapitel 01 · Gården", scene: "farmstead",
       startObjective: "Find ud af, hvem der kalder fra gården.",
-      endFlag: "chapter01Complete",
+      endFlag: "chapter01Complete",\n      completionObjective: "Et nyt spor peger videre mod Kapitel 02.",
       next: { title: "Kapitel 02 · Mosen", status: "Kommer snart" }
     }
   },
