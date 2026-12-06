@@ -529,3 +529,17 @@ The current chapter is a research-led investigation, not a fictional adventure. 
 ### Test and release gates
 
 Do not mark this slice complete based only on JavaScript syntax or HTML checks. Record separate results for static checks, browser gameplay, keyboard, touch, save continuity, offline reload and Pages deployment. Keep the offline cache version synchronized whenever a cached runtime file changes.
+
+
+## 14. Evidence board and chronology: first playable implementation
+
+The journal now includes a first interactive evidence-board pass. Players classify each discovered card, pin or drag cards onto the comparison area, compare the documented scope of source pairs, and save a revisable working theory. A compact chronology explicitly separates event dates from dates recorded or mentioned in the register.
+
+The first version deliberately labels the three source types as different evidentiary roles rather than claiming they contradict one another. The published summaries do not currently justify a reliable contradiction graph. Do not add red conflict markers, choose a winning parent, or claim a source disproves another unless a reviewed source-level comparison supports that exact relationship.
+
+Remaining acceptance work:
+- Browser-test pointer dragging, touch operation, keyboard navigation, focus visibility and screen-reader labels.
+- Test save/reload/export/import with both an old v2 save and a new save containing classifications, pins and theory text.
+- Confirm the chronology wording and all dates against the pinned public research records.
+- Add a reviewed structured source dataset before implementing true contradiction links or quotation-level comparison.
+- Keep the player's theory explicitly provisional and editable after every new clue.
