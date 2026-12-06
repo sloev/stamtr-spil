@@ -1,81 +1,902 @@
-/* SPOR chapter content: add future locations and discoveries here, not in the engine. */
-window.SPOR_CONTENT = {
-  chapters: {
-    chapter01: {
-      title: "Kapitel 01 · Gården", scene: "farmstead",
-      startObjective: "Find ud af, hvem der kalder fra gården.",
-      opening: {speaker:"Johannes",lines:["Det var bare en gammel knap. Men da jeg holdt den mod fotografiet, blev lyden fra huset pludselig helt tæt på.","Som om nogen stod på den anden side af døren. Og ventede."]},
-      endingLines: ["Der er et fotografi bag brædderne. En ung mand står ved gårdens port — med hånden på skulderen af en dreng.","På bagsiden står der: “Til den, der kommer efter os. Se efter stjernen, når huset tier.”","Det er Ane. Hun ventede på, at nogen i familien skulle høre klokken igen. Og nu ved jeg, at billedet viser min egen familie."],
-      endFlag: "chapter01Complete",
-      completionObjective: "Et nyt spor peger videre mod Kapitel 02.",
-      completionPrerequisites: ["signalPulled", "ancestorRevealed"],
-      next: { title: "Kapitel 02 · Mosen", status: "Kommer snart" }
-    }
-  },
-  scenes: {
-    farmstead: {
-      width: 1840, floor: 438, background: "./assets/farmstead-world.svg",
-      world: {platforms:[{x:0,y:438,w:1840,h:100},{x:1050,y:300,w:300,h:18},{x:1420,y:300,w:250,h:18}],ladder:{x:1090,top:300,bottom:438},beam:{x:755,y:425,w:74,h:13}},
-      actors: [
-        {id:"ancestor",type:"person",x:420,y:438,label:"Ane",radius:76},
-        {id:"keepsake",type:"keepsake",x:270,y:438,label:"Johannes’ messingknap",radius:48},
-        {id:"beam",type:"beam",x:755,y:438,label:"En løs egetræsbjælke",radius:54},
-        {id:"barn-door",type:"door",x:1040,y:438,label:"Den fastklemte stalddør",radius:100},
-        {id:"pulley",type:"pulley",x:1150,y:300,label:"Loftets hejseværk",radius:70},
-        {id:"secret",type:"secret",x:1515,y:300,label:"En løs gulvplanke",radius:48},
-        {id:"reveal",type:"reveal",x:1645,y:300,label:"Noget gemt bag brædderne",radius:65},
-        {id:"herbs",type:"detail",x:165,y:438,label:"Urtebedet",radius:48},
-        {id:"lantern",type:"detail",x:610,y:438,label:"Den gamle lygte",radius:48},
-        {id:"tracks",type:"detail",x:875,y:438,label:"Sporene i mudderet",radius:48},
-        {id:"nest",type:"detail",x:1265,y:300,label:"Reden under tagskægget",radius:52},
-        {id:"trough",type:"detail",x:1580,y:438,label:"Vandtruget",radius:78}
-      ]
-    }
-  },
-  characters: {
-    ancestor: {
-      name:"Ane",
-      firstMeeting:[
-        "Du kom alligevel. Jeg vidste ikke, om nogen ville finde tilbage.",
-        "Jeg hed Ane. Jeg passede gården, mens de andre drog bort. Da uvejret kom, nåede jeg aldrig at sende beskeden videre.",
-        "Lygten skal tændes, og klokken på loftet skal lyde. Så kan du se, hvad jeg gemte til den næste i familien."
-      ],
-      afterPuzzle:[
-        "Nu kan jeg høre den igen. Den lyd, der fortalte os, at vi stadig hørte sammen.",
-        "Jeg gemte et billede bag brædderne. Ikke for at skjule det for dig — men for at vente på, at du var klar.",
-        "Følg stjernen. Den fører dig til stedet, hvor vores historie begyndte."
-      ],
-      repeat:["Lygten først. Så hejseværket på loftet. Du vil vide, når klokken svarer."]
-    }
-  },
-  discoveries: {
-    herbs:{observation:"Timian og salvie. Nogen har passet bedet for nylig.",journal:"Urtebedet er stadig passet."},
-    lantern:{observation:"Glasset er koldt. Men der er olie nok til én sidste flamme.",journal:"Den gamle lygte kan stadig tændes."},
-    tracks:{observation:"Friske hjulspor. Vognen er kommet efter regnen — og kørt tom herfra.",journal:"Friske hjulspor i gårdens mudder."},
-    nest:{observation:"Tre små æg ligger lunt i reden under bjælken.",journal:"En rede med tre æg under loftets bjælke."},
-    trough:{observation:"Vandet er stille, men bladet drejer stadig rundt.",journal:"Vandet i truget bevæger sig uden vind."}
-  },
-  secrets: {
-    loft: {speaker:"Johannes",lines:["Brættet er løst. Under det ligger en lille stofpose.","En messingnøgle og en lap papir med den samme skæve stjerne. Det må være gemt med vilje."]}
-  },
-  puzzles: {
-    signal:{
-      title:"Gårdens kald", objective:"Tænd lygten, og aktivér hejseværket på loftet.",
-      requirements:["lanternLit","signalPulled"],
-      steps:[
-        {actor:"lantern",flag:"lanternLit",objective:"Lygten brænder. Find hejseværket på loftet."},
-        {actor:"pulley",requires:"lanternLit",flag:"signalPulled",objective:"Klokken svarer. Find Ane igen."}
-      ]
-    }
-  },
-  journal:{
-    base:"Johannes er kommet til en gård, der føles som et sted, han har savnet.",
-    entries:{
-      beamPicked:"Bjælken blev brugt som vægtstang til at få stalddøren fri.",
-      lanternLit:"Lygten blev tændt. Et varmt lys vågnede i gården.",
-      signalPulled:"Hejseværket fik den gamle klokke til at lyde.",
-      secretFound:"En skjult pose med en nøgle og et stjernemærke.",
-      revealFound:"Et fotografi med en besked til den, der kommer efter."
-    }
-  }
+/* SPOR content — AUTO-GENERATED by tools/build_chapters.py from docs/chapters/*.md.
+   Do not edit by hand: edit the .md chapter files and re-run the script. */
+window.SPOR_UI = {
+  subtitle: "ET EVENTYR GENNEM FAMILIENS FORTID",
+  start: "TRYK FOR AT BEGYND",
+  basedOn: "BASERET PÅ FAMILIENS EGENE HISTORIER · KILDE: sloev/tree",
+  select: "FAMILIENS HISTORIER",
+  selectHint: "En historie ad gangen. Færdige historier låser de næste op.",
+  done: "FÆRDIG", locked: "LÅST", play: "SPIL ▶",
+  enter: "TRÆD IND",
+  journal: "LOMMEBOG", menu: "MENY",
+  journalTitle: "LOMMEBOGEN",
+  itemsTab: "GENSTANDE", notesTab: "NOTER", close: "LUK",
+  noItems: "Ingen genstande endnu. De kommer ved gennemførte kapitler.",
+  noNotes: "Ingen noter endnu. Undersøg, tal og løs gåder.",
+  reset: "NULSTIL SPIL", resetConfirm: "SIKKER? TRYK IGEN",
+  resume: "FORTSÆT", toStories: "TIL HISTORIERNE",
+  cont: "VIDERE",
+  finalText: "Familiens historier fortsætter. Nye kapitler skrives fra kilderne — kopiér docs/chapters/TEMPLATE.md og kør python3 tools/build_chapters.py."
 };
+// ===CHAPTERS:START===
+window.SPOR_CHAPTERS = [
+ {
+  "id": "ch01",
+  "order": 1,
+  "title": "En pige på avlsgården",
+  "place": "Nybøl",
+  "date": "5. november 1930",
+  "room": "farm",
+  "worldWidth": 680,
+  "objective": "Tal med Else og Jørgen — og få folketaellingslisten til at passe.",
+  "intro": [
+   "Messingknappen er varm i min hånd. En port står åben, luften smager af oktober og vådt strå.",
+   "Et skilt på stavnet lyder: NYBØL. Dags dato: 5. november 1930 — folketaellingsdag."
+  ],
+  "epilogue": [
+   "Else lukker porten bag mig. 'Nogle dage føles som begyndelsen på noget,' siger hun. Denne dag gjorde det.",
+   "Knappen hopper i min lomme. To år springer frem: januar 1932. En fødsel. Jeg skal være der."
+  ],
+  "conclusion": "Folketællingen er dokumenteret: Else Gedde Jensen var tjenestepige hos Jørgen Petersen i Nybøl sogn 5. november 1930. Kapitlet handler om, hvor folk boede — ikke om, hvem Lorenz' far var.",
+  "keepsake": {
+   "id": "census-slip",
+   "name": "Afskrift af folketaellingslisten, Nybøl 1930"
+  },
+  "notes": [
+   "[DOKUMENTERET] Folketælling, Nybøl sogn, 5. november 1930 (BSID 108949): Else Gedde Jensen er tjenestepige hos Jørgen Petersen. Jørgen er Sophus' bror. Sophus er midlertidigt fraværende — elev ved Dalum Landbrugsskole. Wilhelm Krogh er fårsvend i samme sogn."
+  ],
+  "npcs": [
+   {
+    "id": "else",
+    "base": "woman",
+    "name": "Else Gedde Jensen",
+    "x": 110,
+    "look": {
+     "hair": "#6b3a20",
+     "cloth": "#7a4a52",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Du må være Johannes. Jeg vidste ikke, hvorfor jeg glemte at lukke porten i går. Nu ved jeg det.",
+     "Jeg hedder Else. Jeg er tjenestepige her hos Jørgen Petersen. Det er folketaellingsdag — alt skal stå på den liste, inden mørket kommer.",
+     "Sophus? Han er Jørgens lillebror. Høsten skulle han have været med til — men i år er han elev på Dalum Landbrugsskole. Hans kasse står derhenne endnu.",
+     "Hans breve slutter altid med samme sætning: 'Fortæl dem derhjemme, at jeg lærer noget.'"
+    ],
+    "after": [
+     "Du ser det hele så klart. Som om du allerede har set, hvor jeg kommer hen.",
+     "Nogle dage føles som begyndelsen på noget. Denne dag gjorde det."
+    ]
+   },
+   {
+    "id": "jorgen",
+    "base": "man",
+    "name": "Jørgen Petersen",
+    "x": 330,
+    "look": {
+     "hair": "#4a3a2a",
+     "cloth": "#4e5a44",
+     "accent": "#5e5040",
+     "boot": "#2e2820",
+     "skin": "#d8a878"
+    },
+    "dialog": [
+     "En fremmed på folketaellingsdag. Det ligner noget, min svigerfar ville finde på.",
+     "Sophus er min bror. Han skulle have været her til høst — men skolen må have ham indtil jul. Så føres hans husstand her.",
+     "Der står også en fårsvend i sognet. Krogh hedder han. Godt med dyr, den dreng. Vi mødes på markvejen, når vejret tillader det."
+    ],
+    "after": [
+     "Listen er i orden nu. Det er mere, end tælleren selv fik ud af os."
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "well",
+    "x": 170
+   },
+   {
+    "type": "cart",
+    "x": 250
+   },
+   {
+    "type": "crate",
+    "x": 395
+   },
+   {
+    "type": "fence",
+    "x": 560
+   },
+   {
+    "type": "sign",
+    "x": 640,
+    "text": "NYBØL"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "census-table",
+    "x": 200,
+    "label": "Tællingsbordet",
+    "prompt": "Undersøg tællingsbordet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Papiret er nydeligt foldet. Navne, husstande, erhverv. Og tre navne, jeg kender fra bundtet derhjemme.",
+        "Else hænger hos Jørgen. Sophus er 'midlertidigt fraværende'. Wilhelm er svend i samme sogn. Men står de rigtige steder på listen?"
+       ]
+      }
+     },
+     {
+      "puzzle": "census"
+     }
+    ]
+   },
+   {
+    "id": "sophus-crate",
+    "x": 395,
+    "label": "Sophus' kasse",
+    "prompt": "Undersøg kassen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Initialerne på kassen er S. P. Indeni: nogle bøger, en stråhat og en meget flot kniv.",
+        "Nogen regnede med at komme tilbage inden jul."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Sophus' kasse står tilbage på gården under folketaellingen — han forventedes hjemme efter landbrugsskolen."
+     }
+    ]
+   },
+   {
+    "id": "cart-spot",
+    "x": 250,
+    "label": "Højvognen",
+    "prompt": "Undersøg vognen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vognen er tømt og skrabet. Hjulsporene i mudderet er friske — nogen har kørt tom herfra tidligt i morges."
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "census": {
+    "type": "match",
+    "title": "Hvem hører til hvor?",
+    "brief": "Sæt hvert navn ved den husstand, tælleren skrev dem ind i.",
+    "wrongFeedback": "Passer ikke helt. Husk: Else er tjenestepige, Sophus er væk på skole, Wilhelm er svend i samme sogn.",
+    "left": [
+     {
+      "id": "p-else",
+      "label": "Else Gedde Jensen"
+     },
+     {
+      "id": "p-wilhelm",
+      "label": "Wilhelm Krogh"
+     },
+     {
+      "id": "p-sophus",
+      "label": "Sophus Petersen"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-jorgen",
+      "label": "Tjenestepige hos Jørgen Petersen, Nybøl"
+     },
+     {
+      "id": "r-snogbaek",
+      "label": "Fårsvend i samme sogn"
+     },
+     {
+      "id": "r-dalum",
+      "label": "Midlertidigt fraværende — Dalum Landbrugsskole"
+     }
+    ],
+    "solution": [
+     [
+      "p-else",
+      "r-jorgen"
+     ],
+     [
+      "p-wilhelm",
+      "r-snogbaek"
+     ],
+     [
+      "p-sophus",
+      "r-dalum"
+     ]
+    ],
+    "success": [
+     "Sådan: Else her hos Jørgen. Wilhelm i sognet med fårene. Sophus midlertidigt væk — elev i Dalum.",
+     "Tre navne i tre rækker. To år senere skal de samme navne stå i samme sag."
+    ],
+    "note": "[DOKUMENTERET] Folketælling, Nybøl sogn, 5.11.1930 (BSID 108949): Else Gedde Jensen tjenestepige hos Jørgen Petersen; Sophus midlertidigt fraværende (Dalum Landbrugsskole); Wilhelm Krogh fårsvend i sognet.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 645,
+   "label": "Vejen videre",
+   "requires": [
+    "census"
+   ],
+   "lockedSay": [
+    "Else vinker fra gården. Jeg bliver lige her, til listen er færdig."
+   ],
+   "say": [
+    "Stjernemærket på messingknappen gløder svagt.",
+    "To år springer frem: januar 1932. En fødsel. Jeg skal være der."
+   ]
+  }
+ },
+ {
+  "id": "ch02",
+  "order": 2,
+  "title": "Klokken halv seks om morgenen",
+  "place": "Egernsund",
+  "date": "12. januar 1932",
+  "room": "street",
+  "worldWidth": 620,
+  "objective": "Få Lorenz indført i fødselsregistret — skriv det, bogen siger.",
+  "intro": [
+   "Mørket er stadigt blåt. En lampe brænder i vinduet til venstre, og et nyfødt skrig skærer igennem stilheden.",
+   "Klokken er halv seks om morgenen, den 12. januar 1932. Verden har lige fået en ny indbygger — og registret venter på ham."
+  ],
+  "epilogue": [
+   "Navnet står nu med blæk: Lorenz Heinrich Frederiksen, født 12. januar 1932 kl. 05:30. Egernsund civile fødselsregister, nr. 4.",
+   "I margenen er der plads til noget mere. Noten kommer først til sommer — og den ændrer, hvad hele familien troede."
+  ],
+  "conclusion": "Fødslen er dokumenteret: Lorenz Heinrich Frederiksen, født 12. januar 1932 kl. 05:30, indført i Egernsund civile fødselsregister 1932 nr. 4 (BSID 37658, billede 125). Kapitlet oplyser kun, hvad registret selv siger.",
+  "keepsake": {
+   "id": "register-slip",
+   "name": "Afskrift af fødselsindførslen, Egernsund 1932 nr. 4"
+  },
+  "notes": [
+   "[DOKUMENTERET] Egernsund civile fødselsregister 1932 nr. 4 (Rigsarkivet, Arkivalieronline, BSID 37658, billede 125): Lorenz Heinrich Frederiksen født 12. januar 1932 kl. 05:30. Marginalnoten af 11. juli 1932 føres Wilhelm Krogh som far — se kapitel 3."
+  ],
+  "npcs": [
+   {
+    "id": "else2",
+    "base": "woman",
+    "name": "Else",
+    "x": 130,
+    "look": {
+     "hair": "#6b3a20",
+     "cloth": "#7a4a52",
+     "accent": "#e8e0d0",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Han er her. Klokken er halv seks om morgenen, og verden har ham nu.",
+     "Lorenz hedder han. Lorenz Heinrich Frederiksen. Så lille en hånd kan ikke engang holde min finger fast.",
+     "Registerkontoret åbner snart. Jeg vil have ham indført, mens alt det her er varmt. Vil du følge med over?"
+    ],
+    "after": [
+     "Nu står navnet med blæk. En dag læser han det selv — eller måske en, der kommer efter os."
+    ]
+   },
+   {
+    "id": "clerk",
+    "base": "man",
+    "name": "Kontorist Anders",
+    "x": 445,
+    "look": {
+     "hair": "#5a5248",
+     "cloth": "#3c4048",
+     "accent": "#2e3238",
+     "boot": "#22242a",
+     "skin": "#d8b090"
+    },
+    "dialog": [
+     "Egernsund civile fødselsregister, årgang 1932. Ja — barnet fra i nat. Nummer fire.",
+     "Reglen er enkel: Skriv det ind, som bogen dikterer. Aldrig som hukommelsen husker det. Det er hele hemmeligheden ved arkiver.",
+     "Facsimilekortet ligger ved siden af indførslen. Slå op, tjek, skriv."
+    ],
+    "after": [
+     "Pæne bogstaver. Bogen takker — og margenen tager imod resten til sommer."
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "crate",
+    "x": 260
+   },
+   {
+    "type": "crate",
+    "x": 275
+   },
+   {
+    "type": "table",
+    "x": 380
+   },
+   {
+    "type": "papers",
+    "x": 480
+   },
+   {
+    "type": "papers",
+    "x": 495
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "birth-window",
+    "x": 160,
+    "label": "Fødselsværelset",
+    "prompt": "Se ind ad vinduet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gennem det oplyste vindue: en lampe, et vasket barn og en vældig stille lykke.",
+        "Jeg hører min egen families historie trække vejret. Den er lige så ny som klokken halv seks."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "register-book",
+    "x": 500,
+    "label": "Fødselsregistret",
+    "prompt": "Slå indførslen op",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Indførsel nummer fire, årgang 1932. Facsimilekortet ligger ved siden af: navn, dato, klokkeslæt.",
+        "Kontoristen kigger over skuldrene. 'Skriv det, som bogen siger,' mumler han."
+       ]
+      }
+     },
+     {
+      "puzzle": "register"
+     }
+    ]
+   },
+   {
+    "id": "street-lamp",
+    "x": 300,
+    "label": "Lygtepælen",
+    "prompt": "Undersøg lygtepælen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Lyset flakker i vintermorgenen. Snøen knirker under mine støvler, når jeg venter med Else."
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "register": {
+    "type": "slot",
+    "title": "Skriv indførslen af",
+    "template": "Egernsund civile fødselsregister 1932, nr. 4: {0} — født {1} kl. {2}",
+    "blanks": [
+     {
+      "options": [
+       "Lorenz Heinrich Frederiksen",
+       "Lorenz Henrik Frederiksen",
+       "Lorentz Heinrich Petersen"
+      ],
+      "correct": "Lorenz Heinrich Frederiksen"
+     },
+     {
+      "options": [
+       "12. januar 1932",
+       "11. januar 1932",
+       "12. juni 1932"
+      ],
+      "correct": "12. januar 1932"
+     },
+     {
+      "options": [
+       "05:30",
+       "05:03",
+       "15:30"
+      ],
+      "correct": "05:30"
+     }
+    ],
+    "wrongFeedback": "Næsten — men facsimilekortet bestemmer. Tjek stavemåde, dato og klokkeslæt igen.",
+    "success": [
+     "Lorenz Heinrich Frederiksen. Født 12. januar 1932 kl. 05:30. Indført som nr. 4.",
+     "I margenen er der plads til noget mere. Det kommer først til sommer."
+    ],
+    "note": "[DOKUMENTERET] Fødselsindførslen: Lorenz Heinrich Frederiksen, 12.1.1932 kl. 05:30, Egernsund civile fødselsregister 1932 nr. 4 (BSID 37658, billede 125).",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 600,
+   "label": "Vintervejen",
+   "requires": [
+    "register"
+   ],
+   "lockedSay": [
+    "Kontoret har bogen endnu. Indførslen skal skrives af først."
+   ],
+   "say": [
+    "Navnet står nu med blæk. Klokken er halv syv, og snøen falder tættere.",
+    "Forår 1932 venter med tre datoer — erklæring, dom og en marginalnote. Jeg skal se dem alle tre."
+   ]
+  }
+ },
+ {
+  "id": "ch03",
+  "order": 3,
+  "title": "Tre datoer",
+  "place": "Snogbæk",
+  "date": "april–juli 1932",
+  "room": "coast",
+  "worldWidth": 660,
+  "objective": "Sortér datoerne og lær de tre roller at adskille.",
+  "intro": [
+   "Forår ved kysten. Havet hvirbler bag digen, og en kystvej fører fra Snogbæk ind mod Egernsund.",
+   "I min lomme ligger bedstemors maskinskrevne beretning. I margenen på en anden bog — fødselsregistret — venter tre datoer."
+  ],
+  "epilogue": [
+   "Tre datoer i orden: erklæringen 5. april, dommen 10. juni, marginnoten 11. juli.",
+   "Tre roller, adskilt: den registrerede far, den familie-tillagte far — og den sociale far, den der vokser op med drengen.",
+   "Og et spørgsmål, som ingen kilde kan svare på: hvem var den biologiske far? Det spørgsmål bor i arkivet."
+  ],
+  "conclusion": "Biologisk faderskab forbliver uafklaret. Dokumenteret: Wilhelm Krogh ført som (registreret/juridisk) far via erklæring 5.4.1932, dom 10.6.1932 og marginnote 11.7.1932. Familieoplysning: familien tillægger Sophus Petersen det biologiske faderskab — en hypotese, ikke bevis. De tre roller holdes adskilt, og spillet udpeger aldrig en 'rigtig' far.",
+  "keepsake": {
+   "id": "margin-note",
+   "name": "Afskrift af marginnoten, 11. juli 1932"
+  },
+  "notes": [
+   "[DOKUMENTERET] Erklæring dateret 5. april 1932; rettens afgørelse dateret 10. juni 1932; marginalnote i fødselsregistret dateret 11. juli 1932 føres Wilhelm Krogh som far.",
+   "[FAMILIEOPLYSNING] Familiens maskinskrevne beretning udpeger Sophus Petersen som biologisk far og fortæller, at Wilhelm accepterede faderskabet. Det er familiens hypotese — ikke dokumenteret bevis.",
+   "[FORTOLKNING] Tre roller adskilles: registreret far (Wilhelm Krogh), familie-tillagt biologisk far (Sophus Petersen), social far (den, der vokser op med drengen)."
+  ],
+  "npcs": [
+   {
+    "id": "wilhelm",
+    "base": "man",
+    "name": "Wilhelm Krogh",
+    "x": 210,
+    "look": {
+     "hair": "#3a3028",
+     "cloth": "#31424e",
+     "accent": "#6e5040",
+     "boot": "#22201c",
+     "skin": "#d8a878"
+    },
+    "dialog": [
+     "Du igen. Fra den anden side af tiden. Sidder du fast på noget?",
+     "Jeg skrev under den 5. april. En erklæring, så sagen kan gå til dommen. Drengen skal have et navn i bogen — det er det, en erklæring er til.",
+     "Dommen kom den 10. juni. Og den 11. juli skriver registerkontoret mig ind i margenen.",
+     "Familien taler om Sophus. Jeg ved, hvad familien siger. Bogen siger noget andet — og bogen er den, der bliver."
+    ],
+    "after": [
+     "Tre datoer og tre roller. Hold dem adskilt, så længe du søger. Det er det ærligste, et arkiv kan lære dig."
+    ]
+   },
+   {
+    "id": "budet",
+    "base": "man",
+    "name": "Retsbudet",
+    "x": 440,
+    "look": {
+     "hair": "#4a4438",
+     "cloth": "#3a3442",
+     "accent": "#1e1c24",
+     "boot": "#26242c",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Dommen kom den 10. juni. Afgørelsen sendes til registerkontoret — og margenen skal opdateres inden den 11. juli.",
+     "Datoerne spiller sammen. Erklæring, dom, marginnote. Hvis du kan sortere dem, kan du læse hele sagen."
+    ],
+    "after": [
+     "Godt sorteret. Nu kan du forklare nogen hele forløbet — på under et minut."
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "boat",
+    "x": 160
+   },
+   {
+    "type": "net",
+    "x": 275
+   },
+   {
+    "type": "sign",
+    "x": 480,
+    "text": "SNOSBÆK"
+   },
+   {
+    "type": "papers",
+    "x": 560
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "court-notice",
+    "x": 470,
+    "label": "Døren med domsnumret",
+    "prompt": "Læs døren",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Et forkromet skilt på døren: 'RETTENS AFGØRELSE — SAG NR. …'. Tallet er udslettet af regn.",
+        "Men datoen står klar: 10. juni 1932. Og i margenen på en bog i Egernsund venter 11. juli.",
+        "Jeg har fire hændelser og fire dokumenter. Lad os se, hvad der kom først."
+       ]
+      }
+     },
+     {
+      "puzzle": "dates"
+     }
+    ]
+   },
+   {
+    "id": "family-paper",
+    "x": 600,
+    "label": "Bedstemors beretning",
+    "prompt": "Læs familiepapiret",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bedstemors maskinskrift er stærk: 'Familien ved, at det var Sophus. Wilhelm tog ansvaret og accepterede faderskabet.'",
+        "Det er familiens egen beretning. Den skal i lommebogen med sin egen mærke: familieoplysning — ikke bevis."
+       ]
+      }
+     },
+     {
+      "note": "[FAMILIEOPLYSNING] Familiens beretning udpeger Sophus Petersen som biologisk far; Wilhelm accepterede faderskabet. Hypotese — ikke dokumenteret."
+     }
+    ]
+   },
+   {
+    "id": "net-spot",
+    "x": 275,
+    "label": "Tørrensen",
+    "prompt": "Undersøg rensen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Renensen tørrer i forårsvinden. Knuderne er slået af nogen, der gør det hundrede gange om dagen."
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "dates": {
+    "type": "order",
+    "title": "Sortér sagen",
+    "objective": "Sortér hændelserne og dokumenterne kronologisk.",
+    "rounds": [
+     {
+      "prompt": "Sortér hændelserne — ældst først.",
+      "cards": [
+       {
+        "id": "e-birth",
+        "label": "Lorenz fødes (12. januar 1932)"
+       },
+       {
+        "id": "e-decl",
+        "label": "Erklæringen (5. april 1932)"
+       },
+       {
+        "id": "e-court",
+        "label": "Dommen (10. juni 1932)"
+       },
+       {
+        "id": "e-note",
+        "label": "Marginnoten (11. juli 1932)"
+       }
+      ],
+      "solution": [
+       "e-birth",
+       "e-decl",
+       "e-court",
+       "e-note"
+      ],
+      "wrongFeedback": "Rækkefølgen passer ikke. Se på datoerne i parentes — og husk: fødslen kommer først."
+     },
+     {
+      "prompt": "Sortér dokumenterne — efter hvornår de blev SKREVET.",
+      "cards": [
+       {
+        "id": "d-reg",
+        "label": "Fødselsindførslen (skrevet 12. januar)"
+       },
+       {
+        "id": "d-decl",
+        "label": "Erklæringen (skrevet 5. april)"
+       },
+       {
+        "id": "d-court",
+        "label": "Dommen (skrevet 10. juni)"
+       },
+       {
+        "id": "d-note",
+        "label": "Marginnoten (skrevet 11. juli)"
+       }
+      ],
+      "solution": [
+       "d-reg",
+       "d-decl",
+       "d-court",
+       "d-note"
+      ],
+      "wrongFeedback": "Næsten. Dokumenterne er skrevet i en anden rækkefølge end du tror — følg skrivedatoerne."
+     }
+    ],
+    "success": [
+     "Marginnoten er SKREVET den 11. juli — men den BEKRÆFTER erklæringen fra 5. april og dommen fra 10. juni.",
+     "En kilde kan være yngre end den hændelse, den fortæller om. Det er arkivernes udholdenhed.",
+     "Og tre roller adskilles nu: Wilhelm er den registrerede far. Sophus er den familie-tillagte far. Den sociale far er den, der vokser op med Lorenz."
+    ],
+    "note": "[DOKUMENTERET] 5.4.1932 erklæring; 10.6.1932 dom; 11.7.1932 marginalnote (Wilhelm Krogh ført som far). Marginnoten er yngre end de hændelser, den bekræfter.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 645,
+   "label": "Kystvejen",
+   "requires": [
+    "dates"
+   ],
+   "lockedSay": [
+    "Budet nikker mod døren. Sagen er ikke sorteret endnu."
+   ],
+   "say": [
+    "Tre datoer. Tre roller. Og ét spørgsmål, ingen kilde kan svare på: hvem var den biologiske far?",
+    "Det spørgsmål bor ikke her på kysten. Det bor i arkivet. Nutiden venter."
+   ]
+  }
+ },
+ {
+  "id": "ch04",
+  "order": 4,
+  "title": "Hvor sagerne bor",
+  "place": "Arkivet",
+  "date": "nutiden",
+  "room": "archive",
+  "worldWidth": 580,
+  "objective": "Find sporet til 1932-sagen — og lær, hvorfor den må forblive åben.",
+  "intro": [
+   "Nutiden. En læsesal lugter af gammelt papir og grøn lampevarme.",
+   "Bedstemors sidste linje lyder: 'Se efter stjernen, når huset tier.' Sagen hedder: faderskabssag, Lorenz, 1932."
+  ],
+  "epilogue": [
+   "Landsarkivet → alimentationsjournalen → sagen. Sporet er rigtigt. Men sagsmappen er endnu ikke registreret — den mangler.",
+   "Nogle historier slutter ikke med et svar. De slutter med en næste generation, der søger. Det er nu, den generation er mig.",
+   "Biologisk faderskab forbliver uafklaret i de offentlige kilder. Og det er den mest ærlige slutning, historien har."
+  ],
+  "conclusion": "Biologisk faderskab forbliver uafklaret i de offentlige kilder. Søgeplanen (dokumenteret): landsarkiv → alimentationsjournal → alimentationssager; Sønderborg Amt 1920–1932 OG Aabenraa-Sønderborg Amt 1920–1971 begge skal tjekkes; reservedel: Gråsten politis faderskabsprotokoller 1920–1976; brug 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk vejledningen 'Faderskabssager — kom godt i gang'.",
+  "keepsake": {
+   "id": "search-plan",
+   "name": "Søgeplanen — næste spor i arkiverne"
+  },
+  "notes": [
+   "[SØGEPLAN — DOKUMENTERET] 1919–1970: start i landsarkivet → register til alimentationsjournalen → journalen → alimentationssager/journalsager. Amtsdeling: Sønderborg Amt 1920–1932 / Aabenraa-Sønderborg Amt 1920–1971 (fusion 1.4.1932) — tjek BEGGE. Reservedel: Gråsten politis faderskabsprotokoller 1920–1976. For dommen: 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk/vejledning/faderskab-og-adoption/faderskabssager-kom-godt-i-gang/"
+  ],
+  "npcs": [
+   {
+    "id": "berit",
+    "base": "elder",
+    "name": "Arkivar Berit",
+    "x": 150,
+    "look": {
+     "hair": "#8a8a90",
+     "cloth": "#4e4652",
+     "accent": "#2e5a3c",
+     "boot": "#2a2624",
+     "skin": "#e0b490"
+    },
+    "dialog": [
+     "En ny generation. Godt — arkiver lever af dem. Hvad søger vi i dag?",
+     "Sager fra 1919 til 1970 begynder altid i landsarkivet. Derefter: registeret til alimentationsjournalen, journalen selv — og til sidst selve sagen.",
+     "En ting til: Amtet blev delt 1. april 1932. Fødslen er i januar, sagen er i april og juni. Dine Holdings skal derfor ind i begge arkiver — Sønderborg Amt og Aabenraa-Sønderborg Amt.",
+     "Og hvis en skuffe er tom? Så er den tom. Arkiver fejler stille. En tom skuffe er IKKE et svar — det er en grund til at lede videre."
+    ],
+    "after": [
+     "Du fandt sporet og lod spørgsmålet stå åbent. Det er det sværeste — og det mest rigtige."
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "lampdesk",
+    "x": 90
+   },
+   {
+    "type": "papers",
+    "x": 240
+   },
+   {
+    "type": "crate",
+    "x": 500
+   },
+   {
+    "type": "crate",
+    "x": 516
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "shelves",
+    "x": 280,
+    "label": "Reolerne",
+    "prompt": "Se på reolerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hylderne gemmer på årtier. Jeg søger ét år: 1932 — et år, der deler to arkiver ved en amtsgrænse.",
+        "Fødsel i januar. Erklæring og dom i april og juni. Grænsen flyttede 1. april. Sagen bor måske på begge sider."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "drawers",
+    "x": 430,
+    "label": "Skuffene",
+    "prompt": "Søg i skuffene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Berit vender sig mod skuffe væggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
+       ]
+      }
+     },
+     {
+      "puzzle": "archive"
+     }
+    ]
+   },
+   {
+    "id": "reading-desk",
+    "x": 90,
+    "label": "Læsebordet",
+    "prompt": "Undersøg læsebordet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
+        "Jeg vil gerne have et svar så meget. Berit ser det. 'Ønske er ikke en kilde,' siger hun mildt."
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "archive": {
+    "type": "route",
+    "title": "Ruten til 1932",
+    "objective": "Vælg ruten trin for trin — og bemærk arkivernes tavshed.",
+    "steps": [
+     {
+      "prompt": "Hvor begynder du? Sager fra 1919–1970 starter et bestemt sted.",
+      "options": [
+       {
+        "id": "a1",
+        "label": "Landsarkivet for Sønderjylland",
+        "correct": true,
+        "outcome": "Rigtigt. Registerkontoret peger på alimentationssagerne. Kvittering i hånden — videre."
+       },
+       {
+        "id": "a2",
+        "label": "Rigsarkivet i København",
+        "outcome": "Ingen sag her — den bor på landsdelsarkivet. 1919–1970 begynder lokalt. Toget var spildt."
+       },
+       {
+        "id": "a3",
+        "label": "Lokalhistorisk arkiv i Egernsund",
+        "outcome": "Venlige mennesker og lokalhistorie — men ingen retssager. Tom skuffe. Ikke et svar."
+       }
+      ]
+     },
+     {
+      "prompt": "Amtsgrænsen flyttede 1. april 1932. Hvilken serie spørger du efter?",
+      "options": [
+       {
+        "id": "b1",
+        "label": "Alimentationsjournalen 1932",
+        "correct": true,
+        "outcome": "Journalen findes. Den peger videre til selve sagen — en sagsmappe."
+       },
+       {
+        "id": "b2",
+        "label": "Gråsten politi: faderskabsprotokoller 1920–1976",
+        "outcome": "En reel serie — men sagen er ikke ført dér. Notér den alligevel: godt spor, hvis amt-sporet tørrer ud."
+       },
+       {
+        "id": "b3",
+        "label": "Fødselsregistret 1932 (kopieret igen)",
+        "outcome": "Du har den allerede. Registret nævner sagen — men opbevarer den ikke."
+       }
+      ]
+     },
+     {
+      "prompt": "Journalen peger på sagen. Hvad finder du i kassen?",
+      "options": [
+       {
+        "id": "c1",
+        "label": "Sagsmappen er ikke registreret — endnu",
+        "correct": true,
+        "outcome": "Sandheden: sagen er ikke fundet endnu. Dommen er uinspiceret. Spørgsmålet forbliver åbent — ærligt."
+       },
+       {
+        "id": "c2",
+        "label": "Dommen — komplet med bevis",
+        "outcome": "Tiltrækkende — men forkert. At ønske sig et svar er ikke det samme som at have det i hånden."
+       },
+       {
+        "id": "c3",
+        "label": "Gråstens navngivne faderskabsserie (fra 1962)",
+        "outcome": "Forkert serie — den begynder i 1962 og kan aldrig indeholde en sag fra 1932."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Landsarkivet → alimentationsjournalen → sagen. Ruten er dokumenteret rigtig.",
+     "Men sagsmappen er endnu ikke registreret. Dommen er uinspiceret. Sagen er IKKE fundet — endnu.",
+     "Nogle historier slutter med et svar. Denne slutter med en søgeplan — og en næste generation."
+    ],
+    "note": "[SØGEPLAN — DOKUMENTERET] Landsarkiv → alimentationsjournal → sagen. Sønderborg Amt 1920–1932 OG Aabenraa-Sønderborg Amt 1920–1971 begge tjekkes. Reservedel: Gråsten politis protokoller 1920–1976. Dommen: 1932s civile sagsliste og domsbog — ikke 1962-serien. Kilde: rigsarkivet.dk.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 560,
+   "label": "Udgangen",
+   "requires": [
+    "archive"
+   ],
+   "lockedSay": [
+    "Berit ryster på hovedet. 'Vis mig ruten først — alle tre trin.'"
+   ],
+   "say": [
+    "Berit lukker skuffen forsigtigt, som var der en sovende inde.",
+    "Sporet er skrevet ned til den, der søger efter os. Det er nok. Det var det altid."
+   ]
+  }
+ }
+];
+// ===CHAPTERS:END===
