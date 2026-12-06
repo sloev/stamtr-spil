@@ -1,0 +1,191 @@
+# Kapitel 04 — Hvor sagerne bor (nutiden — arkivet)
+
+## Research basis
+
+Based on the public, curated genealogy repository `sloev/tree`, pinned to tree
+commit `be10c04ef78e790c7faee348b6e4e10237b81a86`.
+Primary reference: `docs/chapters/lorenz-1932.md` (section "Next archival
+investigation — documented search plan" and Rigsarkivet's official guidance).
+
+Documented facts used in this chapter:
+- Rigsarkivet's guidance for 1919–1970 paternity cases: start with the county archive;
+  search the register to the alimentationsjournal, the journal itself, and the
+  corresponding alimentationssager / journalsager.
+- The county merger took effect 1 April 1932: Sønderborg Amt holdings cover
+  1920–1932; Aabenraa-Sønderborg Amt holdings cover 1920–1971. Both must be checked.
+- Fallback lead: Gråsten police paternity-protocol series (1920–1976) exists in the
+  catalogue — a lead, not proof the specific 1932 case survives there.
+- Do NOT order Gråsten's specifically named paternity series beginning in 1962 for a
+  1932 case.
+- The specific file and journal number remain unfound.
+
+## What the player can learn
+
+1. Archive routing: 1919–1970 → county archive → alimentationsjournal → the case files.
+2. Administrative borders split archives: January 1932 birth vs April/June case dates
+   span the county merger of 1 April 1932 — so both county holdings must be checked.
+3. Archives fail silently: a plausible empty result is NOT an answer.
+4. Honest ending: the case file is not found yet. Wanting an answer is not the same
+   as holding one.
+
+## Required conclusion
+
+The route is correct; the outcome is honest: the 1932 case file remains unfound, and
+biological paternity remains unresolved in the public research. The chapter may not
+"discover" the judgment or invent its content.
+
+## Historical and visual boundaries
+
+- The reading room is schematic. The archivist "Berit" is a fictional gameplay
+  character, not a historical witness.
+- The route steps mirror the documented search plan but are simplified for play;
+  the full plan (with both county holdings, the transition registers and the Gråsten
+  lead) is given as a journal note.
+- Source: rigsarkivet.dk official guide (link recorded as text in the journal note).
+
+## Open research question
+
+The original 1932 paternity/alimentation case, the full declaration and judgment, and
+any testimony remain missing from the public research summary. The chapter ends with
+that uncertainty rather than inventing a resolution.
+
+## Game data
+
+```game
+{
+  "id": "ch04",
+  "order": 4,
+  "title": "Hvor sagerne bor",
+  "place": "Arkivet",
+  "date": "nutiden",
+  "room": "archive",
+  "worldWidth": 580,
+  "objective": "Find sporet til 1932-sagen — og lær, hvorfor den må forblive åben.",
+  "intro": [
+    "Nutiden. En læsesal lugter af gammelt papir og grøn lampevarme.",
+    "Bedstemors sidste linje lyder: 'Se efter stjernen, når huset tier.' Sagen hedder: faderskabssag, Lorenz, 1932."
+  ],
+  "epilogue": [
+    "Landsarkivet → alimentationsjournalen → sagen. Sporet er rigtigt. Men sagsmappen er endnu ikke registreret — den mangler.",
+    "Nogle historier slutter ikke med et svar. De slutter med en næste generation, der søger. Det er nu, den generation er mig.",
+    "Biologisk faderskab forbliver uafklaret i de offentlige kilder. Og det er den mest ærlige slutning, historien har."
+  ],
+  "conclusion": "Biologisk faderskab forbliver uafklaret i de offentlige kilder. Søgeplanen (dokumenteret): landsarkiv → alimentationsjournal → alimentationssager; Sønderborg Amt 1920–1932 OG Aabenraa-Sønderborg Amt 1920–1971 begge skal tjekkes; reservedel: Gråsten politis faderskabsprotokoller 1920–1976; brug 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk vejledningen 'Faderskabssager — kom godt i gang'.",
+  "keepsake": { "id": "search-plan", "name": "Søgeplanen — næste spor i arkiverne" },
+  "notes": [
+    "[SØGEPLAN — DOKUMENTERET] 1919–1970: start i landsarkivet → register til alimentationsjournalen → journalen → alimentationssager/journalsager. Amtsdeling: Sønderborg Amt 1920–1932 / Aabenraa-Sønderborg Amt 1920–1971 (fusion 1.4.1932) — tjek BEGGE. Reservedel: Gråsten politis faderskabsprotokoller 1920–1976. For dommen: 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk/vejledning/faderskab-og-adoption/faderskabssager-kom-godt-i-gang/"
+  ],
+  "npcs": [
+    {
+      "id": "berit",
+      "base": "elder",
+      "name": "Arkivar Berit",
+      "x": 150,
+      "look": { "hair": "#8a8a90", "cloth": "#4e4652", "accent": "#2e5a3c", "boot": "#2a2624", "skin": "#e0b490" },
+      "dialog": [
+        "En ny generation. Godt — arkiver lever af dem. Hvad søger vi i dag?",
+        "Sager fra 1919 til 1970 begynder altid i landsarkivet. Derefter: registeret til alimentationsjournalen, journalen selv — og til sidst selve sagen.",
+        "En ting til: Amtet blev delt 1. april 1932. Fødslen er i januar, sagen er i april og juni. Dine Holdings skal derfor ind i begge arkiver — Sønderborg Amt og Aabenraa-Sønderborg Amt.",
+        "Og hvis en skuffe er tom? Så er den tom. Arkiver fejler stille. En tom skuffe er IKKE et svar — det er en grund til at lede videre."
+      ],
+      "after": [
+        "Du fandt sporet og lod spørgsmålet stå åbent. Det er det sværeste — og det mest rigtige."
+      ]
+    }
+  ],
+  "props": [
+    { "type": "lampdesk", "x": 90 },
+    { "type": "papers", "x": 240 },
+    { "type": "crate", "x": 500 },
+    { "type": "crate", "x": 516 }
+  ],
+  "hotspots": [
+    {
+      "id": "shelves",
+      "x": 280,
+      "label": "Reolerne",
+      "prompt": "Se på reolerne",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": [
+          "Hylderne gemmer på årtier. Jeg søger ét år: 1932 — et år, der deler to arkiver ved en amtsgrænse.",
+          "Fødsel i januar. Erklæring og dom i april og juni. Grænsen flyttede 1. april. Sagen bor måske på begge sider."
+        ] } }
+      ]
+    },
+    {
+      "id": "drawers",
+      "x": 430,
+      "label": "Skuffene",
+      "prompt": "Søg i skuffene",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": [
+          "Berit vender sig mod skuffe væggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
+        ] } },
+        { "puzzle": "archive" }
+      ]
+    },
+    {
+      "id": "reading-desk",
+      "x": 90,
+      "label": "Læsebordet",
+      "prompt": "Undersøg læsebordet",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": [
+          "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
+          "Jeg vil gerne have et svar så meget. Berit ser det. 'Ønske er ikke en kilde,' siger hun mildt."
+        ] } }
+      ]
+    }
+  ],
+  "puzzles": {
+    "archive": {
+      "type": "route",
+      "title": "Ruten til 1932",
+      "objective": "Vælg ruten trin for trin — og bemærk arkivernes tavshed.",
+      "steps": [
+        {
+          "prompt": "Hvor begynder du? Sager fra 1919–1970 starter et bestemt sted.",
+          "options": [
+            { "id": "a1", "label": "Landsarkivet for Sønderjylland", "correct": true, "outcome": "Rigtigt. Registerkontoret peger på alimentationssagerne. Kvittering i hånden — videre." },
+            { "id": "a2", "label": "Rigsarkivet i København", "outcome": "Ingen sag her — den bor på landsdelsarkivet. 1919–1970 begynder lokalt. Toget var spildt." },
+            { "id": "a3", "label": "Lokalhistorisk arkiv i Egernsund", "outcome": "Venlige mennesker og lokalhistorie — men ingen retssager. Tom skuffe. Ikke et svar." }
+          ]
+        },
+        {
+          "prompt": "Amtsgrænsen flyttede 1. april 1932. Hvilken serie spørger du efter?",
+          "options": [
+            { "id": "b1", "label": "Alimentationsjournalen 1932", "correct": true, "outcome": "Journalen findes. Den peger videre til selve sagen — en sagsmappe." },
+            { "id": "b2", "label": "Gråsten politi: faderskabsprotokoller 1920–1976", "outcome": "En reel serie — men sagen er ikke ført dér. Notér den alligevel: godt spor, hvis amt-sporet tørrer ud." },
+            { "id": "b3", "label": "Fødselsregistret 1932 (kopieret igen)", "outcome": "Du har den allerede. Registret nævner sagen — men opbevarer den ikke." }
+          ]
+        },
+        {
+          "prompt": "Journalen peger på sagen. Hvad finder du i kassen?",
+          "options": [
+            { "id": "c1", "label": "Sagsmappen er ikke registreret — endnu", "correct": true, "outcome": "Sandheden: sagen er ikke fundet endnu. Dommen er uinspiceret. Spørgsmålet forbliver åbent — ærligt." },
+            { "id": "c2", "label": "Dommen — komplet med bevis", "outcome": "Tiltrækkende — men forkert. At ønske sig et svar er ikke det samme som at have det i hånden." },
+            { "id": "c3", "label": "Gråstens navngivne faderskabsserie (fra 1962)", "outcome": "Forkert serie — den begynder i 1962 og kan aldrig indeholde en sag fra 1932." }
+          ]
+        }
+      ],
+      "success": [
+        "Landsarkivet → alimentationsjournalen → sagen. Ruten er dokumenteret rigtig.",
+        "Men sagsmappen er endnu ikke registreret. Dommen er uinspiceret. Sagen er IKKE fundet — endnu.",
+        "Nogle historier slutter med et svar. Denne slutter med en søgeplan — og en næste generation."
+      ],
+      "note": "[SØGEPLAN — DOKUMENTERET] Landsarkiv → alimentationsjournal → sagen. Sønderborg Amt 1920–1932 OG Aabenraa-Sønderborg Amt 1920–1971 begge tjekkes. Reservedel: Gråsten politis protokoller 1920–1976. Dommen: 1932s civile sagsliste og domsbog — ikke 1962-serien. Kilde: rigsarkivet.dk.",
+      "successWho": "Johannes"
+    }
+  },
+  "final": {
+    "x": 560,
+    "label": "Udgangen",
+    "requires": ["archive"],
+    "lockedSay": ["Berit ryster på hovedet. 'Vis mig ruten først — alle tre trin.'"],
+    "say": [
+      "Berit lukker skuffen forsigtigt, som var der en sovende inde.",
+      "Sporet er skrevet ned til den, der søger efter os. Det er nok. Det var det altid."
+    ]
+  }
+}
+```
