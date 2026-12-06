@@ -30,7 +30,26 @@ def remove_edge_checkerboard(rgb, mode):
     if mode == "light":
         candidate = ((sat < 30) & (val > 145)).astype(np.uint8)
     else:
-        candidate = ((sat < 38) & (val < 105)).astype(np.uint8)
+        # The outdoor board uses a dark checkerboard whose JPEG compression
+        # shifts the neutral tones. Learn the two dominant neutral colours
+        # from the outer margin, then flood only matching border-connected pixels.
+        from collections import Counter
+        h, w = rgb.shape[:2]
+        border_pixels = np.concatenate([rgb[:12].reshape(-1, 3), rgb[-12:].reshape(-1, 3),
+                                        rgb[:, :12].reshape(-1, 3), rgb[:, -12:].reshape(-1, 3)])
+        quant = (border_pixels // 8).astype(np.uint8)
+        counts = Counter(map(tuple, quant.tolist()))
+        palette = []
+        for q, _ in counts.most_common(16):
+            c = np.array(q, dtype=np.int16) * 8 + 4
+            if int(c.max() - c.min()) < 35 and int(c.mean()) < 115:
+                palette.append(c)
+            if len(palette) >= 4:
+                break
+        if not palette:
+            palette = [np.array([38, 38, 38]), np.array([52, 52, 52])]
+        distances = np.stack([np.sqrt(((rgb.astype(np.int16) - c) ** 2).sum(axis=2)) for c in palette])
+        candidate = (distances.min(axis=0) < 34).astype(np.uint8)
     n, labels = cv2.connectedComponents(candidate, connectivity=8)
     border = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
     bg_labels = set(int(x) for x in border if x != 0)
