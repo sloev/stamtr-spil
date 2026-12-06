@@ -20,7 +20,7 @@ window.SPOR_CONTENT = {
         {id:"ancestor",type:"person",x:420,y:438,label:"Ane",radius:76},
         {id:"keepsake",type:"keepsake",x:270,y:438,label:"Johannes’ messingknap",radius:48},
         {id:"beam",type:"beam",x:755,y:438,label:"En løs egetræsbjælke",radius:54},
-        {id:"barn-door",type:"door",x:1040,y:438,label:"Den fastklemte stalddør",radius:72},
+        {id:"barn-door",type:"door",x:1040,y:438,label:"Den fastklemte stalddør",radius:100},
         {id:"pulley",type:"pulley",x:1150,y:300,label:"Loftets hejseværk",radius:70},
         {id:"secret",type:"secret",x:1515,y:300,label:"En løs gulvplanke",radius:48},
         {id:"reveal",type:"reveal",x:1645,y:300,label:"Noget gemt bag brædderne",radius:65},
