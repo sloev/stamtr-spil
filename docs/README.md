@@ -37,3 +37,8 @@ See the [game asset library](ASSET_LIBRARY.md) for runtime integration status, r
 ## Aktuel gameplay-status
 
 Kapitel 01 har en evidensvurdering med tre mulige konklusioner og en separat arkiv-ruteudfordring med tre søgeveje. Begge udfordringer bevarer den åbne historiske konklusion: biologisk faderskab er ikke fastslået, og den konkrete 1932-sag er ikke fundet. Bevægelseskoden har jump-buffer/coyote-time, kantregistrering af hop og en stigeafstigning; disse ændringer er endnu ikke bekræftet gennem manuel browser- og enhedstest.
+
+
+## Evidensbord og tidslinje
+
+Journalen indeholder nu et første interaktivt evidensbord: spilleren kan klassificere hvert fund, sætte/trække kort til sammenligning og gemme en foreløbig teori, som kan ændres. Tidslinjen skelner mellem folketællingens kildedato, fødselsdatoen og datoerne omtalt i registerets randnote. De tre kilder behandles som forskellige evidenstyper; prototypen påstår ikke, at de modsiger hinanden. Denne første version er endnu ikke en fuld grafisk tavle med forbindelseslinjer eller automatisk modsigelsesdetektion. Browser-, tastatur-, touch- og save-migrationstest mangler fortsat.
