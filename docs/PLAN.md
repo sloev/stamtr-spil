@@ -417,3 +417,8 @@ Den første spilbare prøve er lagt direkte i `docs/` og serveres statisk fra Gi
 Implementeret: dansk intro, pixel-art scene tegnet i kode, gå/hop, touch-knapper, NPC-dialog, tre fiktive spor, journal, localStorage-save, JSON-import/-eksport, PWA-manifest og service worker. Historien er bevidst fiktiv indtil genealogisk materiale er gennemgået og godkendt. CORVAX og multiplayer er ikke implementeret.
 
 GitHub Pages skal være sat til **Deploy from a branch → main → /docs** i repository Settings → Pages. `docs/.nojekyll` er medtaget.
+
+
+## Næste milepæl: 30-minutters vertical slice
+
+Den konkrete afgrænsning, faser, leverancer, testkriterier og release gates for den næste milepæl ligger i [Vertical Slice Plan](VERTICAL_SLICE_PLAN.md). Den plan er den operationelle prioritet før større indholdsproduktion, engine-migrering, automatiske indholdspakker eller CORVAX.
