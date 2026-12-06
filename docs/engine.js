@@ -1,6 +1,6 @@
 /* SPOR engine — fullscreen pixel-art point-and-click adventure.
-   Everything is drawn on one low-res canvas (logical 320-400 x 180-260 px),
-   upscaled with integer scale. No DOM UI. Save is local, offline-first. */
+   One low-res canvas, integer-scaled to cover the whole viewport on any
+   device (portrait phones get extra sky, never letterboxing). No DOM UI. */
 (function () {
   'use strict';
   const UI = window.SPOR_UI || {};
@@ -13,12 +13,13 @@
   let SCALE = 1, LOGW = 320, LOGH = 180, CSS_S = 1;
   function resize() {
     const DPR = Math.min(window.devicePixelRatio || 1, 3);
-    const vwD = Math.max(300, Math.round(window.innerWidth * DPR));
-    const vhD = Math.max(420, Math.round(window.innerHeight * DPR));
+    const vwD = Math.max(240, Math.round(window.innerWidth * DPR));
+    const vhD = Math.max(320, Math.round(window.innerHeight * DPR));
+    // Integer scale that covers the whole screen; the leftover pixels widen
+    // or heighten the logical viewport instead of letterboxing it.
     SCALE = Math.max(1, Math.min(Math.floor(vwD / 320), Math.floor(vhD / 180)));
-    LOGW = Math.floor(vwD / SCALE);
-    LOGH = Math.min(Math.floor(vhD / SCALE), 280);
-    if (LOGH < 180) LOGH = 180;
+    LOGW = Math.max(240, Math.floor(vwD / SCALE));
+    LOGH = Math.max(180, Math.floor(vhD / SCALE));
     canvas.width = LOGW; canvas.height = LOGH;
     CSS_S = SCALE / DPR;
     canvas.style.width = (LOGW * CSS_S) + 'px';
@@ -31,8 +32,8 @@
   /* ================= helpers ================= */
   function noise(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  const FONT_BODY = '12px VT323, monospace';
-  const FONT_SMALL = '9px VT323, monospace';
+  const FONT_BODY = '14px VT323, monospace';
+  const FONT_SMALL = '10px VT323, monospace';
   const FONT_HEAD = '8px "Press Start 2P", monospace';
   function setFont(f) { ctx.font = f; }
   function wrap(text, maxW, font) {
@@ -84,7 +85,7 @@
 
   /* ================= sprites ================= */
   function drawSpriteMap(map, colors, frame, x, y, flip, scale) {
-    const key = (colors.__key || Math.random());
+    if (!map.__id) map.__id = Math.random().toString(36).slice(2);
     if (!colors.__key) colors.__key = JSON.stringify(colors);
     const k = map.__id + colors.__key + frame;
     let cv = spriteCache[k];
@@ -117,6 +118,9 @@
   let hoverHot = null;
   let pointer = { x: -99, y: -99, active: false };
   let menuOpen = false, journalOpen = false, journalTab = 0, resetArmed = false;
+  let holdL = false, holdR = false;
+  let TOUCH = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
+  try { if (new URLSearchParams(location.search).has('touch')) TOUCH = true; } catch (e) {}
 
   function showToast(msg, ms) { toast = msg; toastUntil = T + (ms || 2600); }
 
@@ -236,9 +240,13 @@
   });
   canvas.addEventListener('pointerdown', e => {
     e.preventDefault();
+    if (e.pointerType === 'touch') TOUCH = true;
     const p = toLogical(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true;
     onTap(p.x, p.y);
   }, { passive: false });
+  function releaseHolds() { holdL = false; holdR = false; }
+  canvas.addEventListener('pointerup', releaseHolds);
+  canvas.addEventListener('pointercancel', releaseHolds);
 
   const keys = {};
   window.addEventListener('keydown', e => {
@@ -302,7 +310,7 @@
     let best = null, bd = 1e9;
     for (const s of game.spots) {
       const sx = s.x - game.cam;
-      if (Math.abs(x - sx) <= 16 && y > wl - 62 && y <= wl + 6) {
+      if (Math.abs(x - sx) <= 16 && y > wl - 96 && y <= wl + 6) {
         const d = Math.abs(x - sx);
         if (d < bd) { bd = d; best = s; }
       }
@@ -356,18 +364,27 @@
     if (mode !== 'play') return;
     if (journalOpen) { journalOpen = false; return; }
     menuOpen = !menuOpen;
-    card = menuOpen ? {
+    if (!menuOpen) { card = null; return; }
+    const mb = [
+      { label: UI.resume || 'FORTSÆT', fn: () => { menuOpen = false; card = null; } }
+    ];
+    const fsEl = document.documentElement;
+    if (fsEl && fsEl.requestFullscreen) {
+      mb.push({ label: document.fullscreenElement ? (UI.fsExit || 'FORLAD FULDSKÆRM') : (UI.fsEnter || 'FULDSKÆRM'), fn: () => {
+        try { if (document.fullscreenElement) fsEl.ownerDocument.exitFullscreen(); else fsEl.requestFullscreen(); } catch (e) {}
+        menuOpen = false; card = null;
+      } });
+    }
+    mb.push({ label: UI.toStories || 'TIL HISTORIERNE', fn: () => { menuOpen = false; card = null; mode = 'select'; game = null; } });
+    mb.push({ label: resetArmed ? (UI.resetConfirm || 'SIKKER? TRYK IGEN') : (UI.reset || 'NULSTIL SPIL'), fn: () => {
+        if (!resetArmed) { resetArmed = true; return; }
+        localStorage.removeItem(SAVE_KEY); save = loadSave(); menuOpen = false; card = null; mode = 'select'; game = null; resetArmed = false;
+      } });
+    card = {
       title: 'SPOR', sub: game ? game.ch.title : '',
       lines: ['MÅL · ' + (game ? (objectiveText() || '…') : '')],
-      buttons: [
-        { label: UI.resume || 'FORTSÆT', fn: () => { menuOpen = false; card = null; } },
-        { label: UI.toStories || 'TIL HISTORIERNE', fn: () => { menuOpen = false; card = null; mode = 'select'; game = null; } },
-        { label: resetArmed ? (UI.resetConfirm || 'SIKKER? TRYK IGEN') : (UI.reset || 'NULSTIL SPIL'), fn: () => {
-            if (!resetArmed) { resetArmed = true; return; }
-            localStorage.removeItem(SAVE_KEY); save = loadSave(); menuOpen = false; card = null; mode = 'select'; game = null; resetArmed = false;
-          } }
-      ]
-    } : null;
+      buttons: mb
+    };
   }
   function tapDialogOrPuzzle() {
     if (dlg) advanceDialog();
@@ -404,8 +421,8 @@
     const p = game.player;
     // keyboard walk
     if (!dlg && !pz && !journalOpen && !menuOpen) {
-      if (keys['arrowleft'] || keys['a']) { p.tx = clamp(p.x - 40, 24, game.ww - 24); p.interact = null; }
-      if (keys['arrowright'] || keys['d']) { p.tx = clamp(p.x + 40, 24, game.ww - 24); p.interact = null; }
+      if (holdL || keys['arrowleft'] || keys['a']) { p.tx = clamp(p.x - 40, 24, game.ww - 24); p.interact = null; }
+      if (holdR || keys['arrowright'] || keys['d']) { p.tx = clamp(p.x + 40, 24, game.ww - 24); p.interact = null; }
     }
     const dx = p.tx - p.x;
     p.moving = Math.abs(dx) > 2;
@@ -435,18 +452,44 @@
   }
 
   function drawToast() {
-    if (!toast || T > toastUntil) return;
-    setFont(FONT_SMALL);
-    const tw = Math.min(LOGW - 20, ctx.measureText(toast).width + 24);
-    const x = Math.round((LOGW - tw) / 2), y = 20;
-    panel(x, y, Math.round(tw), 16, '#14121e');
-    text(toast, LOGW / 2, y + 4, FONT_SMALL, '#f4d67c', 'center');
+    if (!toast || T > toastUntil || pz) return;
+    const lines = wrap(toast, LOGW - 44, FONT_SMALL);
+    let tw = 0;
+    for (const l of lines) tw = Math.max(tw, ctx.measureText(l).width);
+    tw = Math.min(LOGW - 20, tw + 26);
+    const th = lines.length * 11 + 7;
+    const x = Math.round((LOGW - tw) / 2), y = 18;
+    panel(x, y, Math.round(tw), th, '#14121e');
+    let yy = y + 4;
+    for (const l of lines) { text(l, LOGW / 2, yy, FONT_SMALL, '#f4d67c', 'center'); yy += 11; }
   }
 
   function drawVignette() {
     ctx.fillStyle = 'rgba(5,4,10,0.5)';
     ctx.fillRect(0, 0, LOGW, 2); ctx.fillRect(0, LOGH - 2, LOGW, 2);
     ctx.fillRect(0, 0, 2, LOGH); ctx.fillRect(LOGW - 2, 0, 2, LOGH);
+  }
+
+  /* ================= touch controls ================= */
+  function padBtn(x, y, w, h, label, active, fn) {
+    ctx.fillStyle = '#000'; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillStyle = active ? '#c9a227' : 'rgba(14,12,22,0.78)';
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = active ? '#f4d67c' : 'rgba(201,162,39,0.9)';
+    ctx.fillRect(x, y, w, 1); ctx.fillRect(x, y + h - 1, w, 1); ctx.fillRect(x, y, 1, h); ctx.fillRect(x + w - 1, y, 1, h);
+    text(label, x + w / 2, y + Math.floor(h / 2 - 5), FONT_SMALL, active ? '#241c08' : '#f2e4b8', 'center');
+    buttons.push({ x, y, w, h, fn });
+  }
+  function drawControls() {
+    if (!TOUCH) return;
+    const bw = 46, bh = 34, gy = LOGH - bh - 8;
+    if (!dlg) {
+      padBtn(8, gy, bw, bh, '\u25C0', holdL, () => { holdL = true; });
+      padBtn(12 + bw, gy, bw, bh, '\u25B6', holdR, () => { holdR = true; });
+      padBtn(LOGW - 72, gy, 62, bh, UI.use || 'BRUG', false, () => interactNearest());
+    } else {
+      padBtn(LOGW - 72, LOGH - 66 - 8 - bh, 62, bh, '\u25B6', false, () => advanceDialog());
+    }
   }
 
   /* ================= draw: screens ================= */
@@ -456,7 +499,7 @@
   }
 
   function drawTitle() {
-    const V = { w: LOGW, h: LOGH, wl: walkline(), horizon: Math.floor(LOGH * 0.45), cam: 0, t: T, noise };
+    const V = { w: LOGW, h: LOGH, wl: walkline(), horizon: Math.max(60, walkline() - 80), cam: 0, t: T, noise };
     RM.title(ctx, V);
     // logo
     text('SPOR', LOGW / 2 + 1, LOGH * 0.2 + 2, '22px "Press Start 2P", monospace', '#000000', 'center');
@@ -496,9 +539,9 @@
       let t = t1; while (ctx.measureText(t).width > w - 90 && t.length > 4) t = t.slice(0, t.length - 2);
       text(t, x + 26, y + 5, FONT_HEAD, active ? '#f2ead4' : '#3e3a4c');
       text(ch.place + ' · ' + ch.date, x + 26, y + 14, FONT_SMALL, active ? '#9a92a8' : '#3e3a4c');
-      if (st === 'done') text(UI.done || 'FÆRDIG', x + w - 8, y + 4, '7px "Press Start 2P", monospace', '#7ab06a', 'right');
-      else if (st === 'locked') text(UI.locked || 'LÅST', x + w - 8, y + 4, '7px "Press Start 2P", monospace', '#4a4658', 'right');
-      else text(UI.play || 'SPIL ▶', x + w - 8, y + 4, '7px "Press Start 2P", monospace', '#f4d67c', 'right');
+      if (st === 'done') text(UI.done || 'FÆRDIG', x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#7ab06a', 'right');
+      else if (st === 'locked') text(UI.locked || 'LÅST', x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#4a4658', 'right');
+      else text(UI.play || 'SPIL ▶', x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#f4d67c', 'right');
       buttons.push({ x, y, w, h, fn: (function (idx) { return function () { selectChapter(idx); }; })(i) });
     }
     // reset
@@ -539,11 +582,11 @@
     const hasButtons = !!card.buttons;
     const headerH = 30 + subLines.length * 12 + (card.meta ? 14 : 0);
     const availH = LOGH - 12 - headerH - (hasButtons ? card.buttons.length * 19 + 12 : 30);
-    const perPage = Math.max(4, Math.floor(availH / 13));
+    const perPage = Math.max(4, Math.floor(availH / 15));
     const totalPages = hasButtons ? 1 : Math.max(1, Math.ceil(card._wrapped.length / perPage));
     if (card._page >= totalPages) card._page = totalPages - 1;
     const page = card._wrapped.slice(card._page * perPage, card._page * perPage + perPage);
-    let ph = headerH + (hasButtons ? card.buttons.length * 19 + 14 : page.length * 13 + 28);
+    let ph = headerH + (hasButtons ? card.buttons.length * 19 + 14 : page.length * 15 + 28);
     ph = Math.min(ph + 2, LOGH - 10);
     const py = Math.max(8, Math.floor((LOGH - ph) / 2));
     panel(px, py, pw, Math.round(ph), '#14121e');
@@ -554,7 +597,7 @@
     yy += 4;
     for (const w of page) {
       if (w.gap) { yy += 6; continue; }
-      text(w.t, px + 12, yy, FONT_BODY, '#e8e0d0'); yy += 13;
+      text(w.t, px + 12, yy, FONT_BODY, '#e8e0d0'); yy += 15;
     }
     card.onTap = () => {
       if (card._page < totalPages - 1) { card._page++; return; }
@@ -581,7 +624,7 @@
   /* ================= draw: play ================= */
   function drawPlay() {
     const wl = walkline();
-    const horizon = Math.floor(LOGH * 0.45);
+    const horizon = Math.max(60, wl - 80);
     const V = { w: LOGW, h: LOGH, wl, horizon, cam: Math.round(game.cam), t: T, noise };
     (RM.painters[game.ch.room] || RM.painters.farm)(ctx, V);
 
@@ -594,7 +637,14 @@
       const speaking = dlg && dlg.who === n.name;
       const frame = speaking ? 1 : (Math.sin(T * 2 + s.x) > 0.6 ? 1 : 0);
       const bob = Math.sin(T * 1.6 + s.x * 0.1) > 0.8 ? 1 : 0;
-      const cols = Object.assign({ h: '#3a2c20', s: '#e0b090', e: '#1a1410', c: '#5a5a6a', C: '#44444e', a: '#8a3a30', b: '#3a3228', w: '#d8d0c0' }, n.look || {});
+      const lk = n.look || {};
+      const cols = { h: '#3a2c20', s: '#e0b090', e: '#1a1410', c: '#5a5a6a', C: '#44444e', a: '#8a3a30', b: '#3a3228', w: '#d8d0c0' };
+      if (lk.hair) cols.h = lk.hair;
+      if (lk.skin) cols.s = lk.skin;
+      if (lk.cloth) cols.c = lk.cloth;
+      cols.C = lk.clothDark || cols.C;
+      if (lk.accent) cols.a = lk.accent;
+      if (lk.boot) cols.b = lk.boot;
       drawSpriteMap(base.frames[frame], cols, frame, Math.round(s.x - game.cam - 6), wl - 20 - bob, false);
     }
     // player
@@ -620,7 +670,7 @@
           diamond(sx, wl - 34 + bob, 2, '#e8b84a');
         }
         const near = Math.abs(p.x - s.x) < 26;
-        const hovered = pointer.active && Math.abs(pointer.x - sx) <= 16 && pointer.y > wl - 62 && pointer.y <= wl + 6;
+        const hovered = pointer.active && Math.abs(pointer.x - sx) <= 16 && pointer.y > wl - 96 && pointer.y <= wl + 6;
         if (hovered) hoverHot = s;
         if (hovered || near) {
           const label = (hovered ? s.prompt : s.label).toUpperCase();
@@ -643,12 +693,13 @@
 
     // top bar
     ctx.fillStyle = 'rgba(5,4,10,0.55)';
-    ctx.fillRect(0, 0, LOGW, 14);
-    text('✳ KAP ' + pad(game.ch.order) + ' · ' + game.ch.place.toUpperCase(), 4, 3, '7px "Press Start 2P", monospace', '#c9a227');
-    button(LOGW - 84, 2, 56, 11, UI.journal || 'LOMMEBOG', false);
-    buttons.push({ x: LOGW - 84, y: 2, w: 56, h: 11, fn: toggleJournal });
-    button(LOGW - 26, 2, 24, 11, UI.menu || 'MENY', false);
-    buttons.push({ x: LOGW - 26, y: 2, w: 24, h: 11, fn: toggleMenu });
+    ctx.fillRect(0, 0, LOGW, 16);
+    text('✳ KAP ' + pad(game.ch.order) + ' · ' + game.ch.place.toUpperCase(), 4, 4, FONT_HEAD, '#c9a227');
+    button(LOGW - 104, 2, 62, 13, UI.journal || 'LOMMEBOG', false);
+    buttons.push({ x: LOGW - 104, y: 2, w: 62, h: 13, fn: toggleJournal });
+    button(LOGW - 36, 2, 32, 13, UI.menu || 'MENY', false);
+    buttons.push({ x: LOGW - 36, y: 2, w: 32, h: 13, fn: toggleMenu });
+    if (!pz && !journalOpen && !menuOpen) drawControls();
     drawToast();
     drawVignette();
     drawCursor();
@@ -663,13 +714,13 @@
   }
 
   function drawDialog() {
-    const ph = 58, px = 8, pw = LOGW - 16, py = LOGH - ph - 6;
+    const ph = 66, px = 8, pw = LOGW - 16, py = LOGH - ph - 6;
     panel(px, py, pw, ph, '#14121e');
-    text(dlg.who.toUpperCase(), px + 8, py + 5, '7px "Press Start 2P", monospace', '#c9a227');
+    text(dlg.who.toUpperCase(), px + 8, py + 5, FONT_HEAD, '#c9a227');
     const line = (dlg.lines[dlg.i] || '').slice(0, Math.floor(dlg.chars));
     const wrapped = wrap(line, pw - 20, FONT_BODY);
     let yy = py + 17;
-    for (const l of wrapped.slice(0, 3)) { text(l, px + 10, yy, FONT_BODY, '#f2ead4'); yy += 13; }
+    for (const l of wrapped.slice(0, 3)) { text(l, px + 10, yy, FONT_BODY, '#f2ead4'); yy += 15; }
     const full = (dlg.lines[dlg.i] || '');
     if (dlg.chars >= full.length && Math.sin(T * 4) > 0) text('▶', px + pw - 12, py + ph - 12, FONT_SMALL, '#f4d67c');
     text((dlg.i + 1) + '/' + dlg.lines.length, px + pw - 24, py + 5, FONT_SMALL, '#6a6478');
@@ -679,7 +730,7 @@
   function drawPuzzle() {
     const conf = pz.conf;
     const pw = LOGW - 14, px = 7;
-    const py = 20, ph = LOGH - py - 8;
+    const py = 20, ph = Math.min(LOGH - py - 8, 560);
     panel(px, py, pw, ph, '#12101c');
     text(conf.title.toUpperCase(), LOGW / 2, py + 6, FONT_HEAD, '#f4d67c', 'center');
     buttons = [];
@@ -693,7 +744,7 @@
     if (!pz.feedback) return;
     const lines = wrap(pz.feedback, wrapW || ((LOGW - 14) - 24), FONT_SMALL).slice(0, maxLines || 2);
     let yy = (y0 !== undefined) ? y0 : py + ph - 26;
-    for (const l of lines) { text(l, px + 12, yy, FONT_SMALL, color || '#c8c0a8'); yy += 10; }
+    for (const l of lines) { text(l, px + 12, yy, FONT_SMALL, color || '#c8c0a8'); yy += 11; }
   }
 
   function drawPzMatch(px, py, pw, ph) {
@@ -744,8 +795,8 @@
     ctx.fillStyle = bg; ctx.fillRect(x, y, w, h);
     ctx.fillStyle = border; ctx.fillRect(x, y, w, 1); ctx.fillRect(x, y + h - 1, w, 1); ctx.fillRect(x, y, 1, h); ctx.fillRect(x + w - 1, y, 1, h);
     const lines = wrap(label, w - 10, FONT_SMALL).slice(0, 2);
-    let yy = y + Math.floor(h / 2 - lines.length * 5);
-    for (const l of lines) { text(l, x + w / 2, yy, FONT_SMALL, '#e8e0d0', 'center'); yy += 10; }
+    let yy = y + Math.floor(h / 2 - lines.length * 6);
+    for (const l of lines) { text(l, x + w / 2, yy, FONT_SMALL, '#e8e0d0', 'center'); yy += 11; }
   }
 
   function drawPzOrder(px, py, pw, ph) {
@@ -872,7 +923,7 @@
 
   /* ================= journal draw ================= */
   function drawJournal() {
-    const pw = LOGW - 20, px = 10, py = 20, ph = LOGH - py - 8;
+    const pw = LOGW - 20, px = 10, py = 20, ph = Math.min(LOGH - py - 8, 560);
     panel(px, py, pw, ph, '#14121e');
     text(UI.journalTitle || 'LOMMEBOGEN', LOGW / 2, py + 6, FONT_HEAD, '#f4d67c', 'center');
     buttons = [];
@@ -890,7 +941,7 @@
     const rows = list.slice(-maxRows);
     for (const item of rows) {
       const lines = wrap('• ' + item, pw - 24, FONT_SMALL).slice(0, 2);
-      for (const l of lines) { text(l, px + 10, yy, FONT_SMALL, '#c8c0a8'); yy += 10; }
+      for (const l of lines) { text(l, px + 10, yy, FONT_SMALL, '#c8c0a8'); yy += 11; }
       yy += 2;
     }
   }
@@ -922,14 +973,16 @@
     puzzle: () => (pz ? { id: pz.id, sel: pz.sel, matched: Object.keys(pz.matched || {}), round: pz.round, step: pz.step, slots: (pz.slots || []).length } : null),
     save: () => save,
     buttonCount: () => buttons.length,
-    player: () => (game ? { x: Math.round(game.player.x), cam: Math.round(game.cam) } : null)
+    player: () => (game ? { x: Math.round(game.player.x), cam: Math.round(game.cam) } : null),
+    enter: (i) => { if (CHAPTERS[i]) beginPlay(CHAPTERS[i]); },
+    warp: (x) => { if (game) { game.player.x = clamp(x, 24, game.ww - 24); game.player.tx = game.player.x; } }
   };
 
   async function boot() {
     resize();
     try {
       await Promise.race([
-        Promise.all([document.fonts.load('12px VT323'), document.fonts.load('8px "Press Start 2P"'), document.fonts.load('9px VT323')]),
+        Promise.all([document.fonts.load('14px VT323'), document.fonts.load('8px "Press Start 2P"'), document.fonts.load('10px VT323')]),
         new Promise(r => setTimeout(r, 2200))
       ]);
     } catch (e) {}
