@@ -61,6 +61,18 @@ function drawInterestProps(){
  for(const [wx,wy] of [[350,427],[392,431],[720,425],[990,429],[1375,428],[1715,427]]){const px=sx(wx);rect(px,wy,3,8,'#c5b18a');rect(px-4,wy-3,11,4,'#b97859');rect(px-2,wy-5,6,3,'#d69a6b')}
  for(const [wx,wy] of [[305,434],[535,430],[790,438],[1195,433],[1460,436],[1790,430]]){const px=sx(wx);rect(px,wy,10,4,'#8c8065');rect(px+2,wy-2,5,2,'#b5a27e')}
 }
+function drawInterestMarkers(){
+ const items=[['herbs',165,365],['lantern',610,319],['tracks',875,380],['nest',1265,232],['trough',1580,350]];
+ const t=performance.now()/360;
+ for(const [id,wx,wy] of items){
+  if(state['found_'+id])continue;
+  const x=sx(wx),bob=Math.sin(t+wx*.01)*3,y=wy+bob;
+  const halo=ctx.createRadialGradient(x,y,1,x,y,23);halo.addColorStop(0,'#ffe5a05c');halo.addColorStop(1,'#ffe5a000');ctx.fillStyle=halo;ctx.fillRect(x-25,y-25,50,50);
+  ctx.fillStyle='#f3d28e';ctx.beginPath();ctx.moveTo(x,y-12);ctx.lineTo(x+7,y-4);ctx.lineTo(x,y+4);ctx.lineTo(x-7,y-4);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#fff0c8';ctx.fillRect(x-1,y-7,2,6);ctx.fillRect(x-1,y-1,2,2);
+  ctx.strokeStyle='#e7c889';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y+5);ctx.lineTo(x,y+12);ctx.stroke();
+ }
+}
 function drawInterestCue(){
  if(!near||near.type!=='detail'||dialog||journal)return;
  const x=sx(near.x),t=performance.now()/240,pulse=1+Math.sin(t)*.12;
@@ -74,7 +86,7 @@ function drawCharacter(x,y,kind){const a=sx(x);if(kind==='maren'){// warm, sturd
  }else{rect(a-9,y-2,18,25,'#384e4c');rect(a-9,y+22,7,17,'#4d453d');rect(a+2,y+22,7,17,'#4d453d');rect(a-9,y-20,18,19,'#d6a77f');rect(a-11,y-25,22,7,'#4c4037');rect(a-5,y-14,3,3,'#293c3a');rect(a+4,y-14,3,3,'#293c3a');rect(a-8,y+1,16,16,'#d6b36f')}}
 function drawPlayer(){const moving=Math.abs(player.vx)>8,frame=moving?[5,6,7,8,9,10][Math.floor(tick/8)%6]:1,im=images[frame],x=sx(player.x+(player.w-21)/2),y=player.y+player.h-44;if(im&&im.complete&&im.naturalWidth){ctx.save();if(player.face<0){ctx.translate(x+21,0);ctx.scale(-1,1);ctx.drawImage(im,0,y,21,44)}else ctx.drawImage(im,x,y,21,44);ctx.restore()}else drawCharacter(player.x+13,player.y+player.h-40,'johannes')}
 function findNear(){let best=null,dist=Infinity;for(const a of actors){if(a.id==='barn-door'&&world.barnDoorOpen)continue;if(a.id==='pulley'&&!world.barnDoorOpen)continue;if(a.id==='secret'&&state.secretFound)continue;if(a.id==='reveal'&&state.revealFound)continue;if(a.type==='detail'&&state['found_'+a.id])continue;if(a.id==='beam'&&(world.beam.held||world.beam.placed))continue;const d=Math.hypot(player.x+player.w/2-a.x,(player.y+player.h)-(a.y??FLOOR));if(d<a.radius&&d<dist){best=a;dist=d}}return best}
-function draw(){drawBackground();drawProps();drawInterestProps();
+function draw(){drawBackground();drawProps();drawInterestProps();drawInterestMarkers();
  // foreground grass blades
  for(let i=0;i<100;i++){const x=((i*97-camera*.75)%1050+1050)%1050-35;const y=433+(i%5)*19;rect(x,y,2,7,i%3?'#6c8458':'#8b9864')}
  // upper loft and ladder
@@ -114,7 +126,18 @@ function frameLoop(t){const dt=Math.min((t-last)/1000||0,.033);last=t;move(dt);d
 window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' ','w','a','s','d','e','j','enter'].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')keys.left=true;if(k==='arrowright'||k==='d')keys.right=true;if(k==='arrowup'||k==='w')keys.up=true;if(k==='arrowdown'||k==='s')keys.down=true;if(k===' ' )keys.jump=true;if(k==='e'||k==='enter')interact();if(k==='j')toggleJournal()});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')keys.left=false;if(k==='arrowright'||k==='d')keys.right=false;if(k==='arrowup'||k==='w')keys.up=false;if(k==='arrowdown'||k==='s')keys.down=false;if(k===' ')keys.jump=false});
 window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false);Object.keys(touch).forEach(k=>touch[k]=false)});
-document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();if(k==='use')interact();else touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();touch[k]=false}))});
+document.querySelectorAll('[data-key]').forEach(b=>{
+ const k=b.dataset.key;
+ const press=e=>{if(e.cancelable)e.preventDefault();if(k==='use')interact();else touch[k]=true};
+ const release=e=>{if(e.cancelable)e.preventDefault();touch[k]=false};
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('selectstart',e=>e.preventDefault());
+ b.addEventListener('pointerdown',e=>{press(e);if(b.setPointerCapture&&e.pointerId!==undefined){try{b.setPointerCapture(e.pointerId)}catch(_){}}});
+ ['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,release));
+ b.addEventListener('touchstart',press,{passive:false});
+ b.addEventListener('touchend',release,{passive:false});
+ b.addEventListener('touchcancel',release,{passive:false});
+});
 $('start-btn').onclick=start;$('transition-btn').onclick=enterFarmstead;$('next').onclick=advance;$('journal-btn').onclick=toggleJournal;$('close').onclick=toggleJournal;
 $('reset').onclick=()=>{if(confirm('Begynd eventyret forfra?')){localStorage.removeItem('spor-adventure-v1');location.reload()}};
 if(started){$('start').hidden=true;$('hud').hidden=false;$('game-controls').hidden=false;$('objective').textContent=state.revealFound?'Du har fundet fotografiet.':'Fortsæt din udforskning af gården.'}
