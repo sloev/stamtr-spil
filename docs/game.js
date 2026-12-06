@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 const W=960,H=540,FLOOR=438,WORLD=1840;
 const keys={left:false,right:false,jump:false,up:false,down:false},touch={left:false,right:false,jump:false,down:false};
-const farmsteadArt=new Image();farmsteadArt.src='./assets/farmstead-title.svg';
+const farmsteadArt=new Image();farmsteadArt.src='./assets/farmstead-world.svg';
 const images={};[1,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.src='./assets/processed/player/player_'+String(n).padStart(3,'0')+'.png';images[n]=im});
 const state=loadSave();let camera=0,last=0,tick=0,dialog=null,dialogIndex=0,near=null,started=!!state.started,journal=false,toast='',toastUntil=0;
 const player={x:state.x||105,y:FLOOR-44,w:27,h:44,vx:0,vy:0,face:1,grounded:false,climbing:false};
@@ -28,7 +28,7 @@ function house(x,y,w,h){const a=sx(x);rect(a-8,y+h-5,w+16,10,'#4e4033');rect(a,y
 function drawBackground(){
  if(farmsteadArt.complete&&farmsteadArt.naturalWidth){
   ctx.drawImage(farmsteadArt,-camera,-320,WORLD,1035);
-  const haze=ctx.createLinearGradient(0,0,0,H);haze.addColorStop(0,'#101e23aa');haze.addColorStop(.38,'#263b3540');haze.addColorStop(1,'#111a1740');ctx.fillStyle=haze;ctx.fillRect(0,0,W,H);
+  const haze=ctx.createLinearGradient(0,0,0,H);haze.addColorStop(0,'#1c30351f');haze.addColorStop(.42,'#5264480b');haze.addColorStop(1,'#283b2012');ctx.fillStyle=haze;ctx.fillRect(0,0,W,H);const light=ctx.createRadialGradient(690,125,18,690,125,570);light.addColorStop(0,'#ffe0a02a');light.addColorStop(1,'#ffe0a000');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
  }else{
   const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#172b30');sky.addColorStop(.6,'#68725f');sky.addColorStop(1,'#a58a65');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
  }
@@ -59,7 +59,7 @@ function draw(){drawBackground();drawProps();
  drawPlayer();
  if(near&&!dialog&&!journal){ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.fillStyle='#172c2a';ctx.fillText('E',sx(near.x),player.y-15);ctx.fillStyle='#f8e6bd';ctx.fillText('E  '+near.label.toUpperCase(),sx(near.x),player.y-30);ctx.textAlign='left'}
  // atmospheric vignette and warm edge
- const vg=ctx.createRadialGradient(W/2,H/2,120,W/2,H/2,620);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#15231d55');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+ const vg=ctx.createRadialGradient(W/2,H/2,120,W/2,H/2,620);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#15231d24');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  if(toast&&performance.now()<toastUntil){ctx.fillStyle='#172b32dd';ctx.fillRect(300,24,360,34);ctx.fillStyle='#f0d5a0';ctx.font='12px monospace';ctx.textAlign='center';ctx.fillText(toast,480,46);ctx.textAlign='left'}
 }
 function openDialog(speaker,lines,onDone){dialog={speaker,lines,onDone};dialogIndex=0;$('speaker').textContent=speaker.toUpperCase();$('line').textContent=lines[0];$('next').textContent='Videre ↗';$('dialog').hidden=false}
