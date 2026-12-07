@@ -10,6 +10,16 @@
   /* ================= canvas & scaling ================= */
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
+  /* Hi-res text/UI layer: same CSS box as the pixel canvas but backed at
+     device resolution. Pixel art stays magnified+pixelated; text rasterizes
+     natively so glyphs are never blurred by the integer upscale. */
+  let uiCv = document.getElementById('ui');
+  if (!uiCv) {
+    uiCv = document.createElement('canvas');
+    uiCv.id = 'ui';
+    document.body.appendChild(uiCv);
+  }
+  const ui = uiCv.getContext('2d');
   let SCALE = 1, LOGW = 320, LOGH = 180, CSS_S = 1;
   function resize() {
     const DPR = Math.min(window.devicePixelRatio || 1, 3);
@@ -24,6 +34,18 @@
     CSS_S = SCALE / DPR;
     canvas.style.width = (LOGW * CSS_S) + 'px';
     canvas.style.height = (LOGH * CSS_S) + 'px';
+    uiCv.width = LOGW * SCALE; uiCv.height = LOGH * SCALE;
+    uiCv.style.position = 'fixed';
+    uiCv.style.zIndex = '1';
+    const r = canvas.getBoundingClientRect();
+    uiCv.style.left = Math.round(r.left) + 'px';
+    uiCv.style.top = Math.round(r.top) + 'px';
+    uiCv.style.width = canvas.style.width;
+    uiCv.style.height = canvas.style.height;
+    uiCv.style.pointerEvents = 'none';
+    uiCv.style.imageRendering = 'auto';
+    ui.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    ui.textBaseline = 'top';
     ctx.imageSmoothingEnabled = false;
     if (typeof buildButtons === 'function') buildButtons();
   }
@@ -35,23 +57,23 @@
   const FONT_BODY = '14px VT323, monospace';
   const FONT_SMALL = '10px VT323, monospace';
   const FONT_HEAD = '8px "Press Start 2P", monospace';
-  function setFont(f) { ctx.font = f; }
+  function setFont(f) { ui.font = f; }
   function wrap(text, maxW, font) {
     setFont(font);
     const words = String(text).split(' ');
     const lines = []; let line = '';
     for (const w of words) {
       const t = line ? line + ' ' + w : w;
-      if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+      if (ui.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
     }
     if (line) lines.push(line);
     return lines;
   }
   function text(str, x, y, font, color, align) {
-    setFont(font); ctx.fillStyle = color || '#e8e0d0';
-    ctx.textAlign = align || 'left'; ctx.textBaseline = 'top';
-    ctx.fillText(str, Math.round(x), Math.round(y));
-    ctx.textAlign = 'left';
+    setFont(font); ui.fillStyle = color || '#e8e0d0';
+    ui.textAlign = align || 'left'; ui.textBaseline = 'top';
+    ui.fillText(str, Math.round(x), Math.round(y));
+    ui.textAlign = 'left';
   }
   function panel(x, y, w, h, bg, border) {
     ctx.fillStyle = '#000000'; ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
@@ -166,6 +188,7 @@
   let holdL = false, holdR = false;
   let TOUCH = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
   try { if (new URLSearchParams(location.search).has('touch')) TOUCH = true; } catch (e) {}
+  const CTRL_STRIP = 48; // reserved opaque control bar at the bottom on touch devices
 
   function showToast(msg, ms) { toast = msg; toastUntil = T + (ms || 2600); }
 
@@ -455,7 +478,7 @@
   }
 
   /* ================= layout helpers ================= */
-  function walkline() { return LOGH - 20; }
+  function walkline() { return LOGH - 20 - (TOUCH ? CTRL_STRIP : 0); }
   function uiTop() { return 0; }
 
   /* ================= update ================= */
@@ -488,19 +511,19 @@
 
   /* ================= draw: shared chrome ================= */
   function drawCursor() {
-    if (!pointer.active || pointer.x < 0) return;
+    if (TOUCH || !pointer.active || pointer.x < 0) return;
     const x = Math.round(pointer.x), y = Math.round(pointer.y);
     const over = hitButton(buttons, x, y) || (mode === 'play' && !dlg && !pz && !journalOpen && !menuOpen && spotAt(x, y));
-    ctx.fillStyle = over ? '#f4d67c' : '#e8e0d0';
-    if (over) { ctx.fillRect(x - 3, y - 3, 7, 7); ctx.fillStyle = '#241c08'; ctx.fillRect(x - 1, y - 1, 3, 3); }
-    else { ctx.fillRect(x, y, 5, 3); ctx.fillRect(x, y, 3, 5); ctx.fillRect(x + 1, y + 1, 1, 1); }
+    ui.fillStyle = over ? '#f4d67c' : '#e8e0d0';
+    if (over) { ui.fillRect(x - 3, y - 3, 7, 7); ui.fillStyle = '#241c08'; ui.fillRect(x - 1, y - 1, 3, 3); }
+    else { ui.fillRect(x, y, 5, 3); ui.fillRect(x, y, 3, 5); ui.fillRect(x + 1, y + 1, 1, 1); }
   }
 
   function drawToast() {
     if (!toast || T > toastUntil || pz) return;
     const lines = wrap(toast, LOGW - 44, FONT_SMALL);
     let tw = 0;
-    for (const l of lines) tw = Math.max(tw, ctx.measureText(l).width);
+    for (const l of lines) tw = Math.max(tw, ui.measureText(l).width);
     tw = Math.min(LOGW - 20, tw + 26);
     const th = lines.length * 11 + 7;
     const x = Math.round((LOGW - tw) / 2), y = 18;
@@ -527,13 +550,16 @@
   }
   function drawControls() {
     if (!TOUCH) return;
-    const bw = 46, bh = 34, gy = LOGH - bh - 8;
+    const bw = 46, bh = 34, gy = LOGH - bh - 7;
+    // Opaque bar so the ground line and scene stay fully visible above the controls.
+    ctx.fillStyle = '#0b0a12'; ctx.fillRect(0, LOGH - CTRL_STRIP, LOGW, CTRL_STRIP);
+    ctx.fillStyle = '#2e2a3c'; ctx.fillRect(0, LOGH - CTRL_STRIP, LOGW, 1);
     if (!dlg) {
       padBtn(8, gy, bw, bh, '\u25C0', holdL, () => { holdL = true; });
       padBtn(12 + bw, gy, bw, bh, '\u25B6', holdR, () => { holdR = true; });
       padBtn(LOGW - 72, gy, 62, bh, UI.use || 'BRUG', false, () => interactNearest());
     } else {
-      padBtn(LOGW - 72, LOGH - 66 - 8 - bh, 62, bh, '\u25B6', false, () => advanceDialog());
+      padBtn(LOGW - 72, gy, 62, bh, '\u25B6', false, () => advanceDialog());
     }
   }
 
@@ -581,7 +607,7 @@
       // title (wrap 1 line)
       const t1 = ch.title.toUpperCase();
       setFont(FONT_HEAD);
-      let t = t1; while (ctx.measureText(t).width > w - 90 && t.length > 4) t = t.slice(0, t.length - 2);
+      let t = t1; while (ui.measureText(t).width > w - 90 && t.length > 4) t = t.slice(0, t.length - 2);
       text(t, x + 26, y + 5, FONT_HEAD, active ? '#f2ead4' : '#3e3a4c');
       text(ch.place + ' · ' + ch.date, x + 26, y + 14, FONT_SMALL, active ? '#9a92a8' : '#3e3a4c');
       if (st === 'done') text(UI.done || 'FÆRDIG', x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#7ab06a', 'right');
@@ -722,7 +748,7 @@
         if (hovered || near) {
           const label = (hovered ? s.prompt : s.label).toUpperCase();
           setFont(FONT_SMALL);
-          const lw = ctx.measureText(label).width + 10;
+          const lw = ui.measureText(label).width + 10;
           const lx = clamp(Math.round(sx - lw / 2), 4, LOGW - lw - 4);
           const ly = wl - 52;
           ctx.fillStyle = '#000'; ctx.fillRect(lx - 1, ly - 1, lw + 2, 12);
@@ -761,7 +787,7 @@
   }
 
   function drawDialog() {
-    const ph = 66, px = 8, pw = LOGW - 16, py = LOGH - ph - 6;
+    const ph = 66, px = 8, pw = LOGW - 16, py = LOGH - ph - 6 - (TOUCH ? CTRL_STRIP : 0);
     panel(px, py, pw, ph, '#14121e');
     text(dlg.who.toUpperCase(), px + 8, py + 5, FONT_HEAD, '#c9a227');
     const line = (dlg.lines[dlg.i] || '').slice(0, Math.floor(dlg.chars));
@@ -903,7 +929,7 @@
         const idx = +m[1], slot = pz.slots[idx];
         const label = slot.opts[slot.i];
         setFont(FONT_BODY);
-        const w = Math.max(40, ctx.measureText(label).width + 12);
+        const w = Math.max(40, ui.measureText(label).width + 12);
         drawPzChip(px + 12, yy, Math.min(w, maxLineW), 16, label, '#231e34', '#f4d67c');
         const sx = px + 12, sy = yy;
         const capturedIdx = idx;
@@ -996,6 +1022,7 @@
   /* ================= main loop ================= */
   function draw() {
     buttons = [];
+    ui.clearRect(0, 0, LOGW, LOGH);
     if (mode === 'boot') drawBoot();
     else if (mode === 'title') drawTitle();
     else if (mode === 'select') drawSelect();
