@@ -107,6 +107,51 @@
   const spriteCache = {};
   const johannes = SPR.johannes;
 
+  /* ==== character atlas: real sprite sheet (atlas.png + atlas.json) ==== */
+  /* The sheet is used when it loads; otherwise rendering falls back to the
+     compiled pixel maps in sprites.js, so the game never breaks offline. */
+  const AT = { ready: false, sheet: null, fw: 12, fh: 20, n: 0 };
+  (function loadAtlas() {
+    function paintFromMaps(j) {
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = j.meta.size.w; cv.height = j.meta.size.h;
+        const c2 = cv.getContext('2d');
+        for (const f of j.frames) {
+          (f.map || []).forEach((row, y) => {
+            for (let x = 0; x < row.length; x++) {
+              const col = j.palette[row[x]];
+              if (col) { c2.fillStyle = col; c2.fillRect(f.x + x, f.y + y, 1, 1); }
+            }
+          });
+        }
+        AT.sheet = cv; AT.ready = true;
+      } catch (e) {}
+    }
+    if (typeof fetch !== 'function') return;
+    fetch('atlas.json').then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!j || !j.meta) return;
+      AT.fw = j.meta.frameW || 12; AT.fh = j.meta.frameH || 20; AT.n = j.frames.length;
+      const img = new Image();
+      img.onload = () => {
+        if (img.naturalWidth !== j.meta.size.w || img.naturalHeight !== j.meta.size.h) return paintFromMaps(j);
+        const cv = document.createElement('canvas');
+        cv.width = j.meta.size.w; cv.height = j.meta.size.h;
+        cv.getContext('2d').drawImage(img, 0, 0);
+        AT.sheet = cv; AT.ready = true;
+      };
+      img.onerror = () => paintFromMaps(j);
+      img.src = j.meta.image || 'atlas.png';
+    }).catch(() => {});
+  })();
+  function drawAtlasFrame(i, x, y, flip) {
+    if (!AT.ready || i < 0 || i >= AT.n) return false;
+    x = Math.round(x); y = Math.round(y);
+    if (flip) { ctx.save(); ctx.translate(x + AT.fw, y); ctx.scale(-1, 1); ctx.drawImage(AT.sheet, i * AT.fw, 0, AT.fw, AT.fh, 0, 0, AT.fw, AT.fh); ctx.restore(); }
+    else ctx.drawImage(AT.sheet, i * AT.fw, 0, AT.fw, AT.fh, x, y, AT.fw, AT.fh);
+    return true;
+  }
+
   /* ================= game state ================= */
   let mode = 'boot'; // boot,title,select,card,play,epilogue,ending
   let T = 0, lastTs = 0;
@@ -647,15 +692,17 @@
       if (lk.boot) cols.b = lk.boot;
       drawSpriteMap(base.frames[frame], cols, frame, Math.round(s.x - game.cam - 6), wl - 20 - bob, false);
     }
-    // player
+    // player — sprite-sheet atlas first, compiled pixel maps as fallback
     const p = game.player;
-    const walking = p.moving;
-    const wf = SPR.johannes.walkFrames;
-    let frame = 0;
-    if (T < p.reachUntil) frame = 5;
-    else if (walking) frame = wf[Math.floor(T * 7) % wf.length];
-    else frame = (Math.sin(T * 1.4) > 0.92) ? 6 : 0;
-    drawSpriteMap(johannes.frames[frame], johannes.colors, frame, Math.round(p.x - game.cam - 6), wl - 20, p.face < 0);
+    const IX = johannes.idx || { idle: 0, blink: 6, reach: 5, walk: SPR.johannes.walkFrames };
+    let frame = IX.idle;
+    if (T < p.reachUntil) frame = IX.reach;
+    else if (p.moving) frame = IX.walk[Math.floor(T * 9) % IX.walk.length];
+    else frame = (Math.sin(T * 1.4) > 0.92) ? IX.blink : IX.idle;
+    const px = Math.round(p.x - game.cam - 6), py = wl - 20, flip = p.face < 0;
+    if (!drawAtlasFrame(frame, px, py, flip)) {
+      drawSpriteMap(johannes.frames[frame], johannes.colors, frame, px, py, flip);
+    }
 
     // interaction labels & markers
     hoverHot = null;
@@ -975,7 +1022,8 @@
     buttonCount: () => buttons.length,
     player: () => (game ? { x: Math.round(game.player.x), cam: Math.round(game.cam) } : null),
     enter: (i) => { if (CHAPTERS[i]) beginPlay(CHAPTERS[i]); },
-    warp: (x) => { if (game) { game.player.x = clamp(x, 24, game.ww - 24); game.player.tx = game.player.x; } }
+    warp: (x) => { if (game) { game.player.x = clamp(x, 24, game.ww - 24); game.player.tx = game.player.x; } },
+    atlas: () => ({ ready: AT.ready, n: AT.n, fw: AT.fw, fh: AT.fh })
   };
 
   async function boot() {
