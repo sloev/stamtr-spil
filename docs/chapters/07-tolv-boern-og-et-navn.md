@@ -91,7 +91,7 @@ and an Argentine death record.
   "title": "Tolv børn og et navn",
   "place": "Dalsgård, Rinkenæs",
   "date": "1895",
-  "room": "farm",
+  "room": "dalsgaard",
   "worldWidth": 640,
   "objective": "Match brødrene til deres dokumenterede skæbner — og hold navnet adskilt fra slægten.",
   "intro": [
@@ -104,7 +104,10 @@ and an Argentine death record.
     "Og Trankebar? En admiral med næsten samme navn, mere end to hundrede år tidligere. En familiefortælling, intet bevis. Navnelighed er ikke slægtskab — det er lommebogens vigtigste regel."
   ],
   "conclusion": "Dokumenteret: familiebilledet fra 1895 viser alle tolv børn af Edvard Hammer Gedde og Mathilde Ludvigsen (gift 8. juli 1870, Næstved) — formentlig en gave til sølvbryllupet; Ove Gedde (f. 31.3.1877) skyllet over bord som jungmand fra skoleskibet Georg Stage i 1894; Emil Ludvig Eduard Gedde knyttet til Slob Experimental Station på St. Croix (underskriften 'Eduard Gedde' i The Herald, april 1918; forsøg 1915–22 ifølge biografien — men Longfield Smith var agronomist in charge i 1918/1920), plantageejer i Eldorado, Misiones, fra 1923, Ridder af Dannebrog 2.5.1953. Familieoplysning: Trankebar-forbindelsen til admiral Ove Gjedde (1620) er en familiefortælling — ingen kilde forbinder ham med den borgerlige officersslægt Gedde; kaptajn Ove Samuel Gedde (1778–1843, Kronens Regiment, Helsingør) er den nærmeste dokumenterede 'kaptajn'. Spørgsmålet om navnets slægtskab forbliver uafklaret, og Emils præcise rolle ved forsøgsstationen forbliver uafklaret.",
-  "keepsake": { "id": "gedde-photo-1895", "name": "Minde om familiebilledet, 1895" },
+  "keepsake": {
+    "id": "gedde-photo-1895",
+    "name": "Minde om familiebilledet, 1895"
+  },
   "notes": [
     "[DOKUMENTERET] Familien Gedde (maskinskrevet slægtsopgørelse, familiens eksemplar): familiebilledet fra 1895 med alle 12 børn, formentlig til Edvard Hammer Gedde og Mathilde Ludvigsens sølvbryllup (gift 8.7.1870, Sankt Peders Kirke, Næstved).",
     "[DOKUMENTERET] Ove Gedde (f. 31.3.1877): skyllet over bord som jungmand fra skoleskibet 'Georg Stage' i 1894 (slægtsopgørelsen; Link-Lives).",
@@ -118,7 +121,13 @@ and an Argentine death record.
       "base": "woman",
       "name": "Paula — 'Laue'",
       "x": 180,
-      "look": { "hair": "#5a3a24", "cloth": "#6e5560", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e8b088" },
+      "look": {
+        "hair": "#5a3a24",
+        "cloth": "#6e5560",
+        "accent": "#d8c8a8",
+        "boot": "#3a2c22",
+        "skin": "#e8b088"
+      },
       "dialog": [
         "Jeg hedder Paula, men familien kalder mig Laue. Nummer otte af tolv — født i Tamdrup i 1880.",
         "Fotografiet er en gave til far og mors sølvbryllup: femogtyve år efter vielsen i Næstved, den 8. juli 1870. Alle tolv børn er med.",
@@ -126,6 +135,25 @@ and an Argentine death record.
       ],
       "after": [
         "Tolv år senere stod jeg selv som brud — og siden som gårdkone på Dalsgård, med familien voksende videre i flere retninger på én gang."
+      ],
+      "routine": [
+        {
+          "wait": 4
+        },
+        {
+          "walk": 214
+        },
+        {
+          "anim": "work",
+          "t": 3,
+          "face": 1
+        },
+        {
+          "walk": 180
+        },
+        {
+          "wait": 2
+        }
       ]
     },
     {
@@ -133,7 +161,13 @@ and an Argentine death record.
       "base": "elder",
       "name": "Edvard Hammer Gedde",
       "x": 430,
-      "look": { "hair": "#9a9aa0", "cloth": "#3c4048", "accent": "#5a4a3a", "boot": "#22242a", "skin": "#d8b090" },
+      "look": {
+        "hair": "#9a9aa0",
+        "cloth": "#3c4048",
+        "accent": "#5a4a3a",
+        "boot": "#22242a",
+        "skin": "#d8b090"
+      },
       "dialog": [
         "Edvard Hammer Gedde, proprietær. Mellemnavnet fik jeg efter min fars plejefar — sognepræsten i Herlufmagle.",
         "Kaptajnen i slægten? Det er Ove Samuel Gedde, 1778–1843, Kronens Regiment i Helsingør. En borgerlig officer — ikke adel.",
@@ -141,15 +175,55 @@ and an Argentine death record.
       ],
       "after": [
         "Et navn er et navn. Slægten er, hvad dokumenterne viser. Hold fast i forskellen — den er hele forskellen."
+      ],
+      "routine": [
+        {
+          "wait": 2
+        },
+        {
+          "walk": 452
+        },
+        {
+          "anim": "write",
+          "t": 4,
+          "face": 1
+        },
+        {
+          "walk": 430
+        },
+        {
+          "face": -1,
+          "t": 3
+        }
       ]
     }
   ],
   "props": [
-    { "type": "fence", "x": 100 },
-    { "type": "cart", "x": 270 },
-    { "type": "well", "x": 350 },
-    { "type": "papers", "x": 470 },
-    { "type": "sign", "x": 600, "text": "DALSGÅRD" }
+    {
+      "type": "tree",
+      "x": 60
+    },
+    {
+      "type": "fence",
+      "x": 100
+    },
+    {
+      "type": "cart",
+      "x": 270
+    },
+    {
+      "type": "well",
+      "x": 350
+    },
+    {
+      "type": "table",
+      "x": 470
+    },
+    {
+      "type": "sign",
+      "x": 622,
+      "text": "DALSGÅRD"
+    }
   ],
   "hotspots": [
     {
@@ -158,11 +232,18 @@ and an Argentine death record.
       "label": "Fotografiet fra 1895",
       "prompt": "Undersøg fotografiet",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Et fotografi fra 1895: alle tolv børn af Edvard Hammer Gedde og Mathilde Ludvigsen, samlet til sølvbryllupet.",
-          "Femogtyve år, tolv børn, ét kamera. Hvis et dokument kan holde en hel familie i ét halvt minut, er det sådan et billede."
-        ] } },
-        { "puzzle": "soeskende" }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Et fotografi fra 1895: alle tolv børn af Edvard Hammer Gedde og Mathilde Ludvigsen, samlet til sølvbryllupet.",
+              "Femogtyve år, tolv børn, ét kamera. Hvis et dokument kan holde en hel familie i ét halvt minut, er det sådan et billede."
+            ]
+          }
+        },
+        {
+          "puzzle": "soeskende"
+        }
       ]
     },
     {
@@ -171,11 +252,18 @@ and an Argentine death record.
       "label": "Navnet Gedde",
       "prompt": "Gennemgå navnet",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Edvard Hammer Gedde. Kaptajn Ove Samuel Gedde, 1778–1843, Helsingør. Det er dokumenterede navne på den dokumenterede linje.",
-          "Og så admiral Ove Gjedde, Trankebar 1620. Næsten ens navn. Ingen kilde, der forbinder ham. Familieoplysning på den ene side — ingen kilde på den anden."
-        ] } },
-        { "note": "[FAMILIEOPLYSNING] Trankebar-forbindelsen til admiral Ove Gjedde (1620) er en familiefortælling. Den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde — indtil et bevis dukker op." }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Edvard Hammer Gedde. Kaptajn Ove Samuel Gedde, 1778–1843, Helsingør. Det er dokumenterede navne på den dokumenterede linje.",
+              "Og så admiral Ove Gjedde, Trankebar 1620. Næsten ens navn. Ingen kilde, der forbinder ham. Familieoplysning på den ene side — ingen kilde på den anden."
+            ]
+          }
+        },
+        {
+          "note": "[FAMILIEOPLYSNING] Trankebar-forbindelsen til admiral Ove Gjedde (1620) er en familiefortælling. Den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde — indtil et bevis dukker op."
+        }
       ]
     },
     {
@@ -184,10 +272,15 @@ and an Argentine death record.
       "label": "Skoleskibet Georg Stage",
       "prompt": "Tænk på Ove",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Ove, født 1877. Jungmand på skoleskibet Georg Stage. Skyllet over bord i 1894 — året før fotografiet.",
-          "Billedet viser alle tolv. Hvordan familien tog ham med på det, er ikke dokumenteret. At de tæller ham med — det er det."
-        ] } }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Ove, født 1877. Jungmand på skoleskibet Georg Stage. Skyllet over bord i 1894 — året før fotografiet.",
+              "Billedet viser alle tolv. Hvordan familien tog ham med på det, er ikke dokumenteret. At de tæller ham med — det er det."
+            ]
+          }
+        }
       ]
     },
     {
@@ -196,10 +289,28 @@ and an Argentine death record.
       "label": "Dalsgård",
       "prompt": "Se på gården",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Paula giftede sig i 1907 med Jens Jensen, gårdejer her på Dalsgård i Rinkenæs. Familiens beretning tæller syv børn.",
-          "De yngstes navne er skjult i forskningen af hensyn til privatlivet. Det respekterer vi — også i et spil."
-        ] } }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Paula giftede sig i 1907 med Jens Jensen, gårdejer her på Dalsgård i Rinkenæs. Familiens beretning tæller syv børn.",
+              "De yngstes navne er skjult i forskningen af hensyn til privatlivet. Det respekterer vi — også i et spil."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-stuen",
+      "x": 556,
+      "kind": "door",
+      "label": "Stuehuset",
+      "prompt": "Gå ind i stuen",
+      "actions": [
+        {
+          "goto": "stuen",
+          "x": 40
+        }
       ]
     }
   ],
@@ -210,16 +321,47 @@ and an Argentine death record.
       "brief": "Sæt hver bror ved den skæbne, familiens slægtsopgørelse skriver ham ind i.",
       "wrongFeedback": "Passer ikke helt. Tjek slægtsopgørelsen igen — navnene ligner hinanden, skæbnerne gør ikke.",
       "left": [
-        { "id": "l-ovef", "label": "Ove Frederik" },
-        { "id": "l-emil", "label": "Emil Ludvig Eduard" },
-        { "id": "l-olaf", "label": "Olaf" }
+        {
+          "id": "l-ovef",
+          "label": "Ove Frederik"
+        },
+        {
+          "id": "l-emil",
+          "label": "Emil Ludvig Eduard"
+        },
+        {
+          "id": "l-olaf",
+          "label": "Olaf"
+        }
       ],
       "right": [
-        { "id": "r-lojtnant", "label": "Blev premierløjtnant" },
-        { "id": "r-argentina", "label": "Plantageejer i Argentina — efter St. Croix" },
-        { "id": "r-shanghai", "label": "Drog til Shanghai" }
+        {
+          "id": "r-lojtnant",
+          "label": "Blev premierløjtnant"
+        },
+        {
+          "id": "r-argentina",
+          "label": "Plantageejer i Argentina — efter St. Croix"
+        },
+        {
+          "id": "r-shanghai",
+          "label": "Drog til Shanghai"
+        }
       ],
-      "solution": [["l-ovef", "r-lojtnant"], ["l-emil", "r-argentina"], ["l-olaf", "r-shanghai"]],
+      "solution": [
+        [
+          "l-ovef",
+          "r-lojtnant"
+        ],
+        [
+          "l-emil",
+          "r-argentina"
+        ],
+        [
+          "l-olaf",
+          "r-shanghai"
+        ]
+      ],
       "success": [
         "Ove Frederik: premierløjtnant. Emil Ludvig Eduard: St. Croix og siden plantageejer i Argentina. Olaf: Shanghai.",
         "Tre brødre, tre kontinenter — og én dokumenteret slægtsopgørelse at vende tilbage til."
@@ -231,12 +373,136 @@ and an Argentine death record.
   "final": {
     "x": 630,
     "label": "Tilbage til nutiden",
-    "requires": ["soeskende"],
-    "lockedSay": ["Fotografiet ligger på bordet. Brødrenes skæbner skal i orden først."],
+    "requires": [
+      "soeskende"
+    ],
+    "lockedSay": [
+      "Fotografiet ligger på bordet. Brødrenes skæbner skal i orden først."
+    ],
     "say": [
       "Tre slægtslinjer, tre gåder, tre konklusioner med kildehenvisninger. Lommebogen er vokset — og mangler stadig svar.",
       "Familiens historier fortsætter. Nu ved jeg, hvordan de skrives: fra kilderne, én ad gangen, og aldrig hurtigere, end beviserne kan gå."
     ]
+  },
+  "critters": [
+    {
+      "type": "goose",
+      "x": 300,
+      "range": 18
+    },
+    {
+      "type": "goose",
+      "x": 318,
+      "range": 18
+    },
+    {
+      "type": "dog",
+      "x": 400,
+      "range": 40
+    },
+    {
+      "type": "hen",
+      "x": 110,
+      "range": 20
+    }
+  ],
+  "scenes": {
+    "stuen": {
+      "title": "Storstuen på Dalsgård",
+      "room": "storstue",
+      "worldWidth": 320,
+      "critters": [
+        {
+          "type": "cat",
+          "x": 110,
+          "range": 14
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "stuen-door",
+          "x": 30,
+          "kind": "door",
+          "label": "Døren",
+          "prompt": "Gå ud på gårdspladsen",
+          "actions": [
+            {
+              "goto": "main",
+              "x": 556
+            }
+          ]
+        },
+        {
+          "id": "stuen-mirror",
+          "x": 128,
+          "kind": "ambience",
+          "label": "Spejlet",
+          "prompt": "Se i spejlet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Et spejl over bordenden. Et fotografi tages ikke hver dag — i dag skal alle se ordentlige ud."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "stuen-table",
+          "x": 182,
+          "kind": "ambience",
+          "label": "Festbordet",
+          "prompt": "Se på festbordet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Hvid dug, lys og kage. Et sølvbryllup samler familien — tolv børn omkring ét bord.",
+                  "Bordet er spillets illustration. Fotografiet er det, der er bevaret."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "stuen-stove",
+          "x": 262,
+          "kind": "ambience",
+          "label": "Kakkelovnen",
+          "prompt": "Se på kakkelovnen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kakkelovnen er kold. Det er sommer, og døren står åben ud mod gården."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "stuen-clock",
+          "x": 296,
+          "kind": "ambience",
+          "label": "Stueuret",
+          "prompt": "Se på stueuret",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Uret tikker. Sommeren 1895 — og i stuen står tiden stille et øjeblik."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }
 ```

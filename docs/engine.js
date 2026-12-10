@@ -641,10 +641,12 @@
       if (c.type === 'horse') continue;
       const d = p.x - c.x, ad = Math.abs(d);
       if (c.type === 'dog' && ad > 44 && ad < 150) { c.target = clamp(p.x - Math.sign(d) * 26, lo, hi); c.speed = 36; }
-      if (!c.flee && ((c.type === 'hen' && ad < 18) || (c.type === 'cat' && ad < 26))) {
+      if (!c.flee && ((c.type === 'hen' && ad < 18) || (c.type === 'cat' && ad < 26) || (c.type === 'sheep' && ad < 16))) {
         c.target = clamp(c.x - (d >= 0 ? 1 : -1) * (c.type === 'cat' ? 44 : 26), lo, hi);
-        c.speed = c.type === 'cat' ? 40 : 34; c.flee = true;
+        c.speed = c.type === 'cat' ? 40 : (c.type === 'sheep' ? 26 : 34); c.flee = true;
       }
+      // a goose comes at you with its neck out, then loses interest
+      if (c.type === 'goose' && c.target == null && ad > 14 && ad < 46 && T >= c.until && noise(c.seed + Math.floor(T * 2)) > 0.6) { c.target = clamp(p.x - Math.sign(d) * 12, lo, hi); c.speed = 22; c.st = 'hiss'; }
       if (c.target != null) {
         const dx = c.target - c.x, st = Math.sign(dx) * Math.min(Math.abs(dx), c.speed * dt);
         if (dx) c.face = dx > 0 ? 1 : -1;
@@ -658,6 +660,12 @@
         } else if (c.type === 'cat') {
           c.st = r < 0.5 ? 'flick' : 'sit'; c.until = T + 1 + r * 2;
           if (r > 0.8 && Math.abs(c.x - c.home) > 8 && ad > 40) { c.target = c.home; c.speed = 18; }
+        } else if (c.type === 'cow' || c.type === 'sheep') {
+          if (r < 0.65) { c.st = r < 0.3 ? 'chew' : 'graze'; c.until = T + 2 + r * 3; }
+          else { c.st = 'idle'; c.target = clamp(c.home + (r2 - 0.5) * 2 * c.range, lo, hi); c.speed = c.type === 'cow' ? 6 : 10; }
+        } else if (c.type === 'goose') {
+          c.st = r < 0.4 ? 'hiss' : 'idle'; c.until = T + 2.5 + r * 2;
+          if (c.st === 'idle' && Math.abs(c.x - c.home) > c.range) { c.target = c.home; c.speed = 12; }
         } else if (c.type === 'dog') {
           c.st = 'idle'; c.until = T + 1.5;
           if (Math.abs(c.x - c.home) > c.range && ad >= 150) { c.target = c.home; c.speed = 24; }
@@ -670,6 +678,9 @@
     if (c.type === 'hen') return moving ? (step ? 'walk' : 'idle') : (c.st === 'peck' && Math.floor(T * 6) % 2 ? 'peck' : 'idle');
     if (c.type === 'cat') return moving ? (step ? 'walk' : 'walk2') : (c.st === 'flick' && Math.floor(T * 3) % 2 ? 'flick' : 'sit');
     if (c.type === 'dog') return moving ? (step ? 'walk' : 'idle') : (Math.abs(game.player.x - c.x) < 60 && Math.floor(T * 6) % 2 ? 'wag' : 'idle');
+    if (c.type === 'cow') return moving ? (step ? 'walk' : 'idle') : (c.st === 'chew' ? (Math.floor(T * 2) % 2 ? 'chew' : 'graze') : (c.st === 'graze' ? 'graze' : 'idle'));
+    if (c.type === 'sheep') return moving ? (step ? 'walk' : 'idle') : (c.st === 'idle' ? 'idle' : 'graze');
+    if (c.type === 'goose') return moving ? (step ? 'walk' : 'idle') : (c.st === 'hiss' && Math.abs(game.player.x - c.x) < 50 ? 'hiss' : 'idle');
     return Math.sin(T * 0.5 + c.seed) > 0.6 ? 'down' : 'idle';
   }
 
@@ -725,7 +736,7 @@
   }
 
   /* ================= layout helpers ================= */
-  const INTERIORS = { parlour: 1, barn: 1, birthroom: 1, office: 1, fishhouse: 1 };  // cutaway houses
+  const INTERIORS = { parlour: 1, barn: 1, birthroom: 1, office: 1, fishhouse: 1, langohouse: 1, husmandshus: 1, storstue: 1 };  // cutaway houses
   function walkline() {
     // World px. Landscape: the ground sits 12 px above the control bar.
     // Portrait: outdoors a little below the middle, with the foreground

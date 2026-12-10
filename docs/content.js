@@ -1623,7 +1623,7 @@ window.SPOR_CHAPTERS = [
   "title": "Kongen af Langø",
   "place": "Langø, Lindelse Nor",
   "date": "1894–1911",
-  "room": "coast",
+  "room": "lango",
   "worldWidth": 660,
   "objective": "Sæt øens dokumenterede tidslinje i rækkefølge — og lær, hvad der stadig mangler.",
   "intro": [
@@ -1666,6 +1666,26 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Sølvbægeret kom i 1933. Det var tungere end dæmningen — men sværere at forklare en fjord, at øen nu var landfast."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 196
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": -1
+     },
+     {
+      "walk": 150
+     },
+     {
+      "face": 1,
+      "t": 3
+     }
     ]
    },
    {
@@ -1689,6 +1709,25 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Øen er ikke en ø længere. Det var hele drømmen — og nu står den der, med jord under fødderne.",
      "Og jeg? Den 7. september, på min fødselsdag, gik jeg som den første i land på Langeland ad den nye dæmning. Sådan gemmer familien det — og sådan gemmer jeg det."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 292
+     },
+     {
+      "anim": "reach",
+      "t": 2,
+      "face": -1
+     },
+     {
+      "walk": 320
+     },
+     {
+      "wait": 3
+     }
     ]
    }
   ],
@@ -1713,6 +1752,10 @@ window.SPOR_CHAPTERS = [
     "type": "sign",
     "x": 610,
     "text": "LANGØ"
+   },
+   {
+    "type": "stones",
+    "x": 470
    }
   ],
   "hotspots": [
@@ -1767,6 +1810,19 @@ window.SPOR_CHAPTERS = [
         "Kongen af Langø, sagde naboerne. Øgenavne opstår sådan: som en historie, som har brug for et navn."
        ]
       }
+     }
+    ]
+   },
+   {
+    "id": "door-huset",
+    "x": 526,
+    "kind": "door",
+    "label": "Huset",
+    "prompt": "Gå ind i huset",
+    "actions": [
+     {
+      "goto": "huset",
+      "x": 40
      }
     ]
    }
@@ -1828,6 +1884,104 @@ window.SPOR_CHAPTERS = [
     "Skødet fra 1894 ligger stadig i en tingbog, ingen har slået op i. Resolutionen bor i et journalnummer, ingen har skrevet på.",
     "Fra Langeland går sporet videre til Magleby — til husmænd, kirkebøger og et spørgsmål om en mor."
    ]
+  },
+  "critters": [
+   {
+    "type": "cow",
+    "x": 232,
+    "range": 26
+   },
+   {
+    "type": "cow",
+    "x": 270,
+    "range": 20
+   },
+   {
+    "type": "hen",
+    "x": 598,
+    "range": 18
+   }
+  ],
+  "scenes": {
+   "huset": {
+    "title": "Huset på Langø",
+    "room": "langohouse",
+    "worldWidth": 300,
+    "critters": [
+     {
+      "type": "cat",
+      "x": 160,
+      "range": 16
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "huset-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud på øen",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 526
+       }
+      ]
+     },
+     {
+      "id": "huset-pans",
+      "x": 128,
+      "kind": "ambience",
+      "label": "Mælkefadene",
+      "prompt": "Se på mælkefadene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Flade fade med mælk, der står og sætter fløde. Ane Marie var uddannet mejerske — herude var køkkenet også mejeri."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "huset-churn",
+      "x": 190,
+      "kind": "ambience",
+      "label": "Kærnen",
+      "prompt": "Se på smørkærnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Stødkærnen dunker i takt. Smør kunne sælges — og nogen skulle holde regnskab med det."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "huset-book",
+      "x": 236,
+      "kind": "ambience",
+      "label": "Regnskabsbogen",
+      "prompt": "Se på regnskabsbogen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Ifølge familien stod Ane Marie for økonomien på øen.",
+          "Bogen her er spillets illustration. Selve regnskaberne fra Langø kender vi ikke."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   }
  },
  {
@@ -1836,7 +1990,7 @@ window.SPOR_CHAPTERS = [
   "title": "Husmændene i Nordenbro",
   "place": "Magleby, Nordenbro",
   "date": "1877–1915",
-  "room": "farm",
+  "room": "nordenbro",
   "worldWidth": 640,
   "objective": "Ret dødsdatoen ud fra registret — og lær, hvorfor Krestens mor ikke kan vælges endnu.",
   "intro": [
@@ -1879,6 +2033,26 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Anetavlen nævner mig ikke — felterne er delvist dækket af en blækplet. Nu står jeg her alligevel, med kildehenvisninger i lommen."
+    ],
+    "routine": [
+     {
+      "anim": "work",
+      "t": 5,
+      "face": 1
+     },
+     {
+      "walk": 124
+     },
+     {
+      "wait": 2
+     },
+     {
+      "walk": 150
+     },
+     {
+      "face": -1,
+      "t": 2
+     }
     ]
    },
    {
@@ -1900,10 +2074,33 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Lars døde i 1915, 56 år gammel. Jeg var enke i 1921. Kirkebøgerne husker os alle — dag for dag."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 376
+     },
+     {
+      "anim": "reach",
+      "t": 2,
+      "face": -1
+     },
+     {
+      "walk": 420
+     },
+     {
+      "wait": 3
+     }
     ]
    }
   ],
   "props": [
+   {
+    "type": "tree",
+    "x": 34
+   },
    {
     "type": "fence",
     "x": 90
@@ -1999,6 +2196,19 @@ window.SPOR_CHAPTERS = [
       }
      }
     ]
+   },
+   {
+    "id": "door-huset",
+    "x": 205,
+    "kind": "door",
+    "label": "Husmandshuset",
+    "prompt": "Gå ind i huset",
+    "actions": [
+     {
+      "goto": "huset",
+      "x": 40
+     }
+    ]
    }
   ],
   "puzzles": {
@@ -2046,6 +2256,109 @@ window.SPOR_CHAPTERS = [
     "To Marther. Én dåbslinje. Et spørgsmål, der står med vilje åbent.",
     "Fra Langeland går sporet nu op over landet: til familien Gedde, tolv børn og et billedet fra 1895."
    ]
+  },
+  "critters": [
+   {
+    "type": "sheep",
+    "x": 100,
+    "range": 18
+   },
+   {
+    "type": "sheep",
+    "x": 122,
+    "range": 14
+   },
+   {
+    "type": "hen",
+    "x": 318,
+    "range": 18
+   },
+   {
+    "type": "hen",
+    "x": 336,
+    "range": 14
+   }
+  ],
+  "scenes": {
+   "huset": {
+    "title": "Husmandshuset",
+    "room": "husmandshus",
+    "worldWidth": 260,
+    "critters": [
+     {
+      "type": "hen",
+      "x": 236,
+      "range": 10
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "huset-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud i Fredmose",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 205
+       }
+      ]
+     },
+     {
+      "id": "huset-hearth",
+      "x": 82,
+      "kind": "ambience",
+      "label": "Ildstedet",
+      "prompt": "Se på ildstedet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Et åbent ildsted med en gryde over gløderne. Sådan så mange husmandshuse ud.",
+          "Rummet er spillets illustration — ikke en gengivelse af Krestens eget hus."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "huset-alcove",
+      "x": 145,
+      "kind": "ambience",
+      "label": "Alkoven",
+      "prompt": "Se på alkovesengen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "En alkoveseng bag et ternet forhæng. I et husmandshus sov man tæt, ofte hele familien i ét rum."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "huset-wheel",
+      "x": 200,
+      "kind": "ambience",
+      "label": "Rokken",
+      "prompt": "Se på rokken",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Rokken snurrer langsomt. Uld blev til garn her om aftenen, mens vejret gik hen over taget."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   }
  },
  {
@@ -2054,7 +2367,7 @@ window.SPOR_CHAPTERS = [
   "title": "Tolv børn og et navn",
   "place": "Dalsgård, Rinkenæs",
   "date": "1895",
-  "room": "farm",
+  "room": "dalsgaard",
   "worldWidth": 640,
   "objective": "Match brødrene til deres dokumenterede skæbner — og hold navnet adskilt fra slægten.",
   "intro": [
@@ -2098,6 +2411,25 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Tolv år senere stod jeg selv som brud — og siden som gårdkone på Dalsgård, med familien voksende videre i flere retninger på én gang."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 214
+     },
+     {
+      "anim": "work",
+      "t": 3,
+      "face": 1
+     },
+     {
+      "walk": 180
+     },
+     {
+      "wait": 2
+     }
     ]
    },
    {
@@ -2119,10 +2451,34 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Et navn er et navn. Slægten er, hvad dokumenterne viser. Hold fast i forskellen — den er hele forskellen."
+    ],
+    "routine": [
+     {
+      "wait": 2
+     },
+     {
+      "walk": 452
+     },
+     {
+      "anim": "write",
+      "t": 4,
+      "face": 1
+     },
+     {
+      "walk": 430
+     },
+     {
+      "face": -1,
+      "t": 3
+     }
     ]
    }
   ],
   "props": [
+   {
+    "type": "tree",
+    "x": 60
+   },
    {
     "type": "fence",
     "x": 100
@@ -2136,12 +2492,12 @@ window.SPOR_CHAPTERS = [
     "x": 350
    },
    {
-    "type": "papers",
+    "type": "table",
     "x": 470
    },
    {
     "type": "sign",
-    "x": 600,
+    "x": 622,
     "text": "DALSGÅRD"
    }
   ],
@@ -2219,6 +2575,19 @@ window.SPOR_CHAPTERS = [
       }
      }
     ]
+   },
+   {
+    "id": "door-stuen",
+    "x": 556,
+    "kind": "door",
+    "label": "Stuehuset",
+    "prompt": "Gå ind i stuen",
+    "actions": [
+     {
+      "goto": "stuen",
+      "x": 40
+     }
+    ]
    }
   ],
   "puzzles": {
@@ -2290,6 +2659,126 @@ window.SPOR_CHAPTERS = [
     "Tre slægtslinjer, tre gåder, tre konklusioner med kildehenvisninger. Lommebogen er vokset — og mangler stadig svar.",
     "Familiens historier fortsætter. Nu ved jeg, hvordan de skrives: fra kilderne, én ad gangen, og aldrig hurtigere, end beviserne kan gå."
    ]
+  },
+  "critters": [
+   {
+    "type": "goose",
+    "x": 300,
+    "range": 18
+   },
+   {
+    "type": "goose",
+    "x": 318,
+    "range": 18
+   },
+   {
+    "type": "dog",
+    "x": 400,
+    "range": 40
+   },
+   {
+    "type": "hen",
+    "x": 110,
+    "range": 20
+   }
+  ],
+  "scenes": {
+   "stuen": {
+    "title": "Storstuen på Dalsgård",
+    "room": "storstue",
+    "worldWidth": 320,
+    "critters": [
+     {
+      "type": "cat",
+      "x": 110,
+      "range": 14
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "stuen-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud på gårdspladsen",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 556
+       }
+      ]
+     },
+     {
+      "id": "stuen-mirror",
+      "x": 128,
+      "kind": "ambience",
+      "label": "Spejlet",
+      "prompt": "Se i spejlet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Et spejl over bordenden. Et fotografi tages ikke hver dag — i dag skal alle se ordentlige ud."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "stuen-table",
+      "x": 182,
+      "kind": "ambience",
+      "label": "Festbordet",
+      "prompt": "Se på festbordet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Hvid dug, lys og kage. Et sølvbryllup samler familien — tolv børn omkring ét bord.",
+          "Bordet er spillets illustration. Fotografiet er det, der er bevaret."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "stuen-stove",
+      "x": 262,
+      "kind": "ambience",
+      "label": "Kakkelovnen",
+      "prompt": "Se på kakkelovnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kakkelovnen er kold. Det er sommer, og døren står åben ud mod gården."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "stuen-clock",
+      "x": 296,
+      "kind": "ambience",
+      "label": "Stueuret",
+      "prompt": "Se på stueuret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Uret tikker. Sommeren 1895 — og i stuen står tiden stille et øjeblik."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 ];

@@ -222,6 +222,98 @@
     }
   }
 
+  // Low Danish country house: limewashed (or brick) walls, optional black
+  // half-timbering, a thick reed-thatch roof with a dark ridge. Door at
+  // wx + P.doorAt, 12 px wide, so a door hotspot sits at wx + P.doorAt + 6.
+  function cottage(ctx, V, wx, P) {
+    const x = Math.round(wx - V.cam), wl = V.wl, W = P.w || 90, HH = P.h || 34;
+    if (x > V.w + 20 || x + W < -20) return;
+    const wallY = wl - HH;
+    band(ctx, x, wallY, W, HH, P.wall);
+    if (P.brick) {
+      for (let r = 0; r < HH; r += 3) {
+        band(ctx, x, wallY + r, W, 1, P.wallDark);
+        for (let c = (r / 3 & 1) * 3; c < W; c += 6) band(ctx, x + c, wallY + r + 1, 1, 2, P.wallDark);
+      }
+    } else {
+      for (let i = 0; i < W * 0.8; i++) {
+        const n1 = V.noise(i * 5.1 + wx), n2 = V.noise(i * 3.7 + wx);
+        ctx.fillStyle = P.wallDark;
+        ctx.fillRect(x + Math.floor(n1 * W), wallY + Math.floor(n2 * HH), 1, 1);
+      }
+    }
+    if (P.timber) {   // bindingsværk: posts every 15 px, a rail under the windows
+      for (let c = 0; c <= W - 3; c += 15) band(ctx, x + c, wallY, 3, HH, P.timber);
+      band(ctx, x + W - 3, wallY, 3, HH, P.timber);
+      band(ctx, x, wallY + 14, W, 2, P.timber);
+      band(ctx, x, wallY, W, 2, P.timber);
+    }
+    // thatch: a steep roof with rounded eaves, streaked reed, dark ridge
+    const RH = P.roofH || 30, OVER = 6, CX = x + (W >> 1), half0 = 10, half1 = (W >> 1) + OVER;
+    for (let r = 0; r < RH; r++) {
+      const half = half0 + Math.round(Math.pow(r / (RH - 1), 0.8) * (half1 - half0));
+      const y = wallY - RH + r + 2;
+      band(ctx, CX - half, y, half * 2, 1, r < 3 ? P.ridge : (r > RH - 3 ? P.thatchDark : P.thatch));
+      if (r > 3 && r < RH - 2) for (let c = -half + 2; c < half - 1; c += 3) {
+        if (V.noise(wx + c * 1.3 + r * 7.1) > 0.55) band(ctx, CX + c, y, 1, 1, P.thatchDark);
+      }
+    }
+    // ridge pegs (kragtræer) and the eave shadow
+    for (let c = -half0 + 3; c < half0 - 2; c += 4) band(ctx, CX + c, wallY - RH, 2, 3, P.ridge);
+    band(ctx, x, wallY + 2, W, 1, P.thatchDark);
+    if (P.chimney != null) {
+      band(ctx, x + P.chimney, wallY - RH - 4, 7, 10, P.chimneyC || '#e8e4dc');
+      band(ctx, x + P.chimney - 1, wallY - RH - 5, 9, 2, '#8a3a30');
+      const puff = (Math.floor(V.t / 3) % 3);
+      ctx.save(); ctx.globalAlpha = 0.45;
+      band(ctx, x + P.chimney + 1 + puff, wallY - RH - 11 - puff * 3, 5 - puff, 4 + puff, '#c8c4cc');
+      ctx.restore();
+    }
+    // door: plank door split in two halves (staldør), a latch
+    const dx = x + P.doorAt;
+    band(ctx, dx - 1, wl - 25, 14, 25, P.trim || '#e8e0cc');
+    band(ctx, dx, wl - 24, 12, 24, P.door);
+    band(ctx, dx, wl - 13, 12, 1, P.doorLight);
+    for (let c = 3; c < 12; c += 3) band(ctx, dx + c, wl - 24, 1, 24, P.doorLight);
+    band(ctx, dx + 9, wl - 12, 2, 2, '#c9a227');
+    // small-paned windows
+    (P.windows || []).forEach((ox) => {
+      const wy = wallY + 7;
+      band(ctx, x + ox - 1, wy - 1, 13, 12, P.trim || '#e8e0cc');
+      band(ctx, x + ox, wy, 11, 10, P.lit ? '#f2c76a' : '#3a4a5c');
+      band(ctx, x + ox + 1, wy + 1, 3, 3, P.lit ? '#ffe8a8' : '#6a7a90');
+      band(ctx, x + ox + 5, wy, 1, 10, P.trim || '#e8e0cc');
+      band(ctx, x + ox, wy + 4, 11, 1, P.trim || '#e8e0cc');
+    });
+    band(ctx, x - 1, wl - 4, W + 2, 4, P.plinth || '#5a5048');
+  }
+
+  // A village church far off on the hill: white nave, red roof, tower with a
+  // stepped gable — drawn small and with parallax, as background.
+  function churchFar(ctx, V, wx, par) {
+    const x = Math.round(wx - V.cam * par), b = V.horizon - 3;
+    if (x < -60 || x > V.w + 60) return;
+    band(ctx, x, b - 9, 30, 9, '#e4e0d6');          // nave
+    for (let r = 0; r < 6; r++) band(ctx, x - 1 + r, b - 15 + r, 32 - r * 2, 1, r < 1 ? '#6a2a24' : '#9a4a38');
+    band(ctx, x - 12, b - 22, 12, 22, '#ece8de');     // tower
+    for (let s = 0; s < 3; s++) band(ctx, x - 12 + s * 2, b - 25 - s * 2, 12 - s * 4, 2, '#ece8de');  // steps
+    band(ctx, x - 7, b - 31, 2, 3, '#ece8de');
+    band(ctx, x - 7, b - 17, 2, 4, '#3a3440');         // belfry slit
+    band(ctx, x + 8, b - 6, 2, 3, '#3a3440'); band(ctx, x + 18, b - 6, 2, 3, '#3a3440');
+    band(ctx, x - 14, b - 1, 46, 1, '#6a7a5a');       // churchyard wall
+  }
+
+  // Trees on a far shore or in the background (round crowns on a trunk).
+  function treeRow(ctx, V, wx0, wx1, y, par, c1, c2, seed) {
+    for (let wx = wx0; wx < wx1; wx += 9) {
+      const n = V.noise(seed + wx * 0.37), x = Math.round(wx - V.cam * par), r = 4 + Math.floor(n * 4);
+      if (x < -12 || x > V.w + 12) continue;
+      band(ctx, x, y - 3, 1, 3, c2);
+      ctx.fillStyle = n > 0.5 ? c1 : c2;
+      ctx.beginPath(); ctx.arc(x, y - 3 - r, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
   /* ---------- prop painters ---------- */
 
   const PROPS = {
@@ -335,6 +427,32 @@
         band(ctx, px - 12, wl - 38 + r * 8, 24, 1, '#6a584a');
         band(ctx, px - 2, wl - 35 + r * 8, 4, 2, '#c8b070');
       }
+    },
+    stones(ctx, V, x) {  // two granite memorial stones side by side
+      const px = Math.round(x - V.cam), wl = V.wl;
+      if (px < -30 || px > V.w + 30) return;
+      [[-12, 18, 11], [3, 15, 10]].forEach(([ox, h, w], i) => {
+        const sx = px + ox;
+        band(ctx, sx + 1, wl - h, w - 2, 1, '#8a8a90');
+        band(ctx, sx, wl - h + 1, w, h - 1, '#7a7a82');
+        band(ctx, sx, wl - h + 1, 2, h - 1, '#9a9aa2');
+        band(ctx, sx + w - 2, wl - h + 2, 2, h - 2, '#5e5e66');
+        for (let k = 0; k < 6; k++) band(ctx, sx + 2 + Math.floor(V.noise(k * 3.3 + i * 11) * (w - 4)), wl - h + 2 + Math.floor(V.noise(k * 5.9 + i) * (h - 4)), 1, 1, '#6a6a72');
+        for (let r = 0; r < 3; r++) band(ctx, sx + 3, wl - h + 4 + r * 3, w - 6, 1, '#4a4a52');  // carved lines
+      });
+      band(ctx, px - 14, wl - 2, 30, 2, '#4a6a3a');
+    },
+    tree(ctx, V, x) {  // a big old tree (lime/ash) by the farm
+      const px = Math.round(x - V.cam), wl = V.wl;
+      if (px < -40 || px > V.w + 40) return;
+      band(ctx, px - 2, wl - 40, 5, 40, '#4a3a2a'); band(ctx, px - 2, wl - 40, 1, 40, '#5e4a36');
+      band(ctx, px - 5, wl - 3, 11, 3, '#4a3a2a');
+      band(ctx, px + 2, wl - 34, 8, 2, '#4a3a2a'); band(ctx, px - 8, wl - 30, 7, 2, '#4a3a2a');
+      const sway = Math.round(Math.sin(V.t * 0.8 + x) * 1);
+      [[0, -52, 14, '#3e5a36'], [-10, -44, 10, '#3e5a36'], [11, -44, 10, '#3e5a36'], [-4, -56, 9, '#5e7a4a'], [6, -48, 8, '#5e7a4a']].forEach(([ox, oy, r, c]) => {
+        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(px + ox + sway, wl + oy, r, 0, Math.PI * 2); ctx.fill();
+      });
+      for (let k = 0; k < 10; k++) band(ctx, px - 14 + Math.floor(V.noise(k * 4.1 + x) * 28) + sway, wl - 64 + Math.floor(V.noise(k * 2.3 + x) * 22), 2, 1, '#7a9a5a');
     },
     papers(ctx, V, x) {
       const px = Math.round(x - V.cam), wl = V.wl;
@@ -464,6 +582,106 @@
       }
     },
 
+    // Langø in Lindelse Nor: a bright spring day on the island, the 1911
+    // causeway running from the shore across the nor to Langeland.
+    lango: function (ctx, V) {
+      sky(ctx, V, ['#6e8eac', '#8aa6be', '#a8bed0', '#c6d4dc', '#dfe4e0']);
+      clouds(ctx, V, 52, Math.floor(V.horizon * 0.15), Math.floor(V.horizon * 0.7), '#f4f6f4', 0.1, 0.75);
+      // Langeland's far shore with Kædeby's trees
+      hills(ctx, V, '#5e7a62', 3, 4, 0.25);
+      treeRow(ctx, V, 0, 1400, V.horizon - 2, 0.25, '#4e6a52', '#3e5a46', 7);
+      const seaH = Math.max(10, Math.floor((V.wl - V.horizon) * 0.5)), seaB = V.horizon + seaH;
+      ground(ctx, V, '#6a8a52', '#5e7e4a', '#4a6a3c', '#a8987a', V.wl - 2);
+      band(ctx, 0, V.horizon - 1, V.w, seaH + 1, '#4a7a96');
+      band(ctx, 0, V.horizon - 1, V.w, 2, '#3e6a86');
+      for (let i = 0; i < 34; i++) {
+        const n1 = V.noise(i * 5.3 + 8), n2 = V.noise(i * 2.7 + 5);
+        const x = Math.floor(n1 * V.w), y = V.horizon + 1 + Math.floor(n2 * (seaH - 2));
+        ctx.fillStyle = Math.sin(V.t * 2.4 + i * 2) > 0.2 ? '#cfe6ee' : '#5e8ca6';
+        ctx.fillRect(x, y, 2 + (i % 3), 1);
+      }
+      // reed and sand at the waterline
+      band(ctx, 0, seaB, V.w, 2, '#c8b88a');
+      for (let wx = Math.floor(V.cam / 3) * 3; wx < V.cam + V.w; wx += 3) {
+        if (V.noise(wx * 0.91) > 0.6) band(ctx, Math.round(wx - V.cam), seaB - 3, 1, 4, V.noise(wx) > 0.5 ? '#8a8a4a' : '#6a7a3e');
+      }
+      // the causeway: an earth bank faced with stones, receding from the
+      // island shore (world x ~372) across the water to the far shore
+      for (let y = seaB + 1; y >= V.horizon; y--) {
+        const k = (seaB + 1 - y) / (seaB + 1 - V.horizon);          // 0 near, 1 far
+        const par = 1 - k * 0.7, wx = 372 + k * 260, w = Math.max(3, Math.round(22 - k * 19));
+        const x = Math.round(wx - V.cam * par - w / 2);
+        if (x > V.w + 20 || x + w < -20) continue;
+        band(ctx, x - 1, y + 1, w + 2, 1, '#355a72');                // its shadow on the water
+        band(ctx, x, y, w, 1, '#b8a478');
+        band(ctx, x, y, 1, 1, '#7a7a70'); band(ctx, x + w - 1, y, 1, 1, '#6a6a62');
+        if (k < 0.5 && (y & 1)) band(ctx, x + (w >> 1), y, 1, 1, '#c8b488');
+      }
+      const fx = Math.round(372 - V.cam);   // where the bank meets the island path
+      band(ctx, fx - 10, seaB, 20, V.wl - seaB, '#b8a478');
+      band(ctx, fx - 11, seaB, 2, V.wl - seaB, '#6a6a60'); band(ctx, fx + 9, seaB, 2, V.wl - seaB, '#6a6a60');
+      grassTufts(ctx, V, 63, '#4e6a3e', '#7a9a5a', seaB + 3, V.wl - 10);
+      // the farmhouse on Langø: limewashed, thatched
+      cottage(ctx, V, 500, { w: 96, h: 34, wall: '#e8e2d2', wallDark: '#d4ccba', thatch: '#9a8450', thatchDark: '#7a663c', ridge: '#5a4a2e',
+        door: '#3e5a4a', doorLight: '#4e6a5a', trim: '#f4f0e4', doorAt: 20, windows: [42, 60, 78], chimney: 58, lit: false });
+      // gulls over the nor
+      for (let i = 0; i < 3; i++) {
+        const cx = Math.round(70 + i * 170 + Math.sin(V.t * 0.8 + i * 3) * 24 - V.cam * 0.4);
+        const cy = Math.round(V.horizon * 0.45 + Math.sin(V.t * 1.2 + i) * 5);
+        const up = Math.sin(V.t * 6 + i) > 0;
+        ctx.fillStyle = '#f8f8f4';
+        ctx.fillRect(cx, cy, 2, 1); ctx.fillRect(cx - 2, cy - (up ? 1 : 0), 2, 1); ctx.fillRect(cx + 2, cy - (up ? 1 : 0), 2, 1);
+      }
+    },
+
+    // Fredmose by Magleby, Sydlangeland, 1870s: a grey windy autumn, two
+    // husmand cottages and the church on the rise behind.
+    nordenbro: function (ctx, V) {
+      sky(ctx, V, ['#46505e', '#5a6474', '#76808c', '#969ca2', '#b4b4ac']);
+      clouds(ctx, V, 77, Math.floor(V.horizon * 0.1), Math.floor(V.horizon * 0.75), '#3a4250', 0.35, 0.5);
+      hills(ctx, V, '#5a6650', 10, 2, 0.35);
+      churchFar(ctx, V, 360, 0.45);
+      treeRow(ctx, V, 120, 260, V.horizon - 6, 0.45, '#4a5640', '#3a4634', 3);
+      hills(ctx, V, '#4a5640', 4, 6, 0.55);
+      ground(ctx, V, '#7a6a4a', '#6a5a3e', '#544630', '#8a7a5a', V.wl - 2);
+      // ploughed furrows in the field behind
+      for (let r = V.horizon + 3; r < V.wl - 14; r += 4) band(ctx, 0, r, V.w, 1, '#5a4a32');
+      grassTufts(ctx, V, 41, '#5a6a3e', '#7a7a4a', V.wl - 14, V.wl - 4);
+      const P = { w: 80, h: 30, wall: '#e4dccb', wallDark: '#cfc6b2', timber: '#3a3028', thatch: '#8a7448', thatchDark: '#6a5634', ridge: '#4a3e28',
+        door: '#5a4632', doorLight: '#6e5a44', trim: '#d8d0bc', lit: true, roofH: 28 };
+      cottage(ctx, V, 165, Object.assign({}, P, { doorAt: 34, windows: [6, 52, 66], chimney: 20 }));
+      cottage(ctx, V, 470, Object.assign({}, P, { w: 90, doorAt: 44, windows: [6, 22, 62, 76], chimney: 64 }));
+    },
+
+    // Dalsgård in Rinkenæs, summer 1895: a sunlit brick farm above the fjord.
+    dalsgaard: function (ctx, V) {
+      sky(ctx, V, ['#5a88bc', '#76a0ca', '#98b8d6', '#bed2de', '#e6e2c8']);
+      clouds(ctx, V, 33, Math.floor(V.horizon * 0.15), Math.floor(V.horizon * 0.6), '#fafaf4', 0.12, 0.85);
+      const sunX = Math.round(V.w * 0.8 - V.cam * 0.05);
+      ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#fff4c8';
+      ctx.beginPath(); ctx.arc(sunX, Math.round(V.horizon * 0.3), 16, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.arc(sunX, Math.round(V.horizon * 0.3), 8, 0, Math.PI * 2); ctx.fill();
+      // the fjord with the wooded shore beyond
+      hills(ctx, V, '#5e7a6a', 8, 5, 0.2);
+      band(ctx, 0, V.horizon - 6, V.w, 8, '#4a80a6');
+      for (let i = 0; i < 16; i++) {
+        const n1 = V.noise(i * 6.1 + 2);
+        ctx.fillStyle = Math.sin(V.t * 2.6 + i * 2) > 0.3 ? '#e4f2f6' : '#6a9ab8';
+        ctx.fillRect(Math.floor(n1 * V.w), V.horizon - 5 + (i % 4), 3, 1);
+      }
+      ground(ctx, V, '#a8a858', '#8e9a4c', '#6e7e3c', '#b8a880', V.wl - 2);
+      // ripe grain in the field behind the farm
+      for (let wx = Math.floor(V.cam * 0.8 / 2) * 2; wx < V.cam * 0.8 + V.w; wx += 2) {
+        const x = Math.round(wx - V.cam * 0.8), sw = Math.round(Math.sin(V.t * 1.5 + wx * 0.08));
+        band(ctx, x + sw, V.horizon + 2, 1, 6 + (wx % 3), V.noise(wx * 0.3) > 0.5 ? '#d8b860' : '#c8a44a');
+      }
+      grassTufts(ctx, V, 19, '#6e7e3c', '#b0b060', V.horizon + 12, V.wl - 8);
+      const P = { wall: '#a8483a', wallDark: '#8a3a2e', brick: true, thatch: '#a08850', thatchDark: '#7e6a3c', ridge: '#5e4c2c',
+        door: '#2e4a6a', doorLight: '#3e5a7a', trim: '#f0ece0', lit: false };
+      cottage(ctx, V, 230, Object.assign({}, P, { w: 90, h: 34, doorAt: 50, windows: [8, 26, 70] }));            // the long barn wing
+      cottage(ctx, V, 500, Object.assign({}, P, { w: 110, h: 38, roofH: 32, doorAt: 50, windows: [8, 24, 70, 86], chimney: 30 }));  // the farmhouse
+    },
+
     archive: function (ctx, V) {
       // interior: warm wooden reading room
       band(ctx, 0, 0, V.w, V.wl, '#4a3830');
@@ -560,7 +778,7 @@
   function windowAt(ctx, V, wx, y, w, h, kind) {
     const x = X(V, wx) - (w >> 1);
     if (!inView(V, x - 3, w + 6)) return;
-    const skies = { dusk: ['#6b2f4a', '#e89a5a'], snow: ['#1c2642', '#4a5272'], sea: ['#8ab0c8', '#c2d8e0'] };
+    const skies = { dusk: ['#6b2f4a', '#e89a5a'], snow: ['#1c2642', '#4a5272'], sea: ['#8ab0c8', '#c2d8e0'], grey: ['#5a6474', '#969ca2'], summer: ['#76a0ca', '#bed2de'] };
     const c = skies[kind] || skies.sea;
     band(ctx, x - 2, y - 2, w + 4, h + 4, '#2a2018');
     band(ctx, x, y, w, h >> 1, c[0]); band(ctx, x, y + (h >> 1), w, h - (h >> 1), c[1]);
@@ -569,6 +787,11 @@
       for (let i = 0; i < 3; i++) if (Math.sin(V.t * 3 + i * 2) > 0) band(ctx, x + 2 + i * 6, y + h - 5 + (i & 1), 3, 1, '#d8eef4');
     } else if (kind === 'dusk') {
       band(ctx, x, y + h - 4, w, 4, '#3a2438');
+    } else if (kind === 'grey') {
+      band(ctx, x, y + h - 4, w, 4, '#5a6650');
+      for (let i = 0; i < 4; i++) band(ctx, x + Math.floor(mod(V.noise(i * 2.1) * w + V.t * 14, w)), y + 2 + i * 2, 1, 1, '#c8a060');
+    } else if (kind === 'summer') {
+      band(ctx, x, y + h - 7, w, 3, '#4a80a6'); band(ctx, x, y + h - 4, w, 4, '#c8a44a');
     } else if (kind === 'snow') {
       band(ctx, x, y + h - 3, w, 3, '#c8c8d8');
       for (let i = 0; i < 7; i++) {
@@ -747,6 +970,121 @@
       windowAt(ctx, V, 300, wl - 64, 20, 22, 'snow');
       roomEnds(ctx, V);
     },
+    // Langø: the farmhouse kitchen and dairy, where Ane Marie kept the books.
+    langohouse(ctx, V) {
+      walls(ctx, V, { wall: '#e4ddcc', wallD: '#d4ccb8', beam: '#4a3a2c', panel: '#4a6a86', panelD: '#3a5672', floor: '#9a8a6e', floorD: '#86765c', base: '#3a3028', stripe: 14 });
+      const wl = V.wl;
+      doorway(ctx, V, 30, '#c2d8e0');
+      windowAt(ctx, V, 78, wl - 62, 22, 18, 'sea');
+      // shelf of shallow milk pans, the cream settling
+      const sx = X(V, 108);
+      if (inView(V, sx, 64)) {
+        band(ctx, sx, wl - 46, 62, 2, '#6a4a32'); band(ctx, sx, wl - 30, 62, 2, '#6a4a32');
+        for (let i = 0; i < 4; i++) {
+          band(ctx, sx + 2 + i * 15, wl - 50, 13, 4, '#a8b0b8'); band(ctx, sx + 3 + i * 15, wl - 50, 11, 1, '#f4efd8');
+          band(ctx, sx + 3 + i * 15, wl - 34, 11, 4, '#b8a088'); band(ctx, sx + 4 + i * 15, wl - 34, 9, 1, '#d8c0a0');
+        }
+      }
+      // butter churn with its dasher going up and down
+      const cx = X(V, 190), up = Math.round((Math.sin(V.t * 4) + 1) * 2);
+      if (inView(V, cx - 8, 16)) {
+        band(ctx, cx, wl - 34 - up, 1, 14, '#8a6a44');
+        band(ctx, cx - 6, wl - 22, 13, 22, '#8a6440'); band(ctx, cx - 7, wl - 22, 15, 2, '#5a4030');
+        band(ctx, cx - 7, wl - 12, 15, 1, '#5a4030'); band(ctx, cx - 7, wl - 4, 15, 1, '#5a4030');
+        band(ctx, cx - 5, wl - 21, 2, 20, '#9a744e');
+      }
+      // the account book on the table
+      const tx = table(ctx, V, 236, 30, 14);
+      band(ctx, tx + 5, wl - 16, 12, 2, '#f0e8d4'); band(ctx, tx + 11, wl - 16, 1, 2, '#6a5a3e');
+      band(ctx, tx + 6, wl - 15, 4, 1, '#3a3028'); band(ctx, tx + 20, wl - 18, 3, 4, '#1e1e2a');
+      ironStove(ctx, V, 276);
+      roomEnds(ctx, V);
+    },
+    // Fredmose: a husmand's one low room — open hearth, alcove bed, wheel.
+    husmandshus(ctx, V) {
+      walls(ctx, V, { wall: '#b4a688', wallD: '#a09274', beam: '#2e241c', floor: '#5a4c3a', floorD: '#4a3e2e', base: '#2e261e', stripe: 9 });
+      const wl = V.wl;
+      for (let wx = 60; wx < V.ww; wx += 50) band(ctx, X(V, wx), 7, 3, 4, '#2e241c');  // ceiling joists
+      doorway(ctx, V, 30, '#9aa2aa');
+      // open hearth with a pot over the fire
+      const hx = X(V, 82);
+      if (inView(V, hx - 16, 32)) {
+        band(ctx, hx - 14, wl - 54, 28, 8, '#8a5a44'); band(ctx, hx - 10, wl - 70, 20, 16, '#9a6a52');
+        band(ctx, hx - 14, wl - 14, 28, 14, '#8a5a44');
+        for (let r = 0; r < 14; r += 3) band(ctx, hx - 14, wl - 14 + r, 28, 1, '#6a4434');
+        band(ctx, hx - 10, wl - 46, 20, 32, '#1e1612');
+        const f = flicker(V, 2.7);
+        band(ctx, hx - 6, wl - 20, 12, 5, f > 0.5 ? '#f2a03a' : '#d86a2a'); band(ctx, hx - 3, wl - 23, 6, 3, '#f8d070');
+        band(ctx, hx, wl - 44, 1, 14, '#2a2420');
+        band(ctx, hx - 5, wl - 30, 11, 7, '#2a2830'); band(ctx, hx - 6, wl - 30, 13, 1, '#3a3840');
+        ctx.save(); ctx.globalAlpha = 0.4;
+        band(ctx, hx - 2 + Math.round(Math.sin(V.t * 2)), wl - 36 - (Math.floor(V.t * 3) % 6), 2, 2, '#d8d4cc'); ctx.restore();
+        glow(ctx, hx, wl - 18, 18 + f * 3, '#f2a03a', 0.14);
+      }
+      // alcove bed behind a checked curtain
+      const ax = X(V, 120);
+      if (inView(V, ax, 52)) {
+        band(ctx, ax, wl - 50, 50, 50, '#3a2c20'); band(ctx, ax + 3, wl - 46, 44, 30, '#1e1612');
+        band(ctx, ax + 6, wl - 24, 38, 6, '#d8d0bc'); band(ctx, ax + 8, wl - 28, 9, 4, '#ece6d8');
+        for (let i = 0; i < 4; i++) for (let j = 0; j < 9; j++) if ((i + j) & 1) band(ctx, ax + 3 + i * 3, wl - 46 + j * 4, 3, 4, '#5a6a8a');
+        for (let i = 0; i < 4; i++) for (let j = 0; j < 9; j++) if (!((i + j) & 1)) band(ctx, ax + 3 + i * 3, wl - 46 + j * 4, 3, 4, '#c8c0b0');
+        band(ctx, ax, wl - 16, 50, 3, '#4a3828');
+      }
+      // spinning wheel, turning slowly
+      const wx = X(V, 200);
+      if (inView(V, wx - 14, 28)) {
+        const a = V.t * 2;
+        ctx.fillStyle = '#6a4a30';
+        for (let i = 0; i < 6; i++) {
+          const an = a + i * Math.PI / 3;
+          for (let r = 2; r < 9; r += 2) ctx.fillRect(Math.round(wx + Math.cos(an) * r), Math.round(wl - 20 + Math.sin(an) * r), 1, 1);
+        }
+        ctx.strokeStyle = '#7a5638'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(wx + 0.5, wl - 19.5, 9, 0, Math.PI * 2); ctx.stroke();
+        band(ctx, wx - 1, wl - 21, 3, 3, '#4a3020');
+        band(ctx, wx - 12, wl - 8, 26, 3, '#6a4a30'); band(ctx, wx - 10, wl - 5, 2, 5, '#4a3020'); band(ctx, wx + 10, wl - 5, 2, 5, '#4a3020');
+        band(ctx, wx + 10, wl - 18, 2, 10, '#6a4a30'); band(ctx, wx + 9, wl - 21, 4, 4, '#e8e0cc');
+      }
+      windowAt(ctx, V, 236, wl - 58, 18, 16, 'grey');
+      roomEnds(ctx, V);
+    },
+    // Dalsgård: the best room, laid for the silver wedding in summer 1895.
+    storstue(ctx, V) {
+      walls(ctx, V, { wall: '#a8b48c', wallD: '#98a47c', dots: '#c8c890', beam: '#4a3a2c', panel: '#5a4636', panelD: '#44342a', floor: '#7a5a3a', floorD: '#664a30', base: '#3a2a1e', stripe: 10 });
+      const wl = V.wl;
+      doorway(ctx, V, 30, '#f2e0a0');
+      windowAt(ctx, V, 72, wl - 64, 22, 22, 'summer');
+      // beech-leaf garland along the beam for the silver wedding
+      for (let wx = 100; wx < 250; wx += 4) {
+        const x = X(V, wx), sag = Math.round(Math.sin((wx - 100) / 150 * Math.PI * 3) * 3 + 3);
+        band(ctx, x, 9 + Math.abs(sag), 3, 2, (wx >> 2) & 1 ? '#4e7a3a' : '#6a9a4a');
+        if (wx % 24 === 0) band(ctx, x + 1, 12 + Math.abs(sag), 1, 2, '#d8d8e0');
+      }
+      frame(ctx, V, 128, wl - 60, 16, 20, '#6a7a8a');  // a mirror
+      band(ctx, X(V, 128) - 5, wl - 57, 2, 6, '#c8d4e0');
+      // the long table with a white cloth, cake, candles and the photograph
+      const tx = table(ctx, V, 180, 64, 16);
+      if (inView(V, tx, 64)) {
+        band(ctx, tx - 1, wl - 17, 66, 3, '#f4f0e8'); band(ctx, tx - 1, wl - 14, 2, 6, '#f4f0e8'); band(ctx, tx + 63, wl - 14, 2, 6, '#f4f0e8');
+        band(ctx, tx + 24, wl - 22, 14, 5, '#e8d8b8'); band(ctx, tx + 24, wl - 22, 14, 1, '#f8f0e0');
+        [tx + 10, tx + 52].forEach((cx, i) => {
+          band(ctx, cx, wl - 24, 2, 7, '#f0ece0'); band(ctx, cx - 1, wl - 18, 4, 1, '#c9a227');
+          const f = flicker(V, 3 + i);
+          band(ctx, cx, wl - 26 - (f > 0.6 ? 1 : 0), 2, 2, '#ffd870'); glow(ctx, cx + 1, wl - 26, 10 + f * 2, '#ffd080', 0.1);
+        });
+        // the group photograph propped on the table: two rows of tiny figures
+        band(ctx, tx + 40, wl - 27, 10, 9, '#3a2a1c'); band(ctx, tx + 41, wl - 26, 8, 7, '#c8b896');
+        for (let i = 0; i < 4; i++) { band(ctx, tx + 42 + i * 2, wl - 25, 1, 2, '#5a4a3a'); band(ctx, tx + 42 + i * 2, wl - 22, 1, 2, '#5a4a3a'); }
+      }
+      [140, 222].forEach((cx) => {   // chairs
+        const x = X(V, cx);
+        band(ctx, x, wl - 24, 2, 24, '#4a3020'); band(ctx, x, wl - 11, 9, 2, '#6a4630'); band(ctx, x + 7, wl - 11, 2, 11, '#4a3020');
+      });
+      tileStove(ctx, V, 262);
+      wallClock(ctx, V, 296, wl - 66);
+      ctx.save(); ctx.globalAlpha = 0.06; ctx.fillStyle = '#fff0c0'; ctx.fillRect(0, 0, V.w, V.h); ctx.restore();
+      roomEnds(ctx, V);
+    },
     fishhouse(ctx, V) {
       walls(ctx, V, { wall: '#6a5a48', wallD: '#584a3a', beam: '#3a2e24', floor: '#5a4a3a', floorD: '#4a3c2e', base: '#342a20', stripe: 7 });
       const wl = V.wl;
@@ -798,6 +1136,9 @@
     barn:      { wall: '#7a2e28', wallD: '#5e2420', roof: '#8a3a30', roofD: '#6a2a24', attic: '#2e2018', atticD: '#20160e', loft: 'hay', trim: '#e8dcc8' },
     birthroom: { wall: '#5a4a3c', wallD: '#46382c', roof: '#3a3040', roofD: '#2a2230', attic: '#2e2620', atticD: '#201a16', loft: 'laundry' },
     office:    { wall: '#6a6a74', wallD: '#5a5a64', roof: '#4a4a56', roofD: '#3a3a44', attic: '#2a2a30', atticD: '#1e1e24', loft: 'files' },
+    langohouse: { wall: '#e8e2d2', wallD: '#d4ccba', roof: '#9a8450', roofD: '#5a4a2e', attic: '#3a3020', atticD: '#2a2218', loft: 'hay' },
+    husmandshus: { wall: '#e4dccb', wallD: '#3a3028', roof: '#8a7448', roofD: '#4a3e28', attic: '#2e2618', atticD: '#201a10', loft: 'farm', trim: '#3a3028' },
+    storstue:  { wall: '#a8483a', wallD: '#8a3a2e', roof: '#a08850', roofD: '#5e4c2c', attic: '#3a2e20', atticD: '#2a2016', loft: 'laundry' },
     fishhouse: { wall: '#8a7c68', wallD: '#6e6252', roof: '#4a4250', roofD: '#342e3c', attic: '#2e2a26', atticD: '#201e1a', loft: 'nets' }
   };
   function roomBox(V) {
@@ -916,6 +1257,31 @@
         idle: ['........B...', '.......bbbbk', '.......bkbb.', 'B.....bbbb..', '.BbbbbbbbB..', '..bbbbbbbB..', '..bB...bB...', '..B....B....'],
         wag: ['B.......B...', '.B.....bbbbk', '.......bkbb.', '......bbbb..', '.BbbbbbbbB..', '..bbbbbbbB..', '..bB...bB...', '..B....B....'],
         walk: ['........B...', '.......bbbbk', '.......bkbb.', 'B.....bbbb..', '.BbbbbbbbB..', '..bbbbbbbB..', '...bB.bB....', '...B..B.....']
+      }
+    },
+    cow: {
+      pal: { w: '#a85a3c', W: '#84442e', b: '#7a3a26', p: '#d89a8a', k: '#141010', h: '#e4dcc4' },  // red Danish dairy cow
+      frames: {
+        idle: ['............h..h', '............bbbb', '.wwwbbwwwwwwwbkb', 'bwwbbbbwwwwwwbbb', 'b.wwbbwwwwwwwwpp', '..wwwwwwwbbwww..', '..WWWWWWWWWWWW..', '..wb..pp...bw...', '..wb.......bw...', '..kk.......kk...'],
+        walk: ['............h..h', '............bbbb', '.wwwbbwwwwwwwbkb', 'bwwbbbbwwwwwwbbb', 'b.wwbbwwwwwwwwpp', '..wwwwwwwbbwww..', '..WWWWWWWWWWWW..', '...wb.pp..bw....', '...wb.....bw....', '...kk.....kk....'],
+        graze: ['................', '................', '.wwwbbwwwwwww...', 'bwwbbbbwwwwwwwh.', 'b.wwbbwwwwwwwbbh', '..wwwwwwwbbwbbbb', '..WWWWWWWWWWbkbb', '..wb..pp...bwbbb', '..wb.......bw.pp', '..kk.......kk.pp'],
+        chew: ['................', '................', '.wwwbbwwwwwww...', '.wwbbbbwwwwwwwh.', 'bbwwbbwwwwwwwbbh', 'b.wwwwwwwbbwbbbb', '..WWWWWWWWWWbkbb', '..wb..pp...bwbbb', '..wb.......bw.pp', '..kk.......kk.p.']
+      }
+    },
+    sheep: {
+      pal: { w: '#e8e2d0', W: '#c8c0a8', f: '#2e2824', k: '#0e0c0a' },
+      frames: {
+        idle: ['.........ff.', '.wwwwwww.fkf', 'wwwwwwwwwfff', 'wWwwwwwwwwf.', '.WWWWWWWW...', '..f.f..f.f..', '..f.f..f.f..'],
+        walk: ['.........ff.', '.wwwwwww.fkf', 'wwwwwwwwwfff', 'wWwwwwwwwwf.', '.WWWWWWWW...', '...f.f.f.f..', '..f...f...f.'],
+        graze: ['............', '.wwwwwww....', 'wwwwwwwwwf..', 'wWwwwwwwwff.', '.WWWWWWWWfkf', '..f.f..f.fff', '..f.f..f....']
+      }
+    },
+    goose: {
+      pal: { w: '#f4f2ea', W: '#c8c4b8', o: '#e8902a', k: '#141010' },
+      frames: {
+        idle: ['.....ww.', '.....wko', '.....w..', '.....w..', 'w...ww..', 'Wwwwww..', '.WWWww..', '..WWW...', '...o.o..'],
+        walk: ['.....ww.', '.....wko', '.....w..', '.....w..', 'w...ww..', 'Wwwwww..', '.WWWww..', '..WWW...', '..o...o.'],
+        hiss: ['........', '........', '........', '......wo', 'w...wwwk', 'Wwwwww..', '.WWWwwW.', '..WWW...', '...o.o..']
       }
     },
     horse: {

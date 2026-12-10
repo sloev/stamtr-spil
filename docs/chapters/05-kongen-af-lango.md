@@ -81,7 +81,7 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
   "title": "Kongen af Langø",
   "place": "Langø, Lindelse Nor",
   "date": "1894–1911",
-  "room": "coast",
+  "room": "lango",
   "worldWidth": 660,
   "objective": "Sæt øens dokumenterede tidslinje i rækkefølge — og lær, hvad der stadig mangler.",
   "intro": [
@@ -94,7 +94,10 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
     "Og to spørgsmål forbliver åbne: hvor er skødet fra 1894? Hvor er den ministerielle resolution? Familien husker det. Arkivet skal stadig finde det."
   ],
   "conclusion": "Dokumenteret (sekundære kilder): Langø i Lindelse Nor købtes 1894 for 4.000 kr. (1.600 kr. udbetaling) af Marius og Ane Marie Christensen; dæmningen på 334 m til Kædeby Haver blev bygget i 1911 med tre sønner og en svigersøn (Erling Mortensen, De viste vejen, 1969, s. 91; Langeland Byarkiv, Øboer 2011). Ejerskifte 1930 til Agnes og Valdemar ifølge mindestenene; sølvbæger 1933; Marius død 21. marts 1934 efter Rudkøbing Byhistoriske Arkivs dødsindeks. Familieoplysning: startdatoen 11. januar 1911 og beløbsdetaljerne stammer fra barnebarnets erindringer. Skødet i Lindelse tingbog og den ministerielle resolution (dato, myndighed, journalnummer) er stadig uafklaret — spørgsmålet forbliver åbent, indtil originalakterne er fundet.",
-  "keepsake": { "id": "dam-sketch", "name": "Skitsen af Langø-dæmningen, 1911" },
+  "keepsake": {
+    "id": "dam-sketch",
+    "name": "Skitsen af Langø-dæmningen, 1911"
+  },
   "notes": [
     "[DOKUMENTERET] Køb 1894 (4.000 kr., 1.600 kr. udbetaling) og dæmning 1911 (334 m, med tre sønner og en svigersøn; ca. 530 alen vand, 5.000–10.000 m³ jord): Erling Mortensen, De viste vejen (1969), s. 91; Langeland Byarkiv, artikelregisteret til Lisbeth Skov, 'Langø og dæmningen', Øboer 2011.",
     "[DOKUMENTERET] Mindestenene KMO_1391/KMO_1395 på Langø gengiver ejerspandene: Marius og Ane Marie 1894–1930; Agnes og Valdemar 1930–1993. Agnes' fulde identitet er ikke fastslået af stenene alene. Marius død 21. marts 1934 (75 år) efter dødsindekset — Humble kirkebog 1929–1949 skal stadig kontrolleres.",
@@ -107,7 +110,13 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       "base": "elder",
       "name": "Marius Michelsen Christensen",
       "x": 150,
-      "look": { "hair": "#8a8a90", "cloth": "#4e4a3c", "accent": "#2e5a3c", "boot": "#2a2624", "skin": "#e0b090" },
+      "look": {
+        "hair": "#8a8a90",
+        "cloth": "#4e4a3c",
+        "accent": "#2e5a3c",
+        "boot": "#2a2624",
+        "skin": "#e0b090"
+      },
       "dialog": [
         "Velkommen til Langø — eller 'Kongens' ø, som de kaldte den herude i fjorden. Et øgenavn til en mand, der købte en ø og gravede en vej i vandet.",
         "Fiskerne protesterede, da vi begyndte. Striden gik helt op — og en ministeriel resolution afgjorde den til min fordel. Men selve akten har jeg aldrig set. Den bor et sted i et journalnummer, ingen kender endnu.",
@@ -115,6 +124,26 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       ],
       "after": [
         "Sølvbægeret kom i 1933. Det var tungere end dæmningen — men sværere at forklare en fjord, at øen nu var landfast."
+      ],
+      "routine": [
+        {
+          "wait": 3
+        },
+        {
+          "walk": 196
+        },
+        {
+          "anim": "work",
+          "t": 4,
+          "face": -1
+        },
+        {
+          "walk": 150
+        },
+        {
+          "face": 1,
+          "t": 3
+        }
       ]
     },
     {
@@ -122,7 +151,13 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       "base": "woman",
       "name": "Ane Marie",
       "x": 320,
-      "look": { "hair": "#5a4a3a", "cloth": "#7a4a52", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e8b088" },
+      "look": {
+        "hair": "#5a4a3a",
+        "cloth": "#7a4a52",
+        "accent": "#d8c8a8",
+        "boot": "#3a2c22",
+        "skin": "#e8b088"
+      },
       "dialog": [
         "Før Langø tjente jeg på Baygården — den første gård på Langeland med eget mejeri — og blev uddannet mejerske. På øen stod jeg for økonomien.",
         "Før os hørte øen under Hjortholm gods og siden tre gårde i Haugbølle. Kreaturerne svømmede over om foråret og hjem om efteråret.",
@@ -132,15 +167,54 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       "after": [
         "Øen er ikke en ø længere. Det var hele drømmen — og nu står den der, med jord under fødderne.",
         "Og jeg? Den 7. september, på min fødselsdag, gik jeg som den første i land på Langeland ad den nye dæmning. Sådan gemmer familien det — og sådan gemmer jeg det."
+      ],
+      "routine": [
+        {
+          "wait": 4
+        },
+        {
+          "walk": 292
+        },
+        {
+          "anim": "reach",
+          "t": 2,
+          "face": -1
+        },
+        {
+          "walk": 320
+        },
+        {
+          "wait": 3
+        }
       ]
     }
   ],
   "props": [
-    { "type": "boat", "x": 180 },
-    { "type": "net", "x": 250 },
-    { "type": "bush", "x": 430 },
-    { "type": "crate", "x": 545 },
-    { "type": "sign", "x": 610, "text": "LANGØ" }
+    {
+      "type": "boat",
+      "x": 180
+    },
+    {
+      "type": "net",
+      "x": 250
+    },
+    {
+      "type": "bush",
+      "x": 430
+    },
+    {
+      "type": "crate",
+      "x": 545
+    },
+    {
+      "type": "sign",
+      "x": 610,
+      "text": "LANGØ"
+    },
+    {
+      "type": "stones",
+      "x": 470
+    }
   ],
   "hotspots": [
     {
@@ -149,11 +223,18 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       "label": "Dæmningen",
       "prompt": "Gå ud på dæmningen",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "En dæmning af jord og vilje: ca. 530 alen vand, hvoraf ca. 300 alen var blød bund. Anslået 5.000–10.000 kubikmeter jord — hele vejen bar i håndkraft.",
-          "Længden er dokumenteret: 334 meter. Startdatoen — 11. januar 1911 — er familieerindring. Købet, dæmningen, ejerskiftet og bægeret: fire årbilleder, der skal i orden."
-        ] } },
-        { "puzzle": "tidslinjen" }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "En dæmning af jord og vilje: ca. 530 alen vand, hvoraf ca. 300 alen var blød bund. Anslået 5.000–10.000 kubikmeter jord — hele vejen bar i håndkraft.",
+              "Længden er dokumenteret: 334 meter. Startdatoen — 11. januar 1911 — er familieerindring. Købet, dæmningen, ejerskiftet og bægeret: fire årbilleder, der skal i orden."
+            ]
+          }
+        },
+        {
+          "puzzle": "tidslinjen"
+        }
       ]
     },
     {
@@ -162,10 +243,15 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       "label": "Mindestenene",
       "prompt": "Læs mindestenene",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "To sten herude gengiver årene: Marius og Ane Marie 1894–1930. Agnes og Valdemar 1930–1993.",
-          "Hvem Agnes var i forhold til Valdemar — det siger stenene ikke. Selv mindestenene har huller i dem."
-        ] } }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "To sten herude gengiver årene: Marius og Ane Marie 1894–1930. Agnes og Valdemar 1930–1993.",
+              "Hvem Agnes var i forhold til Valdemar — det siger stenene ikke. Selv mindestenene har huller i dem."
+            ]
+          }
+        }
       ]
     },
     {
@@ -174,10 +260,28 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       "label": "Noret",
       "prompt": "Se ud over fjorden",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Lavt vand og åbent mod havet. Herinde var Langø bare en græsningsø, indtil en familie besluttede, at den skulle være noget mere.",
-          "Kongen af Langø, sagde naboerne. Øgenavne opstår sådan: som en historie, som har brug for et navn."
-        ] } }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Lavt vand og åbent mod havet. Herinde var Langø bare en græsningsø, indtil en familie besluttede, at den skulle være noget mere.",
+              "Kongen af Langø, sagde naboerne. Øgenavne opstår sådan: som en historie, som har brug for et navn."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-huset",
+      "x": 526,
+      "kind": "door",
+      "label": "Huset",
+      "prompt": "Gå ind i huset",
+      "actions": [
+        {
+          "goto": "huset",
+          "x": 40
+        }
       ]
     }
   ],
@@ -190,12 +294,29 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
         {
           "prompt": "Sæt øens fire årbilleder i rækkefølge — ældst først.",
           "cards": [
-            { "id": "y-kob", "label": "Langø købes for 4.000 kr. (1894)" },
-            { "id": "y-daem", "label": "Dæmningen på 334 m bygges (1911)" },
-            { "id": "y-ejer", "label": "Agnes og Valdemar ejer øen (1930)" },
-            { "id": "y-solv", "label": "Sølvbægeret til Marius (1933)" }
+            {
+              "id": "y-kob",
+              "label": "Langø købes for 4.000 kr. (1894)"
+            },
+            {
+              "id": "y-daem",
+              "label": "Dæmningen på 334 m bygges (1911)"
+            },
+            {
+              "id": "y-ejer",
+              "label": "Agnes og Valdemar ejer øen (1930)"
+            },
+            {
+              "id": "y-solv",
+              "label": "Sølvbægeret til Marius (1933)"
+            }
           ],
-          "solution": ["y-kob", "y-daem", "y-ejer", "y-solv"],
+          "solution": [
+            "y-kob",
+            "y-daem",
+            "y-ejer",
+            "y-solv"
+          ],
           "wrongFeedback": "Kildernes egen rækkefølge: køb, dæmning, ejerskifte, hæder. Tjek årene igen."
         }
       ],
@@ -211,12 +332,114 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
   "final": {
     "x": 650,
     "label": "Videre gennem fjorden",
-    "requires": ["tidslinjen"],
-    "lockedSay": ["Dæmningen venter. Fire årbilleder skal i orden først."],
+    "requires": [
+      "tidslinjen"
+    ],
+    "lockedSay": [
+      "Dæmningen venter. Fire årbilleder skal i orden først."
+    ],
     "say": [
       "Skødet fra 1894 ligger stadig i en tingbog, ingen har slået op i. Resolutionen bor i et journalnummer, ingen har skrevet på.",
       "Fra Langeland går sporet videre til Magleby — til husmænd, kirkebøger og et spørgsmål om en mor."
     ]
+  },
+  "critters": [
+    {
+      "type": "cow",
+      "x": 232,
+      "range": 26
+    },
+    {
+      "type": "cow",
+      "x": 270,
+      "range": 20
+    },
+    {
+      "type": "hen",
+      "x": 598,
+      "range": 18
+    }
+  ],
+  "scenes": {
+    "huset": {
+      "title": "Huset på Langø",
+      "room": "langohouse",
+      "worldWidth": 300,
+      "critters": [
+        {
+          "type": "cat",
+          "x": 160,
+          "range": 16
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "huset-door",
+          "x": 30,
+          "kind": "door",
+          "label": "Døren",
+          "prompt": "Gå ud på øen",
+          "actions": [
+            {
+              "goto": "main",
+              "x": 526
+            }
+          ]
+        },
+        {
+          "id": "huset-pans",
+          "x": 128,
+          "kind": "ambience",
+          "label": "Mælkefadene",
+          "prompt": "Se på mælkefadene",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Flade fade med mælk, der står og sætter fløde. Ane Marie var uddannet mejerske — herude var køkkenet også mejeri."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "huset-churn",
+          "x": 190,
+          "kind": "ambience",
+          "label": "Kærnen",
+          "prompt": "Se på smørkærnen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Stødkærnen dunker i takt. Smør kunne sælges — og nogen skulle holde regnskab med det."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "huset-book",
+          "x": 236,
+          "kind": "ambience",
+          "label": "Regnskabsbogen",
+          "prompt": "Se på regnskabsbogen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Ifølge familien stod Ane Marie for økonomien på øen.",
+                  "Bogen her er spillets illustration. Selve regnskaberne fra Langø kender vi ikke."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }
 ```

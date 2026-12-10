@@ -80,7 +80,7 @@ proof. Kresten's death year and place are also unfound.
   "title": "Husmændene i Nordenbro",
   "place": "Magleby, Nordenbro",
   "date": "1877–1915",
-  "room": "farm",
+  "room": "nordenbro",
   "worldWidth": 640,
   "objective": "Ret dødsdatoen ud fra registret — og lær, hvorfor Krestens mor ikke kan vælges endnu.",
   "intro": [
@@ -93,7 +93,10 @@ proof. Kresten's death year and place are also unfound.
     "Spørgsmålet om Krestens mor forbliver uafklaret. Og det er ikke en fejl i historien. Det er historien, som den faktisk ser ud."
   ],
   "conclusion": "Dokumenteret: Kresten født 3. november 1877 i Søndenbro, Magleby, i dåbsindførslen med Lars Thomsen Larsen (18 år) som far og kun 'Marthe Jørgensen' som mor, ingen ægtemand nævnt; plejebarn hos Jørgen Christensen og Karen Andersen (FT 1880, 1890); konfirmation 1893 og vielse 26. juli 1907 nævner begge Lars Thomsen Larsen som far. Dødsregistret: Lars Larsen, husfæster i Framose, død 24. april 1907 — ikke 1904, som et slægtswebsted skriver. Hvilken af de to Marthe Jørgensens, der var Krestens mor, forbliver uafklaret; slægtslinjen forblev på Sydlangeland ifølge tællingerne, og Bornholm-sporet er korrigeret.",
-  "keepsake": { "id": "baptism-copy", "name": "Afskrift af dåbsindførslen, Magleby 1877" },
+  "keepsake": {
+    "id": "baptism-copy",
+    "name": "Afskrift af dåbsindførslen, Magleby 1877"
+  },
   "notes": [
     "[DOKUMENTERET] Dåb Magleby 1877: Christen Henriksen Jørgensen født 3.11.1877 i Søndenbro; far: Lars Thomsen Larsen (18 år); mor: 'Marthe Jørgensen' — ingen ægtemand i indførslen (Link-Lives).",
     "[DOKUMENTERET] FT 1880 og 1890: Kresten som plejebarn ('andet') hos Jørgen Christensen og Karen Andersen; konfirmation 1893 og vielse 26.7.1907 nævner begge Lars Thomsen Larsen som far.",
@@ -106,7 +109,13 @@ proof. Kresten's death year and place are also unfound.
       "base": "man",
       "name": "Kresten",
       "x": 150,
-      "look": { "hair": "#4a3828", "cloth": "#5a5248", "accent": "#3a3a30", "boot": "#2a2622", "skin": "#e0b090" },
+      "look": {
+        "hair": "#4a3828",
+        "cloth": "#5a5248",
+        "accent": "#3a3a30",
+        "boot": "#2a2622",
+        "skin": "#e0b090"
+      },
       "dialog": [
         "Jeg hedder Christen — familien kalder mig Kresten. I tællingerne fra 1880 og 1890 står jeg hos Jørgen Christensen og Karen Andersen som 'andet': plejebarn.",
         "Min dåb i 1877 nævner kun min mor: Marthe Jørgensen. Ingen mand ved hendes side i indførslen. Min konfirmation og min vielse — begge nævner Lars Thomsen Larsen som far.",
@@ -114,6 +123,26 @@ proof. Kresten's death year and place are also unfound.
       ],
       "after": [
         "Anetavlen nævner mig ikke — felterne er delvist dækket af en blækplet. Nu står jeg her alligevel, med kildehenvisninger i lommen."
+      ],
+      "routine": [
+        {
+          "anim": "work",
+          "t": 5,
+          "face": 1
+        },
+        {
+          "walk": 124
+        },
+        {
+          "wait": 2
+        },
+        {
+          "walk": 150
+        },
+        {
+          "face": -1,
+          "t": 2
+        }
       ]
     },
     {
@@ -121,7 +150,13 @@ proof. Kresten's death year and place are also unfound.
       "base": "woman",
       "name": "Hansine",
       "x": 420,
-      "look": { "hair": "#3a2e24", "cloth": "#6e5a6a", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e8b088" },
+      "look": {
+        "hair": "#3a2e24",
+        "cloth": "#6e5a6a",
+        "accent": "#d8c8a8",
+        "boot": "#3a2c22",
+        "skin": "#e8b088"
+      },
       "dialog": [
         "Jeg giftede mig med Lars i 1881, her i Magleby. Senere boede vi som husmand i Fredmose, Nordenbro.",
         "Slægtswebsteder siger, at familien rejste til Bornholm. Tællingerne siger noget andet: vi forblev her på Sydlangeland, år efter år. Tællingerne vinder.",
@@ -129,15 +164,53 @@ proof. Kresten's death year and place are also unfound.
       ],
       "after": [
         "Lars døde i 1915, 56 år gammel. Jeg var enke i 1921. Kirkebøgerne husker os alle — dag for dag."
+      ],
+      "routine": [
+        {
+          "wait": 3
+        },
+        {
+          "walk": 376
+        },
+        {
+          "anim": "reach",
+          "t": 2,
+          "face": -1
+        },
+        {
+          "walk": 420
+        },
+        {
+          "wait": 3
+        }
       ]
     }
   ],
   "props": [
-    { "type": "fence", "x": 90 },
-    { "type": "cart", "x": 250 },
-    { "type": "well", "x": 360 },
-    { "type": "crate", "x": 545 },
-    { "type": "bush", "x": 605 }
+    {
+      "type": "tree",
+      "x": 34
+    },
+    {
+      "type": "fence",
+      "x": 90
+    },
+    {
+      "type": "cart",
+      "x": 250
+    },
+    {
+      "type": "well",
+      "x": 360
+    },
+    {
+      "type": "crate",
+      "x": 545
+    },
+    {
+      "type": "bush",
+      "x": 605
+    }
   ],
   "hotspots": [
     {
@@ -146,11 +219,18 @@ proof. Kresten's death year and place are also unfound.
       "label": "Dødslisten",
       "prompt": "Slå dødsregistret op",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Dødsregistret for Magleby, trykt og præcist: navn, stilling, bopæl, alder, dødsdato.",
-          "Reglen fra Egernsund gælder her også: skriv det, bogen siger — ikke det, et slægtswebsted gætter."
-        ] } },
-        { "puzzle": "dodsdato" }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Dødsregistret for Magleby, trykt og præcist: navn, stilling, bopæl, alder, dødsdato.",
+              "Reglen fra Egernsund gælder her også: skriv det, bogen siger — ikke det, et slægtswebsted gætter."
+            ]
+          }
+        },
+        {
+          "puzzle": "dodsdato"
+        }
       ]
     },
     {
@@ -159,10 +239,15 @@ proof. Kresten's death year and place are also unfound.
       "label": "Kirkebogen 1877",
       "prompt": "Slå dåben op",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Indførslen er kort. Et navn, en dato, to forældre — og en mor uden mand ved sin side.",
-          "Plejefamilien i tællingerne er netop Jørgen Christensen og Karen Andersen — forældrene til én af de to Marther. Peger det? Ja. Beviser det? Nej."
-        ] } }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Indførslen er kort. Et navn, en dato, to forældre — og en mor uden mand ved sin side.",
+              "Plejefamilien i tællingerne er netop Jørgen Christensen og Karen Andersen — forældrene til én af de to Marther. Peger det? Ja. Beviser det? Nej."
+            ]
+          }
+        }
       ]
     },
     {
@@ -171,11 +256,18 @@ proof. Kresten's death year and place are also unfound.
       "label": "Anetavlen",
       "prompt": "Undersøg anetavlen",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Familiens håndskrevne anetavle. Efter Lars Thomsen Larsen er felterne delvist dækket af en blækplet.",
-          "Kresten står ikke på den. En blækplet er ikke en kilde — den er en manglende kilde. Det er en anden ting."
-        ] } },
-        { "note": "[FORTOLKNING] Anetavlen nævner ikke Kresten; skemaets felt er delvist dækket af en blækplet. En ufuldstændig kilde er også en kilde." }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Familiens håndskrevne anetavle. Efter Lars Thomsen Larsen er felterne delvist dækket af en blækplet.",
+              "Kresten står ikke på den. En blækplet er ikke en kilde — den er en manglende kilde. Det er en anden ting."
+            ]
+          }
+        },
+        {
+          "note": "[FORTOLKNING] Anetavlen nævner ikke Kresten; skemaets felt er delvist dækket af en blækplet. En ufuldstændig kilde er også en kilde."
+        }
       ]
     },
     {
@@ -184,10 +276,28 @@ proof. Kresten's death year and place are also unfound.
       "label": "Fredmose-pladsen",
       "prompt": "Se husmandspladsen",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Husmænd og daglejere efterlod få skøder og ingen portrætter. Kirkebog, tælling, dødsliste — det er hele deres arkiv.",
-          "Framose. Fredmose. Nordenbro. Tre stednavne — og en hel slægtslinje mellem dem."
-        ] } }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Husmænd og daglejere efterlod få skøder og ingen portrætter. Kirkebog, tælling, dødsliste — det er hele deres arkiv.",
+              "Framose. Fredmose. Nordenbro. Tre stednavne — og en hel slægtslinje mellem dem."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-huset",
+      "x": 205,
+      "kind": "door",
+      "label": "Husmandshuset",
+      "prompt": "Gå ind i huset",
+      "actions": [
+        {
+          "goto": "huset",
+          "x": 40
+        }
       ]
     }
   ],
@@ -197,8 +307,22 @@ proof. Kresten's death year and place are also unfound.
       "title": "Ret datoerne ud",
       "template": "Dødsregistret, Magleby: Lars Larsen, husfæster i Framose, døde {0} — ikke i {1}, som slægtswebstedet skriver.",
       "blanks": [
-        { "options": ["24. april 1907", "24. april 1904", "4. april 1907"], "correct": "24. april 1907" },
-        { "options": ["1904", "1907", "1915"], "correct": "1904" }
+        {
+          "options": [
+            "24. april 1907",
+            "24. april 1904",
+            "4. april 1907"
+          ],
+          "correct": "24. april 1907"
+        },
+        {
+          "options": [
+            "1904",
+            "1907",
+            "1915"
+          ],
+          "correct": "1904"
+        }
       ],
       "wrongFeedback": "Registret bestemmer — ikke slægtswebstedet. Tjek dag, måned og år igen.",
       "success": [
@@ -212,12 +336,119 @@ proof. Kresten's death year and place are also unfound.
   "final": {
     "x": 630,
     "label": "Syd gennem sognet",
-    "requires": ["dodsdato"],
-    "lockedSay": ["Dødslisten er åben, men datoerne er ikke rettet endnu."],
+    "requires": [
+      "dodsdato"
+    ],
+    "lockedSay": [
+      "Dødslisten er åben, men datoerne er ikke rettet endnu."
+    ],
     "say": [
       "To Marther. Én dåbslinje. Et spørgsmål, der står med vilje åbent.",
       "Fra Langeland går sporet nu op over landet: til familien Gedde, tolv børn og et billedet fra 1895."
     ]
+  },
+  "critters": [
+    {
+      "type": "sheep",
+      "x": 100,
+      "range": 18
+    },
+    {
+      "type": "sheep",
+      "x": 122,
+      "range": 14
+    },
+    {
+      "type": "hen",
+      "x": 318,
+      "range": 18
+    },
+    {
+      "type": "hen",
+      "x": 336,
+      "range": 14
+    }
+  ],
+  "scenes": {
+    "huset": {
+      "title": "Husmandshuset",
+      "room": "husmandshus",
+      "worldWidth": 260,
+      "critters": [
+        {
+          "type": "hen",
+          "x": 236,
+          "range": 10
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "huset-door",
+          "x": 30,
+          "kind": "door",
+          "label": "Døren",
+          "prompt": "Gå ud i Fredmose",
+          "actions": [
+            {
+              "goto": "main",
+              "x": 205
+            }
+          ]
+        },
+        {
+          "id": "huset-hearth",
+          "x": 82,
+          "kind": "ambience",
+          "label": "Ildstedet",
+          "prompt": "Se på ildstedet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Et åbent ildsted med en gryde over gløderne. Sådan så mange husmandshuse ud.",
+                  "Rummet er spillets illustration — ikke en gengivelse af Krestens eget hus."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "huset-alcove",
+          "x": 145,
+          "kind": "ambience",
+          "label": "Alkoven",
+          "prompt": "Se på alkovesengen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "En alkoveseng bag et ternet forhæng. I et husmandshus sov man tæt, ofte hele familien i ét rum."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "huset-wheel",
+          "x": 200,
+          "kind": "ambience",
+          "label": "Rokken",
+          "prompt": "Se på rokken",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Rokken snurrer langsomt. Uld blev til garn her om aftenen, mens vejret gik hen over taget."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }
 ```
