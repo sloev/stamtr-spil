@@ -451,4 +451,4 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
     }
   }
 }
-```\n
+```

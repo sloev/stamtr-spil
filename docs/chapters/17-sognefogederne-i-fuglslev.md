@@ -423,4 +423,4 @@ sognefoged appointment and military rolls are missing; the 1784 versus
     }
   }
 }
-```\n
+```
