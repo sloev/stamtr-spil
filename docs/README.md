@@ -33,9 +33,11 @@ Play: https://sloev.github.io/stamtr-spil/ (works offline after first load — P
 | 05 | Kongen af Langø | Langø, 1894/1911 | Øens tidslinje: køb, dæmning, ejerskifte, hæder |
 | 06 | Husmændene i Nordenbro | Magleby, 1877–1915 | Ret dødsdatoen ud fra registret (24.4.1907, ikke 1904) |
 | 07 | Tolv børn og et navn | Dalsgård, 1895 | Søskendes skæbner på tværs af verdensdele; navnet Gedde vs. Gjedde |
+| 08 | Forpagteren på Vosnæsgaard | Vosnæsgaard/Skødstrup, 1792–1811 | Navnet Gaardsted gennem dokumenterne: forpagt, køb, bekræftelse, auktion (1796 vs. 1797 forbliver uafklaret) |
+| 09 | Træets dybeste gren | Arkivet, nutiden | Match dokumenter med bevisværdi: huset 1289, lensbrevet 1477, vielsesbroen 1806/1811 |
 
 Source of truth: `docs/chapters/lorenz-1932.md` (pinned to `sloev/tree` commit
-`be10c04ef78e790c7faee348b6e4e10237b81a86`). Chapters 05–07 are pinned to
+`be10c04ef78e790c7faee348b6e4e10237b81a86`). Chapters 05–09 are pinned to
 `sloev/tree` commit `bc2eaecd3b2ee69d54b3fe19b3500161e12406f1`.
 
 ## The chapter pipeline
