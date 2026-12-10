@@ -37,9 +37,8 @@ in `docs/rooms.js` + `ALLOWED_CRITTERS` + a line in `critterFrame()` in
 existing `pix()` helper from a new room painter, prop or interior.
 
 **Code art or sheet?** Each prompt says which. Rooms, sky, ground and plain
-houses are painted in code (and the house kit on branch
-`claude/project-thread-yhqt5t` already does hipped tile roofs, half-timbering
-and cutaways), so a sheet only pays off for silhouettes the code can't make
+houses are painted in code (the integrated house kit in `docs/rooms.js` supports
+hipped tile roofs, half-timbering and cutaways), so a sheet only pays off for silhouettes the code can't make
 cheaply: people in period dress, animals, and odd landmark shapes.
 
 ## Shared art direction (already inside every prompt)
@@ -381,7 +380,7 @@ flags.
 
 Used by: ch15 outdoor room (`fredrikstad`). 2×2 cells of 128×96, block 4 →
 **1024×768 px**. The drawing house (`tegnehuset`) itself is code art (a small
-red-painted timber house with the kit on `claude/project-thread-yhqt5t`); this
+red-painted timber house with the integrated house kit in `docs/rooms.js`); this
 sheet only covers the shapes the kit can't do.
 
 ```
