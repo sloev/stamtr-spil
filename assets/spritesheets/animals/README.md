@@ -18,6 +18,10 @@ usable import intermediate, not yet integrated into the game runtime. Inspect
 the silhouettes at native 16 × 12 size before approving them for production;
 small details and some pose distinctions are necessarily limited at this size.
 
+The generated source also drifted from the strict per-animal palettes in the
+prompt. The importer will snap colours to the supplied palette and report
+out-of-tolerance samples; palette cleanup and visual review are still required.
+
 The original prompt is in `docs/SPRITESHEET_PROMPTS.md`, section 5.
 For import, crop a single 128 × 96 row at a time and use
 `tools/import_sheet.py --cell 16x12 --grid 4x1` with that animal's palette.
