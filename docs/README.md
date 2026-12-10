@@ -41,12 +41,16 @@ Play: https://sloev.github.io/stamtr-spil/ (works offline after first load — P
 | 13 | Dommen efter kapitulationen | København, 1806–1817 | Sortér papirsporet: krigsrådet 1807, dødsdommen 16.11.1808, nåden jan. 1809, pensionen 12.2.1809 |
 | 14 | Admiralens oldebarn | Arkivet, nutiden | Fra admiral Niels Juel til Sophie Rosenkrantz; adskil DBL-citater fra mærkede slutninger |
 | 15 | Korttegnernes slægt | Fredrikstad–København, 1740–1829 | Match tre generationer korttegnere med deres katalogførte kort; Kartverket-sporet holder sig separat |
+| 16 | Typografen fra København | København/Slagelse, 1857–1932 | Match erhvervene; sortér Aages fire stationer (fødestedet Hove/Høje/Høve forbliver uafklaret) |
+| 17 | Sognefogederne i Fuglslev | Fuglslev, Djursland, ca. 1755–1922 | Sortér fire generationer; adskil beviser fra hypoteser (husstanden 1801; Visbeholm-manden holdes adskilt) |
+| 18 | Fra møllen til Silkeborg | Hoven/Sønder Felding/Silkeborg, 1834–1931 | Sortér hedelægtens fire led; bevar datokonflikten (29.8. vs. 29.7.1852) — mølle-sporet er ikke alene et slægtskabsbevis |
 
 Source of truth: `docs/chapters/lorenz-1932.md` (pinned to `sloev/tree` commit
 `be10c04ef78e790c7faee348b6e4e10237b81a86`). Chapters 05–09 are pinned to
 `sloev/tree` commit `bc2eaecd3b2ee69d54b3fe19b3500161e12406f1`. Chapters
 10–15 are pinned to `sloev/tree` commit
-`b7ddca5b6a897cec462cd578ac812748117602f5`.
+`b7ddca5b6a897cec462cd578ac812748117602f5`. Chapters 16–18 are pinned to
+`sloev/tree` commit `9d14892bb35196ed35e6584f3ae7d917642814fd`.
 
 ## The chapter pipeline
 

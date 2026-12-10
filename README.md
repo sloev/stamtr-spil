@@ -16,7 +16,7 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 
 ## Project status
 
-**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Fifteen chapters ship, gated one story at a time:
+**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Eighteen chapters ship, gated one story at a time:
 
 1. **En pige på avlsgården** — Nybøl, 5 November 1930 (the census day)
 2. **Klokken halv seks om morgenen** — Egernsund, 12 January 1932 (the birth and the civil register)
@@ -33,6 +33,9 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 13. **Dommen efter kapitulationen** — Copenhagen, 1806–1817 (the 1807 capitulation statement, the 16 November 1808 death sentence, the January 1809 pardon; the charge stays unread)
 14. **Admiralens oldebarn** — the archive, present day (Niels Juel, Krag, Rosenkrantz, Beate Bille and the Tycho Brahe circle; documented edges vs. marked inferences)
 15. **Korttegnernes slægt** — Fredrikstad–Copenhagen, 1740–1829 (three generations of catalogue-registered military mapmakers; the Kartverket lead stays separate)
+16. **Typografen fra København** — København/Slagelse, 1857–1932 (the city line: typographer, night watchman, farm manager, poorhouse keeper; the 1854 birthplace reading stays unread)
+17. **Sognefogederne i Fuglslev** — Fuglslev, Djursland, ca. 1755–1922 (four generations of selvejere and the parish constable; the pre-1801 links stay probable, not proven)
+18. **Fra møllen til Silkeborg** — Hoven, Sønder Felding and Silkeborg, 1834–1931 (the heath family: mill owner, husmand, machine worker; a preserved date conflict)
 
 All art is procedural pixel art drawn at native resolution — no vector or smooth-scaled assets. Progress saves locally; the game is installable and playable offline (PWA).
 
