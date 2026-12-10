@@ -35,10 +35,18 @@ Play: https://sloev.github.io/stamtr-spil/ (works offline after first load — P
 | 07 | Tolv børn og et navn | Dalsgård, 1895 | Søskendes skæbner på tværs af verdensdele; navnet Gedde vs. Gjedde |
 | 08 | Forpagteren på Vosnæsgaard | Vosnæsgaard/Skødstrup, 1792–1811 | Navnet Gaardsted gennem dokumenterne: forpagt, køb, bekræftelse, auktion (1796 vs. 1797 forbliver uafklaret) |
 | 09 | Træets dybeste gren | Arkivet, nutiden | Match dokumenter med bevisværdi: huset 1289, lensbrevet 1477, vielsesbroen 1806/1811 |
+| 10 | En underskrift fra St. Croix | Slob Experimental Station, St. Croix, 1915–1922 | Match kilderne: avisunderskriften 1918, USDA-rapporterne (Longfield Smith), spørgeskemabiografien 1944 |
+| 11 | Junglejorden i Misiones | Eldorado, Argentina, 1923–1954 | Orden pionerens milepæle; match sporenes evidensstatus (kirkegårdssucesionen er et hverv, ikke slægtskab) |
+| 12 | Forfatteren og diamantminen | Kimberley, Kaplandet, 1846–1934 | Sortér nedstamningen fra Salomon Gedde til Arends; rout arkivsøgningen (sporet er et spor, ikke et bevis) |
+| 13 | Dommen efter kapitulationen | København, 1806–1817 | Sortér papirsporet: krigsrådet 1807, dødsdommen 16.11.1808, nåden jan. 1809, pensionen 12.2.1809 |
+| 14 | Admiralens oldebarn | Arkivet, nutiden | Fra admiral Niels Juel til Sophie Rosenkrantz; adskil DBL-citater fra mærkede slutninger |
+| 15 | Korttegnernes slægt | Fredrikstad–København, 1740–1829 | Match tre generationer korttegnere med deres katalogførte kort; Kartverket-sporet holder sig separat |
 
 Source of truth: `docs/chapters/lorenz-1932.md` (pinned to `sloev/tree` commit
 `be10c04ef78e790c7faee348b6e4e10237b81a86`). Chapters 05–09 are pinned to
-`sloev/tree` commit `bc2eaecd3b2ee69d54b3fe19b3500161e12406f1`.
+`sloev/tree` commit `bc2eaecd3b2ee69d54b3fe19b3500161e12406f1`. Chapters
+10–15 are pinned to `sloev/tree` commit
+`b7ddca5b6a897cec462cd578ac812748117602f5`.
 
 ## The chapter pipeline
 
