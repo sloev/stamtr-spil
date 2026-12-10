@@ -170,7 +170,7 @@ has not yet been read.
       "id": "wilson",
       "base": "man",
       "name": "Entomolog C. E. Wilson",
-      "x": 520,
+      "x": 550,
       "look": {
         "hair": "#2c2620",
         "cloth": "#6a5a46",
@@ -193,13 +193,13 @@ has not yet been read.
           "face": -1
         },
         {
-          "walk": 480
+          "walk": 510
         },
         {
           "wait": 3
         },
         {
-          "walk": 520
+          "walk": 550
         },
         {
           "anim": "reach",
@@ -296,7 +296,7 @@ has not yet been read.
     },
     {
       "id": "klubben",
-      "x": 480,
+      "x": 420,
       "label": "Den danske Klub og Læseforening",
       "prompt": "Spørg om klubben",
       "actions": [
@@ -313,7 +313,7 @@ has not yet been read.
     },
     {
       "id": "door-stationen",
-      "x": 560,
+      "x": 470,
       "kind": "door",
       "label": "Stationskontoret",
       "prompt": "Gå ind på kontoret",
@@ -429,7 +429,7 @@ has not yet been read.
           "actions": [
             {
               "goto": "main",
-              "x": 560
+              "x": 470
             }
           ]
         },

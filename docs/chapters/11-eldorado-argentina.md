@@ -334,7 +334,7 @@ him remains uafklaret until the municipal naming decision is found.
     },
     {
       "id": "door-kontoret",
-      "x": 90,
+      "x": 387,
       "kind": "door",
       "label": "Plantagekontoret",
       "prompt": "Gå ind på kontoret",
@@ -514,7 +514,7 @@ him remains uafklaret until the municipal naming decision is found.
           "actions": [
             {
               "goto": "main",
-              "x": 90
+              "x": 387
             }
           ]
         },

@@ -2987,7 +2987,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "door-herregarden",
-    "x": 556,
+    "x": 387,
     "kind": "door",
     "label": "Hovedbygningen",
     "prompt": "Gå ind i hovedbygningen",
@@ -3095,7 +3095,7 @@ window.SPOR_CHAPTERS = [
       "actions": [
        {
         "goto": "main",
-        "x": 556
+        "x": 387
        }
       ]
      },
@@ -3453,6 +3453,2429 @@ window.SPOR_CHAPTERS = [
     "range": 12
    }
   ]
+ },
+ {
+  "id": "ch10",
+  "order": 10,
+  "title": "En underskrift fra St. Croix",
+  "place": "Slob Experimental Station, St. Croix",
+  "date": "1915–1922",
+  "room": "coast",
+  "worldWidth": 640,
+  "objective": "Aflæs tre kilder kritisk: hvad beviser underskriften, rapporterne og biografien — og hvad beviser de ikke?",
+  "intro": [
+   "En vej mellem sukkermarker, varm vind. Et skilt siger SLOB EXPERIMENTAL STATION. I april 1918 stod der i den lokale avis en underskrift: EDUARD GEDDE.",
+   "Slægten rejste også ud i verden. En af brødrene fra kapitel syv drog vestpå — først dansk Vestindien, og fra 1917 amerikansk territory. Under ny flag, samme gårde.",
+   "Men hvem var han dér? Lommebogen siger: læs hver kilde for det, den faktisk viser."
+  ],
+  "epilogue": [
+   "Tre kilder: avisunderskriften fra 1918, de officielle amerikanske rapporter og den danske biografi fra 1944. Sammen siger de: en reel tilknytning til Slob — og ingen bevist ledertitel.",
+   "På vejen mellem Diamond School og Kingshill mistede nogen to sølvgafler i januar 1922. 'MR. GEDDE, Slob Experimental Station,' skrev avisen. En måned senere skrev samme avis CEDDE. OCR aflæsning — en lille bogstavfejl, der skal tjekkes mod selve billedet.",
+   "I København venter en pakke i Rigsarkivet: serie 904, én pakke, 1907–1917. Løn, ansættelse, instrukser — og overdragelsen i 1917. Den dag pakken læses, rykker historien et dokument nærmere."
+  ],
+  "conclusion": "Dokumenteret: 'EDUARD GEDDE' underskriver meddelelsen om adgangsforbud til Slob Experimental Stations marker i The Herald (udgave nr. 128, sandsynligvis 10.4.1918) — et samtidigt bevis for tilknytning eller bemyndigelse ved stationen; Danske Landbrugskandidater 1918 nr. 274 og 1944 nr. 563 oplyser forsøgsleder på St. Croix fra 1915 og formand for St. Croix danske Klub og Læseforening 1919–1922 (biografi bygget på spørgeskemaer); amerikanske officielle kilder navngiver Longfield Smith som agronomist in charge i 1918 og 1920 og John B. Thompson i 1923, med entomolog C. E. Wilson ved siden af; The Herald 12.1.1922 læser 'MR. GEDDE, Slob Experimental Station' (6.2.1922 læser OCR'en 'CEDDE'). Fortolkning: titlen 'forsøgsleder 1915–1922' kan ikke uden videre læses som stationens øverste agronom. Spørgsmålet om Eduard Geddes præcise rolle forbliver uafklaret, 'Mr. Gedde' fra 1922's identitet forbliver uafklaret, og forskellen mellem de trykte datoer (f. 1875, d. 1954) og familierapportens (f. 1876, d. 1951) forbliver uafklaret, indtil kirkebogen og arkivpakken 904 er læst.",
+  "keepsake": {
+   "id": "herald-1918-signatur",
+   "name": "Minde om avisunderskriften fra The Herald, april 1918"
+  },
+  "notes": [
+   "[DOKUMENTERET] The Herald, St. Croix, udgave mellem nr. 127 (9.4.1918) og nr. 129 (11.4.1918) — nr. 128, sandsynligvis 10.4.1918: meddelelse om forbud mod færdsel på Slob Experimental Stations marker og markveje, underskrevet EDUARD GEDDE. Samtidigt bevis for tilknytning/bemyndigelse — ikke for ledertitel.",
+   "[DOKUMENTERET] Danske Landbrugskandidater 1918 nr. 274 og 1944 s. 75 nr. 563: Emil Ludvig Eduard Gedde, f. 15.11.1875 Tyrstinggaard ved Brædstrup, landbrugskandidat 1896; forsøgsleder på St. Croix fra 1915 (biografien siger 1915–1922); formand for St. Croix danske Klub og Læseforening 1919–1922; plantageejer i Argentina fra 1923. Forordet: stillinger indsamlet via spørgeskemaer.",
+   "[DOKUMENTERET] USDA's officielle kilder: 'Longfield Smith, Ph.D., agronomist in charge, St. Croix' i 1918-oversigten og i årsrapporten for 1920 (følgebrev underskrevet 13.8.1920); årsrapporten for 1923 navngiver John B. Thompson. Entomolog: C. E. Wilson. Gedde står ikke blandt de navngivne fagmedarbejdere.",
+   "[DOKUMENTERET] The Herald, torsdag 12.1.1922 (Vol. VII, nr. 55): to sølvgafler tabt på vejen mellem Diamond School og Kingshill — finder bedes kontakte 'MR. GEDDE, Slob Experimental Station'. Avisen 6.2.1922 (Vol. VII, nr. 76) læses 'MR. CEDDE' — OCR-variant, skal kontrolleres mod sidebilledet.",
+   "[FORTOLKNING] Vestindien-skiftet: St. Croix var dansk, indtil øerne blev solgt til USA i 1917. Underskriften fra 1918 står altså under amerikansk flag — et år efter overdragelsen. Dansk Klub og Læseforening fandtes stadig i 1925 (St. Croix Avis 6.7.1925: formand Enar Svendsen).",
+   "[DOKUMENTERET] Arkivmålet: Rigsarkivet, serie 904 'Landbrugsforsøgsstationen på Skt. Croix (1907–1917)', én pakke, under Koloniernes Centralbestyrelse, Vestindisk Kontor. Estate-registret skelner mellem Body Slob (King's Quarter K 19 og K 11) og Slob/Chastity Hall (East End EEB 28b, 29a, 37) — stationens præcise lod er ikke endeligt fastlagt."
+  ],
+  "npcs": [
+   {
+    "id": "eduard",
+    "base": "man",
+    "name": "Eduard Gedde",
+    "x": 300,
+    "look": {
+     "hair": "#4a3524",
+     "cloth": "#5e6156",
+     "accent": "#c9b98a",
+     "boot": "#3a2c22",
+     "skin": "#dcae8c"
+    },
+    "dialog": [
+     "Eduard Gedde, landbrugskandidat fra 1896 — født på Tyrstinggaard i 1875, siger de trykte kilder. Familieoptegnelserne siger 1876. Kirkebogen har stadig ikke svaret.",
+     "Jeg førte tilsyn med markerne herude. Biografien kalder mig forsøgsleder fra 1915 — men de amerikanske rapporter skriver: Longfield Smith, agronomist in charge. Sig det, som kilderne siger det, ikke bedre.",
+     "Flaget skiftede i 1917, markerne var de samme. Underskriften i avisen er min — hvad den gør mig til, det må dokumenterne fortælle."
+    ],
+    "after": [
+     "Tre kilder, tre sandheder i forskellige størrelser. Sådan skal de stå i lommebogen — hver med sit mærke."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 360
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": 1
+     },
+     {
+      "walk": 300
+     },
+     {
+      "face": -1,
+      "t": 2
+     }
+    ]
+   },
+   {
+    "id": "wilson",
+    "base": "man",
+    "name": "Entomolog C. E. Wilson",
+    "x": 550,
+    "look": {
+     "hair": "#2c2620",
+     "cloth": "#6a5a46",
+     "accent": "#e0d2b0",
+     "boot": "#2a2622",
+     "skin": "#caa07e"
+    },
+    "dialog": [
+     "Wilson. Insekter — det er mit felt. Rapporterne fra 1918 og 1920 nævner mig som entomolog.",
+     "Smith er agronomist in charge — sådan lyder det i rapporterne, år efter år. Navnene i de officielle lister er de navne, historien kan bevise.",
+     "Din dansker har en underskrift i avisen og en plads i en biografi. Hvilken af dem er et dokument? Begge. Hvilken er en titel? Det er det, du skal finde ud af."
+    ],
+    "after": [
+     "Rapporterne husker de navne, der stod i dem. Avishistorien husker underskriften. Ingen af dem husker mere, end de siger."
+    ],
+    "routine": [
+     {
+      "anim": "write",
+      "t": 5,
+      "face": -1
+     },
+     {
+      "walk": 510
+     },
+     {
+      "wait": 3
+     },
+     {
+      "walk": 550
+     },
+     {
+      "anim": "reach",
+      "t": 2,
+      "face": 1
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 80,
+    "text": "SLOB EXP. STATION"
+   },
+   {
+    "type": "fence",
+    "x": 180
+   },
+   {
+    "type": "cart",
+    "x": 430
+   },
+   {
+    "type": "crate",
+    "x": 590
+   },
+   {
+    "type": "sign",
+    "x": 634,
+    "text": "KINGSHILL VEJ"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "avisunderskriften",
+    "x": 240,
+    "label": "Avisunderskriften fra april 1918",
+    "prompt": "Læs avisudklippet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "The Herald, udgave nr. 128, sandsynligvis 10. april 1918: færdsel på Slob Experimental Stations marker og markveje er forbudt. Underskrevet: EDUARD GEDDE.",
+        "Ét år efter, at USA overtog øerne i 1917. En samtidig underskrift med reel bemyndigelse — det er stærkere end en senere biografi. Men den siger ikke: leder."
+       ]
+      }
+     },
+     {
+      "puzzle": "kilderne-til-slob"
+     }
+    ]
+   },
+   {
+    "id": "flaget-1917",
+    "x": 140,
+    "label": "Flagskiftet i 1917",
+    "prompt": "Tænk over året 1917",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Dansk Vestindien blev solgt til USA i 1917. Året efter underskriver Eduard Gedde en meddelelse ved en forsøgsstation — samme ø, nyt flag.",
+        "For en slægt, der spænder over verdensdele, er grænserne noget, dokumenterne holder styr på — ikke noget, familien selv stoppede ved."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] St. Croix var dansk indtil salget til USA i 1917. The Herald-underskriften fra 1918 viser Eduard Gedde i arbejde under amerikansk flag — efter overdragelsen."
+     }
+    ]
+   },
+   {
+    "id": "diamond-vejen",
+    "x": 380,
+    "label": "Vejen mellem Diamond School og Kingshill",
+    "prompt": "Gå ad landevejen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Januar 1922: to sølvgafler tabt herude. Finderen bedes kontakte 'MR. GEDDE, Slob Experimental Station'.",
+        "Femogtyve dage senere læser avisens tekstlag 'MR. CEDDE'. Samme notits-genre, et bogstav forskelligt — det er OCR, ikke to mænd. Selve sidebilledet skal afgøre det."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] The Herald 12.1.1922 (Vol. VII, nr. 55): 'MR. GEDDE, Slob Experimental Station' — sølvgafler tabt mellem Diamond School og Kingshill. 6.2.1922 (nr. 76): 'MR. CEDDE' — OCR-variant, skal kontrolleres mod billedet."
+     }
+    ]
+   },
+   {
+    "id": "klubben",
+    "x": 420,
+    "label": "Den danske Klub og Læseforening",
+    "prompt": "Spørg om klubben",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Biografien fra 1944 siger: formand for St. Croix danske Klub og Læseforening 1919–1922. Forordet afslører kilden: spørgeskemaer til kandidaterne selv.",
+        "Avisen fra 1925 viser, at klubben stadig eksisterede — med Enar Svendsen som formand. Klubbens egne protokoller fra 1919–22 er endnu ikke fundet."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "door-stationen",
+    "x": 470,
+    "kind": "door",
+    "label": "Stationskontoret",
+    "prompt": "Gå ind på kontoret",
+    "actions": [
+     {
+      "goto": "stationen",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "kilderne-til-slob": {
+    "type": "match",
+    "title": "Hvad beviser kilderne?",
+    "brief": "Sæt hver kilde ved det, den faktisk dokumenterer — og intet mere.",
+    "wrongFeedback": "Passer ikke helt. Underskriften beviser tilknytning. Rapporten beviser, hvem der var agronomist in charge. Biografien beviser en oplysning indsamlet via spørgeskemaer.",
+    "left": [
+     {
+      "id": "l-herald",
+      "label": "The Herald, april 1918: underskriften EDUARD GEDDE"
+     },
+     {
+      "id": "l-usda",
+      "label": "USDA's stationsrapporter 1918/1920"
+     },
+     {
+      "id": "l-1944",
+      "label": "Danske Landbrugskandidater 1944 (spørgeskemabiografi)"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-tilknytning",
+      "label": "Samtidigt bevis for Eduard Geddes tilknytning til Slob — ikke for en ledertitel"
+     },
+     {
+      "id": "r-smith",
+      "label": "Longfield Smith var agronomist in charge — Gedde står ikke blandt de navngivne"
+     },
+     {
+      "id": "r-klub",
+      "label": "Forsøgsleder fra 1915 og klubformand 1919–22 — oplysninger indsamlet via spørgeskemaer"
+     }
+    ],
+    "solution": [
+     [
+      "l-herald",
+      "r-tilknytning"
+     ],
+     [
+      "l-usda",
+      "r-smith"
+     ],
+     [
+      "l-1944",
+      "r-klub"
+     ]
+    ],
+    "success": [
+     "Underskriften: tilknytning. Rapporterne: Smiths navn. Biografien: en oplysning med spørgeskema-kilde.",
+     "Tre lag bevis om samme mand — og netop derfor holder historien sig ærlig, når titlen ikke kan bevises endnu."
+    ],
+    "note": "[DOKUMENTERET] Kildelaget om Eduard Gedde ved Slob: samtidig avisunderskrift (1918), amerikanske officielle rapporter (Longfield Smith, agronomist in charge, 1918/1920; John B. Thompson 1923) og dansk spørgeskemabiografi (forsøgsleder fra 1915, klubformand 1919–22). Geddes præcise rolle: uafklaret.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 624,
+   "label": "Tilbage til nutiden",
+   "requires": [
+    "kilderne-til-slob"
+   ],
+   "lockedSay": [
+    "Avisen, rapporterne og biografien venter. Match dem først — hver med det, den beviser."
+   ],
+   "say": [
+    "En underskrift, to officerer af anden slags, en biografi med spørgeskemaer. Slægten i Vestindien står nu i lommebogen — med grænserne tegnet op omkring det, der kan bevises.",
+    "Pakken i Rigsarkivet, serie 904, venter på nogen med tid og tålmodighed. Historier skrives færdige af arkiver, ikke af ønsker."
+   ]
+  },
+  "critters": [
+   {
+    "type": "dog",
+    "x": 200,
+    "range": 30
+   },
+   {
+    "type": "hen",
+    "x": 500,
+    "range": 16
+   }
+  ],
+  "scenes": {
+   "stationen": {
+    "title": "Stationskontoret",
+    "room": "office",
+    "worldWidth": 320,
+    "critters": [
+     {
+      "type": "cat",
+      "x": 250,
+      "range": 10
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "stationen-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud på stationens veje",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 470
+       }
+      ]
+     },
+     {
+      "id": "stationen-lamp",
+      "x": 120,
+      "kind": "ambience",
+      "label": "Lampebordet",
+      "prompt": "Se på lampebordet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Under lampen ligger et udkast til en meddelelse om adgangsforbud. Markerne skal beskyttes mod nysgerrige — og mod dem, der skyder genveje.",
+          "Udkastet er spillets illustration. Underskriften i avisen er det, der er bevaret."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "stationen-skuffe",
+      "x": 200,
+      "kind": "ambience",
+      "label": "Skuffen med instrukser",
+      "prompt": "Åbn skuffen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Instrukser, lønsedler, korrespondance — hvis de findes, findes de i København. Rigsarkivets serie 904, én pakke, 1907–1917.",
+          "Indtil pakken er læst, er ansættelsen en linje i en biografi — og en underskrift i en avis."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "stationen-kort",
+      "x": 285,
+      "kind": "ambience",
+      "label": "Kortet over King's Quarter",
+      "prompt": "Se på kortet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Estate-registret skelner mellem Body Slob i King's Quarter (K 19 og K 11) og en anden Slob ved Chastian Hall mod øst. Kortet peger mod King's Quarter — men jordbogskontrol mangler.",
+          "Selv adressen på en forsøgsstation er et forskningsspørgsmål. Det er, hvad jeg elsker ved det her."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ch11",
+  "order": 11,
+  "title": "Junglejorden i Misiones",
+  "place": "Eldorado, Misiones, Argentina",
+  "date": "1923–1954",
+  "room": "farm",
+  "worldWidth": 640,
+  "objective": "Orden pionerens dokumenterede milepæle — og adskil kontorssuccesion fra slægtskab.",
+  "intro": [
+   "Rød jord, høj himmel, brusen fra junglekanten. I 1923 købte en dansk landbrugskandidat jord herude og kaldte sig plantageejer. Byen hedder Eldorado.",
+   "Han var ikke alene: sygekassen i 1926, den lutherske menighed i 1931, skolens grundsten i 1932, den danske kirkegård. Én mand, mange tillidsposter — og hver post har sin egen kilde.",
+   "Og et nyt navn dukker op i byens gader og arkiver: Ejler Gedde. Er det en søn? Lommebogen siger: find dokumentet, før du skriver ordet."
+  ],
+  "epilogue": [
+   "Milepælerne står nu i orden: plantagen fra 1923, sygekassen, menigheden, skolens grundsten — og til sidst Dannebrogordenen den 2. maj 1953 og dødsnotitsen fra juli 1954.",
+   "Eduardo førte tilsyn med den danske kirkegård. Ejler overtog opgaven. Det er en overdragelse af et hverv — sagen om, hvem der var far til hvem, venter stadig på sit dokument.",
+   "En gade i Eldorado hedder Ejler Gedde i dag. Barrio Gedde, skiltet på en vej. Byen husker sine slægter med vejskilte — forskeren husker dem med skøder. Begge dele er sande. Kun ét af dem er et bevis."
+  ],
+  "conclusion": "Dokumenteret: Emil Ludvig Eduard Gedde var plantageejer i Argentina fra 1923, formand for Sygekassen i Eldorado 1926–1931 og vicepræsident for den lutherske menighed i 1931 (Danske Landbrugskandidater 1944, s. 75, nr. 563, spørgeskemabiografi); lokalhistorien (med angiven kilde, 1974-historien s. 10) placerer Eduardo Gedde ved grundstensnedlæggelsen af Martín Lutero-skolen i 1932; en kopi af CEEL's medlemsregister viser 'GEDDE EDUARDO' (distrikt A — distriktkode, ikke mellemnavn) som medlem nr. 64, registreret 26.9.1951, 52 dage efter stiftelsen; Club Argentino Danés' historie fortæller, at Eduardo fik Dannebrogordenen og havde ansvaret for den danske kirkegård, indtil Ejler Gedde overtog opgaven; Ridder af Dannebrog 2.5.1953 (Ridderordener og Medailler III, 1954); død 19.7.1954 (1955-fortegnelsen og Niels Friis' dødsfortegnelse 1956 — dødssted og begravelsessted mangler stadig). De argentinske retsakter (Boletín Oficial 2005 og 2023) dokumenterer Ejler Gedde og Andresa Rotela som ægtefæller og to ejendomme i Eldorado tidligere tilhørende Ejler — ikke et faderskab. Samtidig: Eduardo som Ejlers far forbliver uafklaret, identitetskonflikten (trykt: f. 1875, d. 1954; familie: f. 1876, d. 1951) forbliver uafklaret, og gadens oprindelige navngivningsbeslutning er ikke fundet — spørgsmålet forbliver uafklaret.",
+  "keepsake": {
+   "id": "eldorado-grundsten-1932",
+   "name": "Minde om grundstenen ved Martín Lutero-skolen, 1932"
+  },
+  "notes": [
+   "[DOKUMENTERET] Danske Landbrugskandidater 1944 (s. 75, nr. 563): plantageejer i Argentina fra 1923; formand for Sygekassen i Eldorado 1926–1931; vicepræsident for den lutherske menighed i Eldorado 1931. Forordet: stillinger indsamlet via spørgeskemaer til kandidaterne.",
+   "[DOKUMENTERET] Grundstensceremonien 1932: Eduardo Gedde talte på vegne af Eldorados evangeliske menighed ved grundstensnedlæggelsen af den lutherske Martín Lutero-skole (lokalhistorie med angiven kilde: menighedens 1974-historik, s. 10; menighedsprotokollen er endnu ikke kontrolleret).",
+   "[DOKUMENTERET] CEEL: stiftet 5.8.1951, 179 medlemmer efter første regnskabsår. Kopi af medlemsregisteret (2012): 'GEDDE EDUARDO', distrikt A, medlem nr. 64, registreret 26.9.1951 — 52 dage efter stiftelsen. 'A' er distriktskode, ikke et mellemnavn. Originalt medlemskort mangler — foreløbigt spor.",
+   "[DOKUMENTERET] Kirkegårdssucesionen: Club Argentino Danés' centenariehistorie — Eduardo Gedde fik Dannebrogordenen og havde ansvaret for den danske kirkegård, indtil Ejler Gedde overtog opgaven. Overdragelse af hverv, ikke bevis for far-søn-relation.",
+   "[DOKUMENTERET] Ridder af Dannebrog 2.5.1953: 'Gedde, Eduard (R. 2/5 1953), plantageejer. Adr. Eldorado, Misiones, Argentina' (De Kongelige Danske Ridderordener og Medailler, bind III, 1954). Død 19.7.1954: Danske Landbrugskandidater 1955 (s. 90, nr. 711) og Niels Friis' 'Dødsfald i Danmark i Aaret 1954' (1956, s. 14): 'Gedde, Eduard, Plantageejer, Eldorado, Missiones, 19.7.' Dødssted og begravelsessted: ikke dokumenteret.",
+   "[DOKUMENTERET] Ejler Gedde i arkiverne: Boletín Oficial nr. 11635 (28.10.2005) — indkaldelse i retssag; Boletín Oficial nr. 15988 (3.11.2023) gengiver Expte. 41717/2021: Ejler Gedde og Andresa Rotela som ægtefæller (første ægteskab), to ejendomme i Eldorado tidligere tilhørende Ejler, successors indkaldes. Indkaldelsen af 'successors' beviser ikke børn.",
+   "[FORTOLKNING] Jordregistrene: Gallero (2018) dokumenterer Compañía Colonización y Explotación de Bosques Eldorado's salgsprotokol og lotkartoteker — 1.710 solgte lodder 1919–1969; kommunen beskriver 1925-kortet med 413 lodder og ejerens efternavn. Direkte vej til at teste, om Eduard/Edouard Gedde købte jord — og om Ejlers ejendomme kan føres tilbage til samme lod.",
+   "[FORTOLKNING] Stednavnene: Centro Bíblico Dabar på adressen 'Ejler Gedde 145' (bulletin 2000); Barrio Gedde i lokalpressen (2004). Gadenavnet beviser ikke, hvem den er opkaldt efter — den kommunale navngivningsbeslutning mangler."
+  ],
+  "npcs": [
+   {
+    "id": "eduard",
+    "base": "elder",
+    "name": "Eduard Gedde, plantageejer",
+    "x": 220,
+    "look": {
+     "hair": "#9a9aa0",
+     "cloth": "#4e5a48",
+     "accent": "#c9b98a",
+     "boot": "#3a2c22",
+     "skin": "#dcae8c"
+    },
+    "dialog": [
+     "Eduard Gedde. Plantageejer siden 1923. Før det: forsøgsstationen på St. Croix — spørg lommebogen, den kender historien.",
+     "Her har vi sygekassen, menigheden, kirkegården og skolen. Jeg var formand, vicepræsident, ansvarlig. Hver titel har sin egen kilde — og titlernes kilde er som regel spørgeskemaer.",
+     "Dannebrog i 1953. Efterordenen fra Kongehuset oplyser, at protokollerne fra 1808 og frem er bevaret. Selv en udmærkelse har et arkiv."
+    ],
+    "after": [
+     "Milepælerne står i orden nu. Resten venter på skøder og kirkebøger — det er god orden for en mand med to fødselsdatoer i papirerne."
+    ],
+    "routine": [
+     {
+      "anim": "write",
+      "t": 4,
+      "face": 1
+     },
+     {
+      "walk": 290
+     },
+     {
+      "anim": "work",
+      "t": 3,
+      "face": -1
+     },
+     {
+      "walk": 220
+     },
+     {
+      "wait": 3
+     }
+    ]
+   },
+   {
+    "id": "ejler",
+    "base": "man",
+    "name": "Ejler Gedde",
+    "x": 470,
+    "look": {
+     "hair": "#3a2c22",
+     "cloth": "#6e5560",
+     "accent": "#d8c8a8",
+     "boot": "#2a2622",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Ejler Gedde. Kirkegården overtog jeg efter Eduardo — stenen rejses ikke af sig selv, og de danske grave skal passes.",
+     "Vi to samme slægt? Klubhistorien siger: Eduardo før, Ejler efter. Ingen kilde siger far og søn. Sådan lader vi det stå, indtil en akt siger mere.",
+     "Min gade findes — 'Ejler Gedde 145'. Om den er opkaldt efter mig eller nogen anden af navnet, står i kommunens beslutninger. Find dem, hvis du kan."
+    ],
+    "after": [
+     "Retsakterne kalder mig og Andresa ægtefæller og nævner mine ejendomme. De kalder også 'successors'. Det betyder: dem, der kommer efter. Ikke: børn."
+    ],
+    "routine": [
+     {
+      "wait": 2
+     },
+     {
+      "walk": 520
+     },
+     {
+      "anim": "reach",
+      "t": 3,
+      "face": -1
+     },
+     {
+      "walk": 470
+     },
+     {
+      "face": 1,
+      "t": 2
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 70,
+    "text": "ELDORADO"
+   },
+   {
+    "type": "tree",
+    "x": 130
+   },
+   {
+    "type": "cart",
+    "x": 330
+   },
+   {
+    "type": "crate",
+    "x": 402
+   },
+   {
+    "type": "fence",
+    "x": 560
+   },
+   {
+    "type": "sign",
+    "x": 630,
+    "text": "BARRIO GEDDE"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "grundstenen",
+    "x": 180,
+    "label": "Grundstenen ved Martín Lutero-skolen",
+    "prompt": "Se på grundstenen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "1932: Eduardo Gedde taler på menighedens vegne, da grundstenen til den lutherske Martín Lutero-skole lægges.",
+        "Kilden er lokalhistorien med henvisning til menighedens 1974-historik, s. 10. Protokollen fra 1931–32 er endnu ikke kontrolleret — ceremonien er sekundær, men kildeangivet."
+       ]
+      }
+     },
+     {
+      "puzzle": "milepaelerne"
+     }
+    ]
+   },
+   {
+    "id": "kirkegaarden",
+    "x": 300,
+    "label": "Den danske kirkegård",
+    "prompt": "Gå langs gravene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Eduardo havde ansvaret for den danske kirkegård. Derefter overtog Ejler det. Ét hverv, to navne.",
+        "Club Argentino Danés' historie skriver overdragelsen op. Den siger ikke, hvordan de to mænd var beslægtede. Overdragelse af et hverv er ikke et slægtskab."
+       ]
+      }
+     },
+     {
+      "puzzle": "tre-spor"
+     }
+    ]
+   },
+   {
+    "id": "landregistrene",
+    "x": 540,
+    "label": "Koloniselskabets jordregistre",
+    "prompt": "Slå lodder op",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Compañía Colonización y Explotación de Bosques Eldorado: salgsprotokol og lotkartoteker — 1.710 solgte lodder fra 1919 til 1969. Fulde navn, lotnummer, pris, overdragelser.",
+        "Kommunens 1925-kort viser 413 lodder med ejerens efternavn. Her kan man teste, hvad Eduard/Edouard købte — og om Ejlers ejendomme kan føres tilbage til samme lod. Det er den direkte vej gennem junglejorden."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Gallero (2018): selskabets originale jordregistre omfatter 1.710 solgte Eldorado-lodder 1919–1969. Kommunens arkiv beskriver 1925-kortet (413 lodder, ejernavne) samt kort fra 1927, ca. 1930, 1938, 1939 og 1945."
+     }
+    ]
+   },
+   {
+    "id": "gadenavnet",
+    "x": 610,
+    "label": "Skiltet: Barrio Gedde",
+    "prompt": "Se på gadeskiltet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En kirkelig bulletin fra 2000 giver en adresse i Eldorado som 'Ejler Gedde 145'. Presse fra 2004 nævner Barrio Gedde. Byen har slægtens navn på sine skilte.",
+        "Men hvem gaden er opkaldt efter — og hvorfor — står i kommunens navngivningsbeslutning. Indtil den findes, er gadenavnet et spor, ikke et bevis."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] 'Ejler Gedde 145' (Centro Bíblico Dabar, bulletin 2000) og Barrio Gedde (lokalpresse 2004) viser navnet i byens topografi. Oprindelig navngivningsbeslutning: ikke fundet."
+     }
+    ]
+   },
+   {
+    "id": "door-kontoret",
+    "x": 387,
+    "kind": "door",
+    "label": "Plantagekontoret",
+    "prompt": "Gå ind på kontoret",
+    "actions": [
+     {
+      "goto": "kontoret",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "milepaelerne": {
+    "type": "order",
+    "title": "Pionerens milepæle",
+    "brief": "Sortér de dokumenterede milepæle i tidsorden — fra plantagen til dødsnotitsen.",
+    "wrongFeedback": "Ikke helt. Biografien fra 1944 er kilden til mellemårene; ordensprotokollen til 1953; dødsfortegnelsen til 1954.",
+    "rounds": [
+     {
+      "prompt": "Første halvdel: fra 1923 til grundstensceremonien.",
+      "cards": [
+       {
+        "id": "m-1923",
+        "label": "Plantageejer i Argentina fra 1923"
+       },
+       {
+        "id": "m-1926",
+        "label": "Formand for Sygekassen i Eldorado, 1926–1931"
+       },
+       {
+        "id": "m-1931",
+        "label": "Vicepræsident for den lutherske menighed, 1931"
+       },
+       {
+        "id": "m-1932",
+        "label": "Grundstensceremonien ved Martín Lutero-skolen, 1932"
+       }
+      ],
+      "solution": [
+       "m-1923",
+       "m-1926",
+       "m-1931",
+       "m-1932"
+      ],
+      "wrongFeedback": "Rækkefølgen holder ikke. 1923 er plantagen, 1926–31 sygekassen, 1931 menigheden, 1932 skolens grundsten."
+     },
+     {
+      "prompt": "Anden halvdel: fra medlemskortet til notitsen.",
+      "cards": [
+       {
+        "id": "m-1951",
+        "label": "CEEL-medlem nr. 64, registreret 26.9.1951"
+       },
+       {
+        "id": "m-1953",
+        "label": "Ridder af Dannebrog, 2.5.1953"
+       },
+       {
+        "id": "m-1954",
+        "label": "Dødsnotitsen: 19.7.1954"
+       }
+      ],
+      "solution": [
+       "m-1951",
+       "m-1953",
+       "m-1954"
+      ],
+      "wrongFeedback": "Ikke i orden. 1951 er medlemskortet, 2.5.1953 er Dannebrog, 19.7.1954 er dødsnotitsen."
+     }
+    ],
+    "success": [
+     "Fra plantagen i 1923 til notitsen i 1954: sygekasse, menighed, grundsten, medlemskort, orden, dødsfald.",
+     "Ét liv, der kan datere sig selv — hvis man gider tjekke hver dato mod sin kilde."
+    ],
+    "note": "[DOKUMENTERET] Milepælerne ifølge Danske Landbrugskandidater 1944/1955, Ridderordener og Medailler III (1954), Niels Friis (1956), CEEL-kopien (2012) og lokalhistorien (1974-historikken angivet som kilde).",
+    "successWho": "Johannes"
+   },
+   "tre-spor": {
+    "type": "match",
+    "title": "Tre spor til samme mand?",
+    "brief": "Sæt hvert spor ved dets evidensstatus — og lad hypoteserne forblive hypoteser.",
+    "wrongFeedback": "Passer ikke. Et spørgeskemabiografi, en foreningshistorie og en tredjepartskopi er tre forskellige niveauer af bevis.",
+    "left": [
+     {
+      "id": "l-1944",
+      "label": "Danske Landbrugskandidater 1944: karrieren i Eldorado"
+     },
+     {
+      "id": "l-klub",
+      "label": "Club Argentino Danés' historie: kirkegård og Dannebrog"
+     },
+     {
+      "id": "l-ceel",
+      "label": "CEEL-kopien fra 2012: medlem nr. 64"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-1944",
+      "label": "Trykt biografisk fortegnelse — oplysninger via spørgeskemaer"
+     },
+     {
+      "id": "r-klub",
+      "label": "Sekundær foreningshistorie: Eduardo før Ejler som kirkegårdsansvarlig"
+     },
+     {
+      "id": "r-ceel",
+      "label": "Tredjepartskopi — foreløbigt spor; 'A' er distriktkode, ikke mellemnavn"
+     }
+    ],
+    "solution": [
+     [
+      "l-1944",
+      "r-1944"
+     ],
+     [
+      "l-klub",
+      "r-klub"
+     ],
+     [
+      "l-ceel",
+      "r-ceel"
+     ]
+    ],
+    "success": [
+     "Biografien, foreningshistorien og kopien. Tre spor, tre evidensgrader — og ét fælles spørgsmål, der stadig er åbent.",
+     "Hvorvidt Eduardo og Ejler var far og søn, står ikke i nogen af dem. Det venter på skødet, vielsesindførslen eller medlemskortet."
+    ],
+    "note": "[FORTOLKNING] Evidenslag: trykt spørgeskemabiografi (1944) > sekundær foreningshistorie (Club Argentino Danés) > tredjepartskopi af medlemsregister (CEEL, foreløbigt spor). Faderskabet til Ejler: uafklaret hypotese.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 624,
+   "label": "Tilbage til nutiden",
+   "requires": [
+    "milepaelerne",
+    "tre-spor"
+   ],
+   "lockedSay": [
+    "Milepælerne og sporene skal først i orden — ellers står junglejorden stadig ukortlagt."
+   ],
+   "say": [
+    "Plantageejer, sygekasseformand, menighedsvicepræsident, kirkegårdsvogter, Dannebrogmand. Fem roller, tre evidensgrader, to navne på byens skilte.",
+    "Og ét spørgsmål, der ikke er lukket: Eduardo og Ejler — slægt gennem skøder, eller gennem blod? Lommebogen lader det stå åbent. Sådan skal det være."
+   ]
+  },
+  "critters": [
+   {
+    "type": "dog",
+    "x": 370,
+    "range": 34
+   },
+   {
+    "type": "hen",
+    "x": 480,
+    "range": 18
+   },
+   {
+    "type": "hen",
+    "x": 505,
+    "range": 18
+   }
+  ],
+  "scenes": {
+   "kontoret": {
+    "title": "Plantagekontoret",
+    "room": "office",
+    "worldWidth": 320,
+    "hotspots": [
+     {
+      "id": "kontoret-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud på plantagen",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 387
+       }
+      ]
+     },
+     {
+      "id": "kontoret-skuffe",
+      "x": 130,
+      "kind": "ambience",
+      "label": "Skuffene med lotkartoteket",
+      "prompt": "Søg i lotkartoteket",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Lotkartotekets felter: køberens fulde navn, lotnummer, areal, pris, overdragelser. 1.710 lodder fra 1919 til 1969.",
+          "Hvis Eduards køb og Ejlers ejendomme findes her, kan man forbinde dem med papir — eller konstatere, at de ikke kan forbindes. Begge resultater er research."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kontoret-medlemskort",
+      "x": 230,
+      "kind": "ambience",
+      "label": "CEEL-medlemskortet (kopi)",
+      "prompt": "Se på medlemskortet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Medlem nr. 64: GEDDE EDUARDO, distrikt A, registreret 26. september 1951 — 52 dage efter CEEL's stiftelse.",
+          "Kortet er en kopi af en kopi. Originalen venter i foreningens arkiv med fuldt navn, alder, adresse og underskrift. Det er den, der afgør identiteten."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kontoret-ordenen",
+      "x": 290,
+      "kind": "ambience",
+      "label": "Papirerne om Dannebrog",
+      "prompt": "Se på ordenens papirer",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Ridder af Dannebrog, 2. maj 1953 — plantageejer, adresse Puerto Eldorado, Misiones.",
+          "Ordenskapitlets protokoller fra 1808 og frem er bevaret. Én forespørgsel væk ligger udnævnelsens egen indførsel."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ch12",
+  "order": 12,
+  "title": "Forfatteren og diamantminen",
+  "place": "Kimberley, Kaplandet (schematisk) — kilden er en bog fra 1934",
+  "date": "1846–1934",
+  "room": "street",
+  "worldWidth": 640,
+  "objective": "Følg en slægtsgren gennem en forfatters bog — og giv den præcis den beviskraft, bogen selv tillader.",
+  "intro": [
+   "Et minebillede, støvet sol, en gade af træ og galvaniseret blik. Ingen af min familien er her på skærmen — og det er meningen. Det hele står i en bog fra 1934.",
+   "Otto Fr. Arends, forfatter og selv efterkommer, skrev Stamtavle over Slægten Fischer fra Bryrup. På side 23 beretter han om en ung mand, der opgav latinskolen og drog til Kaplandet for at grave diamanter ved Kimberley.",
+   "Han skriver 'antagelig død dér' og 'formentlig ugift'. To ord med omtanke. I dag lærer jeg at læse dem, som han mente dem."
+  ],
+  "epilogue": [
+   "Kæden holder: general Salomon Geddes datter Caroline, præsten Ernst Christian, Ingertha — og forfatteren selv, Otto Arends, født 1864, som giftede sig med endnu en efterkommer i 1886.",
+   "Frederik Ernst Fristedt Fischer: født 1846, døbt på Fuur 24. november. Uden latinskole, med Kaplandet og diamantminerne ved Kimberley — ifølge én sekundær kilde, der selv advarer om, at de udlandske grene var ufuldstændigt undersøgt.",
+   "Ruten videre er skrevet ned i lommebogen: udvandringsprotokoller, passagerlister, Kap-kolonien, minens egne registre. Ruter er ikke skibe. Men en rute er et sted at begynde."
+  ],
+  "conclusion": "Dokumenteret (i sekundærkilden Arends 1934): Frederik Ernst Fristedt Fischer, f. 20.10.1846, døbt 24.11.1846 på Fuur, søn af præsten Ernst Christian Fischer (1806–1878) og Frederikke Regine Schmidt; opgav studierne ved Odense Latinskole og drog som ung til Kaplandet, hvor han arbejdede i diamantminerne ved Kimberley; Arends skriver 'antagelig død dér' og 'formentlig ugift' — eksplicit usikre konklusioner. Nedstamningen: Caroline Frideriche Wilhelmine Gedde (1775–1818), datter af generalmajor Salomon Gedde (1748–1809), gift 1796 med præsten Jens Henrich Fischer (1758–1828); deres søn Ernst Christian; hans datter Ingertha (1842–1922) gift 7.10.1863 med Carl Vilhelm Ferdinand Arends; deres søn Otto Frederik Arends (f. 12.6.1864), forfatteren — selv efterkommer, gift 1886 med Lucie Fischer. Carolines moder hviler på Arends, da hendes fødsel 1775 på Fødselsstiftelsen ligger før forældrenes ægteskab 1784. Fischer er kollateral, ikke direkte linje. Ingen afrejse, skib, ankomst, død eller begravelse i Kap-kilderne er fundet; Frankrig-sporet (Maria Wilhelmine Mathilde Fischer) er en anden, ukontrolleret oplysning. Alt det vedrørende Kaplandet forbliver uafklaret — rejsen, minen, døden og om Caroline dokumenteret var Salomons datter.",
+  "keepsake": {
+   "id": "arends-stamtavle-1934",
+   "name": "Minde om Arends' stamtavle fra 1934"
+  },
+  "notes": [
+   "[DOKUMENTERET] Arends 1934 (trykt s. 23): Frederik Ernst Fristedt Fischer, f. 20.10.1846, døbt 24.11.1846 på Fuur; opgav Odense Latinskole; drog som ung til Kaplandet og arbejdede i diamantminerne ved Kimberley; 'antagelig død dér', 'formentlig ugift'. Bemærk bogens egen formulering — usikkerhed er indbygget i kilden.",
+   "[DOKUMENTERET] Forfatterens egen linje (Arends, trykt s. 22–23 og 26–27): Caroline Frideriche Wilhelmine Gedde (1775–1818), datter af generalmajor Salomon Gedde, gift 1796 med Jens Henrich Fischer; sønnen Ernst Christian Fischer (1806–1878), præst; hans datter Ingertha Cathrine Jensine Fischer (1842–1922) gift 7.10.1863 med Carl Vilhelm Ferdinand Arends; sønnen Otto Frederik Arends (f. 12.6.1864) skrev stamtavlen.",
+   "[DOKUMENTERET] Bogens fodnoter peger på navngivne kirkebøger: Vinding, Vindblæs, Veggerslev, Stenmagle, Garnisons, Vor Frue, Vor Frelsers, Trinitatis, Frederiksberg, Viðareiði, Glumsø, Fjenneslev, Fur, Viby, Frederikshavn m.fl. Otto Arends giftede sig 1886 med Lucie Fischer — to grene af samme efterslægt.",
+   "[FORTOLKNING] Moderkanten: Caroline født 1775 på Fødselsstiftelsen; Liebe/Borgstrøm daterer Salomons ægteskab med Catharina Elisabeth Qvist til 1784; Arends kalder Catharina hans 'senere hustru'. Moderkabet hviler på Arends — dåbsindførslen er ikke set.",
+   "[DOKUMENTERET] Krigens sidegren: Edvard Gedde Victor Fischer (1827–1849) — krigergravsoversigten for Augustenborg bekræfter fødselsdato, moder og død 19.6.1849 (uafhængigt af Arends' tekst, men selv sekundær sammenstilling).",
+   "[FORTOLKNING] Frankrig-sporet: Maria Wilhelmine Mathilde Fischer (f. 16.4.1831), datter af Leonhard Christian Fischer, opholdt sig mange år i Frankrig og 'rimeligvis døde dér' (Arends, trykt s. 24) — uden by, dato eller originalkilde. Ikke en dokumenteret migrationsrute.",
+   "[FORTOLKNING] Bogens egen advarsel (indledningen, trykt s. 3): Otto Arends fik ikke udtømmende oplysninger om de Fischer-efterslægt, der boede i udlandet. Sekundær genealogi af en efterkommer — både en styrke og en grund til kontrol."
+  ],
+  "npcs": [
+   {
+    "id": "arends",
+    "base": "elder",
+    "name": "Otto Frederik Arends",
+    "x": 260,
+    "look": {
+     "hair": "#8a8a90",
+     "cloth": "#4a4a54",
+     "accent": "#b8a888",
+     "boot": "#2a2622",
+     "skin": "#d8b090"
+    },
+    "dialog": [
+     "Otto Frederik Arends, født 1864. Min mormors mor hed Ingertha Fischer — og på den linje nedstammer jeg fra Caroline Gedde, general Salomon Geddes datter.",
+     "Min stamtavle fra 1934 har fodnoter til kirkebøger — Vinding, Garnisons, Trinitatis, Fuur og flere. En slægtstavle uden fodnoter er en tale; en med fodnoter er et dokument.",
+     "På side 23 står emigranten til Kaplandet. På side 24 en anden, der 'rimeligvis døde i Frankrig'. Og i indledningen, side 3, min advarsel: de udlandske grene var ufuldstændigt undersøgt. Læs mig med de ord."
+    ],
+    "after": [
+     "Du satte kæden i orden og ruten på plads. 'Antagelig' og 'formentlig' — to ord jeg valgte omhyggeligt. Tak fordi du læste dem, som de er skrevet."
+    ],
+    "routine": [
+     {
+      "anim": "write",
+      "t": 5,
+      "face": 1
+     },
+     {
+      "walk": 300
+     },
+     {
+      "wait": 3
+     },
+     {
+      "walk": 260
+     },
+     {
+      "face": -1,
+      "t": 2
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 70,
+    "text": "KIMBERLEY"
+   },
+   {
+    "type": "crate",
+    "x": 150
+   },
+   {
+    "type": "crate",
+    "x": 166
+   },
+   {
+    "type": "table",
+    "x": 350
+   },
+   {
+    "type": "cart",
+    "x": 470
+   },
+   {
+    "type": "stones",
+    "x": 560
+   },
+   {
+    "type": "sign",
+    "x": 632,
+    "text": "TIL MINEN"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "minen",
+    "x": 600,
+    "label": "Diamantminerne ved Kimberley",
+    "prompt": "Se mod minerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Her arbejdede Frederik Ernst Fristedt Fischer — ifølge Arends' bog fra 1934. 'Arbejdede i diamantminerne ved Kimberley' — ikke én linje mere om det.",
+        "Ingen afrejse dato, intet skib, ingen ankomst, ingen dødsattest. Gadebilledet her er bogens forestilling, ikke et bevis. Minen er et rapporteret arbejdssted — mærket som netop det."
+       ]
+      }
+     },
+     {
+      "puzzle": "ruten-til-kimberley"
+     }
+    ]
+   },
+   {
+    "id": "bogen",
+    "x": 350,
+    "label": "Arends' stamtavle fra 1934",
+    "prompt": "Slå op i bogen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Side 22–23: Carolines børn — seks sønner og fem døtre, transskriberet fra trykt side 18–24. Den ellevte: en dødfødt søn, begravet 12. februar 1818.",
+        "Fodnoterne peger på navngivne kirkebøger — Fur (dåben 24.11.1846), Garnisons, Trinitatis, Viðareiði og flere. En slægtstavle med fodnoter kan kontrolleres. Det er dens superkraft."
+       ]
+      }
+     },
+     {
+      "puzzle": "fra-generallen-til-forfatteren"
+     }
+    ]
+   },
+   {
+    "id": "krigergraven",
+    "x": 190,
+    "label": "Krigergraven i Augustenborg",
+    "prompt": "Tænk på 1849",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Samme gren, en anden skæbne: Edvard Gedde Victor Fischer, 1827–1849. Krigergravsoversigten for Augustenborg bekræfter fødselsdato, moder og dødsdato — 19. juni 1849.",
+        "En kusines søn, der faldt i krigen, mens en fætter gravede diamanter. Slægtsgrene stråler ud i alle retninger — krig og udvandring er stadig familiehistorie."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Edvard Gedde Victor Fischer (1827–1849): krigergravsoversigten for Augustenborg bekræfter fødselsdato, moder og død 19.6.1849 — sekundær sammenstilling, uafhængig af Arends' tekst."
+     }
+    ]
+   },
+   {
+    "id": "frankrig-sporet",
+    "x": 110,
+    "label": "Frankrig-sporet",
+    "prompt": "Læs den anden notits",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Side 24: Maria Wilhelmine Mathilde Fischer, født 16. april 1831, Leonhards datter — 'mange år i Frankrig, rimeligvis død dér'.",
+        "Ingen by, ingen dato, ingen originalkilde. Samme disciplin som Kimberley: et geografisk spor med sekundær oprindelse — på kortet, men aldrig som dokumenteret rute."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "latinskolen",
+    "x": 430,
+    "label": "Odense Latinskole",
+    "prompt": "Tænk på skolebøgerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Frederik Ernst Fristedt gik i Odense Latinskole — og opgav studierne, skriver Arends. Derefter Kaplandet.",
+        "Skolen er dokumenteret i bogens s. 23. Alt derefter er bogen. Forskellen på de to udsagn er, at det første kan kontrolleres — vi ved, hvor skolen lå."
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "fra-generallen-til-forfatteren": {
+    "type": "order",
+    "title": "Fra generalen til forfatteren",
+    "brief": "Sortér nedstamningen fra Salomon Gedde og frem til bogens forfatter. (Salomon selv er startpunktet i opgaven.)",
+    "wrongFeedback": "Kæden knækker. Caroline 1775, Ernst Christian 1806, Ingertha 1842, Otto 1864 — fire generationer i den forkerte orden er stadig forkert.",
+    "rounds": [
+     {
+      "prompt": "Fra generalens datter til bogens forfatter.",
+      "cards": [
+       {
+        "id": "c-caroline",
+        "label": "Caroline Frideriche Wilhelmine Gedde (f. 1775)"
+       },
+       {
+        "id": "c-ernst",
+        "label": "Præsten Ernst Christian Fischer (1806–1878)"
+       },
+       {
+        "id": "c-ingertha",
+        "label": "Ingertha Cathrine Jensine Fischer (1842–1922)"
+       },
+       {
+        "id": "c-otto",
+        "label": "Otto Frederik Arends (f. 12.6.1864) — forfatteren"
+       }
+      ],
+      "solution": [
+       "c-caroline",
+       "c-ernst",
+       "c-ingertha",
+       "c-otto"
+      ],
+      "wrongFeedback": "Generationsordenen passer ikke. Caroline er ældst, Otto den yngste — og Ingertha er Ottos moder."
+     }
+    ],
+    "success": [
+     "Caroline, Ernst Christian, Ingertha, Otto. Generalens datter til slægtstavlen — fire generationer, én forfatter.",
+     "Og en regel med på vejen: Carolines moderkant hviler på Arends, da hun blev født 1775, ni år før forældrenes ægteskab i 1784. Kæden er trykt — ikke døbt."
+    ],
+    "note": "[DOKUMENTERET] Nedstamningen efter Arends 1934 (trykt s. 18–27): Caroline (1775–1818) → Ernst Christian (1806–1878) → Ingertha (1842–1922) → Otto Frederik Arends (f. 1864). Carolines moderkab hviler på Arends; dåbsindførslen er ikke set.",
+    "successWho": "Johannes"
+   },
+   "ruten-til-kimberley": {
+    "type": "route",
+    "title": "Ruten til beviset",
+    "brief": "Bogen er et spor, ikke et bevis. Vælg de arkiver, der kan omdanne 'antagelig død dér' til dokumentation.",
+    "wrongFeedback": "Det arkiv kan ikke aflaste bogen. Vælg der, hvor udrejsen, passagerlisterne eller Kap-kilderne kan findes.",
+    "steps": [
+     {
+      "prompt": "Første stop: hvor startede rejsen? Hvor finder man Frederik Ernst Fristedts udrejse?",
+      "options": [
+       {
+        "id": "o1-emigration",
+        "label": "Danske udvandringsprotokoller og pasregistre",
+        "correct": true,
+        "outcome": "Udvandringsprotokollerne kan vise navn, dato og destination — det første dokument på ruten."
+       },
+       {
+        "id": "o1-slakt",
+        "label": "En gengivelse af slægtshistorien",
+        "outcome": "En gengivelse giver det samme spor igen — bogen i en ny udgave. Ikke et skridt nærmere."
+       },
+       {
+        "id": "o1-mine",
+        "label": "Et minebillede fra Kimberley",
+        "outcome": "Et billede viser en mine — ikke en mand. Ruten mangler sit første dokument."
+       }
+      ]
+     },
+     {
+      "prompt": "Andet stop: over havet. Hvor vises selve passagen?",
+      "options": [
+       {
+        "id": "o2-passager",
+        "label": "Passagerlister til Kap-kolonien",
+        "correct": true,
+        "outcome": "Passagerlister kan vise skib, afrejse og ankomst — rejsen bliver dokumenteret eller forbliver en tom side."
+       },
+       {
+        "id": "o2-latinskole",
+        "label": "Odense Latinskoles protokol",
+        "outcome": "Skoleprotokollen kan vise, at han forlod skolen — ikke hvor han sejlede hen. Et dokument om 1840'erne, ikke om havet."
+       },
+       {
+        "id": "o2-krigergrav",
+        "label": "Krigergravsoversigten fra Augustenborg",
+        "outcome": "Gravlisten fra 1849 handler om en anden gren. Ruten over havet bliver stadig tom."
+       }
+      ]
+     },
+     {
+      "prompt": "Tredje stop: i Kap-kolonien. Hvor findes den sidste dokumentation?",
+      "options": [
+       {
+        "id": "o3-kap",
+        "label": "Kimberleys mine-, kirke-, civile- og gravregistre",
+        "correct": true,
+        "outcome": "Mine-, kirke- og gravregistre kan vise ansættelse, liv og død — og afgøre om 'antagelig død dér' nogensinde kan afsluttes."
+       },
+       {
+        "id": "o3-frankrig",
+        "label": "Franske civilregistre",
+        "outcome": "Frankrig er et andet spor — Maria Wilhelmine Mathildes, ikke Frederiks. God research, forkert land."
+       },
+       {
+        "id": "o3-bog",
+        "label": "Endnu en gengivelse af Arends' side 23",
+        "outcome": "Side 23 igen — spor er ikke bevis, uanset hvor mange gange det gengives."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Udvandringsprotokol, passagerliste, Kap-registre. Ruten er tegnet — den venter på at blive gået.",
+     "Indtil da står bogen som den eneste kilde. 'Antagelig død dér, formentlig ugift' — lige præcis så meget kan historien sige om Kimberley i dag."
+    ],
+    "note": "[DOKUMENTERET] Næste primærkilder: danske udvandringsprotokoller/pasregistre, passagerlister til Kap-kolonien, Kimberleys mine-/beskæftigelses-, kirke-, civile-, skifte- og gravregistre; Fuurs dåbsindførsel og Fischer/Gedde-vielseskæden i original kirkebog.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 556,
+   "label": "Tilbage til bogen",
+   "requires": [
+    "fra-generallen-til-forfatteren",
+    "ruten-til-kimberley"
+   ],
+   "lockedSay": [
+    "Forfatteren lukker bogen en anelse. 'Kæden og ruten først,' siger han. 'Så taler vi om minerne.'"
+   ],
+   "say": [
+    "En slægtstavle med fodnoter, en mine med et spørgsmålstegn og en rute der venter på at blive gået. Kaplandet er nu en del af slægtens landkort — mærket som det, det er: et rapporteret sted.",
+    "Otto Arends advarer selv om sine udlandske grene. En forfatter, der skriver sine egne grænser ind i bogen, er den bedste slags kilde. Og den der kræver mest arbejde."
+   ]
+  },
+  "critters": [
+   {
+    "type": "dog",
+    "x": 520,
+    "range": 26
+   },
+   {
+    "type": "cat",
+    "x": 300,
+    "range": 12
+   }
+  ]
+ },
+ {
+  "id": "ch13",
+  "order": 13,
+  "title": "Dommen efter kapitulationen",
+  "place": "København",
+  "date": "1806–1817",
+  "room": "street",
+  "worldWidth": 640,
+  "objective": "Følg papirsporet efter kapitulationen: fra krigsrådet i september 1807 til dommen, nåden og pensionen.",
+  "intro": [
+   "København, efter 1807. Byen står med sår fra bombardementet, og papirerne er begyndt at skrive. En krigskommission er nedsat på grund af kapitulationen — og ingenørkorpsets chef sidder i husarrest.",
+   "Generalmajor Hans Christopher Gedde, 69 år, chef for Ingeniørkorpset siden 1806. I september fastholdt han ved krigsrådet, at fæstningen ikke kunne holdes. I november 1808 dømmer kommissionen ham til døden.",
+   "Historien lever videre i resolutioner og pensioner. I dag følger jeg papirsporet — og lader de tavse kilder forblive tavse."
+  ],
+  "epilogue": [
+   "Rækkefølgen er dokumenteret: chef fra 1806, kapitulationen september 1807, arresteret samme år, dødsdommen 16. november 1808 — og nåden i januar 1809: afsked uden pension.",
+   "Den 12. februar 1809 fik hustruen en årlig pension på 1.200 rigsdaler. Øllegaard Sophie Fischer, gift 1789 — kilden siger 'hustruen', navnet er en slutning ud fra vielsesdatoen, mærket som netop det.",
+   "Han døde 9. marts 1817. Hvor han ligger, står ikke i nogen kilde jeg har. Hans forsvarsskrift blev trykt i Saga II i 1819 — en stemme fra sagen, jeg endnu ikke har læst. Nogle dokumenter venter stadig."
+  ],
+  "conclusion": "Dokumenteret: Hans Christopher Gedde (f. 23.6.1738 i Oldenburg, d. 9.3.1817) var chef for Ingeniørkorpset fra 1806; ved krigsrådets andet møde i september 1807 accepteredes briterne betingelser, fordi ingeniørkorpsets chef fastholdt, at fæstningen ikke kunne holdes (1807.dk); efter Københavns kapitulation blev han arresteret — husarrest, siden Kastellet; den særlige krigskommission dømte ham 16.11.1808 til at have sit liv forbrudt, ifølge Dansk Biografisk Leksikon 'for sin kritik af fæstningsværkernes mangelfulde tilstand' (Tychsen 1893: '16/n 1808'); dommen blev ved kongelig resolution i januar 1809 (Tychsens OCR '18/j' — sandsynligvis 18.1.1809, understøttet af Bielefeldt-parallelle: samme kommission, samme datoer) ændret til afsked i nåde uden pension; ved resolution 12.2.1809 fik hustruen en årlig pension på 1.200 rigsdaler (hustruen i 1809 var formodentlig Øllegaard Sophie Fischer, gift 1789 — slutning ud fra ægteskabsdatoerne). Selve dommen, anklageskriftet og kommissionens protokol er ikke set; om andre officerer blev dømt sammen med ham er ikke undersøgt; døds- og begravelsessted 1817 er ikke dokumenteret. Det hele forbliver uafklaret, indtil Overkrigskommissionens arkiv 1807–09 i Rigsarkivet er gennemgået.",
+  "keepsake": {
+   "id": "dommen-16-november-1808",
+   "name": "Minde om dommen af 16. november 1808"
+  },
+  "notes": [
+   "[DOKUMENTERET] Chef fra 1806: generalmajor Hans Christopher Gedde, født 23.6.1738 i Oldenburg, død 9.3.1817 (Dansk Biografisk Leksikon, Rockstroh; Tychsen 1893). Søn af generalmajor Samuel Christoph Gedde og Marie Elisabeth Pechernaut de la Remière (1705–51). Dåben i Oldenburg mangler; 'Oldenburg' kan være byen (dengang dansk grevskab) eller Oldenburg i Holsten.",
+   "[DOKUMENTERET] September 1807: ved krigsrådet andet møde accepteredes de britiske betingelser, 'fordi ingeniørkorpsets chef generalmajor Gedde fastholdt at fæstningen ikke kunne holdes' (1807.dk).",
+   "[DOKUMENTERET] Dødsdommen: 'arresteret 1807 og af en i Anledning af Kjøbenhavns Kapitulation nedsat Kommission dømt til at have sit Liv forbrudt 16/n 1808' (Tychsen 1893, trykt s. 29–30). DBL (Rockstroh) angiver grunden: 'For sin kritik af fæstningsværkernes mangelfulde tilstand'. Lokalhistoriewiki (uden kildeliste) læser 16. november 1808.",
+   "[DOKUMENTERET] Nåden: 'Dommen af Kongen ændret til Afsked i Naade uden Pension 18/j 1809' (Tychsen — OCR-læsning). Parallel: samme kommission dømte generalmajor C. F. Bielefeldt 16.11.1808, og hans dom blev formildet 18.1.1809 (DBL/Bielefeldt) — en slutning, fordi artiklen ikke nævner Gedde.",
+   "[DOKUMENTERET] Pensionen: hustruen fik ved kgl. resolution af 12.2.1809 en årlig pension af 1.200 rigsdaler (Tychsen). Hustruen i 1809 var formodentlig hans anden hustru Øllegaard Sophie Fischer (gift 1789, død 1821) — slutning ud fra ægteskabsdatoerne; Tychsen nævner hende ikke ved navn.",
+   "[FORTOLKNING] Hvad der mangler: selve dommen, anklageskriftet og kommissionens protokol; Tychsen siger ikke, hvad Gedde blev anklaget for, eller hvilken rolle han havde under belejringen august–september 1807. Om andre officerer blev dømt sammen med ham: ikke undersøgt — må ikke antages. Hans eget forsvarsskrift er trykt af J. S. Munch i Saga II (Kristiania 1819).",
+   "[DOKUMENTERET] Næste arkivmål: Overkrigskommissionen 1807–09 angående Københavns overgivelse (Rigsarkivet) for dom og forhør; Meddelelser fra Krigsarkiverne I–III (1883–88); københavnske begravelser marts 1817 (Garnisons og Holmens sogne først — hustruen døde i København 1821)."
+  ],
+  "npcs": [
+   {
+    "id": "hans-christopher",
+    "base": "elder",
+    "name": "Generalmajor Hans Christopher Gedde",
+    "x": 210,
+    "look": {
+     "hair": "#c8c8cc",
+     "cloth": "#3c4048",
+     "accent": "#b8342c",
+     "boot": "#22242a",
+     "skin": "#d8b090"
+    },
+    "dialog": [
+     "Hans Christopher Gedde, chef for Ingeniørkorpset siden 1806. Jeg kortlagde fæstninger i tredive år — og så sagde jeg min mening om én af dem.",
+     "Ved krigsrådet i september 1807 fastholdt jeg: fæstningen kan ikke holdes. Kilderne skriver det op som begrundelsen for, at betingelserne blev accepteret. Senere kalder den samme mening min kritik af fæstningsværkernes tilstand.",
+     "Dommen er dateret 16. november 1808. Hvad anklagen i sin egen form lyder, ved jeg ikke — den del af papirerne har jeg ikke set. Den forskel må du forstå, før du går videre."
+    ],
+    "after": [
+     "Afsked i nåde, uden pension. Hustruen fik 1.200 rigsdaler om året — resolutionen er dateret 12. februar 1809. Papirer kan mildne, hvad de først idømte."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 250
+     },
+     {
+      "anim": "write",
+      "t": 4,
+      "face": -1
+     },
+     {
+      "walk": 210
+     },
+     {
+      "face": 1,
+      "t": 2
+     }
+    ]
+   },
+   {
+    "id": "bielefeldt",
+    "base": "man",
+    "name": "Generalmajor C. F. Bielefeldt",
+    "x": 480,
+    "look": {
+     "hair": "#4a3524",
+     "cloth": "#42474e",
+     "accent": "#b8342c",
+     "boot": "#22242a",
+     "skin": "#d8b090"
+    },
+    "dialog": [
+     "Bielefeldt. Generalmajor. Samme kommission, samme år — dødsdommen 16. november 1808, nåden 18. januar 1809.",
+     "Dine datoer for Gedde læses ud fra mine: Tychsens '16/n' og '18/j' er OCR-tegn, som min sag giver mening til. Det er en slutning — artiklen om mig nævner ikke Gedde. Men parallelkærden passer.",
+     "Om vi var dømt sammen? Det spørgsmål er ikke undersøgt — og må ikke antages. Protokollen venter i Rigsarkivet."
+    ],
+    "after": [
+     "To generaler, to domme, to nåder — og én uoverset protokol, der kan fortælle dem begge fra hinanden."
+    ],
+    "routine": [
+     {
+      "anim": "reach",
+      "t": 3,
+      "face": 1
+     },
+     {
+      "walk": 440
+     },
+     {
+      "wait": 2
+     },
+     {
+      "walk": 480
+     },
+     {
+      "face": -1,
+      "t": 3
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 70,
+    "text": "KØBENHAVN"
+   },
+   {
+    "type": "fence",
+    "x": 330
+   },
+   {
+    "type": "cart",
+    "x": 400
+   },
+   {
+    "type": "papers",
+    "x": 540
+   },
+   {
+    "type": "sign",
+    "x": 632,
+    "text": "KASTELLET"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "krigsraadet",
+    "x": 110,
+    "label": "Krigsrådets møde, september 1807",
+    "prompt": "Genoptag krigsrådet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "September 1807, andet møde. Chefen for Ingeniørkorpset fastholder: fæstningen kan ikke holdes. Briterne betingelser bliver accepteret.",
+        "1807.dk skriver det op som begrundelsen. Dansk Biografisk Leksikon vender senere samme mening til 'kritik af fæstningsværkernes mangelfulde tilstand'. Én mening, to beskrivelser, to konsekvenser."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kastellet",
+    "x": 290,
+    "label": "Kastellet",
+    "prompt": "Gå mod Kastellet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Arresteret i 1807 — først husarrest, siden indsat i Kastellet. En chef bag voldene, han selv havde tegnet og kritiseret.",
+        "Belejringen august–september 1807 er ikke dokumenteret i detail for hans rolle. Kilderne begynder igen med arrestationen."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "dommen",
+    "x": 380,
+    "label": "Dødsdommen, 16. november 1808",
+    "prompt": "Læs dommen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tychsen 1893, trykt side 29–30: 'dømt til at have sit Liv forbrudt 16/n 1808'. En krigskommission nedsat på grund af kapitulationen.",
+        "Selve dommen, anklagen og protokollen er ikke set. Det ene ord, kilderne giver os som grund, står i DBL: kritik af fæstningsværkernes tilstand. Resten venter i arkivet."
+       ]
+      }
+     },
+     {
+      "puzzle": "papirsporet"
+     }
+    ]
+   },
+   {
+    "id": "naaden",
+    "x": 470,
+    "label": "Nåden og pensionen, 1809",
+    "prompt": "Følg resolutionerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Januar 1809: kongen ændrer dommen til afsked i nåde — uden pension. Tychsen skriver '18/j'; Bielefeldts sag gør læsningen '18. januar' plausibel. En slutning, mærket som en slutning.",
+        "Og den 12. februar 1809: hustruens pension, 1.200 rigsdaler om året. Øllegaard Sophie Fischer, gift 1789 — navnet er udledt af vielsesdatoerne, Tychsen nævner hende ikke."
+       ]
+      }
+     },
+     {
+      "puzzle": "kilderne-til-dommen"
+     }
+    ]
+   },
+   {
+    "id": "forsvaret",
+    "x": 560,
+    "label": "Forsvarsskriftet i Saga II",
+    "prompt": "Se på forsvarsskriftet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "1819, Kristiania: J. S. Munch trykker Hans Christophers eget forsvarsskrift i Saga II — to år efter hans død.",
+        "En stemme fra sagen, der endnu ikke er læst. Når den bliver, kan den fortælle, hvad chefen selv mente om anklagen — indtil da: et fremtidigt dokument på listen."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Forsvarsskriftet trykt af J. S. Munch i Saga II (Kristiania 1819). Døds- og begravelsessted 1817: ikke dokumenteret — Garnisons og Holmens sogne i København er første søgeområde."
+     }
+    ]
+   },
+   {
+    "id": "door-kommissionen",
+    "x": 178,
+    "kind": "door",
+    "label": "Kommissionsrummet",
+    "prompt": "Gå ind til kommissionen",
+    "actions": [
+     {
+      "goto": "kommissionen",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "papirsporet": {
+    "type": "order",
+    "title": "Fra fæstning til nåde",
+    "brief": "Sortér papirsporet efter kapitulationen — fra chefsuddannelsen til døden i 1817.",
+    "wrongFeedback": "Ordenen holder ikke. 1806 er chefskabet, september 1807 kapitulationen, november 1808 dommen, januar 1809 nåden.",
+    "rounds": [
+     {
+      "prompt": "Første runde: fra 1806 til dommen.",
+      "cards": [
+       {
+        "id": "p-1806",
+        "label": "1806: chef for Ingeniørkorpset"
+       },
+       {
+        "id": "p-1807raad",
+        "label": "September 1807: krigsrådet — 'fæstningen kan ikke holdes'; kapitulationen"
+       },
+       {
+        "id": "p-1807arrest",
+        "label": "1807: arresteret — husarrest, siden Kastellet"
+       },
+       {
+        "id": "p-1808dom",
+        "label": "16. november 1808: dødsdommen"
+       }
+      ],
+      "solution": [
+       "p-1806",
+       "p-1807raad",
+       "p-1807arrest",
+       "p-1808dom"
+      ],
+      "wrongFeedback": "Ikke i orden. Chefskab 1806, krigsråd og kapitulation september 1807, arrestation samme år, dom 16.11.1808."
+     },
+     {
+      "prompt": "Anden runde: fra nåden til døden.",
+      "cards": [
+       {
+        "id": "p-1809naade",
+        "label": "Januar 1809 (sandsynligvis 18/1): afsked i nåde uden pension"
+       },
+       {
+        "id": "p-1809pension",
+        "label": "12. februar 1809: hustruens pension, 1.200 rigsdaler"
+       },
+       {
+        "id": "p-1817doed",
+        "label": "9. marts 1817: Hans Christophers død"
+       }
+      ],
+      "solution": [
+       "p-1809naade",
+       "p-1809pension",
+       "p-1817doed"
+      ],
+      "wrongFeedback": "Nåden før pensionen, pensionen før døden — resolutionerne er dateret, så læs dem i orden."
+     }
+    ],
+    "success": [
+     "Chefskab, krigsråd, arrestation, dødsdom, nåde, pension, død. Et livsløb opskrevet i papir — hver hændelse med sit eget dokument.",
+     "Og mellem alle syv punkter: de tavse papirer. Anklagen, protokollen, begravelserne. Historien er i orden; dens beviser mangler stadig."
+    ],
+    "note": "[DOKUMENTERET] Tidslinjen efter Tychsen 1893, DBL (Rockstroh), 1807.dk og DBL (Bielefeldt-parallelle): 1806 chef; sept. 1807 krigsråd og kapitulation; 1807 arrestation; 16.11.1808 dødsdom; jan. 1809 nåde; 12.2.1809 pension; 9.3.1817 død.",
+    "successWho": "Johannes"
+   },
+   "kilderne-til-dommen": {
+    "type": "match",
+    "title": "Hvad kan kilderne?",
+    "brief": "Sæt hver kilde ved det, den faktisk siger — og bemærk, hvad ingen af dem siger.",
+    "wrongFeedback": "Passer ikke. Tychsen giver datoerne, DBL giver grunden, 1807.dk giver krigsrådet. Ingen af dem giver anklageteksten.",
+    "left": [
+     {
+      "id": "l-tychsen",
+      "label": "Tychsen 1893 (trykt s. 29–30)"
+     },
+     {
+      "id": "l-dbl",
+      "label": "Dansk Biografisk Leksikon (Rockstroh)"
+     },
+     {
+      "id": "l-1807dk",
+      "label": "1807.dk om krigsrådets møde"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-tychsen",
+      "label": "Datoerne: arresteret 1807, dom '16/n 1808', nåde '18/j 1809', pension 12.2.1809"
+     },
+     {
+      "id": "r-dbl",
+      "label": "Grunden til dommen: 'kritik af fæstningsværkernes mangelfulde tilstand'"
+     },
+     {
+      "id": "r-1807dk",
+      "label": "Begrundelsen for kapitulationen: chefen fastholdt, at fæstningen ikke kunne holdes"
+     }
+    ],
+    "solution": [
+     [
+      "l-tychsen",
+      "r-tychsen"
+     ],
+     [
+      "l-dbl",
+      "r-dbl"
+     ],
+     [
+      "l-1807dk",
+      "r-1807dk"
+     ]
+    ],
+    "success": [
+     "Tychsen: datoerne. DBL: grunden. 1807.dk: krigsrådet. Tre kilder, tre udsagn — og ingen af dem er anklageskriftet.",
+     "Det er det, arkivet er til. Overkrigskommissionen 1807–09 venter med protokollen, der kan udfylde tabet."
+    ],
+    "note": "[DOKUMENTERET] Kildekortet: Tychsen 1893 (datoer), DBL/Rockstroh (dommens grund), 1807.dk (krigsrådet). Bielefeldt-parallelle (DBL) understøtter læsningen 16.11.1808/18.1.1809 — som en mærket slutning.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 624,
+   "label": "Tilbage til nutiden",
+   "requires": [
+    "papirsporet",
+    "kilderne-til-dommen"
+   ],
+   "lockedSay": [
+    "Papirerne skal i orden, før byen slipper taget — dommen og nåden skal læses i deres egen rækkefølge."
+   ],
+   "say": [
+    "En krig huskes i skud og bombardementer. En slægt husker den i resolutioner: dommen 16. november, nåden i januar, pensionen den 12. februar.",
+    "Hans Christopher Gedde sagde sandheden om en fæstning og betalte sin karriere for den. Hvad anklagen præcist sagde, ved vi ikke — og i denne lommebog står det, som det er: uafklaret, med arkivmålet skrevet ned."
+   ]
+  },
+  "critters": [
+   {
+    "type": "cat",
+    "x": 350,
+    "range": 14
+   },
+   {
+    "type": "horse",
+    "x": 430,
+    "range": 20
+   }
+  ],
+  "scenes": {
+   "kommissionen": {
+    "title": "Kommissionsrummet",
+    "room": "office",
+    "worldWidth": 320,
+    "hotspots": [
+     {
+      "id": "kommissionen-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud på gaden",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 178
+       }
+      ]
+     },
+     {
+      "id": "kommissionen-protokol",
+      "x": 140,
+      "kind": "ambience",
+      "label": "Protokollen",
+      "prompt": "Se på protokollen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kommissionens protokol — den del af sagen, ingen trykt kilde har citeret i sin helhed.",
+          "Rigsarkivet gemmer Overkrigskommissionen 1807–09 angående Københavns overgivelse. Dom og forhør venter der. Rummet her er spillets illustration; protokollen er dokumentet."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kommissionen-bord",
+      "x": 240,
+      "kind": "ambience",
+      "label": "Bordet med resolutionerne",
+      "prompt": "Se på bordet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "'18/j 1809' — to bogstaver OCR, der kan læses som januar, fordi Bielefeldt-sagen passer datoerne.",
+          "En mærket slutning i en datolinje: småt, men ærligt. Sådan holder en tidslinje sig hel, selv hvor papirerne er tavse."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kommissionen-lampe",
+      "x": 300,
+      "kind": "ambience",
+      "label": "Lampen",
+      "prompt": "Se på lampen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Lampen over bordet brænder i novembermørket 1808 — kommissionen arbejder efter kapitulationens regler.",
+          "Scenen er stemning, ikke kilde. Dommen findes i arkivet — ikke i et rum som dette."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ch14",
+  "order": 14,
+  "title": "Admiralens oldebarn",
+  "place": "Arkivet — slægtsbogen",
+  "date": "nutiden — kilder ca. 1500–1897",
+  "room": "archive",
+  "worldWidth": 600,
+  "objective": "Før linjen fra admiral Niels Juel ned til Sophie Rosenkrantz — og adskil de dokumenterede kanter fra slutningerne.",
+  "intro": [
+   "Læsesalen igen. Berit har lagt en ny stak frem: Dansk Biografisk Leksikon, Harbou 1897, Holbek — og en pjece om Krag og Rosenkrantz.",
+   "Kapitel ni fulgte von Kleist-linjen fadersiden i Pommern. Denne gang er det Sophie Rosenkrantz selv — gift 1741 med Christian Adam von Kleist og oldemor til Frederikke Louise Dorthea von Kleist, der blev bruden i kapitel ni.",
+   "Hendes mor hed Krag. Hendes mormor hed Juel. Og hendes oldefar, siger leksikonet, var admiral Niels Juel — sejrherren fra Køge Bugt 1677. Hvert led skal nu have sit mærke: kilde eller slutning."
+  ],
+  "epilogue": [
+   "Linjen står: Niels Juel giftede sig 1661 med Margrethe Ulfeldt; admiralens 'ældste Datter' Sophie Juel gift 1682 med Niels Krag; deres datter Frederikke Louise Krag gift 1719 med Christian Rosenkrantz til Skovsbo; deres datter Sophie Rosenkrantz gift 1741 med Christian Adam von Kleist.",
+   "Men bemærk kantene i linjen: at Sophie Juel var Margrethe Ulfeldts datter er en mærket slutning — citatet siger kun 'ældste Datter' af Niels Juel. Og Sophies fødselsår-spørgsmål: Harbou siger 1714, men forældrene blev først gift 1719; Holbek siger 1724, og dødsalderen passer. Dåben mangler stadig.",
+   "I hylden til højre står de store: Beate Bille, hofmesterinde hos dronning Sophie; Sophie Brahe, gift 1598 med Holger den lærde — Tycho Brahe var hendes farbror. Adel, hof og stjernekundskab i samme træ. Slægten er ikke kronen — men den kender hoffet."
+  ],
+  "conclusion": "Dokumenteret: Sophie Rosenkrantz (ca. 1724–1770, dødsalder 46 år; Harbou 1897 siger 1714 — umuligt, da forældrene blev gift 28.4.1719; Holbek og Axel Scheel siger ca. 1724; dåben ikke set) gift 9.11.1741 med Christian Adam von Kleist (f. 1.10.1705, døbt i Vor Frelsers Kirke, Christianshavn; DBL IX s. 220). Fader: gehejmeråd Christian Rosenkrantz til Skovsbo (1672–1736), søn af Jens Rosenkrantz; moder (2. ægteskab 28.4.1719): Frederikke Louise Krag (1696–1766), datter af gehejmeråd Niels Krag (DBL XIV s. 196). Niels Krag gift 8.2.1682 med Sophie, 'ældste Datter' af admiral Niels Juel (DBL IX s. 439). Admiral Niels Juel (1629–1697), sejrherren fra Køge Bugt 1677, gift 1661 med Margrethe Ulfeldt (1641–1703), datter af Knud Ulfeldt til Svendstrup og Vibeke Podebusk (DBL VIII s. 594); Knud Ulfeldt faldt 28.9.1657 ved Sibbarp i Skåne (DBL XVIII s. 43–44). Fadersiden: Jens Rosenkrantz → Jørgen Rosenkrantz til Kjeldgaard → Holger Rosenkrantz 'den lærde' (1574–1642), rigsråd og teolog, gift 1598 med Sophie Brahe (DBL XIV s. 250, 256); Jørgen (1523–96) blev forældreløs i Lübeck 1525, studerede i Wittenberg, stille vielse 1559, fordi Christian III var død; Otte Holgersen lånte Christian II penge, skiftede til Frederik I i 1523 og døde i Lübeck 1525 i kamp mod Søren Norby. Sophie Brahe var datter af Axel Brahe, søn af Otte Brahe — Tycho Brahe var hendes farbror; Beate Bille var mor til Tyge (Tycho), Steen og Axel, hofmesterinde hos dronning Sophie og støttede visesamleren Anders Sørensen Vedel (DBL II s. 211, 597). Familieoplysning/markede slutninger: fem moderkanter er slutninger (moderen er farens eneste kendte hustru i fødselsåret); Holger til Glimminge som Annes far er markeret 'sandsynlig'; Dorthe Friis' moder er ukendt. Sophies dåb, Holbeks 1664 for Sophie Juel og de udledte moderkanter forbliver uafklaret, indtil Rynkeby kirkebog 1720–25 og Danmarks Adels Aarbog er kontrolleret.",
+  "keepsake": {
+   "id": "koebgebugts-admiralen",
+   "name": "Minde om køgebugts-admiralen i slægtsbogen"
+  },
+  "notes": [
+   "[DOKUMENTERET] Vielsen: Christian Adam von Kleist gift 9.11.1741 med Sophie Rosenkrantz, 'en Datter af Gehejmeraad Christian R. til Skovsbo' (DBL IX, s. 220). Harbou 1897 tilføjer moderen Frederikke Louise Krag.",
+   "[DOKUMENTERET] Faderen: Christian Rosenkrantz (1672–1736), søn af Jens Rosenkrantz; gift 2) 28.4.1719 med Frederikke Louise Krag (1696–1766), datter af gehejmeråd Niels Krag (DBL XIV, s. 196).",
+   "[DOKUMENTERET] Admiralledet: Niels Krag gift 8.2.1682 med Sophie, 'ældste Datter' af Niels Juel (DBL IX, s. 439; Niels Krags far Otte Krag, morbror Oluf Rosenkrantz). Niels Juel (1629–1697) gift 1661 med Margrethe Ulfeldt (1641–1703), datter af Knud Ulfeldt til Svendstrup og Vibeke Podebusk (DBL VIII, s. 594). Knud Ulfeldt faldt 28.9.1657 ved Sibbarp i Skåne (DBL XVIII, s. 43–44).",
+   "[DOKUMENTERET] Fadersiden: Jens Rosenkrantz var søn af Jørgen Rosenkrantz til Kjeldgaard, som var søn af Holger Rosenkrantz (1574–1642), 'den lærde', rigsråd og teolog — gift 1598 med Sophie Brahe (DBL XIV, s. 250 og 256). Jørgen Rosenkrantz (1523–96): forældreløs i Lübeck 1525, studerede i Wittenberg, stille vielse 1559 (Christian III netop død). Otte Holgersen Rosenkrantz: Christian II's långiver, Frederik I's mand fra 1523, død i Lübeck 1525 sammen med hustruen efter kamp mod Søren Norby.",
+   "[DOKUMENTERET] Stjernefamilien: Sophie Brahe (gift 1598 med Holger den lærde) var datter af Axel Brahe, søn af Otte Brahe til Knudstrup — astronomen Tycho Brahe var hendes farbror. Beate Bille er udtrykkeligt Axel Brahes moder: DBL nævner Tyge, Steen og Axel som hendes sønner; hun var hofmesterinde hos dronning Sophie og støttede visesamleren Anders Sørensen Vedel (DBL II, s. 211 og 597). Mette Gjøes far er den ældre Falk Gjøe (d. 1554) — rettelse ifølge forskningen.",
+   "[FORTOLKNING] Markerede slutninger (moderen er farens eneste kendte hustru i fødselsåret): Christian Rosenkrantz → Dorthe Friis (Holbek siger det direkte); Jens → Christence Juel; Niels Krag → Anne Rosenkrantz (understøttet af morbroderen Oluf); Sophie Juel → Margrethe Ulfeldt; Jørgen → Sophie Brahe. Holger til Glimminge som Annes far: markeret 'sandsynlig'. Dorthe Friis' moder (Anne Sehested eller Anna Maria von Offenberg): ukendt — ingen kant indsat.",
+   "[FORTOLKNING] Fødselsårskonflikten: Harbou 1897 giver Sophie Rosenkrantz 1714, men forældrene blev først gift 1719; Holbek giver 1724, hvilket passer med dødsalderen 46 år i 1770; Axel Scheels artikel giver også 1724–70. Personposten står på 'ca. 1724', indtil dåben er set."
+  ],
+  "npcs": [
+   {
+    "id": "berit",
+    "base": "elder",
+    "name": "Arkivar Berit",
+    "x": 150,
+    "look": {
+     "hair": "#8a8a90",
+     "cloth": "#4e4652",
+     "accent": "#2e5a3c",
+     "boot": "#2a2624",
+     "skin": "#e0b490"
+    },
+    "dialog": [
+     "Tilbage i læsesalen. Kapitel ni var fadersiden — Pommern. I dag: Sophies egne aner. Admiral, hof og stjerner.",
+     "Reglen er den samme som sidst: hvert led skal have sit mærke. DBL-artiklerne er kilder. 'Moderen er farens eneste kendte hustru' er en slutning. 'Sandsynlig' er en hypotese med skrivetræk.",
+     "Og fødselsårskonflikten? Harbou siger 1714. Forældrene blev gift 1719. Holbek siger 1724, og dødsalderen passer. Regn selv — og lad dåben afgøre resten."
+    ],
+    "after": [
+     "Du førte linjen gennem fire generationer og mærkede hver kant. Sådan læses en adelslinje — med ro og med blyant."
+    ],
+    "routine": [
+     {
+      "anim": "write",
+      "t": 4,
+      "face": -1
+     },
+     {
+      "walk": 230
+     },
+     {
+      "anim": "reach",
+      "t": 2,
+      "face": 1
+     },
+     {
+      "walk": 150
+     },
+     {
+      "wait": 3
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "lampdesk",
+    "x": 80
+   },
+   {
+    "type": "papers",
+    "x": 300
+   },
+   {
+    "type": "drawers",
+    "x": 420
+   },
+   {
+    "type": "crate",
+    "x": 520
+   },
+   {
+    "type": "table",
+    "x": 570
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "admiralhylden",
+    "x": 210,
+    "label": "Admiralhylden — Niels Juel og Ulfeldt",
+    "prompt": "Læs admiralhylden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Niels Juel, 1629–1697, sejrherren fra Køge Bugt 1677. Gift 1661 med Margrethe Ulfeldt — datter af Knud Ulfeldt til Svendstrup og Vibeke Podebusk.",
+        "Knud Ulfeldt faldt 28. september 1657 ved Sibbarp i Skåne. Og Sophie Juel, admiralen 'ældste Datter', gift 1682 med Niels Krag. Sophies moderlinde begynder her — med et leksikon som kilde."
+       ]
+      }
+     },
+     {
+      "puzzle": "fra-admiralen-til-sophie"
+     }
+    ]
+   },
+   {
+    "id": "stjernerne",
+    "x": 340,
+    "label": "Stjernerne — Brahe og Bille",
+    "prompt": "Åbn stjernemappen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Sophie Brahe, gift 1598 med Holger Rosenkrantz 'den lærde'. Hun var datter af Axel Brahe — og Tycho Brahe var hendes farbror.",
+        "Beate Bille, mor til Tyge (Tycho), Steen og Axel: hofmesterinde hos dronning Sophie, og den, der støttede visesamleren Anders Sørensen Vedel. Hof, astronomi og folkeviser — i samme familie-træ."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Sophie Brahe (gift 1598 med Holger den lærde) var datter af Axel Brahe, søn af Otte Brahe til Knudstrup — Tycho Brahe var hendes farbror. Beate Bille: DBL nævner Tyge, Steen og Axel som hendes sønner; hofmesterinde hos dronning Sophie; støttede Anders Sørensen Vedel (DBL II, s. 211 og 597)."
+     }
+    ]
+   },
+   {
+    "id": "slutningslisten",
+    "x": 470,
+    "label": "Slutningslisten",
+    "prompt": "Gennemgå slutningslisten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Fem moderkanter er slutninger: Dorthe Friis, Christence Juel, Anne Rosenkrantz, Margrethe Ulfeldt som Sophie Juels moder, Sophie Brahe som Jørgens hustru. I alle tilfælde: moderen er farens eneste kendte hustru i fødselsåret.",
+        "Holger til Glimminge som Annes far er markeret 'sandsynlig'. Dorthe Friis' moder er ukendt — ingen kant er indsat. Sådan ser ærlig slægtsforskning ud: med blyant, ikke med pen."
+       ]
+      }
+     },
+     {
+      "puzzle": "slutning-eller-kilde"
+     }
+    ]
+   },
+   {
+    "id": "aarskonflikten",
+    "x": 120,
+    "label": "Fødselsårskonflikten",
+    "prompt": "Undersøg fødselsåret",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Harbou 1897: Sophie Rosenkrantz født 1714. Problem: hendes forældre blev først gift den 28. april 1719.",
+        "Holbek: 1724 — hvilket passer med dødsalderen 46 år i 1770, og med Axel Scheels artikel. Dåben, sandsynligvis i Rynkeby eller Odense, er stadig ikke fundet. Logikken peger; kirkebogen skal skrive."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Fødselsårskonflikten: Harbou 1897 siger 1714 (umuligt — forældrene gift 28.4.1719); Holbek og Axel Scheel siger ca. 1724 (passer med dødsalder 46 år i 1770). Personposten: 'ca. 1724', indtil dåben er set."
+     }
+    ]
+   },
+   {
+    "id": "hoftets-papirer",
+    "x": 550,
+    "kind": "ambience",
+    "label": "Hoffets papirer",
+    "prompt": "Se på hoffets papirer",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Jørgen Rosenkrantz (1523–96): forældreløs i Lübeck 1525, studerede i Wittenberg, stille vielse 1559 — fordi Christian III var død.",
+        "Otte Holgersen lånte Christian II penge, skiftede til Frederik I i 1523 og døde i Lübeck 1525 i kamp mod Søren Norby. Slægtens adel møder kronen — som långivere, embedsmænd og modstandere."
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "fra-admiralen-til-sophie": {
+    "type": "order",
+    "title": "Fra admiralen til Sophie",
+    "brief": "Sortér den moderlige linje: fra admiral Niels Juel ned til Sophie Rosenkrantz.",
+    "wrongFeedback": "Linjen knækker. Niels Juel → Sophie Juel → Frederikke Louise Krag → Sophie Rosenkrantz. Fire led, fire fødselsår.",
+    "rounds": [
+     {
+      "prompt": "Fra admiralen til bruden fra 1741.",
+      "cards": [
+       {
+        "id": "a-juel",
+        "label": "Admiral Niels Juel (1629–1697)"
+       },
+       {
+        "id": "a-sophie-juel",
+        "label": "Sophie Juel — gift 8.2.1682 med Niels Krag"
+       },
+       {
+        "id": "a-krag",
+        "label": "Frederikke Louise Krag (1696–1766) — gift 28.4.1719"
+       },
+       {
+        "id": "a-sophie-r",
+        "label": "Sophie Rosenkrantz (ca. 1724–1770) — gift 9.11.1741"
+       }
+      ],
+      "solution": [
+       "a-juel",
+       "a-sophie-juel",
+       "a-krag",
+       "a-sophie-r"
+      ],
+      "wrongFeedback": "Generationsordenen passer ikke: admiralen er ældst; Sophie Rosenkrantz er oldebarnet, gift 1741."
+     }
+    ],
+    "success": [
+     "Niels Juel → Sophie Juel → Frederikke Louise Krag → Sophie Rosenkrantz. Fire generationer — fra Køge Bugt til vielsen i 1741.",
+     "Men kig på kantene: Sophie Juel som Margrethe Ulfeldts datter er en slutning. Leksikonet siger 'ældste Datter' — moderens navn står ikke i citatet."
+    ],
+    "note": "[DOKUMENTERET] Linjen: Niels Juel (1629–1697) → Sophie Juel (gift 1682 med Niels Krag) → Frederikke Louise Krag (1696–1766, gift 1719 med Christian Rosenkrantz til Skovsbo) → Sophie Rosenkrantz (ca. 1724–1770, gift 1741 med Christian Adam von Kleist). DBL IX s. 220, s. 439; DBL XIV s. 196; DBL VIII s. 594.",
+    "successWho": "Johannes"
+   },
+   "slutning-eller-kilde": {
+    "type": "match",
+    "title": "Slutning eller kilde?",
+    "brief": "Sæt hvert udsagn ved dets status i forskningen.",
+    "wrongFeedback": "Mærkerne passer ikke. DBL-citater er kilder. 'Moderen er farens eneste kendte hustru' er en slutning. 'Sandsynlig' er en hypotese.",
+    "left": [
+     {
+      "id": "s-juel-1661",
+      "label": "Niels Juel gift 1661 med Margrethe Ulfeldt (DBL VIII, s. 594)"
+     },
+     {
+      "id": "s-sophie-juel",
+      "label": "Sophie Juel som Margrethe Ulfeldts datter"
+     },
+     {
+      "id": "s-glimminge",
+      "label": "Holger til Glimminge som Anne Rosenkrantz' far"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-kilde",
+      "label": "Direkte kildeudsagn i Dansk Biografisk Leksikon"
+     },
+     {
+      "id": "r-slutning",
+      "label": "Slutning — moderen er farens eneste kendte hustru i fødselsåret"
+     },
+     {
+      "id": "r-sandsynlig",
+      "label": "Markeret 'sandsynlig' — understøttet af morbroderen Oluf, ikke bevist"
+     }
+    ],
+    "solution": [
+     [
+      "s-juel-1661",
+      "r-kilde"
+     ],
+     [
+      "s-sophie-juel",
+      "r-slutning"
+     ],
+     [
+      "s-glimminge",
+      "r-sandsynlig"
+     ]
+    ],
+    "success": [
+     "Ét citat, én slutning, én hypotese. Adelslinjer består af alle tre — forskellen er, at forskningen mærker dem.",
+     "Kirkebøgerne og Adelsårbogen kan omdanne slutningerne til kilder. Indtil da står de mærket — i bogen og i lommebogen."
+    ],
+    "note": "[FORTOLKNING] Statusliste: DBL-citater = kilde; fem moderkanter = slutninger ('farens eneste kendte hustru i fødselsåret'); Holger til Glimminge = 'sandsynlig'; Dorthe Friis' moder = ukendt, ingen kant indsat.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 585,
+   "label": "Udgangen",
+   "requires": [
+    "fra-admiralen-til-sophie",
+    "slutning-eller-kilde"
+   ],
+   "lockedSay": [
+    "Berit holder blyanten fast. 'Linjen først, mærkene så,' siger hun. 'Ingen pen før begge dele er i orden.'"
+   ],
+   "say": [
+    "Fra Køge Bugt 1677 til vielsen i 1741: en admiral, en gehejmeråd, en gehejmerådskone og en brud. Slægten møder hoffet gennem Beate Bille og stjernerne gennem Brahe-familien — dokumenteret så langt, blyanten rækker.",
+    "Kapitel ni viste slægtens dybeste gren. I dag viste den, hvor grenen møder hoffet og stjernerne — og hvor mærkene 'slutning' og 'sandsynlig' venter på kirkebøger. Adel er ikke kronen. Det er papirer, der når himlen."
+   ]
+  },
+  "critters": [
+   {
+    "type": "cat",
+    "x": 500,
+    "range": 12
+   }
+  ]
+ },
+ {
+  "id": "ch15",
+  "order": 15,
+  "title": "Korttegnernes slægt",
+  "place": "Havnen og tegnehuset (schematisk Fredrikstad)",
+  "date": "1740–1829",
+  "room": "coast",
+  "worldWidth": 640,
+  "objective": "Match tre generationer med deres dokumenterede kort — og hold det uafklarede kortspor adskilt.",
+  "intro": [
+   "En havneby ved elven, fæstningen på den anden side. I tre generationer tegnede denne slægt det, de så: voldene, havnene, elvmundingerne.",
+   "Samuel Christopher Gedde tegnede Fredrikstads fæstning i 1740'erne — og leverede i 1753–55 også forslag til Københavns og Christianshavns befæstning. Sønnen Hans Christopher tegnede fæstningen igen i 1775 og 1793 og ledede Norges geografiske opmåling fra 1796.",
+   "Og barnebarnet Frederik Christopher? Han tegnede havne og elvmundinger ned gennem hele Norge, 1807–1829. Tre generationer, ét håndværk — og ét kortspor, der endnu ikke er opklaret."
+  ],
+  "epilogue": [
+   "Katalogerne har dem alle tre: fjorten og flere poster for Samuel Christopher i Fredrikstad 1740–1753 — plus Kalvebod Bastion og Christianshavn i København 1753–55. Fem blade med Sibrand og Zernickow i 1775; den store 1793-plan, 115,5 gange 138 centimeter.",
+   "Frederik Christophers liste er norskekysten: Brevig–Stathelle 1807, Drammen 1815 og 1829, Arendal 1816, Christiansund 1820, Nidelven 1824, Krahnbryggen i Holmestrand 1829.",
+   "Og så er der Ove Samuel — navnet står i Kartverkets metadata fra 1796 og 1805, men hans biografi siger infanteri, og ingen originalsignatur er tjekket. Det spor bliver stående, alene. Indtil nogen gør arbejdet."
+  ],
+  "conclusion": "Dokumenteret: Samuel Christopher Gedde (1691–1766) er katalogført som tegner ved mindst 14 Fredrikstad-poster 1740–1753 (KG I 63; GKK 142, 143, 156, 157; KBK XVIII 11g/h/j/l/f; IB 1; FF 2) samt FF 65 (1753, Kalvebod Bastion) og FF 64 (1755, forslag til Københavns og Christianshavns fæstning) — antallet er en registreringsoptælling, ikke en værkfortegnelse. Hans Christopher Gedde (1738–1817), søn af generalmajor Samuel Christopher (Norsk kunstnerleksikon; Anker 1885), tegnede 1775 (KHB m2–4, fem blade, med J. H. Sibrand og Hans Jacob Zernickow) og den store 1793-plan (KBK XVIII 11a, 115,5 × 138 cm); direktør for Norges geografiske opmåling fra 1796 og chef for det norske ingeniørdetachement. Frederik Christopher Gedde (1781–1840), søn af Hans Christopher (NVE-rapport 32/2014, s. 25–28), er katalogført 1807–1829: Brevig–Stathelle 1807, Drams-Elvens Udløb 1815 og 1829, Arendal havn 1816, Bremsnæs ved Christiansund 1820, Nidelvens munding 1824, Krahnbryggen i Holmestrand 1829. Fortolkning: en professionel familiekontekst gennem tre generationer — ikke en påstand om, at alle kort er tegnet af én person. Ove Samuel Geddes Kartverket-attributioner (1796/1805) forbliver uafklaret som et separat spor; om sønner deltog i fædernes kortarbejde forbliver uafklaret, og de originale ark bag katalogtilskrivningerne er endnu ikke inspiceret — også det forbliver uafklaret.",
+  "keepsake": {
+   "id": "planen-fredrikstad-1793",
+   "name": "Minde om planen over Fredrikstad og Kongsten, 1793"
+  },
+  "notes": [
+   "[DOKUMENTERET] Samuel Christopher Gedde (1691–1766): mindst 14 katalogposter i Fredrikstad 1740–1753 — 1740 plan for ny detacheret fæstning (KG I 63, ingeniørmajor); 1742 fæstningsplaner (GKK 142, 143); 1748–49 kort over fæstningen og værkerne (GKK 156; KBK XVIII 11g, 11h, 11j, 11l); 1750 (GKK 157); 1752 (IB 1); 1753 (FF 2; KBK XVIII 11f). Registreringsoptælling — ikke endelig værkfortegnelse.",
+   "[DOKUMENTERET] Samuel Christophers København-poster (Riksarkivets Danmark-katalog, trykt s. 10): 1753, FF 65 — tømmer-/ankerforbindelse med profil ved et horisontalt batteri uden for Kalvebod Bastion; 1755, FF 64 — forslag til videre udbygning af Københavns og Christianshavns fæstning.",
+   "[DOKUMENTERET] Hans Christopher Gedde (1738–1817): 1775, KHB m2–4 — fæstningsplan over Fredrikstad og Kongsten med J. H. Sibrand og Hans Jacob Zernickow, fem blade; 1793, KBK XVIII 11a — 'Plan over Fæstningen Friderichstad og det Fort Kongsten samt en Deel af dens omkringliggende Egn', 115,5 × 138 cm. Direktør for Norges geografiske opmåling fra 1796; kommandør for det norske ingeniørdetachement (NVE; biografiske kilder; Norsk kunstnerleksikon).",
+   "[DOKUMENTERET] Frederik Christopher Gedde (1781–1840), søn af Hans Christopher (NVE-rapport 32/2014, s. 25–28): 1807 batterier og befæstninger ved Brevig–Stathelle; 1815 Plan af Drams-Elvens Udløb; 1816 Croquie af Arendal havn og løb; 1820 Cart over Bremsnæs L ved Christiansund; 1824 Cart over mundingen af Nidelven; 1829 Plan af Drams Elvens Udløb og Plan Af Krahnbryggen i Holmestrand. Direkte katalogtilskrivninger — originale ark bør inspiceres, før håndskrift/tegestil bruges til nye tilskrivninger.",
+   "[FORTOLKNING] Det adskilte kortspor: Ove Samuel Gedde (1778–1843), søn af Hans Christopher ifølge nekrologen 1843, optræder som kartograf i metadata til Kartverkets 1796-kort ('Ove Samuel') og 1805-kort (fuldt navn). Hans militære biografi placerer ham i infanteriet; ingen originalsignatur eller tjenesteordre er kontrolleret. Attributionen bevares som separat, åbent spor — og må ikke bruges som bevis for familiens øvrige kortarbejde.",
+   "[DOKUMENTERET] Norsk kunstnerleksikon har en post for Hans Christopher Gedde — en korttegner i en kunstnerleksikon. Kunst og ingeniørarbejde mødes i det samme arkivmateriale."
+  ],
+  "npcs": [
+   {
+    "id": "hans-christopher-kort",
+    "base": "elder",
+    "name": "Hans Christopher Gedde, korttegner",
+    "x": 230,
+    "look": {
+     "hair": "#c8c8cc",
+     "cloth": "#42474e",
+     "accent": "#5a6a7a",
+     "boot": "#22242a",
+     "skin": "#d8b090"
+    },
+    "dialog": [
+     "Hans Christopher Gedde. Min far tegnede Fredrikstad i 1740'erne — og Københavns fæstning i 1753–55. Jeg tegnede den igen i 1775 og i 1793. Fem blade, så en plan på 115,5 gange 138 centimeter.",
+     "Fra 1796 ledede jeg Norges geografiske opmåling. Kort er ikke kunst, siger ingenjøren. Kunstnerleksikonets indførsel, siger Lexikonet. Katalogen registrerer os begge.",
+     "Opmaling er tålmodighed med målestok. Husk det, når du matcher generationerne: hver post har år, sted og tegner."
+    ],
+    "after": [
+     "Tre generationer i kataloget — og mit eget livs store vending venter i kapitel tretten. Kortet slutter aldrig; det skifter bare målestok."
+    ],
+    "routine": [
+     {
+      "anim": "write",
+      "t": 5,
+      "face": 1
+     },
+     {
+      "walk": 270
+     },
+     {
+      "anim": "reach",
+      "t": 3,
+      "face": -1
+     },
+     {
+      "walk": 230
+     },
+     {
+      "wait": 2
+     }
+    ]
+   },
+   {
+    "id": "frederik-christopher",
+    "base": "man",
+    "name": "Frederik Christopher Gedde",
+    "x": 550,
+    "look": {
+     "hair": "#4a3524",
+     "cloth": "#5e6156",
+     "accent": "#c9b98a",
+     "boot": "#2a2622",
+     "skin": "#dcae8c"
+    },
+    "dialog": [
+     "Frederik Christopher Gedde. Min far tegnede fæstninger; jeg tegnede vandet. Brevig og Stathelle i 1807, Drammens elv i 1815 — og igen i 1829.",
+     "Arendals havn 1816, Bremsnes ved Christiansund 1820, Nidelvens munding 1824, Krahnbryggen i Holmestrand 1829. Hver post med år og sted — kataloget er mit forbillede.",
+     "Vores kortspor, Ove Samuels? Det ligger i Kartverkets metadata — 1796 og 1805. Jeg siger intet om det. Ingen signatur, intet bevis. Sådan holder vi de ting adskilt."
+    ],
+    "after": [
+     "Fra voldene til vandet — tre generationer, to og et halvt sekel af opmåling. Resten af historien står i arkivkatalogerne, post for post."
+    ],
+    "routine": [
+     {
+      "wait": 2
+     },
+     {
+      "walk": 510
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": -1
+     },
+     {
+      "walk": 550
+     },
+     {
+      "face": 1,
+      "t": 3
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 70,
+    "text": "FREDRIKSTAD"
+   },
+   {
+    "type": "boat",
+    "x": 170
+   },
+   {
+    "type": "crate",
+    "x": 320
+   },
+   {
+    "type": "table",
+    "x": 400
+   },
+   {
+    "type": "stones",
+    "x": 580
+   },
+   {
+    "type": "sign",
+    "x": 634,
+    "text": "TEGNEHUSET"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "katalogerne",
+    "x": 150,
+    "label": "Arkivkatalogerne",
+    "prompt": "Læs katalogposterne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Riksarkivets kataloger registrerer Samuel Christopher ved mindst 14 Fredrikstad-poster, 1740–1753 — og to København-poster: Kalvebod Bastion 1753, Christianshavn 1755.",
+        "Fjorten og flere — men optællingen afhænger af, om bilag tæller som selvstændige kortværker. En katalog er en registerpost, ikke en værkfortegnelse. Det er den forskel, der gør en katalog læsbar."
+       ]
+      }
+     },
+     {
+      "puzzle": "generationerne"
+     }
+    ]
+   },
+   {
+    "id": "planen-1793",
+    "x": 310,
+    "label": "Planen fra 1793",
+    "prompt": "Undersøg 1793-planen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "1793: 'Plan over Fæstningen Friderichstad og det Fort Kongsten samt en Deel af dens omkringliggende Egn' — 115,5 gange 138 centimeter, katalogpost KBK XVIII 11a.",
+        "Tolv år efter 1775-planen på fem blade, tegnet sammen med Sibrand og Zernickow. Same fæstning, ny generation, ny målestok."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Hans Christopher Gedde: 1775, KHB m2–4 (Fredrikstad og Kongsten, med Sibrand og Zernickow, fem blade); 1793, KBK XVIII 11a (115,5 × 138 cm). Direktør for Norges geografiske opmåling fra 1796."
+     }
+    ]
+   },
+   {
+    "id": "kunstnerleksikonet",
+    "x": 390,
+    "label": "Norsk kunstnerleksikon",
+    "prompt": "Slå op i kunstnerleksikonet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Norsk kunstnerleksikon har en indførsel for Hans Christopher Gedde — generalens søn, ingenjören, korttegneren.",
+        "En officer ender i et kunstnerleksikon. Grænsen mellem ingeniørtegning og kunst er ikke i papiret — den er i øjet, der ser. Kataloget og leksikonet registrerer samme mand på hver sin måde."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Norsk kunstnerleksikon og Anker (1885) identificerer Hans Christopher som søn af generalmajor Samuel Christopher Gedde — korttegnere i tre generationer."
+     }
+    ]
+   },
+   {
+    "id": "kartverket-spoere",
+    "x": 590,
+    "label": "Det adskilte kortspor — Kartverket 1796/1805",
+    "prompt": "Se på det adskilte spor",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Ove Samuel Gedde, 1778–1843. Kartverkets metadata fra 1796 siger 'Ove Samuel'; kortet fra 1805 siger fuldt navn. Men hans biografi placerer ham i infanteriet.",
+        "Ingen originalsignatur, ingen tjenesteordre kontrolleret. Forskningen holder sporet adskilt — og det bliver stående, åbent. Et separat spor er en ærlighed, ikke et svaghedstegn."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Ove Samuels Kartverket-attributioner (1796/1805) er et separat, åbent spor: ingen originalsignatur eller tjenesteordre er kontrolleret, og attributionen må ikke bruges som bevis for familiens øvrige kortarbejde."
+     }
+    ]
+   },
+   {
+    "id": "door-tegnehuset",
+    "x": 470,
+    "kind": "door",
+    "label": "Tegnehuset",
+    "prompt": "Gå ind i tegnehuset",
+    "actions": [
+     {
+      "goto": "tegnehuset",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "generationerne": {
+    "type": "match",
+    "title": "Tre generationer, tre kort",
+    "brief": "Sæt hver generation ved dens dokumenterede arbejde — år, sted og tegner.",
+    "wrongFeedback": "Passer ikke. Samuel Christopher tegnede fæstninger 1740–1755. Hans Christopher tegnede Fredrikstad 1775/1793 og ledede opmalingen. Frederik Christopher tegnede havne og elver 1807–1829.",
+    "left": [
+     {
+      "id": "g-samuel",
+      "label": "Samuel Christopher Gedde (1691–1766)"
+     },
+     {
+      "id": "g-hans",
+      "label": "Hans Christopher Gedde (1738–1817)"
+     },
+     {
+      "id": "g-frederik",
+      "label": "Frederik Christopher Gedde (1781–1840)"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-faestning",
+      "label": "Fredrikstad 1740–1753 (14+ poster) — og Kalvebod Bastion/Christianshavn 1753–55"
+     },
+     {
+      "id": "r-opmaling",
+      "label": "Fredrikstad og Kongsten 1775 og 1793 — direktør for Norges geografiske opmåling fra 1796"
+     },
+     {
+      "id": "r-havne",
+      "label": "Norske havne og elver 1807–1829: Brevig, Drammen, Arendal, Christiansund, Nidelvens munding, Holmestrand"
+     }
+    ],
+    "solution": [
+     [
+      "g-samuel",
+      "r-faestning"
+     ],
+     [
+      "g-hans",
+      "r-opmaling"
+     ],
+     [
+      "g-frederik",
+      "r-havne"
+     ]
+    ],
+    "success": [
+     "Fæstninger i to kongeriger, fæstningen igen to generationer senere, og til sidst vandet: havne og elvmundinger ned gennem Norge.",
+     "Tre generationer i arkivkatalogerne — fra 1740 til 1829. Slægtens kort holder målene, som familien holder sammen."
+    ],
+    "note": "[DOKUMENTERET] Tre generationer katalogført: Samuel Christopher (Fredrikstad 1740–1753; København 1753–55), Hans Christopher (1775 og 1793; Norges geografiske opmåling fra 1796), Frederik Christopher (1807–1829). Registreringsoptællinger — ikke værkfortegnelser.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 624,
+   "label": "Tilbage til nutiden",
+   "requires": [
+    "generationerne"
+   ],
+   "lockedSay": [
+    "Generationerne skal matche deres kort først — kataloget tåler ikke gæt."
+   ],
+   "say": [
+    "Fra Kalvebod Bastion til Nidelvens munding: tre generationer af Gedde-korttegnere står nu i lommebogen, post for post, år for år.",
+    "Et håndværk, der vokser fra krigsteknik til opmåling — og en mand, der findes i både en ingeniørkatalog og et kunstnerleksikon. Det uafklarede Kartverket-spor er skrevet ned, separat. Sådan slutter et godt kapitel: med målene — og med det åbne, tegnet op."
+   ]
+  },
+  "critters": [
+   {
+    "type": "dog",
+    "x": 200,
+    "range": 28
+   },
+   {
+    "type": "goose",
+    "x": 260,
+    "range": 14
+   },
+   {
+    "type": "cat",
+    "x": 430,
+    "range": 10
+   }
+  ],
+  "scenes": {
+   "tegnehuset": {
+    "title": "Tegnehuset",
+    "room": "office",
+    "worldWidth": 320,
+    "hotspots": [
+     {
+      "id": "tegnehuset-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud til havnen",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 470
+       }
+      ]
+     },
+     {
+      "id": "tegnehuset-bord",
+      "x": 120,
+      "kind": "ambience",
+      "label": "Tegnebordet",
+      "prompt": "Se på tegnebordet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Lineal, griffel, målestok — og et foldet plan af Fredrikstad og Kongsten. Papiret er større end bordet: 115,5 gange 138 centimeter.",
+          "Tegnebordet er spillets illustration. Planen findes i Riksarkivet, katalogpost KBK XVIII 11a."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "tegnehuset-ink",
+      "x": 200,
+      "kind": "ambience",
+      "label": "Blækhuset",
+      "prompt": "Se på blækhuset",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Tre generationer har brugt blæk på de samme formater: først voldene, så havnene. Håndskriften kan fortælle dem fra hinanden — men kun hvis originalerne bliver sammenlignet.",
+          "Forsningen siger det udtrykkeligt: originale ark bør inspiceres, før håndskrift og tegnestil bruges til nye tilskrivninger. Reglen står i lommebogen."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "tegnehuset-vindue",
+      "x": 290,
+      "kind": "ambience",
+      "label": "Vinduet mod fæstningen",
+      "prompt": "Se ud over fæstningen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Gennem vinduet: fæstningen, der blev tegnet i 1740, 1742, 1748, 1775 og 1793 — af far, søn og landsmænd.",
+          "En fæstning er aldrig færdig tegnet. Den er bare færdig i kataloget."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
  }
 ];
 // ===CHAPTERS:END===

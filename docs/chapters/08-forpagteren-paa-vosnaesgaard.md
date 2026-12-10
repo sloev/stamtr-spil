@@ -303,7 +303,7 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
     },
     {
       "id": "door-herregarden",
-      "x": 556,
+      "x": 387,
       "kind": "door",
       "label": "Hovedbygningen",
       "prompt": "Gå ind i hovedbygningen",
@@ -411,7 +411,7 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
           "actions": [
             {
               "goto": "main",
-              "x": 556
+              "x": 387
             }
           ]
         },

@@ -240,7 +240,7 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
   "hotspots": [
     {
       "id": "krigsraadet",
-      "x": 160,
+      "x": 110,
       "label": "Krigsrådets møde, september 1807",
       "prompt": "Genoptag krigsrådet",
       "actions": [
@@ -334,7 +334,7 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
     },
     {
       "id": "door-kommissionen",
-      "x": 620,
+      "x": 178,
       "kind": "door",
       "label": "Kommissionsrummet",
       "prompt": "Gå ind til kommissionen",
@@ -509,7 +509,7 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
           "actions": [
             {
               "goto": "main",
-              "x": 600
+              "x": 178
             }
           ]
         },

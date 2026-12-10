@@ -179,7 +179,7 @@ corpus is documented, but handwriting and style checks are still open.
       "id": "frederik-christopher",
       "base": "man",
       "name": "Frederik Christopher Gedde",
-      "x": 490,
+      "x": 550,
       "look": {
         "hair": "#4a3524",
         "cloth": "#5e6156",
@@ -200,7 +200,7 @@ corpus is documented, but handwriting and style checks are still open.
           "wait": 2
         },
         {
-          "walk": 450
+          "walk": 510
         },
         {
           "anim": "work",
@@ -208,7 +208,7 @@ corpus is documented, but handwriting and style checks are still open.
           "face": -1
         },
         {
-          "walk": 490
+          "walk": 550
         },
         {
           "face": 1,
@@ -308,7 +308,7 @@ corpus is documented, but handwriting and style checks are still open.
     },
     {
       "id": "kartverket-spoere",
-      "x": 560,
+      "x": 590,
       "label": "Det adskilte kortspor — Kartverket 1796/1805",
       "prompt": "Se på det adskilte spor",
       "actions": [
@@ -328,7 +328,7 @@ corpus is documented, but handwriting and style checks are still open.
     },
     {
       "id": "door-tegnehuset",
-      "x": 620,
+      "x": 470,
       "kind": "door",
       "label": "Tegnehuset",
       "prompt": "Gå ind i tegnehuset",
@@ -442,7 +442,7 @@ corpus is documented, but handwriting and style checks are still open.
           "actions": [
             {
               "goto": "main",
-              "x": 600
+              "x": 470
             }
           ]
         },
