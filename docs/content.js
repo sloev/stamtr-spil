@@ -1616,6 +1616,681 @@ window.SPOR_CHAPTERS = [
     "Sporet er skrevet ned til den, der søger efter os. Det er nok. Det var det altid."
    ]
   }
+ },
+ {
+  "id": "ch05",
+  "order": 5,
+  "title": "Kongen af Langø",
+  "place": "Langø, Lindelse Nor",
+  "date": "1894–1911",
+  "room": "coast",
+  "worldWidth": 660,
+  "objective": "Sæt øens dokumenterede tidslinje i rækkefølge — og lær, hvad der stadig mangler.",
+  "intro": [
+   "Nutiden igen. Fjorden ligger blank under en lav himmel, og en smal jorddæmning løber ud mod en lille ø.",
+   "Søgeplanen fra arkivet ligger i min lomme. Men før nye arkiver: en ø, en familie og et øgenavn, der blev en titel."
+  ],
+  "epilogue": [
+   "Fire årbilleder i orden: 1894, 1911, 1930, 1933. Købet, dæmningen, ejerskiftet, hæderen.",
+   "Dæmningen står her endnu — 334 meter bar i hånden af en mand, tre sønner og en svigersøn.",
+   "Og to spørgsmål forbliver åbne: hvor er skødet fra 1894? Hvor er den ministerielle resolution? Familien husker det. Arkivet skal stadig finde det."
+  ],
+  "conclusion": "Dokumenteret (sekundære kilder): Langø i Lindelse Nor købtes 1894 for 4.000 kr. (1.600 kr. udbetaling) af Marius og Ane Marie Christensen; dæmningen på 334 m til Kædeby Haver blev bygget i 1911 med tre sønner og en svigersøn (Erling Mortensen, De viste vejen, 1969, s. 91; Langeland Byarkiv, Øboer 2011). Ejerskifte 1930 til Agnes og Valdemar ifølge mindestenene; sølvbæger 1933; Marius død 21. marts 1934 efter Rudkøbing Byhistoriske Arkivs dødsindeks. Familieoplysning: startdatoen 11. januar 1911 og beløbsdetaljerne stammer fra barnebarnets erindringer. Skødet i Lindelse tingbog og den ministerielle resolution (dato, myndighed, journalnummer) er stadig uafklaret — spørgsmålet forbliver åbent, indtil originalakterne er fundet.",
+  "keepsake": {
+   "id": "dam-sketch",
+   "name": "Skitsen af Langø-dæmningen, 1911"
+  },
+  "notes": [
+   "[DOKUMENTERET] Køb 1894 (4.000 kr., 1.600 kr. udbetaling) og dæmning 1911 (334 m, med tre sønner og en svigersøn; ca. 530 alen vand, 5.000–10.000 m³ jord): Erling Mortensen, De viste vejen (1969), s. 91; Langeland Byarkiv, artikelregisteret til Lisbeth Skov, 'Langø og dæmningen', Øboer 2011.",
+   "[DOKUMENTERET] Mindestenene KMO_1391/KMO_1395 på Langø gengiver ejerspandene: Marius og Ane Marie 1894–1930; Agnes og Valdemar 1930–1993. Agnes' fulde identitet er ikke fastslået af stenene alene. Marius død 21. marts 1934 (75 år) efter dødsindekset — Humble kirkebog 1929–1949 skal stadig kontrolleres.",
+   "[FAMILIEOPLYSNING] Startdatoen 11. januar 1911, bredden 6–8 m, flytningen i 1894 med fire børn og tvangsauktionen før købet stammer fra 'En Langø-piges erindringer' — familiens egen erindring.",
+   "[FORTOLKNING] Øgenavnet 'Kongen af Langø' og selve kystscenen er spillets illustration — ikke en rekonstruktion af stedet."
+  ],
+  "npcs": [
+   {
+    "id": "marius",
+    "base": "elder",
+    "name": "Marius Michelsen Christensen",
+    "x": 150,
+    "look": {
+     "hair": "#8a8a90",
+     "cloth": "#4e4a3c",
+     "accent": "#2e5a3c",
+     "boot": "#2a2624",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Velkommen til Langø — eller 'Kongens' ø, som de kaldte den herude i fjorden. Et øgenavn til en mand, der købte en ø og gravede en vej i vandet.",
+     "Fiskerne protesterede, da vi begyndte. Striden gik helt op — og en ministeriel resolution afgjorde den til min fordel. Men selve akten har jeg aldrig set. Den bor et sted i et journalnummer, ingen kender endnu.",
+     "Hjælp mig med at sætte årene i orden. Et menneske kan glemme en sommer — men ikke 5.000 kubikmeter jord, bar i hånden."
+    ],
+    "after": [
+     "Sølvbægeret kom i 1933. Det var tungere end dæmningen — men sværere at forklare en fjord, at øen nu var landfast."
+    ]
+   },
+   {
+    "id": "ane-marie",
+    "base": "woman",
+    "name": "Ane Marie",
+    "x": 320,
+    "look": {
+     "hair": "#5a4a3a",
+     "cloth": "#7a4a52",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Før Langø tjente jeg på Baygården — den første gård på Langeland med eget mejeri — og blev uddannet mejerske. På øen stod jeg for økonomien.",
+     "Før os hørte øen under Hjortholm gods og siden tre gårde i Haugbølle. Kreaturerne svømmede over om foråret og hjem om efteråret.",
+     "En skomager havde købt øen og bygget et hus — og så kom den på tvangsauktion. Derfra til os: fire tusinde kroner, og vi flyttede herud i 1894 med fire børn.",
+     "Startdatoen for dæmningen — 11. januar 1911 — kommer fra familiens egne erindringer. Familien husker. Arkivet skal stadig bekræfte."
+    ],
+    "after": [
+     "Øen er ikke en ø længere. Det var hele drømmen — og nu står den der, med jord under fødderne.",
+     "Og jeg? Den 7. september, på min fødselsdag, gik jeg som den første i land på Langeland ad den nye dæmning. Sådan gemmer familien det — og sådan gemmer jeg det."
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "boat",
+    "x": 180
+   },
+   {
+    "type": "net",
+    "x": 250
+   },
+   {
+    "type": "bush",
+    "x": 430
+   },
+   {
+    "type": "crate",
+    "x": 545
+   },
+   {
+    "type": "sign",
+    "x": 610,
+    "text": "LANGØ"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "causeway",
+    "x": 380,
+    "label": "Dæmningen",
+    "prompt": "Gå ud på dæmningen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En dæmning af jord og vilje: ca. 530 alen vand, hvoraf ca. 300 alen var blød bund. Anslået 5.000–10.000 kubikmeter jord — hele vejen bar i håndkraft.",
+        "Længden er dokumenteret: 334 meter. Startdatoen — 11. januar 1911 — er familieerindring. Købet, dæmningen, ejerskiftet og bægeret: fire årbilleder, der skal i orden."
+       ]
+      }
+     },
+     {
+      "puzzle": "tidslinjen"
+     }
+    ]
+   },
+   {
+    "id": "memorial-stones",
+    "x": 470,
+    "label": "Mindestenene",
+    "prompt": "Læs mindestenene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "To sten herude gengiver årene: Marius og Ane Marie 1894–1930. Agnes og Valdemar 1930–1993.",
+        "Hvem Agnes var i forhold til Valdemar — det siger stenene ikke. Selv mindestenene har huller i dem."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "the-nor",
+    "x": 130,
+    "label": "Noret",
+    "prompt": "Se ud over fjorden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Lavt vand og åbent mod havet. Herinde var Langø bare en græsningsø, indtil en familie besluttede, at den skulle være noget mere.",
+        "Kongen af Langø, sagde naboerne. Øgenavne opstår sådan: som en historie, som har brug for et navn."
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "tidslinjen": {
+    "type": "order",
+    "title": "Øens tidslinje",
+    "objective": "Sæt øens fire årbilleder i rækkefølge — ældst først.",
+    "rounds": [
+     {
+      "prompt": "Sæt øens fire årbilleder i rækkefølge — ældst først.",
+      "cards": [
+       {
+        "id": "y-kob",
+        "label": "Langø købes for 4.000 kr. (1894)"
+       },
+       {
+        "id": "y-daem",
+        "label": "Dæmningen på 334 m bygges (1911)"
+       },
+       {
+        "id": "y-ejer",
+        "label": "Agnes og Valdemar ejer øen (1930)"
+       },
+       {
+        "id": "y-solv",
+        "label": "Sølvbægeret til Marius (1933)"
+       }
+      ],
+      "solution": [
+       "y-kob",
+       "y-daem",
+       "y-ejer",
+       "y-solv"
+      ],
+      "wrongFeedback": "Kildernes egen rækkefølge: køb, dæmning, ejerskifte, hæder. Tjek årene igen."
+     }
+    ],
+    "success": [
+     "1894: Langø købes for 4.000 kroner. 1911: dæmningen — 334 meter, bygget af Marius, tre sønner og en svigersøn.",
+     "1930: mindestenene fortæller om ejerskifte til Agnes og Valdemar. 1933: Landhusholdningsselskabets største sølvbæger.",
+     "Alle fire årbilleder har kilder. Kun ét datum i hele historien er rent familieerindring: 11. januar 1911."
+    ],
+    "note": "[DOKUMENTERET] Køb 1894 og dæmning 1911 (334 m): Mortensen, De viste vejen (1969), s. 91; Langeland Byarkiv, Øboer 2011. Ejerskifte 1930: mindesten. Sølvbæger 1933: Landhusholdningsselskabet. [FAMILIEOPLYSNING] Startdato 11.1.1911 og 1.600 kr. udbetaling: familiens erindringer.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 650,
+   "label": "Videre gennem fjorden",
+   "requires": [
+    "tidslinjen"
+   ],
+   "lockedSay": [
+    "Dæmningen venter. Fire årbilleder skal i orden først."
+   ],
+   "say": [
+    "Skødet fra 1894 ligger stadig i en tingbog, ingen har slået op i. Resolutionen bor i et journalnummer, ingen har skrevet på.",
+    "Fra Langeland går sporet videre til Magleby — til husmænd, kirkebøger og et spørgsmål om en mor."
+   ]
+  }
+ },
+ {
+  "id": "ch06",
+  "order": 6,
+  "title": "Husmændene i Nordenbro",
+  "place": "Magleby, Nordenbro",
+  "date": "1877–1915",
+  "room": "farm",
+  "worldWidth": 640,
+  "objective": "Ret dødsdatoen ud fra registret — og lær, hvorfor Krestens mor ikke kan vælges endnu.",
+  "intro": [
+   "Sydlangeland, østkysten, 1870'erne: små huse, store vejr. En husmandsplads i Fredmose, kort vej fra kirken i Magleby.",
+   "Det her er ikke en historie om gårde. Det er en historie om dem, der efterlod få dokumenter — og om det spørgsmål, dokumenterne lader stå åbent."
+  ],
+  "epilogue": [
+   "Dødsregistret siger 24. april 1907. Slægtswebstedet siger 1904. Registret vinder — hver gang.",
+   "Dåbsindførslen fra 1877 nævner kun én mor: 'Marthe Jørgensen'. To Marther er mulige. Fosterfamilien peger på den ene — men en peger er ikke et bevis.",
+   "Spørgsmålet om Krestens mor forbliver uafklaret. Og det er ikke en fejl i historien. Det er historien, som den faktisk ser ud."
+  ],
+  "conclusion": "Dokumenteret: Kresten født 3. november 1877 i Søndenbro, Magleby, i dåbsindførslen med Lars Thomsen Larsen (18 år) som far og kun 'Marthe Jørgensen' som mor, ingen ægtemand nævnt; plejebarn hos Jørgen Christensen og Karen Andersen (FT 1880, 1890); konfirmation 1893 og vielse 26. juli 1907 nævner begge Lars Thomsen Larsen som far. Dødsregistret: Lars Larsen, husfæster i Framose, død 24. april 1907 — ikke 1904, som et slægtswebsted skriver. Hvilken af de to Marthe Jørgensens, der var Krestens mor, forbliver uafklaret; slægtslinjen forblev på Sydlangeland ifølge tællingerne, og Bornholm-sporet er korrigeret.",
+  "keepsake": {
+   "id": "baptism-copy",
+   "name": "Afskrift af dåbsindførslen, Magleby 1877"
+  },
+  "notes": [
+   "[DOKUMENTERET] Dåb Magleby 1877: Christen Henriksen Jørgensen født 3.11.1877 i Søndenbro; far: Lars Thomsen Larsen (18 år); mor: 'Marthe Jørgensen' — ingen ægtemand i indførslen (Link-Lives).",
+   "[DOKUMENTERET] FT 1880 og 1890: Kresten som plejebarn ('andet') hos Jørgen Christensen og Karen Andersen; konfirmation 1893 og vielse 26.7.1907 nævner begge Lars Thomsen Larsen som far.",
+   "[DOKUMENTERET] Magleby dødsregister: Lars Larsen, husfæster i Framose, død 24. april 1907 (Link-Lives; Dødsliste Sydlangeland 1900–1970). Korrigerer slægtswebstedets 1904. Tællingerne viser, at familien forblev på Sydlangeland — Bornholm-sporet i et kommercielt træ er forkert.",
+   "[FORTOLKNING] To kandidater til Krestens mor: (A) Marthe Christine Jørgensen, f. 1837 Tryggelev, gift 1861 med Thomas Rasmussen Jespersen, lev til 1921; (B) Marthe Jørgensen, f. 1852, datter af Jørgen Christensen og Karen Andersen, død 27.8.1878. Fosterfamilien peger mod B — ikke bevis. Kresten står ikke på anetavlen; felterne er delvist dækket af en blækplet."
+  ],
+  "npcs": [
+   {
+    "id": "kresten",
+    "base": "man",
+    "name": "Kresten",
+    "x": 150,
+    "look": {
+     "hair": "#4a3828",
+     "cloth": "#5a5248",
+     "accent": "#3a3a30",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Jeg hedder Christen — familien kalder mig Kresten. I tællingerne fra 1880 og 1890 står jeg hos Jørgen Christensen og Karen Andersen som 'andet': plejebarn.",
+     "Min dåb i 1877 nævner kun min mor: Marthe Jørgensen. Ingen mand ved hendes side i indførslen. Min konfirmation og min vielse — begge nævner Lars Thomsen Larsen som far.",
+     "Forskningen har fundet to Marther i sognet. Den ene var gift og levede længe. Den anden var plejefamiliens egen datter og døde allerede i 1878. Jeg vælger ikke. Jeg lader beviserne tale."
+    ],
+    "after": [
+     "Anetavlen nævner mig ikke — felterne er delvist dækket af en blækplet. Nu står jeg her alligevel, med kildehenvisninger i lommen."
+    ]
+   },
+   {
+    "id": "hansine",
+    "base": "woman",
+    "name": "Hansine",
+    "x": 420,
+    "look": {
+     "hair": "#3a2e24",
+     "cloth": "#6e5a6a",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Jeg giftede mig med Lars i 1881, her i Magleby. Senere boede vi som husmand i Fredmose, Nordenbro.",
+     "Slægtswebsteder siger, at familien rejste til Bornholm. Tællingerne siger noget andet: vi forblev her på Sydlangeland, år efter år. Tællingerne vinder.",
+     "Vi mistede fem børn. Olga som lille — og Otto, Axel og Hans Sigurd i 1910 og 1911, 27, 23 og 17 år. Anetavlen bruger kun tre ord om det: 'De mistede 5 børn.'"
+    ],
+    "after": [
+     "Lars døde i 1915, 56 år gammel. Jeg var enke i 1921. Kirkebøgerne husker os alle — dag for dag."
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "fence",
+    "x": 90
+   },
+   {
+    "type": "cart",
+    "x": 250
+   },
+   {
+    "type": "well",
+    "x": 360
+   },
+   {
+    "type": "crate",
+    "x": 545
+   },
+   {
+    "type": "bush",
+    "x": 605
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "death-list",
+    "x": 480,
+    "label": "Dødslisten",
+    "prompt": "Slå dødsregistret op",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Dødsregistret for Magleby, trykt og præcist: navn, stilling, bopæl, alder, dødsdato.",
+        "Reglen fra Egernsund gælder her også: skriv det, bogen siger — ikke det, et slægtswebsted gætter."
+       ]
+      }
+     },
+     {
+      "puzzle": "dodsdato"
+     }
+    ]
+   },
+   {
+    "id": "baptism-book",
+    "x": 360,
+    "label": "Kirkebogen 1877",
+    "prompt": "Slå dåben op",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Indførslen er kort. Et navn, en dato, to forældre — og en mor uden mand ved sin side.",
+        "Plejefamilien i tællingerne er netop Jørgen Christensen og Karen Andersen — forældrene til én af de to Marther. Peger det? Ja. Beviser det? Nej."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "ancestor-chart",
+    "x": 555,
+    "label": "Anetavlen",
+    "prompt": "Undersøg anetavlen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Familiens håndskrevne anetavle. Efter Lars Thomsen Larsen er felterne delvist dækket af en blækplet.",
+        "Kresten står ikke på den. En blækplet er ikke en kilde — den er en manglende kilde. Det er en anden ting."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Anetavlen nævner ikke Kresten; skemaets felt er delvist dækket af en blækplet. En ufuldstændig kilde er også en kilde."
+     }
+    ]
+   },
+   {
+    "id": "fredmose",
+    "x": 250,
+    "label": "Fredmose-pladsen",
+    "prompt": "Se husmandspladsen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Husmænd og daglejere efterlod få skøder og ingen portrætter. Kirkebog, tælling, dødsliste — det er hele deres arkiv.",
+        "Framose. Fredmose. Nordenbro. Tre stednavne — og en hel slægtslinje mellem dem."
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "dodsdato": {
+    "type": "slot",
+    "title": "Ret datoerne ud",
+    "template": "Dødsregistret, Magleby: Lars Larsen, husfæster i Framose, døde {0} — ikke i {1}, som slægtswebstedet skriver.",
+    "blanks": [
+     {
+      "options": [
+       "24. april 1907",
+       "24. april 1904",
+       "4. april 1907"
+      ],
+      "correct": "24. april 1907"
+     },
+     {
+      "options": [
+       "1904",
+       "1907",
+       "1915"
+      ],
+      "correct": "1904"
+     }
+    ],
+    "wrongFeedback": "Registret bestemmer — ikke slægtswebstedet. Tjek dag, måned og år igen.",
+    "success": [
+     "24. april 1907. Tre år skiller registret fra slægtswebstedet — og registret er den originale kilde.",
+     "Én korrektion ned. To Marther tilbage. Og ingen af dem kan vælges endnu."
+    ],
+    "note": "[DOKUMENTERET] Magleby dødsregister: Lars Larsen, husfæster, Framose, død 24. april 1907 (Link-Lives; Dødsliste Sydlangeland 1900–1970). Korrigerer slægtswebstedets angivelse 1904.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 630,
+   "label": "Syd gennem sognet",
+   "requires": [
+    "dodsdato"
+   ],
+   "lockedSay": [
+    "Dødslisten er åben, men datoerne er ikke rettet endnu."
+   ],
+   "say": [
+    "To Marther. Én dåbslinje. Et spørgsmål, der står med vilje åbent.",
+    "Fra Langeland går sporet nu op over landet: til familien Gedde, tolv børn og et billedet fra 1895."
+   ]
+  }
+ },
+ {
+  "id": "ch07",
+  "order": 7,
+  "title": "Tolv børn og et navn",
+  "place": "Dalsgård, Rinkenæs",
+  "date": "1895",
+  "room": "farm",
+  "worldWidth": 640,
+  "objective": "Match brødrene til deres dokumenterede skæbner — og hold navnet adskilt fra slægten.",
+  "intro": [
+   "Sommeren 1895. En gård i Rinkenæs, tæt på grænsen. På bordet i stuen ligger et fotografi: tolv børn, stive i ryggen, samlet til et sølvbryllup.",
+   "I min lommebog har jeg nu tre historier fra træet. Denne her bærer et navn, der kan forveksles — og en kaptajn, som ingen kilde forbinder med familien."
+  ],
+  "epilogue": [
+   "Tre brødre, tre verdensdele: premierløjtnanten. Plantageejeren i Argentina efter St. Croix. Olaf, der drog til Shanghai.",
+   "Ove er med på sin egen måde: fotografiet viser alle tolv børn i 1895 — året efter hans tab. Familien tæller ham med. Det gør vi også.",
+   "Og Trankebar? En admiral med næsten samme navn, mere end to hundrede år tidligere. En familiefortælling, intet bevis. Navnelighed er ikke slægtskab — det er lommebogens vigtigste regel."
+  ],
+  "conclusion": "Dokumenteret: familiebilledet fra 1895 viser alle tolv børn af Edvard Hammer Gedde og Mathilde Ludvigsen (gift 8. juli 1870, Næstved) — formentlig en gave til sølvbryllupet; Ove Gedde (f. 31.3.1877) skyllet over bord som jungmand fra skoleskibet Georg Stage i 1894; Emil Ludvig Eduard Gedde knyttet til Slob Experimental Station på St. Croix (underskriften 'Eduard Gedde' i The Herald, april 1918; forsøg 1915–22 ifølge biografien — men Longfield Smith var agronomist in charge i 1918/1920), plantageejer i Eldorado, Misiones, fra 1923, Ridder af Dannebrog 2.5.1953. Familieoplysning: Trankebar-forbindelsen til admiral Ove Gjedde (1620) er en familiefortælling — ingen kilde forbinder ham med den borgerlige officersslægt Gedde; kaptajn Ove Samuel Gedde (1778–1843, Kronens Regiment, Helsingør) er den nærmeste dokumenterede 'kaptajn'. Spørgsmålet om navnets slægtskab forbliver uafklaret, og Emils præcise rolle ved forsøgsstationen forbliver uafklaret.",
+  "keepsake": {
+   "id": "gedde-photo-1895",
+   "name": "Minde om familiebilledet, 1895"
+  },
+  "notes": [
+   "[DOKUMENTERET] Familien Gedde (maskinskrevet slægtsopgørelse, familiens eksemplar): familiebilledet fra 1895 med alle 12 børn, formentlig til Edvard Hammer Gedde og Mathilde Ludvigsens sølvbryllup (gift 8.7.1870, Sankt Peders Kirke, Næstved).",
+   "[DOKUMENTERET] Ove Gedde (f. 31.3.1877): skyllet over bord som jungmand fra skoleskibet 'Georg Stage' i 1894 (slægtsopgørelsen; Link-Lives).",
+   "[DOKUMENTERET] Emil Ludvig Eduard Gedde (f. 15.11.1875, Tyrstinggaard; Danske Landbrugskandidater 1918 nr. 274 og 1944 s. 75): 'Eduard Gedde' underskriver meddelelse fra Slob Experimental Station, St. Croix, april 1918 (The Herald); plantageejer i Eldorado, Misiones, fra 1923; Ridder af Dannebrog 2.5.1953; død 19.7.1954. USA's officielle stationsrapporter 1918/1920 navngiver Longfield Smith som agronomist in charge — Geddes præcise rolle er uafklaret.",
+   "[FORTOLKNING] Identitetskonflikt: familiens slægtsopgørelse skriver 'Emil Ludvig Edvard Gedde' (f. 1876, d. 1951, udvandret 1922); de trykte kilder skriver 'Emil Ludvig Eduard Gedde' (f. 1875, d. 1954, Argentina fra 1923). Forskningen vurderer dem som meget sandsynligt samme person — men kirkebogens fødselsindførsel og en argentinsk dødsakt mangler stadig, så familiedatoerne beholdes uændret.",
+   "[FAMILIEOPLYSNING] Trankebar-forbindelsen: admiral Ove Gjedde grundlagde kolonien 1620 og bar et næsten enslydende navn — men ingen kilde viser, at han hører til slægten. Den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde. Nærmeste dokumenterede kaptajn: Ove Samuel Gedde (1778–1843), Kronens Regiment, Helsingør."
+  ],
+  "npcs": [
+   {
+    "id": "paula",
+    "base": "woman",
+    "name": "Paula — 'Laue'",
+    "x": 180,
+    "look": {
+     "hair": "#5a3a24",
+     "cloth": "#6e5560",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Jeg hedder Paula, men familien kalder mig Laue. Nummer otte af tolv — født i Tamdrup i 1880.",
+     "Fotografiet er en gave til far og mors sølvbryllup: femogtyve år efter vielsen i Næstved, den 8. juli 1870. Alle tolv børn er med.",
+     "Ove Frederik skal op i militæret. Emil ud i verden — St. Croix og siden Argentina. Olaf til Shanghai. Kan du holde skæbnerne fra hinanden?"
+    ],
+    "after": [
+     "Tolv år senere stod jeg selv som brud — og siden som gårdkone på Dalsgård, med familien voksende videre i flere retninger på én gang."
+    ]
+   },
+   {
+    "id": "edvard",
+    "base": "elder",
+    "name": "Edvard Hammer Gedde",
+    "x": 430,
+    "look": {
+     "hair": "#9a9aa0",
+     "cloth": "#3c4048",
+     "accent": "#5a4a3a",
+     "boot": "#22242a",
+     "skin": "#d8b090"
+    },
+    "dialog": [
+     "Edvard Hammer Gedde, proprietær. Mellemnavnet fik jeg efter min fars plejefar — sognepræsten i Herlufmagle.",
+     "Kaptajnen i slægten? Det er Ove Samuel Gedde, 1778–1843, Kronens Regiment i Helsingør. En borgerlig officer — ikke adel.",
+     "Admiralen i Trankebar, Ove Gjedde, 1620: næsten samme navn, ingen kilde forbinder ham med os. Familien fortæller historien gerne. Jeg beder om beviset først."
+    ],
+    "after": [
+     "Et navn er et navn. Slægten er, hvad dokumenterne viser. Hold fast i forskellen — den er hele forskellen."
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "fence",
+    "x": 100
+   },
+   {
+    "type": "cart",
+    "x": 270
+   },
+   {
+    "type": "well",
+    "x": 350
+   },
+   {
+    "type": "papers",
+    "x": 470
+   },
+   {
+    "type": "sign",
+    "x": 600,
+    "text": "DALSGÅRD"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "family-photo",
+    "x": 370,
+    "label": "Fotografiet fra 1895",
+    "prompt": "Undersøg fotografiet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Et fotografi fra 1895: alle tolv børn af Edvard Hammer Gedde og Mathilde Ludvigsen, samlet til sølvbryllupet.",
+        "Femogtyve år, tolv børn, ét kamera. Hvis et dokument kan holde en hel familie i ét halvt minut, er det sådan et billede."
+       ]
+      }
+     },
+     {
+      "puzzle": "soeskende"
+     }
+    ]
+   },
+   {
+    "id": "the-name",
+    "x": 490,
+    "label": "Navnet Gedde",
+    "prompt": "Gennemgå navnet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Edvard Hammer Gedde. Kaptajn Ove Samuel Gedde, 1778–1843, Helsingør. Det er dokumenterede navne på den dokumenterede linje.",
+        "Og så admiral Ove Gjedde, Trankebar 1620. Næsten ens navn. Ingen kilde, der forbinder ham. Familieoplysning på den ene side — ingen kilde på den anden."
+       ]
+      }
+     },
+     {
+      "note": "[FAMILIEOPLYSNING] Trankebar-forbindelsen til admiral Ove Gjedde (1620) er en familiefortælling. Den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde — indtil et bevis dukker op."
+     }
+    ]
+   },
+   {
+    "id": "georg-stage",
+    "x": 140,
+    "label": "Skoleskibet Georg Stage",
+    "prompt": "Tænk på Ove",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Ove, født 1877. Jungmand på skoleskibet Georg Stage. Skyllet over bord i 1894 — året før fotografiet.",
+        "Billedet viser alle tolv. Hvordan familien tog ham med på det, er ikke dokumenteret. At de tæller ham med — det er det."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "dalsgaard",
+    "x": 230,
+    "label": "Dalsgård",
+    "prompt": "Se på gården",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Paula giftede sig i 1907 med Jens Jensen, gårdejer her på Dalsgård i Rinkenæs. Familiens beretning tæller syv børn.",
+        "De yngstes navne er skjult i forskningen af hensyn til privatlivet. Det respekterer vi — også i et spil."
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "soeskende": {
+    "type": "match",
+    "title": "Brødrenes skæbner",
+    "brief": "Sæt hver bror ved den skæbne, familiens slægtsopgørelse skriver ham ind i.",
+    "wrongFeedback": "Passer ikke helt. Tjek slægtsopgørelsen igen — navnene ligner hinanden, skæbnerne gør ikke.",
+    "left": [
+     {
+      "id": "l-ovef",
+      "label": "Ove Frederik"
+     },
+     {
+      "id": "l-emil",
+      "label": "Emil Ludvig Eduard"
+     },
+     {
+      "id": "l-olaf",
+      "label": "Olaf"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-lojtnant",
+      "label": "Blev premierløjtnant"
+     },
+     {
+      "id": "r-argentina",
+      "label": "Plantageejer i Argentina — efter St. Croix"
+     },
+     {
+      "id": "r-shanghai",
+      "label": "Drog til Shanghai"
+     }
+    ],
+    "solution": [
+     [
+      "l-ovef",
+      "r-lojtnant"
+     ],
+     [
+      "l-emil",
+      "r-argentina"
+     ],
+     [
+      "l-olaf",
+      "r-shanghai"
+     ]
+    ],
+    "success": [
+     "Ove Frederik: premierløjtnant. Emil Ludvig Eduard: St. Croix og siden plantageejer i Argentina. Olaf: Shanghai.",
+     "Tre brødre, tre kontinenter — og én dokumenteret slægtsopgørelse at vende tilbage til."
+    ],
+    "note": "[DOKUMENTERET] Brødrenes skæbner ifølge familiens slægtsopgørelse 'Familien Gedde' samt Danske Landbrugskandidater 1918 nr. 274 / 1944 nr. 563 (St. Croix fra 1915; Argentina fra 1923; Ridder af Dannebrog 2.5.1953). Geddes præcise rolle ved Slob Experimental Station er uafklaret (stationsrapporterne 1918/1920: Longfield Smith, agronomist in charge).",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 630,
+   "label": "Tilbage til nutiden",
+   "requires": [
+    "soeskende"
+   ],
+   "lockedSay": [
+    "Fotografiet ligger på bordet. Brødrenes skæbner skal i orden først."
+   ],
+   "say": [
+    "Tre slægtslinjer, tre gåder, tre konklusioner med kildehenvisninger. Lommebogen er vokset — og mangler stadig svar.",
+    "Familiens historier fortsætter. Nu ved jeg, hvordan de skrives: fra kilderne, én ad gangen, og aldrig hurtigere, end beviserne kan gå."
+   ]
+  }
  }
 ];
 // ===CHAPTERS:END===
