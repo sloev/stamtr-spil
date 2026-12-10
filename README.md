@@ -16,7 +16,7 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 
 ## Project status
 
-**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Seven chapters ship, gated one story at a time:
+**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Fifteen chapters ship, gated one story at a time:
 
 1. **En pige på avlsgården** — Nybøl, 5 November 1930 (the census day)
 2. **Klokken halv seks om morgenen** — Egernsund, 12 January 1932 (the birth and the civil register)
@@ -25,6 +25,14 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 5. **Kongen af Langø** — Lindelse Nor, 1894–1911 (the island purchase, the 334-metre causeway, provenance layers)
 6. **Husmændene i Nordenbro** — Magleby, Langeland, 1877–1915 (the corrected death register; which-Marthe stays open)
 7. **Tolv børn og et navn** — Dalsgård, Rinkenæs, 1895 (the 1895 family photograph; Gedde vs. Gjedde)
+8. **Forpagteren på Vosnæsgaard** — Skødstrup, 1792–1811 (the manor tenancy, Bogensholm 1796/97, the name Gaardsted; the deed stays unread)
+9. **Træets dybeste gren** — the archive, present day (the von Kleist branch from Pomerania, the 1477 fief letter, the Herlufmagle fosterage; the medieval paternal line stays open)
+10. **En underskrift fra St. Croix** — Slob Experimental Station, St. Croix, 1915–1922 (the 1918 Herald signature, the USDA counter-sources, the identity conflict — under the post-1917 U.S. flag)
+11. **Junglejorden i Misiones** — Eldorado, Argentina, 1923–1954 (the plantation, the sickness fund, the school cornerstone, the cemetery succession to Ejler; kinship stays open)
+12. **Forfatteren og diamantminen** — Kimberley via Arends' 1934 genealogy (the writer Otto Fr. Arends, the reported diamond-mine workplace; route and death stay open)
+13. **Dommen efter kapitulationen** — Copenhagen, 1806–1817 (the 1807 capitulation statement, the 16 November 1808 death sentence, the January 1809 pardon; the charge stays unread)
+14. **Admiralens oldebarn** — the archive, present day (Niels Juel, Krag, Rosenkrantz, Beate Bille and the Tycho Brahe circle; documented edges vs. marked inferences)
+15. **Korttegnernes slægt** — Fredrikstad–Copenhagen, 1740–1829 (three generations of catalogue-registered military mapmakers; the Kartverket lead stays separate)
 
 All art is procedural pixel art drawn at native resolution — no vector or smooth-scaled assets. Progress saves locally; the game is installable and playable offline (PWA).
 

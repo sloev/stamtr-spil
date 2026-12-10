@@ -68,10 +68,11 @@
     // so a farmhouse with its chimney, ~102 px tall, still fits under the top
     // bar); portrait aims at ~190 px of width; never narrower than 200 / 180 px.
     const playDev = (LOGH - CTRL) * SCALE;
-    // Inside a cutaway house, landscape zooms out to >= 128 px so the whole
-    // house (roof 111 px above the floor, foundation 13 px below) fits.
+    // Inside a cutaway house, landscape zooms out to >= 134 px so the whole
+    // house (chimney tops up to 119 px above the floor, floor and
+    // foundation 15 px below) fits.
     const cut = game && game.sc && INTERIORS[game.sc.room];
-    WS = Math.max(SCALE, PORTRAIT ? Math.floor(vwD / 190) : Math.floor(playDev / (cut ? 128 : 116)));
+    WS = Math.max(SCALE, PORTRAIT ? Math.floor(vwD / 190) : Math.floor(playDev / (cut ? 134 : 116)));
     while (WS > SCALE && vwD / WS < (PORTRAIT ? 180 : 200)) WS--;
     WW = Math.ceil(LOGW * SCALE / WS);
     WH = Math.ceil(playDev / WS);
@@ -273,12 +274,14 @@
   function beginPlay(ch) {
     game = {
       ch, scene: 'main', sc: ch, ww: ch.worldWidth || 640,
-      player: { x: 48, tx: 48, face: 1, moving: false, reachUntil: 0, walkDist: 0 },
-      cam: 0, puzzleDone: {}, seen: {}, acting: false, fade: null, spots: [], critters: []
+      player: { x: 48, tx: 48, face: 1, moving: false, reachUntil: 0, walkDist: 0, y: 0, lvl: 'ground' },
+      cam: 0, puzzleDone: {}, seen: {}, acting: false, fade: null, spots: [], critters: [],
+      inv: [], flags: {}, heard: {}, chat: {}, climb: null, fx: [], goal: '', goalPending: ''
     };
     enterScene('main', 48);
     mode = 'play'; menuOpen = false; journalOpen = false;
-    showToast('MÅL · ' + (ch.objective || 'Undersøg stedet og tal med folk'), 3400);
+    game.goal = objectiveText();
+    showToast('MÅL · ' + (ch.objective || game.goal || 'Undersøg stedet og tal med folk'), 3400);
   }
 
   function completeChapter() {
@@ -303,17 +306,113 @@
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
   /* ================= actions ================= */
+  // Actions run in order: say, puzzle, note, goto (last), and the adventure
+  // verbs give/take (carried objects), flag (story state), climb (to a
+  // level of the scene, e.g. a hay loft) and fx (a short world effect).
   function runActions(list, i) {
     i = i || 0;
-    if (!list || i >= list.length) { game.acting = false; return; }
-    const a = list[i];
-    if (a.say) { say(a.say.who, a.say.lines || [a.say.text], () => runActions(list, i + 1)); }
-    else if (a.puzzle) { openPuzzle(a.puzzle, () => runActions(list, i + 1)); }
-    else if (a.note) { if (!save.notes.includes(a.note)) { save.notes.push(a.note); persist(); } runActions(list, i + 1); }
+    if (!list || i >= list.length) { game.acting = false; checkGoal(); return; }
+    const a = list[i], next = () => runActions(list, i + 1);
+    if (a.say) { say(a.say.who, a.say.lines || [a.say.text], next); }
+    else if (a.puzzle) { openPuzzle(a.puzzle, next); }
+    else if (a.note) { if (!save.notes.includes(a.note)) { save.notes.push(a.note); persist(); } next(); }
     else if (a.goto) { game.acting = false; gotoScene(a.goto, a.x); }
-    else if (a.give) { runActions(list, i + 1); }
-    else runActions(list, i + 1);
+    else if (a.give) { give(a.give); next(); }
+    else if (a.take) { game.inv = game.inv.filter(id => id !== a.take); next(); }
+    else if (a.flag) { game.flags[a.flag] = true; next(); }
+    else if (a.climb) { if (a.x != null) game.player.x = game.player.tx = a.x; climbTo(a.climb, next); }
+    else if (a.fx) { startFx(a); next(); }
+    else next();
   }
+
+  /* ================= carried objects & story state ================= */
+  // The brass button is always in Johannes' pocket, in every chapter; other
+  // objects are picked up and used within a chapter (ch.items describes them).
+  const KNAP = { name: 'Messingknappen', desc: ['Messingknappen fra bundtet derhjemme. Et lille stjernemærke i midten.'] };
+  function itemDef(id) { return id === 'knap' ? KNAP : ((game.ch.items || {})[id] || { name: id, desc: [id] }); }
+  function has(id) { return id === 'knap' || game.inv.includes(id); }
+  function give(id) {
+    if (game.inv.includes(id)) return;
+    game.inv.push(id);
+    showToast('I LOMMEN · ' + itemDef(id).name.toUpperCase(), 2200);
+  }
+  // A condition: every key given must hold. has/lacks (objects), flag/noflag,
+  // solved/unsolved (puzzles), met (an NPC whose first talk is heard).
+  function cond(c) {
+    if (!c) return true;
+    const L = v => (v == null ? [] : [].concat(v));
+    return L(c.has).every(has) && L(c.lacks).every(i => !has(i)) &&
+      L(c.flag).every(f => game.flags[f]) && L(c.noflag).every(f => !game.flags[f]) &&
+      L(c.solved).every(k => game.puzzleDone[k]) && L(c.unsolved).every(k => !game.puzzleDone[k]) &&
+      L(c.met).every(n => game.heard[n]);
+  }
+  // A hotspot's active state: its first "when" entry whose "if" holds, else itself.
+  function spotState(s) {
+    const W = s.hs && s.hs.when;
+    if (W) for (let i = 0; i < W.length; i++) if (cond(W[i].if)) return { i, st: W[i] };
+    return { i: -1, st: s.hs || {} };
+  }
+  function spotPrompt(s) {
+    if (s.type !== 'spot') return s.prompt || s.label;
+    const st = spotState(s).st;
+    return st.prompt || s.prompt || s.label;
+  }
+  function levelDy(lvl) {
+    if (!lvl || lvl === 'ground') return 0;
+    const L = (game.sc.levels || {})[lvl];
+    return L ? L.dy : 0;
+  }
+  function spotShown(s) {
+    if (s.type === 'spot' && s.hs.show && !cond(s.hs.show)) return false;
+    return (s.level || 'ground') === game.player.lvl;
+  }
+  function pendingReact(npc) {
+    const R = npc.react || [];
+    for (let i = 0; i < R.length; i++) if ((R[i].repeat || !game.heard[npc.id + '#' + i]) && cond(R[i].if)) return i;
+    return -1;
+  }
+  // Johannes climbs the ladder he is standing at, to a level of the scene
+  // ({"levels": {"loft": {"dy": -52, "min": 112, "max": 296}}}) or back down.
+  function climbTo(lvl, then) {
+    const p = game.player;
+    game.climb = { from: p.y, to: levelDy(lvl), t: 0, lvl, then };
+    game.climb.dur = Math.max(0.35, Math.abs(game.climb.to - game.climb.from) / 60);
+  }
+  function startFx(a) {
+    const p = game.player;
+    if (a.fx === 'gust') game.fx.push({ kind: 'paper', x0: p.x + p.face * 6, y0: -14, x1: a.to, y1: a.dy || -40, t: 0, dur: a.t || 1.9 });
+  }
+  function checkGoal() {
+    const t = objectiveText();
+    if (t && t !== game.goal) { game.goal = t; game.goalPending = t; }
+  }
+  function lookAt(id) {
+    if (game.acting || dlg || pz || menuOpen || journalOpen || game.fade || game.climb) return;
+    game.acting = true;
+    const lines = id === 'knap' ? (game.ch.button || KNAP.desc) : (itemDef(id).desc || [itemDef(id).name]);
+    say('Johannes', [].concat(lines), () => { game.acting = false; });
+  }
+
+  // Small pixel pictures of carried objects: in the pocket bar and, where a
+  // hotspot "draw"s one, lying in the world.
+  const ICONS = {
+    knap: { pal: { o: '#6a4a1a', Y: '#c89a30', y: '#e8c050', s: '#fff4c0' },
+      rows: ['..ooo..', '.oyyyo.', 'oyYsYYo', 'oYsssYo', 'oYYsYYo', '.oYYYo.', '..ooo..'] },
+    stige: { pal: { w: '#8a6a44', d: '#5a4028' },
+      rows: ['w....w', 'wddddw', 'w....w', 'w....w', 'wddddw', 'w....w', 'w....w', 'wddddw', 'w....w', 'w....w', 'wddddw', 'w....w'] },
+    ark: { pal: { p: '#ece4cc', k: '#5a5040', P: '#b8ae94' },
+      rows: ['pppppp..', 'pkkkkpp.', 'ppppppPp', 'pkkkpppP', 'pppppppP', 'pkkkkkpP', 'pppppppP', 'pkkppppP', 'pPPPPPPP'] },
+    sten: { pal: { l: '#9a948a', g: '#7a766c', d: '#4a4640' },
+      rows: ['..lll..', '.lggll.', 'lggglgg', 'gggggdd', '.ddddd.'] },
+    aeg: { pal: { e: '#e8dcc4', E: '#fffaf0', h: '#c8a84a', H: '#9a7e34' },
+      rows: ['.e...e...e.', 'eEe.eEe.eEe', 'eee.eee.eee', 'hhhhhhhhhhh', '.H.HH.H.HH.'] }
+  };
+  function drawIcon(c, id, x, y) {
+    const I = ICONS[id];
+    if (!I) { c.fillStyle = '#c9a227'; c.fillRect(x, y, 5, 5); return; }
+    I.rows.forEach((r, yy) => { for (let xx = 0; xx < r.length; xx++) { const k = I.pal[r[xx]]; if (k) { c.fillStyle = k; c.fillRect(x + xx, y + yy, 1, 1); } } });
+  }
+  function iconSize(id) { const I = ICONS[id]; return I ? { w: I.rows[0].length, h: I.rows.length } : { w: 5, h: 5 }; }
 
   /* ================= dialog ================= */
   let dlg = null;
@@ -472,10 +571,11 @@
 
   const REACH = 22;  // how close Johannes must stand to use something
   function nearestSpot() {
-    if (!game || game.fade) return null;
+    if (!game || game.fade || game.climb) return null;
     const p = game.player;
     let best = null, bd = REACH;
     for (const s of game.spots) {
+      if (!spotShown(s)) continue;
       const d = Math.abs(p.x - s.x);
       if (d < bd) { bd = d; best = s; }
     }
@@ -488,22 +588,42 @@
     doInteract(s);
   }
   function doInteract(s) {
-    if (game.acting || dlg || pz || menuOpen || journalOpen || game.fade) return;
+    if (game.acting || dlg || pz || menuOpen || journalOpen || game.fade || game.climb) return;
     game.acting = true;
     game.seen[s.id] = true;
     game.player.reachUntil = T + 0.7;
     const ch = game.ch;
     if (s.type === 'npc') {
-      const npc = s.npc;
+      // An NPC answers what Johannes carries or has done first (react), then
+      // introduces themself (dialog), says goodbye once the chapter's
+      // puzzles are solved (after), and otherwise makes small talk (chatter).
+      const npc = s.npc, H = game.heard;
       const allDone = Object.keys(ch.puzzles || {}).every(k => game.puzzleDone[k]);
-      const lines = (allDone && npc.after && npc.after.length) ? npc.after : (npc.dialog || ['…']);
-      say(npc.name, lines, () => { game.acting = false; });
+      const done = () => { game.acting = false; checkGoal(); };
+      const ri = pendingReact(npc);
+      if (ri >= 0) {
+        const r = npc.react[ri];
+        H[npc.id + '#' + ri] = true;
+        say(r.who || npc.name, r.lines || ['…'], () => runActions((r.actions || []).slice(), 0));
+        return;
+      }
+      let lines;
+      if (!H[npc.id]) { H[npc.id] = true; lines = npc.dialog || ['…']; }
+      else if (allDone && npc.after && npc.after.length && !H[npc.id + '#after']) { H[npc.id + '#after'] = true; lines = npc.after; }
+      else if (npc.chatter && npc.chatter.length) {
+        const n = game.chat[npc.id] || 0;
+        game.chat[npc.id] = n + 1;
+        lines = [].concat(npc.chatter[n % npc.chatter.length]);
+      } else lines = (allDone && npc.after && npc.after.length) ? npc.after : (npc.dialog || ['…']);
+      say(npc.name, lines, done);
     } else if (s.type === 'final') {
-      const need = (ch.final.requires || []).filter(k => !game.puzzleDone[k] && !game.seen[k]);
+      const need = (ch.final.requires || []).filter(k => !game.puzzleDone[k] && !game.seen[k] && !game.heard[k]);
       if (need.length) { say('Johannes', ch.final.lockedSay || ['Ikke endnu. Der er mere at finde her.'], () => { game.acting = false; }); return; }
       say(ch.final.sayWho || 'Johannes', ch.final.say || ['Så går rejsen videre.'], () => { game.acting = false; completeChapter(); });
     } else {
-      const acts = s.hs.actions || [];
+      const S = spotState(s);
+      game.seen[s.id + ':' + S.i] = true;
+      const acts = S.st.actions || [];
       if (!acts.length) { game.acting = false; return; }
       runActions(acts.slice(), 0);
     }
@@ -520,14 +640,14 @@
     game.scene = id; game.sc = sc; game.ww = sc.worldWidth || 640;
     const p = game.player;
     p.x = p.tx = clamp(x == null ? 48 : x, 24, game.ww - 24);
-    p.moving = false; p.walkDist = 0;
-    game.spots = []; game.critters = [];
+    p.moving = false; p.walkDist = 0; p.y = 0; p.lvl = 'ground';
+    game.spots = []; game.critters = []; game.fx = []; game.climb = null;
     for (const n of (sc.npcs || [])) {
       game.spots.push({ type: 'npc', id: n.id, npc: n, actor: mkActor(n), x: n.x, label: n.name, prompt: 'Tal med ' + n.name.split(' ')[0] });
     }
     for (const h of (sc.hotspots || [])) {
       const door = (h.actions || []).some(a => a.goto);
-      game.spots.push({ type: 'spot', id: h.id, hs: h, x: h.x, label: h.label, prompt: h.prompt || h.label, kind: h.kind || (door ? 'door' : 'clue') });
+      game.spots.push({ type: 'spot', id: h.id, hs: h, x: h.x, level: h.level || 'ground', label: h.label, prompt: h.prompt || h.label, kind: h.kind || (door ? 'door' : 'clue') });
     }
     if (id === 'main' && ch.final) game.spots.push({ type: 'final', id: 'final', x: ch.final.x, label: ch.final.label, prompt: ch.final.prompt || ch.final.label });
     for (const c of (sc.critters || [])) game.critters.push(mkCritter(c));
@@ -727,6 +847,7 @@
     const ch = game.ch;
     const ids = Object.keys(ch.puzzles || {});
     if (ids.length && ids.every(k => game.puzzleDone[k])) return 'Følg vejen videre' + (ch.final ? ' — ' + ch.final.label.toLowerCase() : '');
+    for (const g of (ch.goals || [])) if (cond(g.if)) return g.text;
     const remaining = ids.filter(k => !game.puzzleDone[k]);
     if (remaining.length) {
       const c = ch.puzzles[remaining[0]];
@@ -740,12 +861,12 @@
   function walkline() {
     // World px. Landscape: the ground sits 12 px above the control bar.
     // Portrait: outdoors a little below the middle, with the foreground
-    // underneath; a cutaway house (roof top 111 px above the floor,
-    // foundation 13 px below) is centred in the view.
+    // underneath; a cutaway house (chimney tops up to 119 px above the
+    // floor, foundation 15 px below) is centred in the view.
     if (!PORTRAIT) return WH - 12;
     const room = game && game.sc && game.sc.room;
     if (room === 'archive') return Math.floor(WH * 0.72);
-    return INTERIORS[room] ? Math.floor(WH / 2 + 49) : Math.floor(WH * 0.62);
+    return INTERIORS[room] ? Math.floor(WH / 2 + 52) : Math.floor(WH * 0.62);
   }
   function titleLine() {
     const base = LOGH - 20;
@@ -762,13 +883,24 @@
     if (mode !== 'play' || !game) return;
     updateFade(dt);
     const p = game.player;
+    if (game.goalPending && !(toast && T <= toastUntil) && !dlg && !pz) { showToast('MÅL · ' + game.goalPending, 3200); game.goalPending = ''; }
+    for (const f of game.fx) f.t += dt;
+    game.fx = game.fx.filter(f => f.t < f.dur);
+    const cl = game.climb;
+    if (cl) {
+      cl.t += dt;
+      const u = Math.min(1, cl.t / cl.dur);
+      p.y = cl.from + (cl.to - cl.from) * u;
+      if (u >= 1) { p.y = cl.to; p.lvl = cl.lvl; game.climb = null; cl.then && cl.then(); }
+    }
     let dir = 0;
-    if (!dlg && !pz && !journalOpen && !menuOpen && !game.fade) {
+    if (!dlg && !pz && !journalOpen && !menuOpen && !game.fade && !game.climb) {
       if (held('L') || keys['arrowleft'] || keys['a']) dir -= 1;
       if (held('R') || keys['arrowright'] || keys['d']) dir += 1;
     }
     if (dir) p.face = dir;
-    const nx = clamp(p.x + dir * 74 * dt, 24, game.ww - 24);
+    const LV = p.lvl !== 'ground' && (game.sc.levels || {})[p.lvl];
+    const nx = clamp(p.x + dir * 74 * dt, LV ? LV.min : 24, LV ? LV.max : game.ww - 24);
     p.moving = nx !== p.x;
     if (p.moving) { p.walkDist += Math.abs(nx - p.x); p.x = p.tx = nx; } else p.walkDist = 0;
     updateActors(dt);
@@ -832,12 +964,31 @@
       padBtn(x0 + bw + 4, gy, bw, bh, '▶', held('R'), null, 'R');
       const near = nearestSpot();
       padBtn(x1 - 62, gy, 62, bh, UI.use || 'BRUG', !!near && Math.sin(T * 5) > -0.6, () => interactNearest());
-      hint = '◀ ▶ GÅ · E BRUG · J LOMMEBOG';
+      hint = 'E BRUG · J LOMMEBOG';
     }
-    if (!TOUCH) {
+    // the pocket: what Johannes carries, between the walk buttons and BRUG;
+    // tapping an object makes him look at it
+    const pl = x0 + bw * 2 + 10, pr = x1 - 66;
+    let used = 0;
+    if (game && !dlg) {
+      const inv = ['knap'].concat(game.inv);
+      const sw = clamp(Math.floor((pr - pl + 2) / inv.length) - 2, 13, 18);   // slots shrink on narrow phones
+      const n = Math.min(inv.length, Math.floor((pr - pl + 2) / (sw + 2)));
+      const sx0 = Math.round((pl + pr) / 2 - (n * (sw + 2) - 2) / 2);
+      for (let i = 0; i < n; i++) {
+        const id = inv[i], x = sx0 + i * (sw + 2), z = iconSize(id);
+        ctx.fillStyle = '#000'; ctx.fillRect(x - 1, gy - 1, sw + 2, bh + 2);
+        ctx.fillStyle = '#16141f'; ctx.fillRect(x, gy, sw, bh);
+        ctx.fillStyle = i === inv.length - 1 && T < toastUntil && /^I LOMMEN/.test(toast) ? '#c9a227' : '#3a3450';
+        ctx.fillRect(x, gy, sw, 1); ctx.fillRect(x, gy + bh - 1, sw, 1); ctx.fillRect(x, gy, 1, bh); ctx.fillRect(x + sw - 1, gy, 1, bh);
+        drawIcon(ctx, id, x + Math.floor((sw - z.w) / 2), gy + Math.floor((bh - z.h) / 2));
+        buttons.push({ x, y: gy, w: sw, h: bh, fn: (function (id) { return function () { lookAt(id); }; })(id) });
+      }
+      used = n ? n * (sw + 2) + 4 : 0;
+    }
+    if (!TOUCH && !used) {
       setFont(FONT_SMALL);
-      const room = (x1 - 66) - (x0 + bw * 2 + 10);
-      if (ui.measureText(hint).width < room) text(hint, (x0 + bw * 2 + 10 + x1 - 66) / 2, gy + 6, FONT_SMALL, '#6a6478', 'center');
+      if (ui.measureText(hint).width < pr - pl) text(hint, (pl + pr) / 2, gy + 6, FONT_SMALL, '#6a6478', 'center');
     }
   }
 
@@ -1007,7 +1158,11 @@
   /* ================= draw: play ================= */
   function worldView() {
     const wl = walkline();
-    return { w: WW, h: WH, wl, horizon: Math.max(14, wl - 78), cam: Math.round(game.cam), ww: game.ww, t: T, noise };
+    // "hide": {"part": condition} lets a chapter take a painted part away,
+    // e.g. the ladder Johannes carried off.
+    const hide = {};
+    for (const k in (game.sc.hide || {})) if (cond(game.sc.hide[k])) hide[k] = true;
+    return { w: WW, h: WH, wl, horizon: Math.max(14, wl - 78), cam: Math.round(game.cam), ww: game.ww, t: T, noise, hide };
   }
   function drawPlay() {
     gctx.clearRect(0, 0, LOGW, LOGH);
@@ -1022,6 +1177,23 @@
       if (paint) paint(ctx, V, pr.x, pr.text);
     }
     for (const c of game.critters) RM.critter(ctx, c.type, critterFrame(c), c.x - cam, wl - 1 + c.dy, c.face < 0);
+    // objects lying in the world: a hotspot's "draw": {"icon", "dx", "dy", "if", "flutter"}
+    for (const s of game.spots) {
+      const D = s.type === 'spot' && s.hs.draw;
+      if (!D || (s.hs.show && !cond(s.hs.show)) || !cond(D.if)) continue;
+      const z = iconSize(D.icon), fl = D.flutter ? Math.round(Math.sin(T * 2.3 + s.x) * 0.8) : 0;
+      drawIcon(ctx, D.icon, Math.round(s.x - cam + (D.dx || 0) - z.w / 2), wl + levelDy(s.level) + (D.dy || 0) - z.h + fl);
+    }
+    for (const f of game.fx) {   // a sheet of paper carried off by the wind
+      const u = f.t / f.dur, e = u * u * (3 - 2 * u);
+      const fx = f.x0 + (f.x1 - f.x0) * e - cam, fy = wl + f.y0 + (f.y1 - f.y0) * e - Math.sin(Math.PI * u) * 26 + Math.sin(u * 22) * 3;
+      const flip = Math.floor(f.t * 9) % 3;
+      ctx.fillStyle = '#ece4cc';
+      if (flip === 0) ctx.fillRect(Math.round(fx) - 2, Math.round(fy), 5, 3);
+      else if (flip === 1) ctx.fillRect(Math.round(fx) - 1, Math.round(fy) - 1, 3, 4);
+      else ctx.fillRect(Math.round(fx) - 2, Math.round(fy), 5, 1);
+      ctx.fillStyle = '#b8ae94'; ctx.fillRect(Math.round(fx), Math.round(fy) + 1, 1, 1);
+    }
     for (const s of game.spots) {
       if (s.type !== 'npc') continue;
       const a = s.actor, base = SPR.bases[a.n.base] || SPR.bases.man, f = actorFrame(a);
@@ -1030,11 +1202,12 @@
     // player — sprite-sheet atlas first, compiled pixel maps as fallback
     const IX = johannes.idx || { idle: 0, blink: 6, reach: 5, walk: SPR.johannes.walkFrames };
     let frame = IX.idle;
-    if (T < p.reachUntil) frame = IX.reach;
+    if (game.climb) frame = Math.floor(T * 7) % 2 ? IX.reach : IX.idle;
+    else if (T < p.reachUntil) frame = IX.reach;
     // one walk frame per WALK_STEP px travelled, so the feet don't slide
     else if (p.moving) frame = IX.walk[Math.floor(p.walkDist / WALK_STEP) % IX.walk.length];
     else frame = (Math.sin(T * 1.4) > 0.92) ? IX.blink : IX.idle;
-    const px = Math.round(p.x - cam - 6), py = wl - 20, flip = p.face < 0;
+    const px = Math.round(p.x - cam - 6), py = wl - 20 + Math.round(p.y), flip = p.face < 0;
     if (!drawAtlasFrame(frame, px, py, flip)) {
       drawSpriteMap(johannes.frames[frame], johannes.colors, frame, px, py, flip);
     }
@@ -1043,8 +1216,8 @@
     if (calm) {
       for (const s of game.spots) {
         const sx = Math.round(s.x - cam);
-        if (sx < -10 || sx > WW + 10 || spotDone(s)) continue;
-        const my = wl - 31 + Math.round(Math.sin(T * 3 + s.x) * 1.5);
+        if (sx < -10 || sx > WW + 10 || !spotShown(s) || s.kind === 'secret' || spotDone(s)) continue;
+        const my = wl - 31 + levelDy(s.level) + Math.round(Math.sin(T * 3 + s.x) * 1.5);
         if (s.kind === 'door') {
           ctx.fillStyle = '#000'; ctx.fillRect(sx - 3, my - 2, 7, 5);
           ctx.fillStyle = '#e8e0d0';
@@ -1058,11 +1231,11 @@
     const near = calm ? nearestSpot() : null;
     if (near) {
       const k = WS / SCALE;
-      const label = (near.prompt || near.label).toUpperCase();
+      const label = spotPrompt(near).toUpperCase();
       setFont(FONT_SMALL);
       const lw = Math.round(ui.measureText(label).width + 10);
       const lx = clamp(Math.round((near.x - cam) * k - lw / 2), 4, LOGW - lw - 4);
-      const ly = Math.max(19, Math.round((wl - 34) * k) - 14);
+      const ly = Math.max(19, Math.round((wl - 34 + levelDy(near.level)) * k) - 14);
       ctx.fillStyle = '#000'; ctx.fillRect(lx - 1, ly - 1, lw + 2, 12);
       ctx.fillStyle = '#2a2410'; ctx.fillRect(lx, ly, lw, 10);
       text(label, lx + lw / 2, ly + 1, FONT_SMALL, '#f4d67c', 'center');
@@ -1099,11 +1272,11 @@
 
   function spotDone(s) {
     if (s.type === 'final' || s.kind === 'door') return false;
-    if (s.type === 'spot') {
-      const pzA = (s.hs.actions || []).find(a => a.puzzle);
-      if (pzA) return !!game.puzzleDone[pzA.puzzle];
-    }
-    return !!game.seen[s.id];
+    if (s.type === 'npc') return !!game.heard[s.id] && pendingReact(s.npc) < 0;
+    const S = spotState(s);
+    const pzA = (S.st.actions || []).find(a => a.puzzle);
+    if (pzA) return !!game.puzzleDone[pzA.puzzle];
+    return !!game.seen[s.id + ':' + S.i];
   }
 
   function drawDialog() {
@@ -1377,14 +1550,15 @@
     text(UI.journalTitle || 'LOMMEBOGEN', LOGW / 2, py + 6, FONT_HEAD, '#f4d67c', 'center');
     buttons = [];
     const tabY = py + 18;
-    const t1 = button(px + 8, tabY, 90, 12, UI.itemsTab || 'GENSTANDE (' + save.items.length + ')', journalTab === 0);
+    const keep = [KNAP.name + ' — fra bundtet derhjemme. Altid i lommen.'].concat(save.items.map(i => i.name));
+    const t1 = button(px + 8, tabY, 90, 12, UI.itemsTab || 'GENSTANDE (' + keep.length + ')', journalTab === 0);
     buttons.push({ x: px + 8, y: tabY, w: 90, h: 12, fn: () => { journalTab = 0; } });
     const t2 = button(px + 102, tabY, 70, 12, UI.notesTab || 'NOTER (' + save.notes.length + ')', journalTab === 1);
     buttons.push({ x: px + 102, y: tabY, w: 70, h: 12, fn: () => { journalTab = 1; } });
     const closeB = button(px + pw - 42, tabY, 34, 12, UI.close || 'LUK', false);
     buttons.push({ x: px + pw - 42, y: tabY, w: 34, h: 12, fn: () => { journalOpen = false; } });
     let yy = tabY + 18;
-    const list = journalTab === 0 ? save.items.map(i => i.name) : save.notes;
+    const list = journalTab === 0 ? keep : save.notes;
     if (!list.length) text(journalTab === 0 ? (UI.noItems || 'Ingen genstande endnu.') : (UI.noNotes || 'Ingen noter endnu.'), px + 12, yy + 4, FONT_BODY, '#6a6478');
     const maxRows = Math.floor((py + ph - yy - 8) / 12);
     const rows = list.slice(-maxRows);
@@ -1441,7 +1615,14 @@
     spots: () => (game ? game.spots.map(s => ({ id: s.id, type: s.type, kind: s.kind, x: Math.round(s.x), seen: !!game.seen[s.id] })) : []),
     buttons: () => buttons.map(b => ({ x: b.x, y: b.y, w: b.w, h: b.h, hold: b.hold || null })),
     dialog: () => (dlg ? { who: dlg.who, i: dlg.i, n: dlg.lines.length } : null),
-    toast: () => (toast && T <= toastUntil ? toast : '')
+    toast: () => (toast && T <= toastUntil ? toast : ''),
+    inv: () => (game ? ['knap'].concat(game.inv) : []),
+    flags: () => (game ? Object.keys(game.flags) : []),
+    give: (id) => game && give(id),
+    flag: (f) => { if (game) game.flags[f] = true; },
+    level: () => (game ? { lvl: game.player.lvl, y: Math.round(game.player.y), climbing: !!game.climb } : null),
+    goal: () => (game ? objectiveText() : ''),
+    lookAt: (id) => game && lookAt(id)
   };
 
   async function boot() {

@@ -152,3 +152,27 @@ Documented facts used in this chapter:
   Uden rutine tripper NPC'en lidt omkring sin plads. Alle stopper og vender sig mod
   Johannes, når han kommer tæt på.
 - `final.requires` må også nævne hotspot-id'er, der skal være set.
+
+## Eventyr-felter (valgfrie)
+
+Disse felter gør et kapitel til et lille eventyr i stedet for kun en gåde.
+Kapitel 01 (Nybøl) bruger dem alle og er det bedste eksempel.
+
+- `items`: genstande Johannes kan bære: `{"stige": {"name": "Stigen", "desc": ["…"]}}`.
+  De vises i lommen i kontrolbjælken; et tryk får Johannes til at se på dem.
+  Ikoner (engine.js `ICONS`): `knap`, `stige`, `ark`, `sten`, `aeg`.
+- `button`: Johannes' tanker om messingknappen i dette kapitel (knappen er altid i lommen).
+  Knappen har ingen kræfter og afgør intet historisk spørgsmål.
+- Handlinger ud over say/puzzle/note/goto: `{"give": id}`, `{"take": id}`, `{"flag": navn}`,
+  `{"climb": "loft", "x": 113}` / `{"climb": "ground"}`, `{"fx": "gust", "to": x, "dy": -50}`.
+- Betingelser (`if`, `show`): `has`, `lacks`, `flag`, `noflag`, `solved`, `unsolved`, `met` —
+  alle angivne skal gælde. Værdien kan være én streng eller en liste.
+- Hotspot: `when` (liste af `{"if", "prompt", "actions"}`; første der passer bruges, ellers
+  hotspottets egne `actions`), `show` (skjul hotspot), `level` (fx `loft`), `draw`
+  (`{"icon", "dx", "dy", "if", "flutter"}` tegner genstanden i verden), kind `secret` (ingen markør).
+- Scene: `levels` (`{"loft": {"dy": -52, "min": 112, "max": 296}}`), `hide`
+  (`{"barnLadder": betingelse}` skjuler en malet del; se rooms.js).
+- NPC: `react` (svar på det Johannes bærer eller har gjort; `{"if", "lines", "actions"}`,
+  hver siges én gang), `chatter` (hverdagssnak, én replik per samtale, på skift).
+  Opfundet hverdagssnak må ikke påstå noget om de virkelige personer.
+- `goals`: målteksten skifter med historien: `[{"if": …, "text": "…"}]`.

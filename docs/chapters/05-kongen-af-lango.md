@@ -88,6 +88,10 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
     "Nutiden igen. Fjorden ligger blank under en lav himmel, og en smal jorddæmning løber ud mod en lille ø.",
     "Søgeplanen fra arkivet ligger i min lomme. Men før nye arkiver: en ø, en familie og et øgenavn, der blev en titel."
   ],
+  "button": [
+    "Knappen ligger i lommen ved siden af søgeplanen fra arkivet. Messing og papir — to slags spor.",
+    "Messingen er blank, hvor min tommelfinger har gnedet den. Den bliver mere min for hvert kapitel."
+  ],
   "epilogue": [
     "Fire årbilleder i orden: 1894, 1911, 1930, 1933. Købet, dæmningen, ejerskiftet, hæderen.",
     "Dæmningen står her endnu — 334 meter bar i hånden af en mand, tre sønner og en svigersøn.",

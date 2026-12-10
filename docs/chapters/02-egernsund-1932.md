@@ -52,6 +52,10 @@ itself is handled honestly in chapters 3 and 4.
     "Mørket er stadigt blåt. En lampe brænder i vinduet til venstre, og et nyfødt skrig skærer igennem stilheden.",
     "Klokken er halv seks om morgenen, den 12. januar 1932. Verden har lige fået en ny indbygger — og registret venter på ham."
   ],
+  "button": [
+    "Knappen er kold i januarnatten. Stjernemærket fanger lyset fra lampen i vinduet.",
+    "Den var med på gården i Nybøl. Nu er den med her. Mere ved jeg ikke om den."
+  ],
   "epilogue": [
     "Navnet står nu med blæk: Lorenz Heinrich Frederiksen, født 12. januar 1932 kl. 05:30. Egernsund civile fødselsregister, nr. 4.",
     "I margenen er der plads til noget mere. Noten kommer først til sommer — og den ændrer, hvad hele familien troede."

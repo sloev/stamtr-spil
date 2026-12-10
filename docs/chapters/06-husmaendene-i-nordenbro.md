@@ -87,6 +87,10 @@ proof. Kresten's death year and place are also unfound.
     "Sydlangeland, østkysten, 1870'erne: små huse, store vejr. En husmandsplads i Fredmose, kort vej fra kirken i Magleby.",
     "Det her er ikke en historie om gårde. Det er en historie om dem, der efterlod få dokumenter — og om det spørgsmål, dokumenterne lader stå åbent."
   ],
+  "button": [
+    "Jeg holder knappen op mod den grå himmel. Ingen kilde siger, hvis jakke den sad på.",
+    "Det er i orden at skrive 'ukendt'. Det har jeg lært her."
+  ],
   "epilogue": [
     "Dødsregistret siger 24. april 1907. Slægtswebstedet siger 1904. Registret vinder — hver gang.",
     "Dåbsindførslen fra 1877 nævner kun én mor: 'Marthe Jørgensen'. To Marther er mulige. Fosterfamilien peger på den ene — men en peger er ikke et bevis.",

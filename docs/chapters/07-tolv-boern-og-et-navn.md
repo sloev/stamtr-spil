@@ -98,6 +98,10 @@ and an Argentine death record.
     "Sommeren 1895. En gård i Rinkenæs, tæt på grænsen. På bordet i stuen ligger et fotografi: tolv børn, stive i ryggen, samlet til et sølvbryllup.",
     "I min lommebog har jeg nu tre historier fra træet. Denne her bærer et navn, der kan forveksles — og en kaptajn, som ingen kilde forbinder med familien."
   ],
+  "button": [
+    "Tolv børn på et fotografi, og mange knapper i stive jakker. Jeg kan ikke sige, at nogen af dem er min.",
+    "Navnelighed er ikke slægtskab. Knaplighed er det heller ikke. Knappen bliver i lommen."
+  ],
   "epilogue": [
     "Tre brødre, tre verdensdele: premierløjtnanten. Plantageejeren i Argentina efter St. Croix. Olaf, der drog til Shanghai.",
     "Ove er med på sin egen måde: fotografiet viser alle tolv børn i 1895 — året efter hans tab. Familien tæller ham med. Det gør vi også.",
