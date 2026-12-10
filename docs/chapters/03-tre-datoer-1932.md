@@ -65,7 +65,10 @@ missing from the public research summary. Chapter 4 takes the search to the arch
     "Og et spørgsmål, som ingen kilde kan svare på: hvem var den biologiske far? Det spørgsmål bor i arkivet."
   ],
   "conclusion": "Biologisk faderskab forbliver uafklaret. Dokumenteret: Wilhelm Krogh ført som (registreret/juridisk) far via erklæring 5.4.1932, dom 10.6.1932 og marginnote 11.7.1932. Familieoplysning: familien tillægger Sophus Petersen det biologiske faderskab — en hypotese, ikke bevis. De tre roller holdes adskilt, og spillet udpeger aldrig en 'rigtig' far.",
-  "keepsake": { "id": "margin-note", "name": "Afskrift af marginnoten, 11. juli 1932" },
+  "keepsake": {
+    "id": "margin-note",
+    "name": "Afskrift af marginnoten, 11. juli 1932"
+  },
   "notes": [
     "[DOKUMENTERET] Erklæring dateret 5. april 1932; rettens afgørelse dateret 10. juni 1932; marginalnote i fødselsregistret dateret 11. juli 1932 føres Wilhelm Krogh som far.",
     "[FAMILIEOPLYSNING] Familiens maskinskrevne beretning udpeger Sophus Petersen som biologisk far og fortæller, at Wilhelm accepterede faderskabet. Det er familiens hypotese — ikke dokumenteret bevis.",
@@ -77,7 +80,13 @@ missing from the public research summary. Chapter 4 takes the search to the arch
       "base": "man",
       "name": "Wilhelm Krogh",
       "x": 210,
-      "look": { "hair": "#3a3028", "cloth": "#31424e", "accent": "#6e5040", "boot": "#22201c", "skin": "#d8a878" },
+      "look": {
+        "hair": "#3a3028",
+        "cloth": "#31424e",
+        "accent": "#6e5040",
+        "boot": "#22201c",
+        "skin": "#d8a878"
+      },
       "dialog": [
         "Du igen. Fra den anden side af tiden. Sidder du fast på noget?",
         "Jeg skrev under den 5. april. En erklæring, så sagen kan gå til dommen. Drengen skal have et navn i bogen — det er det, en erklæring er til.",
@@ -86,14 +95,36 @@ missing from the public research summary. Chapter 4 takes the search to the arch
       ],
       "after": [
         "Tre datoer og tre roller. Hold dem adskilt, så længe du søger. Det er det ærligste, et arkiv kan lære dig."
+      ],
+      "routine": [
+        {
+          "walk": 250
+        },
+        {
+          "anim": "work",
+          "t": 4,
+          "face": 1
+        },
+        {
+          "walk": 210
+        },
+        {
+          "wait": 3
+        }
       ]
     },
     {
       "id": "budet",
       "base": "man",
       "name": "Retsbudet",
-      "x": 440,
-      "look": { "hair": "#4a4438", "cloth": "#3a3442", "accent": "#1e1c24", "boot": "#26242c", "skin": "#e0b090" },
+      "x": 395,
+      "look": {
+        "hair": "#4a4438",
+        "cloth": "#3a3442",
+        "accent": "#1e1c24",
+        "boot": "#26242c",
+        "skin": "#e0b090"
+      },
       "dialog": [
         "Dommen kom den 10. juni. Afgørelsen sendes til registerkontoret — og margenen skal opdateres inden den 11. juli.",
         "Datoerne spiller sammen. Erklæring, dom, marginnote. Hvis du kan sortere dem, kan du læse hele sagen."
@@ -104,24 +135,44 @@ missing from the public research summary. Chapter 4 takes the search to the arch
     }
   ],
   "props": [
-    { "type": "boat", "x": 160 },
-    { "type": "net", "x": 275 },
-    { "type": "sign", "x": 480, "text": "SNOSBÆK" },
-    { "type": "papers", "x": 560 }
+    {
+      "type": "boat",
+      "x": 175
+    },
+    {
+      "type": "net",
+      "x": 275
+    },
+    {
+      "type": "sign",
+      "x": 330,
+      "text": "SNOGBÆK"
+    },
+    {
+      "type": "papers",
+      "x": 600
+    }
   ],
   "hotspots": [
     {
       "id": "court-notice",
-      "x": 470,
-      "label": "Døren med domsnumret",
+      "x": 440,
+      "label": "Opslaget ved døren",
       "prompt": "Læs døren",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Et forkromet skilt på døren: 'RETTENS AFGØRELSE — SAG NR. …'. Tallet er udslettet af regn.",
-          "Men datoen står klar: 10. juni 1932. Og i margenen på en bog i Egernsund venter 11. juli.",
-          "Jeg har fire hændelser og fire dokumenter. Lad os se, hvad der kom først."
-        ] } },
-        { "puzzle": "dates" }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Et forkromet skilt ved døren: 'RETTENS AFGØRELSE — SAG NR. …'. Tallet er udslettet af regn.",
+              "Men datoen står klar: 10. juni 1932. Og i margenen på en bog i Egernsund venter 11. juli.",
+              "Jeg har fire hændelser og fire dokumenter. Lad os se, hvad der kom først."
+            ]
+          }
+        },
+        {
+          "puzzle": "dates"
+        }
       ]
     },
     {
@@ -130,11 +181,18 @@ missing from the public research summary. Chapter 4 takes the search to the arch
       "label": "Bedstemors beretning",
       "prompt": "Læs familiepapiret",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Bedstemors maskinskrift er stærk: 'Familien ved, at det var Sophus. Wilhelm tog ansvaret og accepterede faderskabet.'",
-          "Det er familiens egen beretning. Den skal i lommebogen med sin egen mærke: familieoplysning — ikke bevis."
-        ] } },
-        { "note": "[FAMILIEOPLYSNING] Familiens beretning udpeger Sophus Petersen som biologisk far; Wilhelm accepterede faderskabet. Hypotese — ikke dokumenteret." }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Bedstemors maskinskrift er stærk: 'Familien ved, at det var Sophus. Wilhelm tog ansvaret og accepterede faderskabet.'",
+              "Det er familiens egen beretning. Den skal i lommebogen med sin egen mærke: familieoplysning — ikke bevis."
+            ]
+          }
+        },
+        {
+          "note": "[FAMILIEOPLYSNING] Familiens beretning udpeger Sophus Petersen som biologisk far; Wilhelm accepterede faderskabet. Hypotese — ikke dokumenteret."
+        }
       ]
     },
     {
@@ -143,9 +201,44 @@ missing from the public research summary. Chapter 4 takes the search to the arch
       "label": "Tørrensen",
       "prompt": "Undersøg rensen",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Renensen tørrer i forårsvinden. Knuderne er slået af nogen, der gør det hundrede gange om dagen."
-        ] } }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Renensen tørrer i forårsvinden. Knuderne er slået af nogen, der gør det hundrede gange om dagen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-fisk",
+      "x": 470,
+      "kind": "door",
+      "label": "Fiskerhuset",
+      "prompt": "Gå ind i fiskerhuset",
+      "actions": [
+        {
+          "goto": "fiskerhuset",
+          "x": 40
+        }
+      ]
+    },
+    {
+      "id": "boat-spot",
+      "x": 175,
+      "kind": "ambience",
+      "label": "Jollen",
+      "prompt": "Se på jollen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Jollen er trukket op over tangranden. Årerne ligger klar, som om nogen bare er gået op efter kaffe."
+            ]
+          }
+        }
       ]
     }
   ],
@@ -158,23 +251,57 @@ missing from the public research summary. Chapter 4 takes the search to the arch
         {
           "prompt": "Sortér hændelserne — ældst først.",
           "cards": [
-            { "id": "e-birth", "label": "Lorenz fødes (12. januar 1932)" },
-            { "id": "e-decl", "label": "Erklæringen (5. april 1932)" },
-            { "id": "e-court", "label": "Dommen (10. juni 1932)" },
-            { "id": "e-note", "label": "Marginnoten (11. juli 1932)" }
+            {
+              "id": "e-birth",
+              "label": "Lorenz fødes (12. januar 1932)"
+            },
+            {
+              "id": "e-decl",
+              "label": "Erklæringen (5. april 1932)"
+            },
+            {
+              "id": "e-court",
+              "label": "Dommen (10. juni 1932)"
+            },
+            {
+              "id": "e-note",
+              "label": "Marginnoten (11. juli 1932)"
+            }
           ],
-          "solution": ["e-birth", "e-decl", "e-court", "e-note"],
+          "solution": [
+            "e-birth",
+            "e-decl",
+            "e-court",
+            "e-note"
+          ],
           "wrongFeedback": "Rækkefølgen passer ikke. Se på datoerne i parentes — og husk: fødslen kommer først."
         },
         {
           "prompt": "Sortér dokumenterne — efter hvornår de blev SKREVET.",
           "cards": [
-            { "id": "d-reg", "label": "Fødselsindførslen (skrevet 12. januar)" },
-            { "id": "d-decl", "label": "Erklæringen (skrevet 5. april)" },
-            { "id": "d-court", "label": "Dommen (skrevet 10. juni)" },
-            { "id": "d-note", "label": "Marginnoten (skrevet 11. juli)" }
+            {
+              "id": "d-reg",
+              "label": "Fødselsindførslen (skrevet 12. januar)"
+            },
+            {
+              "id": "d-decl",
+              "label": "Erklæringen (skrevet 5. april)"
+            },
+            {
+              "id": "d-court",
+              "label": "Dommen (skrevet 10. juni)"
+            },
+            {
+              "id": "d-note",
+              "label": "Marginnoten (skrevet 11. juli)"
+            }
           ],
-          "solution": ["d-reg", "d-decl", "d-court", "d-note"],
+          "solution": [
+            "d-reg",
+            "d-decl",
+            "d-court",
+            "d-note"
+          ],
           "wrongFeedback": "Næsten. Dokumenterne er skrevet i en anden rækkefølge end du tror — følg skrivedatoerne."
         }
       ],
@@ -190,12 +317,120 @@ missing from the public research summary. Chapter 4 takes the search to the arch
   "final": {
     "x": 645,
     "label": "Kystvejen",
-    "requires": ["dates"],
-    "lockedSay": ["Budet nikker mod døren. Sagen er ikke sorteret endnu."],
+    "requires": [
+      "dates"
+    ],
+    "lockedSay": [
+      "Budet nikker mod døren. Sagen er ikke sorteret endnu."
+    ],
     "say": [
       "Tre datoer. Tre roller. Og ét spørgsmål, ingen kilde kan svare på: hvem var den biologiske far?",
       "Det spørgsmål bor ikke her på kysten. Det bor i arkivet. Nutiden venter."
     ]
+  },
+  "critters": [
+    {
+      "type": "dog",
+      "x": 300,
+      "range": 40
+    }
+  ],
+  "scenes": {
+    "fiskerhuset": {
+      "title": "Fiskerhuset",
+      "room": "fishhouse",
+      "worldWidth": 280,
+      "critters": [
+        {
+          "type": "cat",
+          "x": 236,
+          "range": 14
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "fisk-door",
+          "x": 30,
+          "kind": "door",
+          "label": "Døren",
+          "prompt": "Gå ud til kysten",
+          "actions": [
+            {
+              "goto": "main",
+              "x": 470
+            }
+          ]
+        },
+        {
+          "id": "fisk-window",
+          "x": 84,
+          "kind": "ambience",
+          "label": "Vinduet",
+          "prompt": "Se på vinduet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Gennem ruden: fjorden, blank som tin. En måge sidder helt stille på en pæl."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fisk-nets",
+          "x": 140,
+          "kind": "ambience",
+          "label": "Garnene",
+          "prompt": "Se på garnene",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Garn hænger fra loftet til tørre. Korkflåd og blyline — hver knude slået med vante fingre."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fisk-oilskin",
+          "x": 214,
+          "kind": "ambience",
+          "label": "Olietøjet",
+          "prompt": "Se på olietøjet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Gult olietøj og en sydvest på knagen. Det har været ude i mere end én storm."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fisk-stove",
+          "x": 250,
+          "kind": "ambience",
+          "label": "Ovnen",
+          "prompt": "Se på ovnen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kedlen på ovnen er stadig varm. Her drikker man kaffe, før man går på vandet."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }
 ```
