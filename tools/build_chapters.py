@@ -52,8 +52,8 @@ PROVENANCE_RE = re.compile(
 
 UI_BLOCK = """window.SPOR_UI = {
   subtitle: "ET EVENTYR GENNEM FAMILIENS FORTID",
-  start: "TRYK FOR AT BEGYND",
-  basedOn: "BASERET PÅ FAMILIENS EGENE HISTORIER · KILDE: sloev/tree",
+  start: "TRYK FOR AT BEGYNDE",
+  basedOn: "BASERET PÅ FAMILIENS EGNE HISTORIER · KILDE: sloev/tree",
   select: "FAMILIENS HISTORIER",
   selectHint: "En historie ad gangen. Færdige historier låser de næste op.",
   done: "FÆRDIG", locked: "LÅST", play: "SPIL ▶",

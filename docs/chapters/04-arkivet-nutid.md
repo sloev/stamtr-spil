@@ -96,6 +96,7 @@ that uncertainty rather than inventing a resolution.
   "props": [
     { "type": "lampdesk", "x": 90 },
     { "type": "papers", "x": 240 },
+    { "type": "drawers", "x": 430 },
     { "type": "crate", "x": 500 },
     { "type": "crate", "x": 516 }
   ],
@@ -119,7 +120,7 @@ that uncertainty rather than inventing a resolution.
       "prompt": "Søg i skuffene",
       "actions": [
         { "say": { "who": "Johannes", "lines": [
-          "Berit vender sig mod skuffe væggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
+          "Berit vender sig mod skuffevæggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
         ] } },
         { "puzzle": "archive" }
       ]

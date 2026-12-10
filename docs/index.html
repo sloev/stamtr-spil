@@ -12,9 +12,14 @@
 </head>
 <body>
 <canvas id="game" width="320" height="180" aria-label="SPOR eventyrspil — tryk for at begynde"></canvas>
-<script src="https://cdn.jsdelivr.net/gh/sloev/stamtr-spil@b10f6b3421/docs/sprites.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sloev/stamtr-spil@b10f6b3421/docs/rooms.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sloev/stamtr-spil@b10f6b3421/docs/content.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sloev/stamtr-spil@b10f6b3421/docs/engine.js"></script>
+<script src="./sprites.js"></script>
+<script src="./rooms.js"></script>
+<script src="./content.js"></script>
+<script src="./engine.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>

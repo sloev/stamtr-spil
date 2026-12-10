@@ -2,8 +2,8 @@
    Do not edit by hand: edit the .md chapter files and re-run the script. */
 window.SPOR_UI = {
   subtitle: "ET EVENTYR GENNEM FAMILIENS FORTID",
-  start: "TRYK FOR AT BEGYND",
-  basedOn: "BASERET PÅ FAMILIENS EGENE HISTORIER · KILDE: sloev/tree",
+  start: "TRYK FOR AT BEGYNDE",
+  basedOn: "BASERET PÅ FAMILIENS EGNE HISTORIER · KILDE: sloev/tree",
   select: "FAMILIENS HISTORIER",
   selectHint: "En historie ad gangen. Færdige historier låser de næste op.",
   done: "FÆRDIG", locked: "LÅST", play: "SPIL ▶",
@@ -28,10 +28,10 @@ window.SPOR_CHAPTERS = [
   "date": "5. november 1930",
   "room": "farm",
   "worldWidth": 680,
-  "objective": "Tal med Else og Jørgen — og få folketaellingslisten til at passe.",
+  "objective": "Tal med Else og Jørgen — og få folketællingslisten til at passe.",
   "intro": [
    "Messingknappen er varm i min hånd. En port står åben, luften smager af oktober og vådt strå.",
-   "Et skilt på stavnet lyder: NYBØL. Dags dato: 5. november 1930 — folketaellingsdag."
+   "Et skilt på stavnet lyder: NYBØL. Dags dato: 5. november 1930 — folketællingsdag."
   ],
   "epilogue": [
    "Else lukker porten bag mig. 'Nogle dage føles som begyndelsen på noget,' siger hun. Denne dag gjorde det.",
@@ -40,7 +40,7 @@ window.SPOR_CHAPTERS = [
   "conclusion": "Folketællingen er dokumenteret: Else Gedde Jensen var tjenestepige hos Jørgen Petersen i Nybøl sogn 5. november 1930. Kapitlet handler om, hvor folk boede — ikke om, hvem Lorenz' far var.",
   "keepsake": {
    "id": "census-slip",
-   "name": "Afskrift af folketaellingslisten, Nybøl 1930"
+   "name": "Afskrift af folketællingslisten, Nybøl 1930"
   },
   "notes": [
    "[DOKUMENTERET] Folketælling, Nybøl sogn, 5. november 1930 (BSID 108949): Else Gedde Jensen er tjenestepige hos Jørgen Petersen. Jørgen er Sophus' bror. Sophus er midlertidigt fraværende — elev ved Dalum Landbrugsskole. Wilhelm Krogh er fårsvend i samme sogn."
@@ -60,7 +60,7 @@ window.SPOR_CHAPTERS = [
     },
     "dialog": [
      "Du må være Johannes. Jeg vidste ikke, hvorfor jeg glemte at lukke porten i går. Nu ved jeg det.",
-     "Jeg hedder Else. Jeg er tjenestepige her hos Jørgen Petersen. Det er folketaellingsdag — alt skal stå på den liste, inden mørket kommer.",
+     "Jeg hedder Else. Jeg er tjenestepige her hos Jørgen Petersen. Det er folketællingsdag — alt skal stå på den liste, inden mørket kommer.",
      "Sophus? Han er Jørgens lillebror. Høsten skulle han have været med til — men i år er han elev på Dalum Landbrugsskole. Hans kasse står derhenne endnu.",
      "Hans breve slutter altid med samme sætning: 'Fortæl dem derhjemme, at jeg lærer noget.'"
     ],
@@ -82,7 +82,7 @@ window.SPOR_CHAPTERS = [
      "skin": "#d8a878"
     },
     "dialog": [
-     "En fremmed på folketaellingsdag. Det ligner noget, min svigerfar ville finde på.",
+     "En fremmed på folketællingsdag. Det ligner noget, min svigerfar ville finde på.",
      "Sophus er min bror. Han skulle have været her til høst — men skolen må have ham indtil jul. Så føres hans husstand her.",
      "Der står også en fårsvend i sognet. Krogh hedder han. Godt med dyr, den dreng. Vi mødes på markvejen, når vejret tillader det."
     ],
@@ -94,7 +94,11 @@ window.SPOR_CHAPTERS = [
   "props": [
    {
     "type": "well",
-    "x": 170
+    "x": 80
+   },
+   {
+    "type": "table",
+    "x": 200
    },
    {
     "type": "cart",
@@ -151,7 +155,7 @@ window.SPOR_CHAPTERS = [
       }
      },
      {
-      "note": "[FORTOLKNING] Sophus' kasse står tilbage på gården under folketaellingen — han forventedes hjemme efter landbrugsskolen."
+      "note": "[FORTOLKNING] Sophus' kasse står tilbage på gården under folketællingen — han forventedes hjemme efter landbrugsskolen."
      }
     ]
    },
@@ -315,23 +319,15 @@ window.SPOR_CHAPTERS = [
   "props": [
    {
     "type": "crate",
-    "x": 260
+    "x": 258
    },
    {
     "type": "crate",
-    "x": 275
+    "x": 271
    },
    {
     "type": "table",
-    "x": 380
-   },
-   {
-    "type": "papers",
-    "x": 480
-   },
-   {
-    "type": "papers",
-    "x": 495
+    "x": 505
    }
   ],
   "hotspots": [
@@ -393,6 +389,7 @@ window.SPOR_CHAPTERS = [
    "register": {
     "type": "slot",
     "title": "Skriv indførslen af",
+    "brief": "FACSIMILEKORTET: Lorenz Heinrich Frederiksen. Født den 12. januar 1932, klokken halv seks om morgenen.",
     "template": "Egernsund civile fødselsregister 1932, nr. 4: {0} — født {1} kl. {2}",
     "blanks": [
      {
@@ -519,7 +516,7 @@ window.SPOR_CHAPTERS = [
   "props": [
    {
     "type": "boat",
-    "x": 160
+    "x": 175
    },
    {
     "type": "net",
@@ -527,12 +524,12 @@ window.SPOR_CHAPTERS = [
    },
    {
     "type": "sign",
-    "x": 480,
-    "text": "SNOSBÆK"
+    "x": 330,
+    "text": "SNOGBÆK"
    },
    {
     "type": "papers",
-    "x": 560
+    "x": 600
    }
   ],
   "hotspots": [
@@ -741,6 +738,10 @@ window.SPOR_CHAPTERS = [
     "x": 240
    },
    {
+    "type": "drawers",
+    "x": 430
+   },
+   {
     "type": "crate",
     "x": 500
    },
@@ -777,7 +778,7 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "Berit vender sig mod skuffe væggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
+        "Berit vender sig mod skuffevæggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
        ]
       }
      },

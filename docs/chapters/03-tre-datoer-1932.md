@@ -104,10 +104,10 @@ missing from the public research summary. Chapter 4 takes the search to the arch
     }
   ],
   "props": [
-    { "type": "boat", "x": 160 },
+    { "type": "boat", "x": 175 },
     { "type": "net", "x": 275 },
-    { "type": "sign", "x": 480, "text": "SNOSBÆK" },
-    { "type": "papers", "x": 560 }
+    { "type": "sign", "x": 330, "text": "SNOGBÆK" },
+    { "type": "papers", "x": 600 }
   ],
   "hotspots": [
     {

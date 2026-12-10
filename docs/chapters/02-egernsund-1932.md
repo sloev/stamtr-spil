@@ -94,11 +94,9 @@ itself is handled honestly in chapters 3 and 4.
     }
   ],
   "props": [
-    { "type": "crate", "x": 260 },
-    { "type": "crate", "x": 275 },
-    { "type": "table", "x": 380 },
-    { "type": "papers", "x": 480 },
-    { "type": "papers", "x": 495 }
+    { "type": "crate", "x": 258 },
+    { "type": "crate", "x": 271 },
+    { "type": "table", "x": 505 }
   ],
   "hotspots": [
     {
@@ -142,6 +140,7 @@ itself is handled honestly in chapters 3 and 4.
     "register": {
       "type": "slot",
       "title": "Skriv indførslen af",
+      "brief": "FACSIMILEKORTET: Lorenz Heinrich Frederiksen. Født den 12. januar 1932, klokken halv seks om morgenen.",
       "template": "Egernsund civile fødselsregister 1932, nr. 4: {0} — født {1} kl. {2}",
       "blanks": [
         { "options": ["Lorenz Heinrich Frederiksen", "Lorenz Henrik Frederiksen", "Lorentz Heinrich Petersen"], "correct": "Lorenz Heinrich Frederiksen" },
