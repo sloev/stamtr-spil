@@ -1,7 +1,7 @@
 /* SPOR service worker — makes the game installable and playable offline.
    Network-first: a fresh deploy is picked up on the next online visit; the
    cache is the fallback when offline. Bump CACHE when the asset list changes. */
-const CACHE = 'spor-v13';
+const CACHE = 'spor-v14';
 const ASSETS = ['./', './index.html', './style.css', './sprites.js', './rooms.js', './content.js', './engine.js',
   './atlas.json', './icon.svg', './manifest.webmanifest'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {})); });

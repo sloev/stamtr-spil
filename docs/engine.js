@@ -64,10 +64,11 @@
     SAFE = { l: Math.ceil(ins.l / CSS_S), r: Math.ceil(ins.r / CSS_S), b: Math.ceil(ins.b / CSS_S) };
     CTRL = 30 + SAFE.b;
     // The scene is zoomed in past the UI scale so characters read clearly:
-    // landscape aims at ~112 world px of height above the control bar,
-    // portrait at ~190 px of width; never narrower than 200 / 180 px.
+    // landscape keeps >= 116 world px above the control bar (ground 12 px up,
+    // so a farmhouse with its chimney, ~102 px tall, still fits under the top
+    // bar); portrait aims at ~190 px of width; never narrower than 200 / 180 px.
     const playDev = (LOGH - CTRL) * SCALE;
-    WS = Math.max(SCALE, PORTRAIT ? Math.floor(vwD / 190) : Math.floor(playDev / 112));
+    WS = Math.max(SCALE, PORTRAIT ? Math.floor(vwD / 190) : Math.floor(playDev / 116));
     while (WS > SCALE && vwD / WS < (PORTRAIT ? 180 : 200)) WS--;
     WW = Math.ceil(LOGW * SCALE / WS);
     WH = Math.ceil(playDev / WS);
@@ -117,6 +118,21 @@
     ui.textAlign = align || 'left'; ui.textBaseline = 'top';
     ui.fillText(str, Math.round(x), Math.round(y));
     ui.textAlign = 'left';
+    if (font.indexOf('Press Start') >= 0 && /[Åå]/.test(str)) ringA(String(str), x, y, font, align);
+  }
+  // Press Start 2P has no ring on Å, so draw one above each Å by hand.
+  function ringA(str, x, y, font) {
+    const align = arguments[4] || 'left';
+    const u = (parseFloat(font) || 8) / 8, full = ui.measureText(str).width;
+    const x0 = Math.round(x) - (align === 'center' ? full / 2 : align === 'right' ? full : 0);
+    const y0 = Math.round(y);
+    for (let i = 0; i < str.length; i++) {
+      if (str[i] !== 'Å' && str[i] !== 'å') continue;
+      const px = x0 + ui.measureText(str.slice(0, i)).width;
+      ui.fillRect(px + 3 * u, y0 - 3 * u, 2 * u, u);
+      ui.fillRect(px + 2 * u, y0 - 2 * u, u, u); ui.fillRect(px + 5 * u, y0 - 2 * u, u, u);
+      ui.fillRect(px + 3 * u, y0 - u, 2 * u, u);
+    }
   }
   function panel(x, y, w, h, bg, border) {
     ctx.fillStyle = '#000000'; ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
@@ -703,10 +719,15 @@
   }
 
   /* ================= layout helpers ================= */
+  const INTERIORS = { parlour: 1, barn: 1, birthroom: 1, office: 1, fishhouse: 1, archive: 1 };
   function walkline() {
-    // World px. Landscape: the ground sits 18 px above the control bar;
-    // portrait: a little below the middle, with the foreground underneath.
-    return PORTRAIT ? Math.floor(WH * 0.62) : WH - 18;
+    // World px. Landscape: the ground sits 12 px above the control bar.
+    // Portrait: outdoors a little below the middle, with the foreground
+    // underneath; indoors lower, since walls fill the space above and an
+    // empty floor would fill the space below.
+    if (!PORTRAIT) return WH - 12;
+    const inside = game && game.sc && INTERIORS[game.sc.room];
+    return Math.floor(WH * (inside ? 0.72 : 0.62));
   }
   function titleLine() {
     const base = LOGH - 20;
