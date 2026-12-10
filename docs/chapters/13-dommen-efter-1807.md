@@ -487,11 +487,6 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
       "type": "cat",
       "x": 350,
       "range": 14
-    },
-    {
-      "type": "horse",
-      "x": 430,
-      "range": 20
     }
   ],
   "scenes": {

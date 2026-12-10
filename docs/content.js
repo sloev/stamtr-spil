@@ -5069,11 +5069,6 @@ window.SPOR_CHAPTERS = [
     "type": "cat",
     "x": 350,
     "range": 14
-   },
-   {
-    "type": "horse",
-    "x": 430,
-    "range": 20
    }
   ],
   "scenes": {
