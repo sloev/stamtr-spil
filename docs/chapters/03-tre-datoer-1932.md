@@ -59,6 +59,10 @@ missing from the public research summary. Chapter 4 takes the search to the arch
     "Forår ved kysten. Havet hvirbler bag digen, og en kystvej fører fra Snogbæk ind mod Egernsund.",
     "I min lomme ligger bedstemors maskinskrevne beretning. I margenen på en anden bog — fødselsregistret — venter tre datoer."
   ],
+  "button": [
+    "Der er salt på knappen fra blæsten ved diget. Jeg gnider stjernemærket rent med tommelfingeren.",
+    "Tre datoer at finde. Knappen har ingen dato. Den ligger bare i lommen og venter."
+  ],
   "epilogue": [
     "Tre datoer i orden: erklæringen 5. april, dommen 10. juni, marginnoten 11. juli.",
     "Tre roller, adskilt: den registrerede far, den familie-tillagte far — og den sociale far, den der vokser op med drengen.",

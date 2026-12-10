@@ -111,7 +111,10 @@
     T: ['###', '.#.', '.#.', '.#.', '.#.'], U: ['#.#', '#.#', '#.#', '#.#', '.#.'],
     V: ['#.#', '#.#', '#.#', '.#.', '.#.'], Y: ['#.#', '#.#', '.#.', '.#.', '.#.'],
     'Æ': ['.####', '#.#..', '####.', '#.#..', '#.###'], 'Ø': ['.###', '#..#', '#.##', '##.#', '###.'],
-    'Å': ['.#.', '...', '.#.', '#.#', '###'], ' ': ['..', '..', '..', '..', '..']
+    'Å': ['.#.', '...', '.#.', '#.#', '###'], ' ': ['..', '..', '..', '..', '..'],
+    W: ['#...#', '#...#', '#.#.#', '##.##', '#...#'], X: ['#.#', '#.#', '.#.', '#.#', '#.#'],
+    Q: ['.#.', '#.#', '#.#', '##.', '.##'], Z: ['###', '..#', '.#.', '#..', '###'],
+    '.': ['.', '.', '.', '.', '#'], '-': ['..', '..', '##', '..', '..']
   };
   function pixelTextWidth(str) {
     let w = 0;
@@ -129,83 +132,6 @@
 
   /* ---------- buildings / big structures ---------- */
 
-  function farmhouse(ctx, V, wx, palette) {
-    const x = Math.round(wx - V.cam), wl = V.wl;
-    if (x > V.w + 130 || x + 130 < -130) return;
-    const W = 112, HH = 58; // wall height
-    const wallY = wl - HH;
-    // wall
-    band(ctx, x, wallY, W, HH, palette.wall);
-    // plaster texture
-    for (let i = 0; i < 130; i++) {
-      const n1 = V.noise(i * 5.1 + wx), n2 = V.noise(i * 3.7 + wx);
-      ctx.fillStyle = palette.wallDark;
-      ctx.fillRect(x + Math.floor(n1 * W), wallY + Math.floor(n2 * HH), 1, 1);
-    }
-    // roof — gable triangle: apex at the top, widening downward over the walls
-    const RH = 26, OVER = 8, CX = x + (W >> 1);
-    const half0 = 7, half1 = (W >> 1) + OVER;
-    for (let r = 0; r < RH; r++) {
-      const half = half0 + Math.round(r * (half1 - half0) / (RH - 1));
-      band(ctx, CX - half, wallY - RH + r, half * 2, 1,
-        (r < 2 || r === RH - 1) ? palette.roofDark : palette.roof);
-    }
-    // shadow line where the roof meets the wall
-    band(ctx, x, wallY, W, 1, palette.roofDark);
-    // chimney rising out of the left roof slope
-    band(ctx, x + 14, wallY - 44, 10, 40, palette.roofDark);
-    band(ctx, x + 13, wallY - 46, 12, 3, palette.roof);
-    const puff = (Math.floor(V.t / 3) % 3);
-    ctx.save(); ctx.globalAlpha = 0.5;
-    band(ctx, x + 16 + puff, wallY - 52 - puff * 3, 6 - puff, 4 + puff, '#c8c4cc');
-    ctx.restore();
-    // door
-    band(ctx, x + 50, wl - 26, 14, 26, palette.door);
-    band(ctx, x + 51, wl - 25, 12, 24, palette.doorLight);
-    band(ctx, x + 60, wl - 14, 2, 3, '#f2d060');
-    // windows (warm glow)
-    [[8, wallY + 10], [26, wallY + 10], [84, wallY + 10], [8, wallY + 32], [84, wallY + 32]].forEach(([ox, oy]) => {
-      band(ctx, x + ox, oy, 13, 12, '#2a2018');
-      band(ctx, x + ox + 1, oy + 1, 11, 10, palette.windowLit ? '#f2c76a' : '#4a5568');
-      band(ctx, x + ox + 2, oy + 2, 4, 4, palette.windowLit ? '#ffe8a8' : '#5a6a80');
-      band(ctx, x + ox + 6, oy + 1, 1, 10, '#2a2018');
-      band(ctx, x + ox + 1, oy + 6, 11, 1, '#2a2018');
-    });
-    // foundation
-    band(ctx, x - 2, wl - 6, W + 4, 6, '#4a4038');
-  }
-
-  function barn(ctx, V, wx, palette) {
-    const x = Math.round(wx - V.cam), wl = V.wl;
-    if (x > V.w + 120 || x + 90 < -120) return;
-    const W = 92, HH = 50;
-    const wallY = wl - HH;
-    band(ctx, x, wallY, W, HH, palette.barn);
-    for (let i = 0; i < 90; i++) {
-      const n1 = V.noise(i * 6.3 + wx), n2 = V.noise(i * 4.4 + wx);
-      ctx.fillStyle = palette.barnDark;
-      ctx.fillRect(x + Math.floor(n1 * W), wallY + Math.floor(n2 * HH), 1, 1);
-    }
-    // white trim crossbeams
-    ctx.fillStyle = palette.trim;
-    for (let i = 0; i < 16; i++) { ctx.fillRect(x + 8 + i, wallY + 8 + i, 2, 2); ctx.fillRect(x + W - 10 - i, wallY + 8 + i, 2, 2); }
-    band(ctx, x, wallY, W, 3, palette.trim);
-    // roof — gable triangle widening downward
-    const RH = 20, OVER = 7, CX = x + (W >> 1);
-    const half0 = 6, half1 = (W >> 1) + OVER;
-    for (let r = 0; r < RH; r++) {
-      const half = half0 + Math.round(r * (half1 - half0) / (RH - 1));
-      band(ctx, CX - half, wallY - RH + r, half * 2, 1,
-        (r < 2 || r === RH - 1) ? palette.roofDark : palette.roof);
-    }
-    // big sliding door
-    band(ctx, x + 30, wl - 34, 30, 34, palette.barnDark);
-    band(ctx, x + 32, wl - 32, 26, 32, palette.barn);
-    band(ctx, x + 32, wl - 32, 26, 3, palette.trim);
-    band(ctx, x + 44, wl - 32, 2, 32, palette.barnDark);
-    band(ctx, x + 43, wl - 18, 3, 3, '#f2d060');
-  }
-
   function lampPost(ctx, V, wx, lit) {
     const x = Math.round(wx - V.cam);
     if (x < -20 || x > V.w + 20) return;
@@ -222,70 +148,601 @@
     }
   }
 
-  // Low Danish country house: limewashed (or brick) walls, optional black
-  // half-timbering, a thick reed-thatch roof with a dark ridge. Door at
-  // wx + P.doorAt, 12 px wide, so a door hotspot sits at wx + P.doorAt + 6.
-  function cottage(ctx, V, wx, P) {
-    const x = Math.round(wx - V.cam), wl = V.wl, W = P.w || 90, HH = P.h || 34;
-    if (x > V.w + 20 || x + W < -20) return;
-    const wallY = wl - HH;
-    band(ctx, x, wallY, W, HH, P.wall);
-    if (P.brick) {
-      for (let r = 0; r < HH; r += 3) {
-        band(ctx, x, wallY + r, W, 1, P.wallDark);
-        for (let c = (r / 3 & 1) * 3; c < W; c += 6) band(ctx, x + c, wallY + r + 1, 1, 2, P.wallDark);
+  /* ---------- the house kit ---------- */
+  // Every building is a config for house(): walls (limewash, brick, boards,
+  // plaster; optional half-timbering), a roof with its own silhouette and
+  // material, windows, a door, chimneys, dormers, a lean-to and small props.
+  // wx is the left edge of the main wall; offsets in a config are from there.
+
+  // Half-width of a roof at row r (0 = ridge) for each silhouette.
+  //   gable    the gable end faces us: a triangle (gableEnd fills it with wall)
+  //   hip      hipped ends seen from the eaves side: a trapezoid
+  //   halfhip  a gable with its top clipped (halvvalm)
+  //   long     a plain gable roof seen from the eaves side
+  //   mansard  steep lower slope, shallow upper slope
+  function roofHalf(shape, r, RH, full) {
+    const t = RH > 1 ? r / (RH - 1) : 1;
+    if (shape === 'gable' || shape === 'gableEnd') return Math.round(3 + t * (full - 3));
+    if (shape === 'hip') { const top = Math.max(6, Math.round(full - RH * 1.2)); return Math.round(top + Math.pow(t, 0.75) * (full - top)); }
+    if (shape === 'halfhip') { const k = Math.round(RH * 0.4); return r < k ? Math.round(full - (k - r) * 1.7) : full; }
+    if (shape === 'mansard') {
+      const k = Math.round(RH * 0.4);
+      return r < k ? Math.round(full - 5 - (k - r) * 2.4) : Math.round(full - 5 + (r - k) * 5 / Math.max(1, RH - 1 - k));
+    }
+    return r === 0 ? full - 2 : r === 1 ? full - 1 : full;   // long
+  }
+  // One row of roof material.
+  function roofRow(ctx, V, R, x0, y, w, r, RH, seed) {
+    const k = R.kind;
+    band(ctx, x0, y, w, 1, R.c);
+    if (k === 'thatch') {
+      if (r < 3) { band(ctx, x0, y, w, 1, R.ridge); if (r === 2) for (let c = 1; c < w; c += 3) band(ctx, x0 + c, y + 1, 1, 1, R.ridge); }
+      else if (r >= RH - 2) {   // the cut reed edge, with straws hanging below it
+        band(ctx, x0, y, w, 1, r === RH - 1 ? R.d : R.l);
+        if (r === RH - 1) for (let c = 1; c < w - 1; c += 2) if (V.noise(seed + c * 2.3) > 0.45) band(ctx, x0 + c, y + 1, 1, 1 + (V.noise(seed + c) > 0.8 ? 1 : 0), R.d);
+      } else {
+        const tier = (r - 3) % 5;   // the reed is laid in courses: a shadow under each, a lit top
+        if (tier === 4) for (let c = 0; c < w; c++) { if (V.noise(seed + c * 0.9 + r) > 0.25) band(ctx, x0 + c, y, 1, 1, R.d); }
+        else if (tier === 0) for (let c = 0; c < w; c += 2) { if (V.noise(seed + c * 1.7 + r) > 0.4) band(ctx, x0 + c, y, 1, 1, R.l); }
+        for (let c = 1; c < w - 1; c += 2) if (V.noise(seed + c * 1.31 + r * 7.7) > 0.68) band(ctx, x0 + c, y, 1, 1, R.d);
+        band(ctx, x0 + w - 3, y, 2, 1, R.d);
+        if (R.moss) for (let c = 2; c < w - 2; c += 3) if (V.noise(seed * 0.7 + (c >> 2) * 3.1 + (r >> 2) * 9.3) > 0.9) band(ctx, x0 + c, y, 3, 1, R.moss);
       }
+    } else if (k === 'tile') {
+      const m = r % 3;
+      if (r < 2) band(ctx, x0, y, w, 1, R.ridge || R.d);
+      else if (m === 2) band(ctx, x0, y, w, 1, R.d);
+      else {
+        for (let c = ((r / 3 | 0) & 1) * 2; c < w; c += 4) { band(ctx, x0 + c, y, 1, 1, R.d); if (m === 0) band(ctx, x0 + c + 1, y, 2, 1, R.l); }
+        if (r === RH - 1 || r === RH - 2) for (let c = ((r / 3 | 0) & 1) * 2; c < w; c += 4) band(ctx, x0 + c + 3, y + 1, 1, 1, R.d);
+      }
+      band(ctx, x0 + w - 2, y, 1, 1, R.d);
+      if (R.moss && r > 2) for (let c = 0; c < w; c += 3) if (V.noise(seed + (c >> 2) * 2.3 + (r >> 1) * 5.9) > 0.9) band(ctx, x0 + c, y, 2, 1, R.moss);
+    } else if (k === 'slate') {
+      if (r < 1) band(ctx, x0, y, w, 1, R.ridge || R.d);
+      else if (r % 2 === 1) band(ctx, x0, y, w, 1, R.d);
+      else for (let c = ((r >> 1) & 1) * 2; c < w; c += 4) band(ctx, x0 + c, y, 1, 1, V.noise(seed + c + r * 3) > 0.8 ? R.l : R.d);
+    } else {   // felt: tarred roofing felt on boards, with battens
+      for (let c = 3; c < w; c += 7) band(ctx, x0 + c, y, 1, 1, R.d);
+      if (r === 0) band(ctx, x0, y, w, 1, R.ridge || R.d);
+    }
+    band(ctx, x0, y, 1, 1, R.d); band(ctx, x0 + w - 1, y, 1, 1, R.d);
+    if (R.snow) {
+      if (r < 3) band(ctx, x0, y, w, 1, r === 2 ? '#c8ccd8' : '#e4e6ee');
+      else for (let c = 0; c < w; c += 2) if (V.noise(seed + c * 0.7 + r * 3.3) > 0.78 - (r < 6 ? 0.3 : 0)) band(ctx, x0 + c, y, 2, 1, '#dcdee8');
+    }
+  }
+  // Wall material over a rectangle.
+  function paintWall(ctx, V, x, y, w, h, Wl, seed) {
+    band(ctx, x, y, w, h, Wl.c);
+    if (Wl.kind === 'brick') {
+      for (let r = 0; r < h; r += 3) {
+        band(ctx, x, y + r, w, 1, Wl.d);
+        for (let c = (r / 3 & 1) * 3; c < w; c += 6) band(ctx, x + c, y + r + 1, 1, 2, Wl.d);
+      }
+      for (let i = 0; i < w * h / 60; i++) band(ctx, x + Math.floor(V.noise(seed + i * 4.7) * w), y + 1 + 3 * Math.floor(V.noise(seed + i * 2.9) * (h / 3)), 2, 2, Wl.l || Wl.c);
+    } else if (Wl.kind === 'boards') {
+      for (let c = 0; c < w; c += 4) {
+        const n = V.noise(seed + c * 0.53);
+        if (n > 0.66) band(ctx, x + c + 1, y, 3, h, Wl.l || Wl.c); else if (n < 0.2) band(ctx, x + c + 1, y, 3, h, Wl.d);
+        band(ctx, x + c, y, 1, h, Wl.d); band(ctx, x + c + 2, y + 2 + Math.floor(n * 6), 1, 1, '#00000055');   // nail heads
+      }
+      for (let c = 2; c < w; c += 8) if (V.noise(seed + c) > 0.5) band(ctx, x + c, y + Math.floor(V.noise(seed + c * 3) * h), 1, 3, Wl.l || Wl.d);
     } else {
-      for (let i = 0; i < W * 0.8; i++) {
-        const n1 = V.noise(i * 5.1 + wx), n2 = V.noise(i * 3.7 + wx);
-        ctx.fillStyle = P.wallDark;
-        ctx.fillRect(x + Math.floor(n1 * W), wallY + Math.floor(n2 * HH), 1, 1);
+      for (let i = 0; i < w * h / 24; i++) band(ctx, x + Math.floor(V.noise(seed + i * 5.1) * w), y + Math.floor(V.noise(seed + i * 3.7) * h), 1, 1, Wl.d);
+    }
+    for (let c = 0; c < w; c++) {   // splash and weathering just above the plinth
+      const k = Math.floor(V.noise(seed + c * 0.31) * 4);
+      if (k) band(ctx, x + c, y + h - 4 - k, 1, k, '#00000018');
+    }
+    if (Wl.quoins) for (let r = 0; r < h - 4; r += 4) { const qw = (r >> 2) & 1 ? 4 : 6; band(ctx, x, y + r, qw, 3, Wl.quoins); band(ctx, x + w - qw, y + r, qw, 3, Wl.quoins); }
+    if (Wl.timber) {   // bindingsværk: posts, sill, top plate, a rail and braces at the ends
+      const T = Wl.timber, step = Wl.post || 14;
+      band(ctx, x, y, w, 2, T); band(ctx, x, y + h - 6, w, 2, T);
+      if (Wl.rail) band(ctx, x, y + Wl.rail, w, 2, T);
+      for (let c = 0; c <= w - 3; c += step) band(ctx, x + c, y, 2, h - 4, T);
+      band(ctx, x + w - 2, y, 2, h - 4, T);
+      if (Wl.brace !== false) {
+        const bh = Math.min(step, (Wl.rail || h - 6) - 2);
+        for (let i = 0; i < bh; i++) { band(ctx, x + 2 + i, y + 2 + bh - i, 2, 1, T); band(ctx, x + w - 4 - i, y + 2 + bh - i, 2, 1, T); }
       }
     }
-    if (P.timber) {   // bindingsværk: posts every 15 px, a rail under the windows
-      for (let c = 0; c <= W - 3; c += 15) band(ctx, x + c, wallY, 3, HH, P.timber);
-      band(ctx, x + W - 3, wallY, 3, HH, P.timber);
-      band(ctx, x, wallY + 14, W, 2, P.timber);
-      band(ctx, x, wallY, W, 2, P.timber);
+    if (Wl.dentil) {   // savtakket gesims: a saw-tooth brick cornice under the eaves
+      band(ctx, x - 1, y + 1, w + 2, 1, Wl.d);
+      for (let c = 0; c < w; c += 2) band(ctx, x + c, y + 2, 1, 1, Wl.d);
     }
-    // thatch: a steep roof with rounded eaves, streaked reed, dark ridge
-    const RH = P.roofH || 30, OVER = 6, CX = x + (W >> 1), half0 = 10, half1 = (W >> 1) + OVER;
-    for (let r = 0; r < RH; r++) {
-      const half = half0 + Math.round(Math.pow(r / (RH - 1), 0.8) * (half1 - half0));
-      const y = wallY - RH + r + 2;
-      band(ctx, CX - half, y, half * 2, 1, r < 3 ? P.ridge : (r > RH - 3 ? P.thatchDark : P.thatch));
-      if (r > 3 && r < RH - 2) for (let c = -half + 2; c < half - 1; c += 3) {
-        if (V.noise(wx + c * 1.3 + r * 7.1) > 0.55) band(ctx, CX + c, y, 1, 1, P.thatchDark);
+  }
+  function plinth(ctx, V, x, wl, w, B, seed) {
+    if (!B) return;
+    const h = B.h || 4;
+    if (B.kind === 'stone') {   // kampesten: rounded field stones
+      band(ctx, x, wl - h, w, h, '#4a4640');
+      for (let c = 0; c < w;) {
+        const sw = 3 + Math.floor(V.noise(seed + c * 1.9) * 4), g = ['#7a766c', '#8a847a', '#6a665e', '#9a9488'][Math.floor(V.noise(seed + c) * 4)];
+        band(ctx, x + c, wl - h + 1, sw - 1, h - 1, g); band(ctx, x + c, wl - h + 1, sw - 1, 1, '#aaa496');
+        c += sw;
       }
+    } else if (B.kind === 'granite') {
+      band(ctx, x, wl - h, w, h, '#6a6a70');
+      for (let c = 0; c < w; c += 10) band(ctx, x + c, wl - h, 1, h, '#4a4a52');
+      band(ctx, x, wl - h, w, 1, '#8a8a92');
+    } else {   // tar (tjæret sokkel) or brick
+      band(ctx, x, wl - h, w, h, B.c || '#2a2622');
+      if (B.kind === 'brick') for (let r = 1; r < h; r += 3) band(ctx, x, wl - h + r, w, 1, B.d || '#4a2a22');
+      else band(ctx, x, wl - h, w, 1, '#3a3632');
     }
-    // ridge pegs (kragtræer) and the eave shadow
-    for (let c = -half0 + 3; c < half0 - 2; c += 4) band(ctx, CX + c, wallY - RH, 2, 3, P.ridge);
-    band(ctx, x, wallY + 2, W, 1, P.thatchDark);
-    if (P.chimney != null) {
-      band(ctx, x + P.chimney, wallY - RH - 4, 7, 10, P.chimneyC || '#e8e4dc');
-      band(ctx, x + P.chimney - 1, wallY - RH - 5, 9, 2, '#8a3a30');
-      const puff = (Math.floor(V.t / 3) % 3);
-      ctx.save(); ctx.globalAlpha = 0.45;
-      band(ctx, x + P.chimney + 1 + puff, wallY - RH - 11 - puff * 3, 5 - puff, 4 + puff, '#c8c4cc');
+  }
+  function houseWindow(ctx, V, x, y, w, h, o) {
+    const f = o.frame || '#e8e0cc', lit = o.lit;
+    const glass = lit ? '#f2c76a' : (o.glass || '#3a4a5c'), hi = lit ? '#ffe8a8' : '#6a7a90';
+    if (o.shut) {
+      band(ctx, x - 5, y - 1, 4, h + 2, o.shut); band(ctx, x + w + 1, y - 1, 4, h + 2, o.shut);
+      band(ctx, x - 5, y + (h >> 1), 4, 1, '#00000044'); band(ctx, x + w + 1, y + (h >> 1), 4, 1, '#00000044');
+    }
+    if (o.arch) { band(ctx, x, y - 3, w, 3, f); band(ctx, x + 1, y - 4, w - 2, 1, f); band(ctx, x + 1, y - 2, w - 2, 2, glass); }
+    band(ctx, x - 1, y - 1, w + 2, h + 2, f);
+    band(ctx, x - 2, y - 2, w + 4, 1, '#00000030');   // the reveal: a frame sunk into the wall
+    band(ctx, x, y, w, h, glass);
+    band(ctx, x, y, w, 1, '#00000055'); band(ctx, x, y, 1, h, '#00000040');
+    band(ctx, x + 1, y + 1, Math.max(2, w >> 2), 1, hi); band(ctx, x + 1, y + 2, 1, Math.max(1, (h >> 2) - 1), hi);
+    if (!lit && w > 6) { band(ctx, x + w - 3, y + h - 4, 1, 1, hi); band(ctx, x + w - 4, y + h - 3, 1, 1, hi); }
+    if (o.curtain) { band(ctx, x, y, 2, h, o.curtain); band(ctx, x + w - 2, y, 2, h, o.curtain); }
+    if (lit && h > 7) { band(ctx, x, y + 1, w, 2, '#f4ecd8'); for (let c = 0; c < w; c += 2) band(ctx, x + c, y + 3, 1, 1, '#f4ecd8'); }
+    const cols = o.cols || 2, rows = o.rows || 2;
+    for (let i = 1; i < cols; i++) band(ctx, x + Math.round(i * w / cols), y, 1, h, f);
+    for (let i = 1; i < rows; i++) band(ctx, x, y + Math.round(i * h / rows), w, 1, f);
+    if (lit) glow(ctx, x + w / 2, y + h / 2, w + 4, '#ffc870', 0.1);
+    band(ctx, x - 2, y + h + 1, w + 4, 1, o.sill || '#d8d0c0'); band(ctx, x - 2, y + h + 2, w + 4, 1, '#00000040');
+    if (o.snow) band(ctx, x - 2, y + h + 1, w + 4, 1, '#e4e6ee');
+    if (o.pots) for (let c = 1; c < w; c += 4) {   // geraniums on the sill
+      band(ctx, x + c, y + h - 2, 2, 2, '#a85a3a'); band(ctx, x + c, y + h - 4, 2, 2, o.pots); band(ctx, x + c + 1, y + h - 5, 1, 1, '#4e7a3a');
+    }
+  }
+  // Door centred on cx, standing on y = base.
+  function houseDoor(ctx, V, cx, base, o) {
+    const w = o.w || 12, h = o.h || 24, x = cx - (w >> 1), st = o.steps || 0, b = base - st * 2, y = b - h;
+    const fr = o.frame || '#e8e0cc';
+    if (!st && o.kind !== 'gate') { band(ctx, x - 2, base - 1, w + 4, 2, '#8a867c'); band(ctx, x - 2, base - 1, w + 4, 1, '#a8a49a'); }
+    for (let s = 0; s < st; s++) { band(ctx, x - 2 - s * 2, b + s * 2, w + 4 + s * 4, 2, s & 1 ? '#7a766c' : '#8a867c'); band(ctx, x - 2 - s * 2, b + s * 2, w + 4 + s * 4, 1, '#a8a49a'); }
+    if (o.arch) {   // a brick arch over a barn gate
+      for (let i = 0; i < 4; i++) band(ctx, x - 2 + i, y - 4 + i, w + 4 - i * 2, 1, o.arch);
+    }
+    band(ctx, x - 1, y - 1, w + 2, h + 1, fr);
+    band(ctx, x, y, w, h, o.c);
+    if (o.kind === 'gate') {   // double gate with braces; o.ajar opens the right leaf
+      const hw = w >> 1;
+      if (o.ajar) { band(ctx, x + hw, y, w - hw, h, '#1a120c'); band(ctx, x + hw, y + h - 4, w - hw, 4, '#2a2016'); }
+      for (let c = 0; c < (o.ajar ? hw : w); c += 3) band(ctx, x + c, y, 1, h, o.l);
+      const leaves = o.ajar ? [x] : [x, x + hw];
+      leaves.forEach((lx) => {
+        band(ctx, lx, y + 2, hw, 2, o.d || '#3a2a1c'); band(ctx, lx, y + h - 4, hw, 2, o.d || '#3a2a1c');
+        for (let i = 0; i < h - 8; i++) band(ctx, lx + Math.round(i * (hw - 2) / (h - 8)), y + h - 5 - i, 2, 1, o.d || '#3a2a1c');
+      });
+      if (o.ajar) { band(ctx, x + w - 3, y, 3, h, o.l); band(ctx, x + w - 3, y, 1, h, o.d || '#3a2a1c'); }
+      else band(ctx, x + hw - 1, y, 1, h, '#1a120c');
+    } else if (o.kind === 'panel') {   // painted panel door; o.orn draws the Sønderjysk diamond and sunburst
+      const pw = (w - 5) >> 1;
+      [[2, 3, 8], [2, 13, h - 16]].forEach(([dx, dy, ph]) => {
+        band(ctx, x + dx, y + dy, pw, ph, o.l); band(ctx, x + dx + pw + 1, y + dy, pw, ph, o.l);
+      });
+      if (o.orn) {
+        for (let i = 0; i < 3; i++) { band(ctx, x + 2 + (pw >> 1) - i, y + 5 + i, 1 + i * 2, 1, o.orn); band(ctx, x + 2 + (pw >> 1) - i, y + 9 - i, 1 + i * 2, 1, o.orn); }
+        for (let i = 0; i < 3; i++) { band(ctx, x + 3 + pw + (pw >> 1) - i, y + 5 + i, 1 + i * 2, 1, o.orn); band(ctx, x + 3 + pw + (pw >> 1) - i, y + 9 - i, 1 + i * 2, 1, o.orn); }
+      }
+      band(ctx, x + w - 3, y + (h >> 1), 2, 2, '#c9a227');
+    } else {   // plank or dutch (staldør)
+      for (let c = 3; c < w; c += 3) band(ctx, x + c, y, 1, h, o.l);
+      band(ctx, x + 1, y + 3, 6, 1, '#1a1410'); band(ctx, x + 1, y + h - 5, 6, 1, '#1a1410');   // strap hinges
+      if (o.kind === 'dutch') band(ctx, x, y + (h >> 1), w, 1, o.d || '#1a1410');
+      band(ctx, x + w - 3, y + (h >> 1) + 1, 2, 2, '#c9a227');
+    }
+    if (o.fan) {   // fanlight over the door
+      const fy = y - 6;
+      band(ctx, x - 1, fy - 1, w + 2, 7, fr);
+      band(ctx, x + 1, fy, w - 2, 5, o.lit ? '#f2c76a' : '#4a5a6a');
+      for (let i = 1; i < 4; i++) band(ctx, x + Math.round(i * w / 4), fy, 1, 5, fr);
+    }
+    if (o.canopy) {
+      const cy = y - (o.fan ? 9 : 3);
+      band(ctx, x - 4, cy - 2, w + 8, 2, o.canopy); band(ctx, x - 3, cy - 3, w + 6, 1, o.canopy);
+      band(ctx, x - 3, cy, 1, 3, o.canopy); band(ctx, x + w + 2, cy, 1, 3, o.canopy);
+    }
+    if (o.lamp) { band(ctx, x + w + 3, y - 2, 3, 4, '#2a2630'); band(ctx, x + w + 4, y - 1, 1, 2, '#f8d878'); glow(ctx, x + w + 4, y, 10, '#f8d878', 0.18); }
+  }
+  // A chimney standing on the roof at y = base; smoke drifts off it if lit.
+  function houseChimney(ctx, V, x, base, h, o, lit, seed) {
+    const w = o.w || 6, top = base - h;
+    band(ctx, x, top, w, h + 3, o.c);
+    if (o.kind === 'brick') for (let r = 1; r < h + 3; r += 2) band(ctx, x, top + r, w, 1, o.d);
+    else band(ctx, x + w - 1, top, 1, h + 3, o.d);
+    band(ctx, x - 1, top - 1, w + 2, 2, o.cap || '#2a2420');
+    if (lit) {
+      ctx.save();
+      for (let i = 0; i < 3; i++) {
+        const p = mod(V.t * 0.35 + i / 3 + seed, 1), s = 2 + Math.round(p * 3);
+        ctx.globalAlpha = 0.45 * (1 - p); ctx.fillStyle = o.smoke || '#c8c4cc';
+        ctx.fillRect(Math.round(x + 1 + p * 9 + Math.sin(V.t + i) * 1.5), Math.round(top - 3 - p * 15), s, s);
+      }
       ctx.restore();
     }
-    // door: plank door split in two halves (staldør), a latch
-    const dx = x + P.doorAt;
-    band(ctx, dx - 1, wl - 25, 14, 25, P.trim || '#e8e0cc');
-    band(ctx, dx, wl - 24, 12, 24, P.door);
-    band(ctx, dx, wl - 13, 12, 1, P.doorLight);
-    for (let c = 3; c < 12; c += 3) band(ctx, dx + c, wl - 24, 1, 24, P.doorLight);
-    band(ctx, dx + 9, wl - 12, 2, 2, '#c9a227');
-    // small-paned windows
-    (P.windows || []).forEach((ox) => {
-      const wy = wallY + 7;
-      band(ctx, x + ox - 1, wy - 1, 13, 12, P.trim || '#e8e0cc');
-      band(ctx, x + ox, wy, 11, 10, P.lit ? '#f2c76a' : '#3a4a5c');
-      band(ctx, x + ox + 1, wy + 1, 3, 3, P.lit ? '#ffe8a8' : '#6a7a90');
-      band(ctx, x + ox + 5, wy, 1, 10, P.trim || '#e8e0cc');
-      band(ctx, x + ox, wy + 4, 11, 1, P.trim || '#e8e0cc');
+  }
+  // Lean-to on side 'L' or 'R' of the wall line x0..x1: a single-pitch roof
+  // falling away from the house, open (with what is stored in it) or closed.
+  function leanTo(ctx, V, x0, x1, wl, o, seed) {
+    const w = o.w, h = o.h, side = o.side, lx = side === 'L' ? x0 - w : x1;
+    for (let c = 0; c < w; c++) {
+      const d = side === 'L' ? w - c : c + 1, ry = wl - h - 5 + Math.round(d * 5 / w), x = lx + c;
+      band(ctx, x, ry + 3, 1, wl - ry - 3, o.open ? '#1e1812' : o.wall.c);
+      band(ctx, x, ry, 1, 3, o.roof.c); band(ctx, x, ry + 2, 1, 1, o.roof.d);
+      if (o.roof.snow) band(ctx, x, ry, 1, 1, '#e4e6ee');
+      if (!o.open && o.wall.kind === 'boards' && (c & 3) === 0) band(ctx, x, ry + 3, 1, wl - ry - 3, o.wall.d);
+    }
+    if (!o.open && o.wall.timber) {
+      band(ctx, lx, wl - 6, w, 2, o.wall.timber);
+      for (let c = 0; c < w; c += 12) band(ctx, lx + c, wl - h, 2, h - 4, o.wall.timber);
+    }
+    const inner = side === 'L' ? lx + 2 : lx + 1, iw = w - 3, top = wl - h + 2;
+    if (o.open) {
+      band(ctx, side === 'L' ? lx : lx + w - 2, top - 2, 2, h, o.post || '#4a3a2a');
+      if (o.stuff === 'wood') {   // stacked split logs
+        for (let r = 0; r < Math.floor((h - 4) / 3); r++) for (let c = (r & 1); c < iw - 2; c += 3) {
+          band(ctx, inner + c, wl - 4 - r * 3, 3, 3, '#6a4a30'); band(ctx, inner + c + 1, wl - 3 - r * 3, 1, 1, '#b8946a');
+        }
+      } else if (o.stuff === 'peat') {   // tørv: dark peat stacked crosswise
+        for (let r = 0; r < Math.floor((h - 4) / 2); r++) for (let c = (r & 1) * 2; c < iw - 3; c += 5) band(ctx, inner + c, wl - 3 - r * 2, 4, 2, r & 1 ? '#3a2a1e' : '#4a3626');
+      } else if (o.stuff === 'boat') {   // oars, floats and a fish box
+        band(ctx, inner + 2, top + 1, 1, h - 4, '#a8946a'); band(ctx, inner + 4, top + 2, 1, h - 5, '#a8946a');
+        band(ctx, inner + 1, wl - 8, 3, 5, '#c8b070'); band(ctx, inner + 3, wl - 9, 3, 5, '#c8b070');
+        for (let i = 0; i < 3; i++) band(ctx, inner + 8 + i * 4, top + 3 + (i & 1) * 2, 3, 3, i & 1 ? '#5a9a7a' : '#c85a3a');
+        band(ctx, inner + 7, wl - 6, iw - 8, 6, '#6a5a44'); band(ctx, inner + 7, wl - 6, iw - 8, 1, '#8a7a5a');
+      }
+    } else if (o.win) {
+      houseWindow(ctx, V, lx + (w >> 1) - 4, wl - h + 4, 8, 7, { frame: o.frame, lit: o.lit });
+    }
+  }
+  // Dormers ("kviste"): front (the wall rises through the eaves into a small
+  // gable), eyebrow (thatch arching over a window), hoist (barn hatch with a
+  // pulley beam), box (a small gabled box in a slate or tile roof).
+  function dormer(ctx, V, x, wallY, yTop, P, D, seed) {
+    const cx = x + D.x, w = D.w || 14, R = P.roof;
+    if (D.kind === 'front') {
+      const h = D.h || 16, dx = cx - (w >> 1), top = wallY - h;
+      paintWall(ctx, V, dx, top, w, h + 3, Object.assign({}, D.wall || P.wall, { timber: null, quoins: null, dentil: false }), seed + 3);
+      for (let r = 0; r < (w >> 1) + 2; r++) band(ctx, cx - r - 1, top - (w >> 1) - 2 + r, (r + 1) * 2, 1, r < 2 ? (D.edge || R.d) : (D.gable || (D.wall || P.wall).c));
+      for (let r = 0; r < (w >> 1) + 2; r++) { band(ctx, cx - r - 2, top - (w >> 1) - 2 + r, 2, 1, D.edge || R.d); band(ctx, cx + r, top - (w >> 1) - 2 + r, 2, 1, D.edge || R.d); }
+      houseWindow(ctx, V, cx - 5, top + 4, 10, 9, { frame: P.winStyle.frame, lit: P.lit, cols: 2, rows: 2 });
+      if (D.vent) { band(ctx, cx - 1, top - 5, 3, 2, '#1a120c'); }
+    } else if (D.kind === 'eyebrow') {
+      const wy = yTop + Math.round(R.h * 0.45);
+      houseWindow(ctx, V, cx - 4, wy, 8, 6, { frame: P.winStyle.frame, lit: P.lit, cols: 2, rows: 1 });
+      for (let c = -w / 2; c < w / 2; c++) {
+        const lift = Math.round(Math.cos(c / (w / 2) * Math.PI / 2) * 4);
+        band(ctx, cx + c, wy - 2 - lift, 1, 2 + lift, R.c); band(ctx, cx + c, wy - 3 - lift, 1, 1, R.d);
+      }
+    } else if (D.kind === 'hoist') {   // hejsekvist with the hay hatch and pulley beam
+      const h = D.h || 14, dx = cx - (w >> 1), top = wallY - h;
+      band(ctx, dx, top, w, h + 2, D.c || '#5a4030');
+      band(ctx, dx + 2, top + 2, w - 4, h - 2, '#1a120c');
+      band(ctx, dx + 2, top + h - 4, w - 4, 2, '#c8a84a');
+      for (let r = 0; r < (w >> 1) + 3; r++) band(ctx, cx - r - 1, top - (w >> 1) - 3 + r, (r + 1) * 2, 1, r < 2 ? R.ridge || R.d : R.c);
+      band(ctx, cx - 1, top - 4, 2, 2, '#3a2a1c'); band(ctx, cx, top - 3, 9, 2, '#4a3a2a');
+      const sw = Math.round(Math.sin(V.t * 0.8) * 1);
+      band(ctx, cx + 8 + sw, top - 1, 1, h, '#a8946a'); band(ctx, cx + 7 + sw, top + h - 1, 3, 2, '#5a5a62');
+    } else {   // box
+      const h = D.h || 10, dx = cx - (w >> 1), dy = yTop + (D.y || Math.round(R.h * 0.45));
+      band(ctx, dx, dy, w, h, D.c || P.wall.c);
+      houseWindow(ctx, V, dx + 2, dy + 2, w - 4, h - 3, { frame: P.winStyle.frame, lit: P.lit, cols: 2, rows: 1, snow: R.snow });
+      for (let r = 0; r < (w >> 1) + 2; r++) band(ctx, cx - r - 1, dy - (w >> 1) - 2 + r, (r + 1) * 2, 1, r === 0 || r === (w >> 1) + 1 ? R.d : (R.snow && r < 3 ? '#e4e6ee' : R.c));
+    }
+  }
+  function house(ctx, V, wx, P) {
+    const x = Math.round(wx - V.cam), wl = V.wl, W = P.w, H = P.h;
+    const lw = P.lean ? P.lean.w : 0;
+    if (x - lw - 40 > V.w || x + W + lw + 40 < 0) return;
+    const wallY = wl - H, seed = wx * 0.37, R = P.roof, RH = R.h;
+    const full = (W >> 1) + (R.over != null ? R.over : 6), cx = x + (W >> 1);
+    const yTop = wallY - RH + (R.sink != null ? R.sink : 2);
+    if (P.behind) P.behind(ctx, V, x, wallY, wl, yTop);
+    const gx0 = x - (P.lean && P.lean.side === 'L' ? lw : 0) - 3, gx1 = x + W + (P.lean && P.lean.side === 'R' ? lw : 0) + 3;
+    band(ctx, gx0, wl, gx1 - gx0, 1, '#00000048'); band(ctx, gx0 + 3, wl + 1, gx1 - gx0 - 6, 1, '#00000028');
+    if (P.lean) leanTo(ctx, V, x, x + W, wl, P.lean, seed);
+    paintWall(ctx, V, x, wallY, W, H, P.wall, seed);
+    plinth(ctx, V, x - 1, wl, W + 2, P.plinth, seed);
+    (P.win || []).forEach((o) => houseWindow(ctx, V, x + o.x, wallY + (o.y != null ? o.y : 7), o.w || 11, o.h || 10, Object.assign({ lit: P.lit }, P.winStyle, o)));
+    if (P.door) houseDoor(ctx, V, x + P.door.x, wl - (P.door.sill || 0), Object.assign({ lit: P.lit }, P.door));
+    // the roof (a gable end facing us is wall inside a frame of roof edge)
+    if (R.shape === 'gableEnd') {
+      const e = R.edge || 4;
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(cx, yTop); ctx.lineTo(cx + full, yTop + RH); ctx.lineTo(cx - full, yTop + RH); ctx.closePath(); ctx.clip();
+      paintWall(ctx, V, cx - full, yTop, full * 2, RH, Object.assign({}, P.gableWall || P.wall, { timber: null, quoins: null, dentil: false }), seed + 1);
+      ctx.restore();
+      for (let r = 0; r < RH; r++) {
+        const half = roofHalf('gable', r, RH, full), y = yTop + r;
+        roofRow(ctx, V, R, cx - half, y, Math.min(e + 1, half), r, RH, seed);
+        roofRow(ctx, V, R, cx + half - Math.min(e + 1, half), y, Math.min(e + 1, half), r, RH, seed + 9);
+        if (r < 3) roofRow(ctx, V, R, cx - half, y, half * 2, r, RH, seed);
+      }
+      if (R.dentil) for (let r = 4; r < RH - 2; r += 2) { const half = roofHalf('gable', r, RH, full); band(ctx, cx - half + e + 1, yTop + r, 1, 1, P.wall.d); band(ctx, cx + half - e - 2, yTop + r, 1, 1, P.wall.d); }
+      band(ctx, x - 2, wallY + 1, W + 4, 1, R.d);
+      if (P.gable) P.gable(ctx, V, cx, yTop, RH);
+    } else {
+      for (let r = 0; r < RH; r++) {
+        const half = roofHalf(R.shape, r, RH, full);
+        roofRow(ctx, V, R, cx - half, yTop + r, half * 2, r, RH, seed);
+      }
+      if (R.kind === 'thatch' && R.pegs !== false) {   // kragtræer: crossed pegs along the ridge
+        const top = roofHalf(R.shape, 0, RH, full);
+        for (let c = -top + 4; c < top - 4; c += 6) { band(ctx, cx + c, yTop - 2, 1, 1, R.ridge); band(ctx, cx + c + 2, yTop - 2, 1, 1, R.ridge); band(ctx, cx + c + 1, yTop - 1, 1, 1, R.ridge); }
+      }
+      band(ctx, x, yTop + RH, W, 1, R.d);   // shadow under the eaves
+      band(ctx, x, yTop + RH + 1, W, 2, '#00000030'); band(ctx, x, yTop + RH + 3, W, 1, '#00000018');
+    }
+    (P.dormers || []).forEach((D) => dormer(ctx, V, x, wallY, yTop, P, D, seed));
+    (P.chim || []).forEach((c, i) => {
+      const cw = c.w || 6, mid = x + c.x + (cw >> 1);
+      let r = 0;
+      while (r < RH - 1 && Math.abs(mid - cx) > roofHalf(R.shape, r, RH, full) - 4) r++;
+      houseChimney(ctx, V, x + c.x, yTop + r + 1, c.h || 8, c, P.smoke !== false, i * 0.37 + seed);
     });
-    band(ctx, x - 1, wl - 4, W + 2, 4, P.plinth || '#5a5048');
+    if (P.front) P.front(ctx, V, x, wallY, wl, yTop);
+    yardBits(ctx, V, gx0, gx1, wl, P.yard || {}, seed);
+  }
+  // Weeds, tufts and small stones where the walls meet the ground.
+  function yardBits(ctx, V, x0, x1, wl, Y, seed) {
+    const g1 = Y.g1 || '#4e6a3a', g2 = Y.g2 || '#6a8a4a';
+    for (let x = x0; x < x1; x += 3) {
+      const n = V.noise(seed + x * 0.77);
+      if (n > 0.8 || x - x0 < 4 || x1 - x < 5) {
+        if (Y.snow) { band(ctx, x, wl - 2, 4, 2, '#e4e6ee'); band(ctx, x + 1, wl - 3, 2, 1, '#f0f0f6'); continue; }
+        const sw = Math.round(Math.sin(V.t * 1.3 + x) * 0.5);
+        band(ctx, x, wl - 3, 1, 3, g1); band(ctx, x + 1 + sw, wl - 5, 1, 5, g2); band(ctx, x + 2, wl - 2, 1, 2, g1);
+      } else if (n < 0.08) { band(ctx, x, wl - 2, 3, 2, '#7a766c'); band(ctx, x, wl - 2, 2, 1, '#9a948a'); }
+    }
+  }
+
+  /* small yard props drawn by building configs (screen coords) */
+  function rainBarrel(ctx, x, wl) {
+    band(ctx, x, wl - 10, 8, 10, '#5a4030'); band(ctx, x, wl - 9, 8, 1, '#2a2420'); band(ctx, x, wl - 3, 8, 1, '#2a2420');
+    band(ctx, x + 1, wl - 10, 6, 1, '#3a5a6a'); band(ctx, x + 2, wl - 10, 1, 10, '#6a5040');
+  }
+  function clogs(ctx, x, wl) {   // træsko left by the door
+    band(ctx, x, wl - 2, 4, 2, '#a8865a'); band(ctx, x + 5, wl - 2, 4, 2, '#9a7a50'); band(ctx, x, wl - 2, 1, 1, '#6a5038'); band(ctx, x + 5, wl - 2, 1, 1, '#6a5038');
+  }
+  function bucket(ctx, x, wl) {
+    band(ctx, x, wl - 6, 6, 6, '#7a5a3a'); band(ctx, x, wl - 5, 6, 1, '#3a3632'); band(ctx, x, wl - 2, 6, 1, '#3a3632');
+    band(ctx, x + 1, wl - 8, 1, 2, '#3a3632'); band(ctx, x + 4, wl - 8, 1, 2, '#3a3632'); band(ctx, x + 2, wl - 9, 2, 1, '#3a3632');
+  }
+  function bench(ctx, x, wl, w) {
+    band(ctx, x, wl - 6, w, 2, '#7a5a3a'); band(ctx, x + 1, wl - 4, 1, 4, '#4a3a2a'); band(ctx, x + w - 2, wl - 4, 1, 4, '#4a3a2a');
+  }
+  function hollyhocks(ctx, V, x, wl, n, seed) {   // stokroser along the wall
+    for (let i = 0; i < n; i++) {
+      const sx = x + i * 3, hgt = 14 + Math.floor(V.noise(seed + i * 3.1) * 8), sw = Math.round(Math.sin(V.t * 1.1 + i) * 0.6);
+      band(ctx, sx, wl - hgt, 1, hgt, '#4e6a3a');
+      for (let k = 3; k < hgt - 2; k += 3) band(ctx, sx - 1 + sw, wl - hgt + k, 3, 2, ['#d86a8a', '#e8a0b8', '#b83a5a', '#f0e0e8'][(i + k) & 3]);
+      band(ctx, sx - 1, wl - 4, 3, 2, '#3e5a30');
+    }
+  }
+  function churnStand(ctx, x, wl) {   // mælkebukken by the lane, with milk churns
+    band(ctx, x, wl - 12, 22, 2, '#7a5a3a'); band(ctx, x + 1, wl - 10, 2, 10, '#4a3a2a'); band(ctx, x + 19, wl - 10, 2, 10, '#4a3a2a');
+    [2, 9, 15].forEach((c) => {
+      band(ctx, x + c, wl - 21, 6, 9, '#b8bcc4'); band(ctx, x + c + 1, wl - 23, 4, 2, '#9a9ea8'); band(ctx, x + c, wl - 18, 6, 1, '#8a8e98');
+      band(ctx, x + c + 1, wl - 21, 1, 9, '#d8dce4');
+    });
+  }
+  function breadOven(ctx, x, wl, c, d) {   // a bread oven bulging out of the gable
+    for (let r = 0; r < 12; r++) { const half = Math.round(Math.sqrt(Math.max(0, 144 - (12 - r) * (12 - r))) * 0.7); band(ctx, x, wl - 12 + r, half, 1, r < 2 ? d : c); }
+    band(ctx, x, wl - 3, 8, 3, '#5a5048');
+  }
+  function storkNest(ctx, V, x, y) {   // a stork on its nest on the ridge (summer)
+    band(ctx, x - 6, y - 3, 13, 3, '#5a4630'); band(ctx, x - 7, y - 2, 15, 1, '#6a5640');
+    for (let i = 0; i < 6; i++) band(ctx, x - 6 + i * 2, y - 4 + (i & 1), 2, 1, '#7a6040');
+    const bob = Math.sin(V.t * 1.3) > 0.7 ? 1 : 0;
+    band(ctx, x - 2, y - 9, 6, 5, '#f4f4f0'); band(ctx, x - 2, y - 6, 6, 2, '#1a1a1e');   // body, black flight feathers
+    band(ctx, x + 2, y - 13 + bob, 1, 4, '#f4f4f0'); band(ctx, x + 2, y - 14 + bob, 2, 2, '#f4f4f0');
+    band(ctx, x + 4, y - 13 + bob, 3, 1, '#d84a2a');
+    band(ctx, x, y - 4, 1, 1, '#d84a2a'); band(ctx, x + 2, y - 4, 1, 1, '#d84a2a');
+  }
+  function fishLine(ctx, V, x, wl, w) {   // flatfish drying on a line between two posts
+    band(ctx, x, wl - 22, 1, 22, '#4a3a2a'); band(ctx, x + w, wl - 22, 1, 22, '#4a3a2a'); band(ctx, x, wl - 21, w, 1, '#8a7c60');
+    for (let c = 3; c < w - 2; c += 4) { const s = Math.round(Math.sin(V.t * 1.6 + c) * 0.5); band(ctx, x + c + s, wl - 20, 3, 5, '#a89a80'); band(ctx, x + c + 1 + s, wl - 15, 1, 2, '#8a7c60'); }
+  }
+  function woodpile(ctx, x, wl, w, rows) {
+    for (let r = 0; r < rows; r++) for (let c = (r & 1); c < w - 2; c += 3) { band(ctx, x + c, wl - 3 - r * 3, 3, 3, '#6a4a30'); band(ctx, x + c + 1, wl - 2 - r * 3, 1, 1, '#c8a47a'); }
+  }
+
+  /* ---------- the buildings of each chapter ---------- */
+  // Doors keep the x their door hotspots expect (wx + door.x).
+  const WHITE_FR = '#f0ece0';
+  const B = {
+    // Nybøl 1930: a yellow-washed farmhouse under a half-hipped red tile roof,
+    // a brick frontkvist over the door, woodshed lean-to and rain barrel.
+    nybolHouse: {
+      yard: { g1: '#5a4a2e', g2: '#7a6a40' },
+      w: 112, h: 40, lit: true,
+      wall: { kind: 'lime', c: '#d8b060', d: '#b8904a', dentil: true },
+      plinth: { kind: 'brick', c: '#7a3a2e', d: '#5a2a22', h: 5 },
+      roof: { kind: 'tile', shape: 'halfhip', h: 30, c: '#8a3a30', d: '#6a2a24', l: '#a8503e', ridge: '#5a2420' },
+      winStyle: { frame: WHITE_FR, cols: 3, rows: 2 },
+      win: [{ x: 8, y: 13, w: 12, h: 13 }, { x: 26, y: 13, w: 12, h: 13 }, { x: 78, y: 13, w: 12, h: 13 }, { x: 95, y: 13, w: 12, h: 13 }],
+      door: { x: 57, w: 12, h: 23, kind: 'panel', c: '#3e5a4a', l: '#4e6e5a', orn: '#d8d0bc', frame: WHITE_FR, fan: true, steps: 1 },
+      dormers: [{ kind: 'front', x: 57, w: 24, h: 14, wall: { kind: 'brick', c: '#9a4a3a', d: '#7a3628' }, gable: '#d8b060', edge: '#6a2a24' }],
+      chim: [{ x: 18, kind: 'brick', c: '#8a4434', d: '#6a3024', h: 9 }, { x: 88, kind: 'brick', c: '#8a4434', d: '#6a3024', h: 9 }],
+      lean: { side: 'L', w: 22, h: 24, open: true, stuff: 'wood', roof: { c: '#7a3a2e', d: '#5a2420' } },
+      front(ctx, V, x, wallY, wl) { rainBarrel(ctx, x + 104, wl); clogs(ctx, x + 66, wl); }
+    },
+    // Nybøl: the barn — black half-timbering with red brick, a big hipped
+    // thatch, the gate standing open ("En port står åben") and a hay hoist.
+    nybolBarn: {
+      yard: { g1: '#5a4a2e', g2: '#7a6a40' },
+      w: 92, h: 30,
+      wall: { kind: 'brick', c: '#9a4a3a', d: '#7a3628', l: '#a85a48', timber: '#2a2420', post: 13, rail: 12 },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 34, c: '#8a7448', d: '#6a5634', l: '#b09a68', ridge: '#4a3e28', over: 7, sink: 3 },
+      winStyle: { frame: '#2a2420', glass: '#1e1a16', cols: 2, rows: 1 },
+      win: [{ x: 6, y: 16, w: 8, h: 6, arch: true }, { x: 78, y: 16, w: 8, h: 6, arch: true }],
+      door: { x: 45, w: 30, h: 28, kind: 'gate', c: '#5a3e28', l: '#6a4c34', d: '#3a2818', frame: '#2a2420', ajar: true },
+      dormers: [{ kind: 'hoist', x: 45, w: 16, h: 12, c: '#4a3426' }],
+      smoke: false,
+      front(ctx, V, x, wallY, wl) {   // a ladder against the wall (until Johannes carries it off)
+        if (V.hide && V.hide.barnLadder) return;
+        const lx = x + 82;
+        band(ctx, lx, wl - 34, 1, 34, '#7a5a3a'); band(ctx, lx + 6, wl - 34, 1, 34, '#7a5a3a');
+        for (let y = wl - 31; y < wl; y += 5) band(ctx, lx, y, 7, 1, '#8a6a44');
+      }
+    },
+    // Egernsund 1932, a winter night: a narrow yellow-brick house with its
+    // gable to the street, snow on the roof, a woodshed against the side.
+    egernHome: {
+      yard: { snow: true },
+      w: 80, h: 34, lit: true,
+      wall: { kind: 'brick', c: '#8a7a58', d: '#6a5c40', l: '#9a8a66' },
+      plinth: { kind: 'tar', h: 4 },
+      roof: { kind: 'tile', shape: 'gableEnd', h: 38, c: '#4a3a40', d: '#2e2430', l: '#5a4a50', over: 4, edge: 4, snow: true, dentil: true },
+      winStyle: { frame: '#d8d0c0', cols: 2, rows: 3, snow: true, curtain: '#a84a4a' },
+      win: [{ x: 13, y: 9, w: 13, h: 15 }, { x: 33, y: 9, w: 11, h: 15, lit: false, curtain: null }],
+      door: { x: 58, w: 12, h: 23, kind: 'panel', c: '#3a2e24', l: '#4a3a2e', frame: '#d8d0c0', fan: true, steps: 1, canopy: '#2e2430' },
+      chim: [{ x: 37, kind: 'brick', c: '#6a4a3a', d: '#4a3028', h: 6 }],
+      lean: { side: 'R', w: 20, h: 20, open: true, stuff: 'wood', roof: { c: '#3a3038', d: '#2a2228', snow: true } },
+      gable(ctx, V, cx, yTop, RH) {
+        houseWindow(ctx, V, cx - 5, yTop + 16, 10, 11, { frame: '#d8d0c0', lit: true, cols: 2, rows: 2, snow: true });
+        band(ctx, cx - 1, yTop + 9, 3, 3, '#1e1a1a');
+      }
+    },
+    // Egernsund: the register office — plastered, quoined, a slate mansard
+    // roof with dormers, tall arched windows, steps and a lamp at the door.
+    egernOffice: {
+      yard: { snow: true },
+      w: 90, h: 44, lit: true,
+      wall: { kind: 'lime', c: '#6e6e78', d: '#62626c', quoins: '#82828c' },
+      plinth: { kind: 'granite', h: 5 },
+      roof: { kind: 'slate', shape: 'mansard', h: 26, c: '#3e4450', d: '#2e323c', l: '#5a6270', over: 4, snow: true },
+      winStyle: { frame: '#c8c8cc', cols: 2, rows: 3, snow: true, lit: true },
+      win: [{ x: 8, y: 14, w: 10, h: 17, arch: true }, { x: 24, y: 14, w: 10, h: 17, arch: true }, { x: 56, y: 14, w: 10, h: 17, arch: true }, { x: 72, y: 14, w: 10, h: 17, arch: true }],
+      door: { x: 44, w: 14, h: 25, kind: 'panel', c: '#3a3028', l: '#4a3e32', frame: '#c8c8cc', fan: true, steps: 3, lamp: true },
+      dormers: [{ kind: 'box', x: 22, w: 12, h: 10, y: 11, c: '#6e6e78' }, { kind: 'box', x: 68, w: 12, h: 10, y: 11, c: '#6e6e78' }],
+      chim: [{ x: 8, kind: 'brick', c: '#5a4a48', d: '#3e3232', h: 6 }, { x: 76, kind: 'brick', c: '#5a4a48', d: '#3e3232', h: 6 }],
+      front(ctx, V, x, wallY) {
+        band(ctx, x - 2, wallY, 94, 2, '#82828c');   // cornice
+        const t = 'REGISTER', tw = pixelTextWidth(t) + 6, sx = x + 45 - (tw >> 1);
+        band(ctx, sx, wallY + 3, tw, 8, '#2a2a34'); band(ctx, sx + 1, wallY + 4, tw - 2, 6, '#c8b070');
+        pixelText(ctx, t, sx + 3, wallY + 5, '#2a2018');
+      }
+    },
+    // Snogbæk 1932: a fisherman's house with its tarred-board gable to the
+    // sea, a mossy red tile roof, a boat shed and flatfish drying on a line.
+    snogbaek: {
+      w: 84, h: 30,
+      wall: { kind: 'boards', c: '#4a3a2e', d: '#3a2c22', l: '#5a4a3a' },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'tile', shape: 'gableEnd', h: 34, c: '#8a4a3a', d: '#6a3428', l: '#a05a44', moss: '#5a7a4a', over: 5, edge: 5 },
+      winStyle: { frame: WHITE_FR, cols: 2, rows: 2 },
+      win: [{ x: 6, y: 8, w: 11, h: 11 }, { x: 68, y: 8, w: 11, h: 11 }],
+      door: { x: 50, w: 12, h: 24, kind: 'dutch', c: '#3a5a7a', l: '#4a6a8a', d: '#2a4060', frame: WHITE_FR },
+      chim: [{ x: 39, c: '#e8e4dc', d: '#c8c4bc', cap: '#2a2420', h: 6 }],
+      lean: { side: 'R', w: 28, h: 22, open: true, stuff: 'boat', roof: { c: '#2a2622', d: '#1a1814' } },
+      smoke: false,
+      gable(ctx, V, cx, yTop) {   // the net-loft hatch
+        band(ctx, cx - 5, yTop + 14, 10, 12, WHITE_FR); band(ctx, cx - 4, yTop + 15, 8, 10, '#3a5a7a');
+        band(ctx, cx, yTop + 15, 1, 10, '#2a4060'); band(ctx, cx - 1, yTop + 9, 2, 3, '#1a1410');
+      },
+      front(ctx, V, x, wallY, wl) {
+        // the court notice pinned beside the door
+        band(ctx, x + 24, wallY + 9, 9, 11, '#e8e0cc'); band(ctx, x + 25, wallY + 11, 7, 1, '#6a6050'); band(ctx, x + 25, wallY + 13, 6, 1, '#6a6050');
+        band(ctx, x + 25, wallY + 15, 7, 1, '#6a6050'); band(ctx, x + 28, wallY + 9, 1, 1, '#a83a30');
+        fishLine(ctx, V, x + 116, wl, 22);
+      }
+    },
+    // Langø: a limewashed longhouse under a hipped thatch with an eyebrow
+    // window, a tarred plinth, hollyhocks, a lower half-timbered dairy wing
+    // and the milk churns on their stand by the lane.
+    lango: {
+      w: 96, h: 32,
+      wall: { kind: 'lime', c: '#ece6d6', d: '#d8d0be' },
+      plinth: { kind: 'tar', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 32, c: '#9a8450', d: '#7a663c', l: '#c0a870', ridge: '#5a4a2e' },
+      winStyle: { frame: WHITE_FR, cols: 3, rows: 2, glass: '#4a5a6a' },
+      win: [{ x: 40, y: 8, w: 12, h: 11 }, { x: 58, y: 8, w: 12, h: 11 }, { x: 76, y: 8, w: 12, h: 11 }],
+      door: { x: 26, w: 12, h: 24, kind: 'dutch', c: '#3e5a4a', l: '#4e6a5a', frame: WHITE_FR },
+      dormers: [{ kind: 'eyebrow', x: 64, w: 16 }],
+      chim: [{ x: 50, c: '#ece6d6', d: '#c8c0b0', cap: '#2a2420', h: 7 }],
+      lean: { side: 'R', w: 30, h: 24, wall: { kind: 'lime', c: '#d8b870', d: '#c0a058', timber: '#5a4030' }, roof: { c: '#8a3a30', d: '#6a2a24' }, win: true, frame: WHITE_FR },
+      front(ctx, V, x, wallY, wl) { hollyhocks(ctx, V, x + 4, wl, 3, 1); hollyhocks(ctx, V, x + 90, wl, 2, 5); churnStand(ctx, x + 130, wl); }
+    },
+    // Fredmose 1870s: a husmand's cottage — black half-timbering, low eaves,
+    // a mossy thatch with a turf ridge and peat stacked in a lean-to.
+    fredmose: {
+      yard: { g1: '#5a6a3e', g2: '#7a7a4a' },
+      w: 80, h: 28, lit: true,
+      wall: { kind: 'lime', c: '#e4dccb', d: '#cfc6b2', timber: '#3a3028', post: 13, rail: 11 },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 28, c: '#7e6c46', d: '#5e4e30', l: '#9a8a5a', ridge: '#4a5a34', moss: '#5a6a3a', sink: 4 },
+      winStyle: { frame: '#d8d0bc', cols: 2, rows: 2 },
+      win: [{ x: 18, y: 12, w: 9, h: 8 }, { x: 56, y: 12, w: 9, h: 8 }],
+      door: { x: 40, w: 11, h: 21, kind: 'dutch', c: '#5a4632', l: '#6e5a44', frame: '#3a3028' },
+      chim: [{ x: 14, c: '#e4dccb', d: '#c4bca8', cap: '#3a3028', h: 6, w: 7 }],
+      lean: { side: 'L', w: 18, h: 18, open: true, stuff: 'peat', roof: { c: '#6e5c3a', d: '#4e3e24' } },
+      front(ctx, V, x, wallY, wl) { clogs(ctx, x + 48, wl); bucket(ctx, x + 66, wl); }
+    },
+    // Fredmose: the neighbour — ochre limewash with oxblood timbers, a
+    // half-hipped thatch, a bench by the door, a bread oven on the gable
+    // and a woodpile.
+    fredmose2: {
+      yard: { g1: '#5a6a3e', g2: '#7a7a4a' },
+      w: 90, h: 30, lit: true,
+      wall: { kind: 'lime', c: '#d8b468', d: '#c09a50', timber: '#6a3e28', post: 15, rail: 12 },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'halfhip', h: 28, c: '#8a7448', d: '#6a5634', l: '#a89060', ridge: '#4a3e28' },
+      winStyle: { frame: WHITE_FR, cols: 3, rows: 2 },
+      win: [{ x: 6, y: 13, w: 11, h: 10 }, { x: 22, y: 13, w: 11, h: 10 }, { x: 62, y: 13, w: 11, h: 10 }, { x: 76, y: 13, w: 11, h: 10 }],
+      door: { x: 47, w: 11, h: 23, kind: 'plank', c: '#4a5a6a', l: '#5a6a7a', frame: '#6a3e28' },
+      chim: [{ x: 32, kind: 'brick', c: '#8a4434', d: '#6a3024', h: 7 }],
+      front(ctx, V, x, wallY, wl) { bench(ctx, x + 60, wl, 12); bucket(ctx, x + 36, wl); breadOven(ctx, x + 90, wl, '#d8b468', '#a8884a'); woodpile(ctx, x + 102, wl, 14, 4); }
+    },
+    // Dalsgård 1895: the barn wing in red brick under a big thatch, an
+    // arched carriage gate, a hay hoist — and a stork on the ridge.
+    dalsBarn: {
+      yard: { g1: '#6e7e3c', g2: '#a8a858' },
+      w: 90, h: 32,
+      wall: { kind: 'brick', c: '#a8483a', d: '#8a3a2e', l: '#b85a48' },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 34, c: '#a08850', d: '#7e6a3c', l: '#c8b078', ridge: '#5e4c2c', over: 7, sink: 3 },
+      winStyle: { frame: WHITE_FR, glass: '#2a2a2e', cols: 3, rows: 1 },
+      win: [{ x: 8, y: 14, w: 10, h: 6, arch: true }, { x: 22, y: 14, w: 10, h: 6, arch: true }, { x: 72, y: 14, w: 10, h: 6, arch: true }],
+      door: { x: 52, w: 20, h: 24, kind: 'gate', c: '#3e5a3a', l: '#4e6a4a', d: '#2a3e28', frame: WHITE_FR, arch: WHITE_FR },
+      dormers: [{ kind: 'hoist', x: 52, w: 16, h: 12, c: '#7a3a2e' }],
+      smoke: false,
+      front(ctx, V, x, wallY, wl, yTop) { storkNest(ctx, V, x + 70, yTop + 1); }
+    },
+    // Dalsgård: the farmhouse — red brick with a saw-tooth cornice, thatch,
+    // a frontkvist with a white gable, the painted Sønderjysk door with its
+    // fanlight, geraniums in the windows and a bench in the sun.
+    dalsHouse: {
+      yard: { g1: '#6e7e3c', g2: '#a8a858' },
+      w: 110, h: 36,
+      wall: { kind: 'brick', c: '#a8483a', d: '#8a3a2e', l: '#b85a48', dentil: true },
+      plinth: { kind: 'tar', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 32, c: '#a08850', d: '#7e6a3c', l: '#c8b078', ridge: '#5e4c2c' },
+      winStyle: { frame: WHITE_FR, cols: 3, rows: 2, pots: '#d83a3a' },
+      win: [{ x: 8, y: 11, w: 12, h: 13 }, { x: 24, y: 11, w: 12, h: 13 }, { x: 74, y: 11, w: 12, h: 13 }, { x: 90, y: 11, w: 12, h: 13 }],
+      door: { x: 56, w: 13, h: 24, kind: 'panel', c: '#2e5a4a', l: '#3e6e5a', orn: WHITE_FR, frame: WHITE_FR, fan: true, steps: 2 },
+      dormers: [{ kind: 'front', x: 56, w: 26, h: 16, wall: { kind: 'brick', c: '#a8483a', d: '#8a3a2e' }, gable: WHITE_FR, edge: '#7e6a3c', vent: true }],
+      chim: [{ x: 30, kind: 'brick', c: '#9a4434', d: '#7a3024', h: 8 }, { x: 80, kind: 'brick', c: '#9a4434', d: '#7a3024', h: 8 }],
+      front(ctx, V, x, wallY, wl) { bench(ctx, x + 72, wl, 12); hollyhocks(ctx, V, x + 104, wl, 2, 9); }
+    }
+  };
+  // Egernsund's brickworks far behind the street: kiln chimneys and sheds.
+  function brickworks(ctx, V, wx, par) {
+    const x = Math.round(wx - V.cam * par), b = V.horizon + 1;
+    if (x < -90 || x > V.w + 90) return;
+    band(ctx, x, b - 10, 60, 10, '#262a40');
+    for (let r = 0; r < 4; r++) band(ctx, x - 2 + r, b - 14 + r, 64 - r * 2, 1, '#1e2236');
+    [[10, 34], [44, 26]].forEach(([o, h]) => { band(ctx, x + o, b - h, 4, h, '#22263a'); band(ctx, x + o - 1, b - h, 6, 2, '#1a1e30'); });
+    band(ctx, x + 16, b - 6, 3, 2, '#c8a060'); band(ctx, x + 30, b - 6, 3, 2, '#c8a060');
+    ctx.save(); ctx.globalAlpha = 0.25;
+    for (let i = 0; i < 4; i++) { const p = mod(V.t * 0.12 + i / 4, 1); band(ctx, x + 11 + Math.round(p * 18), b - 38 - Math.round(p * 14), 3 + Math.round(p * 4), 2, '#5a5a7a'); }
+    ctx.restore();
   }
 
   // A village church far off on the hill: white nave, red roof, tower with a
@@ -375,8 +832,9 @@
       band(ctx, px + 9, wl - 11, 2, 11, '#5a4030');
       // papers
       band(ctx, px - 8, wl - 16, 9, 3, '#e8e0cc');
-      band(ctx, px + 1, wl - 16, 8, 3, '#ded4bc');
       band(ctx, px - 7, wl - 15, 7, 1, '#8a7a5a');
+      if (V.hide && V.hide.lastSheet) return;   // the wind took it
+      band(ctx, px + 1, wl - 16, 8, 3, '#ded4bc');
       band(ctx, px + 2, wl - 15, 6, 1, '#8a7a5a');
     },
     crate(ctx, V, x) {
@@ -472,12 +930,6 @@
 
   /* ---------- room painters ---------- */
 
-  const FARM_P = {
-    wall: '#d8b060', wallDark: '#b8904a', roof: '#8a3a30', roofDark: '#6a2a24',
-    door: '#4a3222', doorLight: '#5f422c', windowLit: true, barn: '#7a2e28',
-    barnDark: '#5e2420', trim: '#e8dcc8'
-  };
-
   const ROOMS = {
     farm: function (ctx, V) {
       sky(ctx, V, ['#241a38', '#3c2350', '#6b2f4a', '#a8453f', '#d87a4a', '#f2b25c']);
@@ -494,8 +946,8 @@
       hills(ctx, V, '#2e1c30', 6, 8, 0.45);
       ground(ctx, V, '#7a5c40', '#6b4a34', '#54381f', '#8a6a48', V.wl - 2);
       grassTufts(ctx, V, 31, '#4a3a28', '#5c4a34', V.horizon + 6, V.wl - 12);
-      farmhouse(ctx, V, 330, FARM_P);
-      barn(ctx, V, 470, FARM_P);
+      house(ctx, V, 470, B.nybolBarn);
+      house(ctx, V, 330, B.nybolHouse);
       // crows
       for (let i = 0; i < 3; i++) {
         const cx = Math.round((40 + i * 90 + Math.sin(V.t * 0.7 + i * 2) * 14 - V.cam * 0.5));
@@ -518,37 +970,9 @@
         ctx.fillStyle = '#d8d8e4';
         ctx.fillRect(Math.floor(n1 * V.w), V.horizon + 4 + Math.floor(n2 * (V.wl - V.horizon - 6)), 3 + Math.floor(n2 * 4), 2);
       }
-      // house (warm window — the birth room)
-      farmhouse(ctx, V, 120, {
-        wall: '#5a4a3c', wallDark: '#46382c', roof: '#3a3040', roofDark: '#2a2230',
-        door: '#32281e', doorLight: '#4a3a2a', windowLit: true, barn: '#4a3a30', barnDark: '#3a2e26', trim: '#8a7c6a'
-      });
-      // register office
-      const ox = 400, wl = V.wl;
-      const offX = Math.round(ox - V.cam);
-      if (offX > -120 && offX < V.w + 120) {
-        band(ctx, offX, wl - 52, 90, 52, '#6a6a74');
-        for (let i = 0; i < 80; i++) {
-          const n1 = V.noise(i * 5.7 + 33), n2 = V.noise(i * 4.1 + 41);
-          ctx.fillStyle = '#5a5a64';
-          ctx.fillRect(offX + Math.floor(n1 * 90), wl - 52 + Math.floor(n2 * 52), 1, 1);
-        }
-        for (let r = 0; r < 16; r++) {
-          const half = 7 + 3 * r;
-          band(ctx, offX + 45 - half, wl - 52 - 16 + r, half * 2, 1,
-            (r < 2 || r === 15) ? '#3a3a44' : '#4a4a56');
-        }
-        band(ctx, offX + 36, wl - 24, 16, 24, '#3a3028');
-        band(ctx, offX + 37, wl - 23, 14, 22, '#52443a');
-        band(ctx, offX + 8, wl - 40, 18, 14, '#2a2a36');
-        band(ctx, offX + 9, wl - 39, 16, 12, '#f2d888');
-        band(ctx, offX + 16, wl - 39, 1, 12, '#2a2a36');
-        band(ctx, offX + 9, wl - 34, 16, 1, '#2a2a36');
-        band(ctx, offX + 66, wl - 40, 16, 14, '#2a2a36');
-        band(ctx, offX + 67, wl - 39, 14, 12, '#f2d888');
-        band(ctx, offX + 66, wl - 40, 16, 2, '#3a3a44');
-        pixelText(ctx, 'REGISTER', offX + 45 - (pixelTextWidth('REGISTER') >> 1), wl - 49, '#1e1e28');
-      }
+      brickworks(ctx, V, 250, 0.3);
+      house(ctx, V, 120, B.egernHome);   // warm window: the birth room
+      house(ctx, V, 400, B.egernOffice);
       lampPost(ctx, V, 300, true);
       lampPost(ctx, V, 560, false);
     },
@@ -568,11 +992,7 @@
       hills(ctx, V, '#3e5a46', 7, 9, 0.3);
       ground(ctx, V, '#5e7a4a', '#527044', '#3e5a36', '#8a7c60', V.wl - 2);
       grassTufts(ctx, V, 61, '#4e6a3e', '#6a8a54', V.horizon + 4, V.wl - 10);
-      // small fishing house (its door, x 470, carries the court notice)
-      farmhouse(ctx, V, 420, {
-        wall: '#8a7c68', wallDark: '#6e6252', roof: '#4a4250', roofDark: '#342e3c',
-        door: '#3a2e22', doorLight: '#52402e', windowLit: false, barn: '#6a5a48', barnDark: '#544438', trim: '#d8d0c0'
-      });
+      house(ctx, V, 420, B.snogbaek);   // the court notice hangs by its door (x 470)
       // gulls
       for (let i = 0; i < 2; i++) {
         const cx = Math.round(90 + i * 150 + Math.sin(V.t * 0.9 + i * 3) * 20 - V.cam * 0.4);
@@ -621,9 +1041,7 @@
       band(ctx, fx - 10, seaB, 20, V.wl - seaB, '#b8a478');
       band(ctx, fx - 11, seaB, 2, V.wl - seaB, '#6a6a60'); band(ctx, fx + 9, seaB, 2, V.wl - seaB, '#6a6a60');
       grassTufts(ctx, V, 63, '#4e6a3e', '#7a9a5a', seaB + 3, V.wl - 10);
-      // the farmhouse on Langø: limewashed, thatched
-      cottage(ctx, V, 500, { w: 96, h: 34, wall: '#e8e2d2', wallDark: '#d4ccba', thatch: '#9a8450', thatchDark: '#7a663c', ridge: '#5a4a2e',
-        door: '#3e5a4a', doorLight: '#4e6a5a', trim: '#f4f0e4', doorAt: 20, windows: [42, 60, 78], chimney: 58, lit: false });
+      house(ctx, V, 500, B.lango);
       // gulls over the nor
       for (let i = 0; i < 3; i++) {
         const cx = Math.round(70 + i * 170 + Math.sin(V.t * 0.8 + i * 3) * 24 - V.cam * 0.4);
@@ -647,10 +1065,8 @@
       // ploughed furrows in the field behind
       for (let r = V.horizon + 3; r < V.wl - 14; r += 4) band(ctx, 0, r, V.w, 1, '#5a4a32');
       grassTufts(ctx, V, 41, '#5a6a3e', '#7a7a4a', V.wl - 14, V.wl - 4);
-      const P = { w: 80, h: 30, wall: '#e4dccb', wallDark: '#cfc6b2', timber: '#3a3028', thatch: '#8a7448', thatchDark: '#6a5634', ridge: '#4a3e28',
-        door: '#5a4632', doorLight: '#6e5a44', trim: '#d8d0bc', lit: true, roofH: 28 };
-      cottage(ctx, V, 165, Object.assign({}, P, { doorAt: 34, windows: [6, 52, 66], chimney: 20 }));
-      cottage(ctx, V, 470, Object.assign({}, P, { w: 90, doorAt: 44, windows: [6, 22, 62, 76], chimney: 64 }));
+      house(ctx, V, 165, B.fredmose);
+      house(ctx, V, 470, B.fredmose2);
     },
 
     // Dalsgård in Rinkenæs, summer 1895: a sunlit brick farm above the fjord.
@@ -676,10 +1092,8 @@
         band(ctx, x + sw, V.horizon + 2, 1, 6 + (wx % 3), V.noise(wx * 0.3) > 0.5 ? '#d8b860' : '#c8a44a');
       }
       grassTufts(ctx, V, 19, '#6e7e3c', '#b0b060', V.horizon + 12, V.wl - 8);
-      const P = { wall: '#a8483a', wallDark: '#8a3a2e', brick: true, thatch: '#a08850', thatchDark: '#7e6a3c', ridge: '#5e4c2c',
-        door: '#2e4a6a', doorLight: '#3e5a7a', trim: '#f0ece0', lit: false };
-      cottage(ctx, V, 230, Object.assign({}, P, { w: 90, h: 34, doorAt: 50, windows: [8, 26, 70] }));            // the long barn wing
-      cottage(ctx, V, 500, Object.assign({}, P, { w: 110, h: 38, roofH: 32, doorAt: 50, windows: [8, 24, 70, 86], chimney: 30 }));  // the farmhouse
+      house(ctx, V, 230, B.dalsBarn);   // the barn wing
+      house(ctx, V, 500, B.dalsHouse);  // the farmhouse
     },
 
     archive: function (ctx, V) {
@@ -746,18 +1160,36 @@
       band(ctx, X(V, wx), 0, 1, V.wl, P.wallD);
       if (P.dots) for (let y = 12 + ((wx / st) & 1) * 6; y < V.wl - 26; y += 12) band(ctx, X(V, wx + (st >> 1)), y, 1, 1, P.dots);
     }
+    if (P.frame) {   // exposed half-timbering on the back wall: posts, a rail, braces
+      const fs = P.frameStep || 40;
+      band(ctx, 0, 30, V.w, 2, P.frame);
+      for (let wx = Math.floor(V.cam / fs) * fs; wx < V.cam + V.w + fs; wx += fs) {
+        const x = X(V, wx);
+        band(ctx, x, 6, 3, V.wl - 6, P.frame);
+        for (let i = 0; i < 16; i++) band(ctx, x + 3 + i, 29 - i, 2, 1, P.frame);
+      }
+    }
     band(ctx, 0, 0, V.w, 6, P.beam); band(ctx, 0, 6, V.w, 1, '#1a1410');
+    for (let wx = Math.floor(V.cam / 32) * 32; wx < V.cam + V.w + 32; wx += 32) {   // joists resting on the beam
+      const x = X(V, wx + 14);
+      band(ctx, x, 6, 5, 4, P.beam); band(ctx, x, 10, 5, 1, '#1a1410'); band(ctx, x, 6, 1, 4, '#ffffff12');
+    }
     if (P.panel) {
       band(ctx, 0, V.wl - 22, V.w, 22, P.panel); band(ctx, 0, V.wl - 23, V.w, 1, P.panelD);
       for (let wx = Math.floor(V.cam / 24) * 24; wx < V.cam + V.w + 24; wx += 24) band(ctx, X(V, wx), V.wl - 22, 1, 22, P.panelD);
     }
     band(ctx, 0, V.wl, V.w, V.h - V.wl, P.floor);
-    for (let y = V.wl + 3, gap = 3; y < V.h; gap++, y += gap) band(ctx, 0, y, V.w, 1, P.floorD);
-    for (let wx = Math.floor(V.cam / 5) * 5; wx < V.cam + V.w; wx += 5) {
-      const n = V.noise(wx * 1.7 + 3);
-      if (n > 0.55) band(ctx, X(V, wx), V.wl + 2 + Math.floor(V.noise(wx * 2.3) * Math.max(1, V.h - V.wl - 3)), 2, 1, P.floorD);
+    // floorboards: courses running along the room, staggered butt joints, nails
+    for (let k = 0, y = V.wl + 1; y < V.h; k++, y += 2) {
+      band(ctx, 0, y + 1, V.w, 1, P.floorD);
+      const off = (k * 13) % 29;
+      for (let wx = Math.floor(V.cam / 29) * 29 - 29; wx < V.cam + V.w + 29; wx += 29) {
+        band(ctx, X(V, wx + off), y, 1, 1, P.floorD);
+        if (V.noise(wx + k * 7) > 0.6) band(ctx, X(V, wx + off + 4), y, 1, 1, '#00000040');
+      }
     }
-    band(ctx, 0, V.wl - 2, V.w, 3, P.base);
+    band(ctx, 0, V.h - 1, V.w, 1, '#00000040');
+    band(ctx, 0, V.wl - 2, V.w, 3, P.base); band(ctx, 0, V.wl - 2, V.w, 1, '#ffffff14'); band(ctx, 0, V.wl + 1, V.w, 1, '#00000050');
   }
   function roomEnds(ctx, V) {
     const l = -V.cam, r = V.ww - V.cam;
@@ -802,6 +1234,11 @@
     }
     band(ctx, x + (w >> 1), y, 1, h, '#2a2018'); band(ctx, x, y + (h >> 1), w, 1, '#2a2018');
     band(ctx, x - 3, y + h + 2, w + 6, 2, '#5a4434');
+    if (kind === 'sea' || kind === 'summer' || kind === 'grey') {   // daylight falling into the room
+      ctx.save(); ctx.globalAlpha = kind === 'grey' ? 0.05 : 0.08; ctx.fillStyle = '#fff4d0';
+      ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w + 22, V.wl); ctx.lineTo(x + 14, V.wl); ctx.fill();
+      ctx.restore();
+    }
   }
   function wallClock(ctx, V, wx, y) {
     const x = X(V, wx);
@@ -822,6 +1259,8 @@
     band(ctx, x - 1, wl - 48, 20, 3, '#bab6a6');
     band(ctx, x + 5, wl - 14, 8, 7, '#1a1410');
     const f = flicker(V, 1.3);
+    floorLight(ctx, V, x + 9, 22 + Math.round(f * 2), '#f2a03a');
+    band(ctx, x - 1, wl, 20, 1, '#00000060');
     band(ctx, x + 6, wl - 12, 6, 4, f > 0.5 ? '#f2a03a' : '#d86a2a');
     glow(ctx, x + 9, wl - 6, 12 + f * 2, '#f2a03a', 0.12);
   }
@@ -832,7 +1271,10 @@
     band(ctx, x + 2, wl - 30, 12, 4, '#2a2830'); band(ctx, x, wl - 26, 16, 20, '#2a2830');
     band(ctx, x + 2, wl - 6, 3, 6, '#2a2830'); band(ctx, x + 11, wl - 6, 3, 6, '#2a2830');
     const f = flicker(V, 4.1);
+    floorLight(ctx, V, x + 8, 22 + Math.round(f * 2), '#f29a4a');
+    band(ctx, x, wl, 16, 1, '#00000060');
     band(ctx, x + 4, wl - 20, 8, 6, f > 0.45 ? '#f2a03a' : '#c8582a');
+    band(ctx, x + 4, wl - 20, 8, 1, '#1e1c20'); band(ctx, x + 1, wl - 25, 14, 1, '#4a4852');
     glow(ctx, x + 8, wl - 16, 14 + f * 2, '#f29a4a', 0.12);
   }
   function oilLamp(ctx, V, x, y, seed) {
@@ -841,17 +1283,87 @@
     band(ctx, x, y - 4 - (f > 0.6 ? 1 : 0), 1, 2, '#ffd870');
     glow(ctx, x, y - 4, 20 + f * 3, '#ffd080', 0.13);
   }
+  // Warm light pooled on the floorboards: stepped bands, brightest in the middle.
+  function floorLight(ctx, V, x, r, color) {
+    ctx.save(); ctx.fillStyle = color;
+    for (let k = 0; k < 3; k++) {
+      const hw = Math.round(r * (1 - k * 0.3));
+      ctx.globalAlpha = 0.07;
+      ctx.fillRect(Math.round(x - hw), V.wl - 1, hw * 2, V.h - V.wl + 1);
+      ctx.fillRect(Math.round(x - hw * 0.8), V.wl - 6 - k * 2, Math.round(hw * 1.6), 5);
+    }
+    ctx.restore();
+  }
+  function rug(ctx, V, wx, w, cols) {   // a rag rug (kludetæppe) on the floor
+    const x = X(V, wx) - (w >> 1);
+    if (!inView(V, x, w)) return;
+    for (let c = 0; c < w; c += 3) band(ctx, x + c, V.wl + 1, 3, V.h - V.wl - 2, cols[(c / 3 | 0) % cols.length]);
+    for (let c = 0; c < w; c += 2) band(ctx, x + c, V.h - 1, 1, 1, '#d8d0bc');
+  }
+  function basket(ctx, V, wx, fill) {   // a wicker basket on the floor
+    const x = X(V, wx) - 6, wl = V.wl;
+    band(ctx, x, wl - 7, 12, 7, '#a8864e'); for (let r = 1; r < 7; r += 2) band(ctx, x, wl - 7 + r, 12, 1, '#866638');
+    band(ctx, x + 1, wl - 9, 10, 2, fill || '#c8c0b0'); band(ctx, x + 2, wl - 12, 1, 3, '#866638'); band(ctx, x + 9, wl - 12, 1, 3, '#866638'); band(ctx, x + 2, wl - 12, 8, 1, '#866638');
+    band(ctx, x, wl, 12, 1, '#00000050');
+  }
+  function pail(ctx, V, wx, milk) {
+    const x = X(V, wx) - 4, wl = V.wl;
+    band(ctx, x, wl - 8, 8, 8, '#8a6a44'); band(ctx, x, wl - 7, 8, 1, '#4a4a52'); band(ctx, x, wl - 3, 8, 1, '#4a4a52');
+    band(ctx, x + 1, wl - 8, 6, 1, milk ? '#f4efd8' : '#2a2018'); band(ctx, x + 1, wl - 8, 1, 8, '#9a7a50'); band(ctx, x, wl, 8, 1, '#00000050');
+  }
+  function shoes(ctx, V, wx, c) {
+    const x = X(V, wx), wl = V.wl;
+    band(ctx, x, wl - 2, 4, 2, c); band(ctx, x + 5, wl - 2, 4, 2, c); band(ctx, x, wl - 2, 1, 1, '#1a1410'); band(ctx, x + 5, wl - 2, 1, 1, '#1a1410');
+  }
+  function hook(ctx, V, wx, y, what) {   // things hanging on a peg: coat, harness, lantern
+    const x = X(V, wx), wl = V.wl;
+    band(ctx, x - 1, y, 3, 2, '#3a2a1c');
+    if (what === 'coat') { band(ctx, x - 4, y + 2, 9, 22, '#3a3a44'); band(ctx, x - 3, y + 2, 2, 22, '#4a4a56'); band(ctx, x - 1, y + 2, 1, 8, '#2a2a32'); band(ctx, x - 4, y - 3, 9, 3, '#2a2a30'); band(ctx, x - 5, y, 11, 1, '#2a2a30'); }
+    else if (what === 'harness') {
+      band(ctx, x - 5, y + 4, 11, 2, '#4a3020'); band(ctx, x - 5, y + 14, 11, 2, '#4a3020'); band(ctx, x - 6, y + 5, 2, 10, '#4a3020'); band(ctx, x + 5, y + 5, 2, 10, '#4a3020');
+      band(ctx, x - 1, y + 2, 2, 18, '#5a3a24'); band(ctx, x - 6, y + 9, 2, 2, '#c9a227'); band(ctx, x + 5, y + 9, 2, 2, '#c9a227');
+    } else if (what === 'lantern') {
+      const f = flicker(V, wx);
+      band(ctx, x - 2, y + 2, 5, 7, '#2a2630'); band(ctx, x - 1, y + 3, 3, 4, f > 0.5 ? '#f8d878' : '#e8b858');
+      glow(ctx, x, y + 6, 16 + f * 2, '#f8d878', 0.1);
+    } else if (what === 'skimmer') { band(ctx, x, y + 2, 1, 10, '#8a8a90'); band(ctx, x - 2, y + 12, 5, 3, '#a8a8b0'); }
+  }
+  function wallShelf(ctx, V, wx, y, w, items) {   // a shelf with bowls, jars or books
+    const x = X(V, wx) - (w >> 1);
+    if (!inView(V, x, w)) return;
+    band(ctx, x, y, w, 2, '#5a3a24'); band(ctx, x + 1, y + 2, 1, 3, '#4a3020'); band(ctx, x + w - 2, y + 2, 1, 3, '#4a3020'); band(ctx, x, y + 2, w, 1, '#00000030');
+    let c = 2;
+    items.forEach((it) => {
+      if (it === 'bowl') { band(ctx, x + c, y - 3, 6, 3, '#8a6a44'); band(ctx, x + c + 1, y - 3, 4, 1, '#a8865a'); c += 7; }
+      else if (it === 'jar') { band(ctx, x + c, y - 6, 4, 6, '#6a7a5a'); band(ctx, x + c, y - 7, 4, 1, '#d8d0bc'); c += 5; }
+      else if (it === 'crock') { band(ctx, x + c, y - 6, 5, 6, '#b8a080'); band(ctx, x + c, y - 4, 5, 1, '#5a6a8a'); c += 6; }
+      else if (it === 'spoons') { for (let i = 0; i < 3; i++) band(ctx, x + c + i * 2, y - 7, 1, 7, '#a8865a'); c += 7; }
+      else { const cols = ['#5a3a2a', '#3a4a3a', '#6a5a3a', '#4a3a4a']; for (let i = 0; i < 4; i++) band(ctx, x + c + i * 2, y - 7 + (i & 1), 2, 7 - (i & 1), cols[i]); c += 9; }
+    });
+  }
+  function vase(ctx, x, y, col) {   // flowers on a sill
+    band(ctx, x, y - 4, 3, 4, '#d8d0c0'); band(ctx, x + 1, y - 7, 1, 3, '#4e7a3a');
+    band(ctx, x - 1, y - 8, 2, 2, col); band(ctx, x + 2, y - 9, 2, 2, col); band(ctx, x, y - 10, 2, 1, '#f4e070');
+  }
   function table(ctx, V, wx, w, top) {
     const x = X(V, wx) - (w >> 1), wl = V.wl;
     if (!inView(V, x, w)) return x;
     band(ctx, x, wl - top, w, 3, '#6a4630'); band(ctx, x, wl - top + 3, w, 1, '#4a3020');
     band(ctx, x + 2, wl - top + 3, 2, top - 3, '#4a3020'); band(ctx, x + w - 4, wl - top + 3, 2, top - 3, '#4a3020');
+    band(ctx, x, wl - top, w, 1, '#8a6040'); band(ctx, x + 4, wl - top + 4, w - 8, 1, '#00000030');
+    band(ctx, x + 1, wl, w - 2, 1, '#00000050');
     return x;
   }
   function frame(ctx, V, wx, y, w, h, inner) {
     const x = X(V, wx) - (w >> 1);
     if (!inView(V, x, w)) return;
     band(ctx, x, y, w, h, '#a88a3a'); band(ctx, x + 1, y + 1, w - 2, h - 2, inner);
+  }
+  function plateRack(ctx, V, wx, y, cols) {   // tallerkenrække: plates standing on a shelf
+    const x = X(V, wx) - 12;
+    if (!inView(V, x, 24)) return;
+    band(ctx, x, y + 9, 24, 2, '#5a3a24'); band(ctx, x, y + 5, 24, 1, '#5a3a24');
+    for (let i = 0; i < 4; i++) { band(ctx, x + 1 + i * 6, y + 2, 5, 7, cols[i % cols.length]); band(ctx, x + 2 + i * 6, y + 4, 3, 3, i & 1 ? '#c8c0b0' : '#4a6a9a'); }
   }
   function ledgers(ctx, V, wx, y, w, rows, seed) {
     const x = X(V, wx);
@@ -883,6 +1395,7 @@
       const cx = X(V, 248);
       band(ctx, cx, wl - 22, 2, 22, '#4a3020'); band(ctx, cx, wl - 10, 9, 2, '#6a4630'); band(ctx, cx + 7, wl - 10, 2, 10, '#4a3020');
       wallClock(ctx, V, 275, wl - 66);
+      plateRack(ctx, V, 104, wl - 72, ['#e8e0d0', '#4a6a9a', '#e8e0d0']);
       roomEnds(ctx, V);
     },
     barn(ctx, V) {
@@ -897,8 +1410,12 @@
       }
       for (let wx = 150; wx < V.ww; wx += 60) band(ctx, X(V, wx), wl - 48, 3, 48, '#3a2618');
       const ladX = X(V, 110);
-      band(ctx, ladX, wl - 56, 1, 56, '#7a5a3a'); band(ctx, ladX + 7, wl - 56, 1, 56, '#7a5a3a');
-      for (let y = wl - 52; y < wl; y += 7) band(ctx, ladX, y, 8, 1, '#8a6a44');
+      if (V.hide && V.hide.loftLadder) {   // only the two hooks it hangs from
+        band(ctx, ladX, wl - 48, 1, 3, '#8a8a90'); band(ctx, ladX + 7, wl - 48, 1, 3, '#8a8a90');
+      } else {
+        band(ctx, ladX, wl - 56, 1, 56, '#7a5a3a'); band(ctx, ladX + 7, wl - 56, 1, 56, '#7a5a3a');
+        for (let y = wl - 52; y < wl; y += 7) band(ctx, ladX, y, 8, 1, '#8a6a44');
+      }
       doorway(ctx, V, 30, '#f2b25c');
       // horse stall (the horse itself is a critter)
       const sx = X(V, 196);
@@ -939,6 +1456,9 @@
         band(ctx, cx - 8, wl - 11 - rock, 10, 3, '#f0e8dc'); band(ctx, cx - 7, wl - 12 - rock, 3, 2, '#f0c8a8');
         band(ctx, cx + 6, wl - 16 - rock, 3, 6, '#7a5638');
       }
+      const hs = X(V, 140);   // a hanging shelf over the bed: a hymn book and a candlestick
+      band(ctx, hs - 10, wl - 52, 20, 2, '#5a3a24'); band(ctx, hs - 9, wl - 50, 1, 3, '#5a3a24'); band(ctx, hs + 8, wl - 50, 1, 3, '#5a3a24');
+      band(ctx, hs - 7, wl - 57, 5, 5, '#3a2a2a'); band(ctx, hs - 7, wl - 57, 5, 1, '#c9a227'); band(ctx, hs + 3, wl - 57, 2, 5, '#f0ece0'); band(ctx, hs + 2, wl - 53, 4, 1, '#c9a227');
       const lx = table(ctx, V, 228, 14, 18);
       oilLamp(ctx, V, lx + 7, wl - 19, 0.7);
       windowAt(ctx, V, 256, wl - 62, 20, 22, 'snow');
@@ -997,12 +1517,15 @@
       const tx = table(ctx, V, 236, 30, 14);
       band(ctx, tx + 5, wl - 16, 12, 2, '#f0e8d4'); band(ctx, tx + 11, wl - 16, 1, 2, '#6a5a3e');
       band(ctx, tx + 6, wl - 15, 4, 1, '#3a3028'); band(ctx, tx + 20, wl - 18, 3, 4, '#1e1e2a');
+      const pr = X(V, 236);   // copper pans hanging over the table
+      band(ctx, pr - 16, wl - 66, 32, 2, '#4a3a2c');
+      [-12, -2, 8].forEach((o, i) => { band(ctx, pr + o + 3, wl - 64, 1, 4, '#3a2a1c'); band(ctx, pr + o, wl - 60 + i, 7 - i, 6 - i, '#b8683a'); band(ctx, pr + o + 1, wl - 59 + i, 2, 2, '#e8a06a'); });
       ironStove(ctx, V, 276);
       roomEnds(ctx, V);
     },
     // Fredmose: a husmand's one low room — open hearth, alcove bed, wheel.
     husmandshus(ctx, V) {
-      walls(ctx, V, { wall: '#b4a688', wallD: '#a09274', beam: '#2e241c', floor: '#5a4c3a', floorD: '#4a3e2e', base: '#2e261e', stripe: 9 });
+      walls(ctx, V, { wall: '#b4a688', wallD: '#a09274', frame: '#3a3028', frameStep: 48, beam: '#2e241c', floor: '#5a4c3a', floorD: '#4a3e2e', base: '#2e261e', stripe: 9 });
       const wl = V.wl;
       for (let wx = 60; wx < V.ww; wx += 50) band(ctx, X(V, wx), 7, 3, 4, '#2e241c');  // ceiling joists
       doorway(ctx, V, 30, '#9aa2aa');
@@ -1020,6 +1543,7 @@
         ctx.save(); ctx.globalAlpha = 0.4;
         band(ctx, hx - 2 + Math.round(Math.sin(V.t * 2)), wl - 36 - (Math.floor(V.t * 3) % 6), 2, 2, '#d8d4cc'); ctx.restore();
         glow(ctx, hx, wl - 18, 18 + f * 3, '#f2a03a', 0.14);
+        floorLight(ctx, V, hx, 30 + Math.round(f * 3), '#f2a03a');
       }
       // alcove bed behind a checked curtain
       const ax = X(V, 120);
@@ -1126,20 +1650,46 @@
 
   /* ---------- cutaway houses ---------- */
   // Interiors are shown as a slice through the building: black night around
-  // it, the outer walls, floor beam, foundation and gable roof drawn in the
-  // building's own outdoor colours, and an attic visible under the roof.
+  // it, the outer walls, floor beam, foundation and roof drawn in the
+  // building's own materials (the same roof silhouette as outdoors), an
+  // attic under the roof and chimneys rising from the stoves below.
   // The room painter draws into a clipped box ROOM_H px tall whose floor is
   // the walk line, so painters keep working in their own coordinates.
-  const ROOM_H = 80, ROOF_H = 26, WALL_T = 4;
+  // Tallest house: roof 30 + chimney 4 + beam 5 over the 80 px room; floor,
+  // floor beam and foundation take 15 px below the walk line.
+  const ROOM_H = 80, WALL_T = 4;
   const CUT = {
-    parlour:   { wall: '#d8b060', wallD: '#b8904a', roof: '#8a3a30', roofD: '#6a2a24', attic: '#3a2a20', atticD: '#2a1e16', loft: 'farm' },
-    barn:      { wall: '#7a2e28', wallD: '#5e2420', roof: '#8a3a30', roofD: '#6a2a24', attic: '#2e2018', atticD: '#20160e', loft: 'hay', trim: '#e8dcc8' },
-    birthroom: { wall: '#5a4a3c', wallD: '#46382c', roof: '#3a3040', roofD: '#2a2230', attic: '#2e2620', atticD: '#201a16', loft: 'laundry' },
-    office:    { wall: '#6a6a74', wallD: '#5a5a64', roof: '#4a4a56', roofD: '#3a3a44', attic: '#2a2a30', atticD: '#1e1e24', loft: 'files' },
-    langohouse: { wall: '#e8e2d2', wallD: '#d4ccba', roof: '#9a8450', roofD: '#5a4a2e', attic: '#3a3020', atticD: '#2a2218', loft: 'hay' },
-    husmandshus: { wall: '#e4dccb', wallD: '#3a3028', roof: '#8a7448', roofD: '#4a3e28', attic: '#2e2618', atticD: '#201a10', loft: 'farm', trim: '#3a3028' },
-    storstue:  { wall: '#a8483a', wallD: '#8a3a2e', roof: '#a08850', roofD: '#5e4c2c', attic: '#3a2e20', atticD: '#2a2016', loft: 'laundry' },
-    fishhouse: { wall: '#8a7c68', wallD: '#6e6252', roof: '#4a4250', roofD: '#342e3c', attic: '#2e2a26', atticD: '#201e1a', loft: 'nets' }
+    parlour: { wall: { kind: 'lime', c: '#d8b060', d: '#b8904a' }, base: { kind: 'brick', c: '#7a3a2e', d: '#5a2a22' },
+      roof: { kind: 'tile', shape: 'halfhip', h: 28, c: '#8a3a30', d: '#6a2a24', l: '#a8503e', ridge: '#5a2420' },
+      attic: '#3a2a20', atticD: '#2a1e16', loft: 'farm', gwin: 'round', sky: '#6b2f4a',
+      chim: [{ x: 160, kind: 'brick', c: '#8a4434', d: '#6a3024' }] },
+    barn: { wall: { kind: 'brick', c: '#9a4a3a', d: '#7a3628', timber: '#2a2420' }, base: { kind: 'stone' },
+      roof: { kind: 'thatch', shape: 'hip', h: 30, c: '#8a7448', d: '#6a5634', l: '#b09a68', ridge: '#4a3e28', moss: '#5a6a3a' },
+      attic: '#2e2018', atticD: '#20160e', loft: 'hay', smoke: false },
+    birthroom: { wall: { kind: 'brick', c: '#8a7a58', d: '#6a5c40' }, base: { kind: 'tar' },
+      roof: { kind: 'tile', shape: 'gable', h: 30, c: '#4a3a40', d: '#2e2430', l: '#5a4a50', snow: true },
+      attic: '#2e2620', atticD: '#201a16', loft: 'laundry', gwin: 'square', sky: '#1c2642', lit: true,
+      chim: [{ x: 140, kind: 'brick', c: '#6a4a3a', d: '#4a3028' }] },
+    office: { wall: { kind: 'lime', c: '#6e6e78', d: '#5a5a64', quoins: '#82828c' }, base: { kind: 'granite' },
+      roof: { kind: 'slate', shape: 'mansard', h: 28, c: '#3e4450', d: '#2e323c', l: '#5a6270', snow: true },
+      attic: '#2a2a30', atticD: '#1e1e24', loft: 'files', dormers: 2, sky: '#1c2642', lit: true,
+      chim: [{ x: 72, kind: 'brick', c: '#5a4a48', d: '#3e3232' }] },
+    fishhouse: { wall: { kind: 'boards', c: '#4a3a2e', d: '#3a2c22' }, base: { kind: 'stone' },
+      roof: { kind: 'tile', shape: 'gable', h: 30, c: '#8a4a3a', d: '#6a3428', l: '#a05a44', moss: '#5a7a4a' },
+      attic: '#2e2a26', atticD: '#201e1a', loft: 'nets', gwin: 'hatch', sky: '#8ab0c8', hatch: 56,
+      chim: [{ x: 244, c: '#e8e4dc', d: '#c8c4bc' }] },
+    langohouse: { wall: { kind: 'lime', c: '#ece6d6', d: '#d8d0be' }, base: { kind: 'tar' },
+      roof: { kind: 'thatch', shape: 'hip', h: 30, c: '#9a8450', d: '#7a663c', l: '#c0a870', ridge: '#5a4a2e' },
+      attic: '#3a3020', atticD: '#2a2218', loft: 'grain', gwin: 'eyebrow', sky: '#a8bed0',
+      chim: [{ x: 276, c: '#ece6d6', d: '#c8c0b0' }] },
+    husmandshus: { wall: { kind: 'lime', c: '#e4dccb', d: '#cfc6b2', timber: '#3a3028' }, base: { kind: 'stone' },
+      roof: { kind: 'thatch', shape: 'hip', h: 26, c: '#7e6c46', d: '#5e4e30', l: '#9a8a5a', ridge: '#4a5a34', moss: '#5a6a3a' },
+      attic: '#2a2216', atticD: '#1c160e', loft: 'smoke', hatch: 106,
+      chim: [{ x: 82, c: '#e4dccb', d: '#c4bca8', w: 10 }] },
+    storstue: { wall: { kind: 'brick', c: '#a8483a', d: '#8a3a2e' }, base: { kind: 'stone' },
+      roof: { kind: 'thatch', shape: 'halfhip', h: 30, c: '#a08850', d: '#7e6a3c', l: '#c8b078', ridge: '#5e4c2c' },
+      attic: '#3a2e20', atticD: '#2a2016', loft: 'kammer', gwin: 'square', sky: '#98b8d6',
+      chim: [{ x: 262, kind: 'brick', c: '#9a4434', d: '#7a3024' }] }
   };
   function roomBox(V) {
     const top = V.wl - ROOM_H;
@@ -1150,26 +1700,22 @@
   function inRoom(ctx, V, fn) {
     const b = roomBox(V);
     ctx.save();
-    ctx.beginPath(); ctx.rect(b.L, b.top, b.R - b.L, ROOM_H + 3); ctx.clip();
+    ctx.beginPath(); ctx.rect(b.L, b.top, b.R - b.L, ROOM_H + 5); ctx.clip();
     ctx.translate(0, b.top);
-    fn(Object.assign({}, V, { wl: ROOM_H, h: ROOM_H + 3, horizon: 0 }));
+    fn(Object.assign({}, V, { wl: ROOM_H, h: ROOM_H + 5, horizon: 0 }));
     ctx.restore();
   }
-  function loftContents(ctx, V, C, b, base) {
-    const ww = V.ww, cx = X(V, ww >> 1);
-    const sway = Math.sin(V.t * 0.9);
-    if (C.loft === 'farm') {
-      // round gable vent, a trunk and a straw mattress
-      band(ctx, cx - 4, base - 15, 8, 8, '#1a120c'); band(ctx, cx - 3, base - 14, 6, 6, '#6b2f4a');
-      band(ctx, cx, base - 14, 1, 6, '#1a120c'); band(ctx, cx - 3, base - 11, 6, 1, '#1a120c');
+  function loftContents(ctx, V, C, base, room) {
+    const ww = V.ww, sway = Math.sin(V.t * 0.9);
+    if (C.loft === 'farm') {   // a trunk and a straw mattress
       const t = X(V, Math.round(ww * 0.3));
       band(ctx, t, base - 7, 14, 7, '#6a4630'); band(ctx, t, base - 7, 14, 2, '#4a3020'); band(ctx, t + 6, base - 5, 2, 2, '#c9a227');
-      const m = X(V, Math.round(ww * 0.62));
+      const m = X(V, Math.round(ww * 0.68));
       band(ctx, m, base - 3, 26, 3, '#c8b070'); band(ctx, m + 1, base - 5, 7, 2, '#e8e0d0');
     } else if (C.loft === 'hay') {
       for (let wx = 20; wx < ww - 20; wx += 9) {
         const hx = X(V, wx), d = Math.abs(wx - (ww >> 1)) / (ww >> 1);
-        const hh = Math.max(3, Math.round((1 - d) * 14) - (V.noise(wx) > 0.5 ? 2 : 0));
+        const hh = Math.max(3, Math.round((1 - d * d) * 16) - (V.noise(wx) > 0.5 ? 2 : 0));
         band(ctx, hx, base - hh, 9, hh, V.noise(wx * 1.7) > 0.5 ? '#c8a84a' : '#b08e3a');
         band(ctx, hx, base - hh, 9, 1, '#e0c060');
       }
@@ -1187,47 +1733,193 @@
       }
     } else if (C.loft === 'nets') {
       ctx.fillStyle = '#8a7c60';
-      const nx = X(V, Math.round(ww * 0.25));
+      const nx = X(V, Math.round(ww * 0.36));
       for (let i = 0; i < 70; i += 3) for (let y = base - 12; y < base; y += 3) ctx.fillRect(nx + i + ((y / 3) & 1) + Math.round(sway), y, 1, 1);
-      for (let i = 0; i < 4; i++) band(ctx, X(V, Math.round(ww * 0.62)) + i * 8, base - 5, 5, 5, i & 1 ? '#5a9a7a' : '#c85a3a');
+      for (let i = 0; i < 4; i++) band(ctx, X(V, Math.round(ww * 0.7)) + i * 8, base - 5, 5, 5, i & 1 ? '#5a9a7a' : '#c85a3a');
+    } else if (C.loft === 'grain') {   // grain sacks and a rack of apples
+      for (let i = 0; i < 5; i++) {
+        const x = X(V, Math.round(ww * 0.2) + i * 12);
+        band(ctx, x, base - 9, 10, 9, '#c8b890'); band(ctx, x + 1, base - 11, 8, 2, '#b8a880'); band(ctx, x + 4, base - 12, 2, 2, '#8a7a5a');
+      }
+      const ax = X(V, Math.round(ww * 0.62));
+      for (let s = 0; s < 2; s++) {
+        band(ctx, ax, base - 5 - s * 7, 34, 1, '#6a4a30');
+        for (let c = 1; c < 33; c += 3) band(ctx, ax + c, base - 7 - s * 7, 2, 2, (c + s) % 4 ? '#c84a3a' : '#a8b03a');
+      }
+    } else if (C.loft === 'smoke') {   // røgloft: hams and sausages smoking under the thatch
+      const l = X(V, 50), r = X(V, ww - 70);
+      band(ctx, l, base - 17, r - l, 1, '#4a3a28');
+      for (let x = l + 6, i = 0; x < r - 6; x += 11, i++) {
+        const s = Math.round(sway * (i & 1 ? 1 : -1) * 0.6);
+        band(ctx, x + s, base - 16, 1, 3, '#8a7c60');
+        if (i % 3 === 0) { band(ctx, x - 2 + s, base - 13, 6, 8, '#7a3a2a'); band(ctx, x - 1 + s, base - 13, 4, 2, '#a85a3a'); }
+        else { band(ctx, x + s, base - 13, 2, 7, '#6a2a22'); band(ctx, x + 3 + s, base - 13, 2, 6, '#5a2a1e'); }
+      }
+      ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#8a8478';
+      for (let i = 0; i < 6; i++) { const p = mod(V.t * 0.08 + i / 6, 1); ctx.fillRect(X(V, 82) + Math.round(p * (ww - 120)), base - 22 + Math.round(Math.sin(p * 6 + i) * 2), 14, 3); }
+      ctx.restore();
+    } else if (C.loft === 'kammer') {   // a sleeping chamber up under the roof
+      const bx = X(V, Math.round(ww * 0.6));
+      band(ctx, bx, base - 9, 3, 9, '#5a3a24'); band(ctx, bx + 31, base - 6, 3, 6, '#5a3a24');
+      band(ctx, bx + 3, base - 5, 28, 3, '#e8e0d0'); band(ctx, bx + 4, base - 7, 7, 2, '#f4f0e8');
+      for (let i = 0; i < 5; i++) band(ctx, bx + 12 + i * 4, base - 6, 4, 2, ['#4a6a8a', '#a84a4a'][i & 1]);
+      const cx = X(V, Math.round(ww * 0.3));
+      band(ctx, cx, base - 7, 16, 7, '#3e5a4a'); band(ctx, cx + 1, base - 6, 14, 1, '#c8a84a'); band(ctx, cx + 7, base - 4, 2, 2, '#c9a227');
     }
   }
+  // Small things that tell who lives here, painted after each room.
+  const STORY = {
+    parlour(ctx, V) {
+      rug(ctx, V, 220, 46, ['#8a4a3a', '#4a6a8a', '#c8a84a', '#6a7a5a']);
+      basket(ctx, V, 100, '#a84a4a');
+      vase(ctx, X(V, 86), V.wl - 42, '#d84a4a');
+    },
+    barn(ctx, V) {
+      hook(ctx, V, 70, V.wl - 56, 'harness'); hook(ctx, V, 240, V.wl - 62, 'lantern');
+      pail(ctx, V, 176, true); basket(ctx, V, 300, '#c8a84a');
+    },
+    birthroom(ctx, V) {
+      rug(ctx, V, 140, 50, ['#a84a4a', '#e8e0d0', '#4a6a8a', '#c8a84a']);
+      shoes(ctx, V, 96, '#3a2a20');
+      band(ctx, X(V, 78) - 9, V.wl - 15, 2, 9, '#e8e8f0');   // a towel on the washstand
+    },
+    office(ctx, V) {
+      hook(ctx, V, 50, V.wl - 62, 'coat');
+      basket(ctx, V, 150, '#e8e0cc');
+    },
+    fishhouse(ctx, V) {
+      basket(ctx, V, 132, '#a8b0b8');
+      const x = X(V, 160), wl = V.wl;   // a herring barrel
+      band(ctx, x - 6, wl - 14, 12, 14, '#6a5038'); band(ctx, x - 6, wl - 12, 12, 1, '#3a3632'); band(ctx, x - 6, wl - 4, 12, 1, '#3a3632');
+      band(ctx, x - 4, wl - 14, 1, 14, '#7a6048'); band(ctx, x - 6, wl, 12, 1, '#00000050');
+    },
+    langohouse(ctx, V) {
+      rug(ctx, V, 236, 36, ['#4a6a8a', '#e8e0d0', '#4a6a8a', '#a84a4a']);
+      pail(ctx, V, 168, true); hook(ctx, V, 96, V.wl - 62, 'skimmer');
+    },
+    husmandshus(ctx, V) {
+      shoes(ctx, V, 46, '#a8865a');
+      wallShelf(ctx, V, 186, V.wl - 54, 26, ['bowl', 'spoons', 'crock']);
+      pail(ctx, V, 226, false);
+    },
+    storstue(ctx, V) {
+      rug(ctx, V, 182, 70, ['#8a4a3a', '#c8a84a', '#3e5a4a', '#e8e0d0']);
+      vase(ctx, X(V, 78), V.wl - 40, '#e8e0f0');
+      wallShelf(ctx, V, 104, V.wl - 52, 16, ['books']);
+    }
+  };
+  // Light and shade over a room: dim corners under the ceiling and by the walls.
+  function roomShade(ctx, V) {
+    const L = X(V, 0), R = X(V, V.ww);
+    band(ctx, L, 7, R - L, 4, '#00000022'); band(ctx, L, 11, R - L, 3, '#00000012');
+    for (let i = 0; i < 3; i++) { band(ctx, L + i * 3, 0, 3, V.h, '#00000018'); band(ctx, R - 3 - i * 3, 0, 3, V.h, '#00000018'); }
+  }
+  function cutBase(ctx, V, x, y, w, B) {   // foundation under the floor beam
+    if (B.kind === 'stone') {
+      band(ctx, x, y, w, 5, '#3a3630');
+      for (let c = 0; c < w;) {
+        const sw = 4 + Math.floor(V.noise(c * 1.7 + 5) * 5), g = ['#6a665e', '#7a766c', '#5a5650', '#8a847a'][Math.floor(V.noise(c + 2) * 4)];
+        band(ctx, x + c, y + 1, sw - 1, 4 + (c & 1), g); band(ctx, x + c, y + 1, sw - 1, 1, '#9a9488');
+        c += sw;
+      }
+    } else if (B.kind === 'granite') {
+      band(ctx, x, y, w, 6, '#6a6a70'); band(ctx, x, y, w, 1, '#8a8a92');
+      for (let c = 0; c < w; c += 12) band(ctx, x + c, y, 1, 6, '#4a4a52');
+    } else if (B.kind === 'brick') {
+      band(ctx, x, y, w, 6, B.c);
+      for (let r = 1; r < 6; r += 2) band(ctx, x, y + r, w, 1, B.d);
+      for (let c = 0; c < w; c += 4) band(ctx, x + c + ((c >> 2) & 1) * 2, y, 1, 6, B.d);
+    } else {   // tarred plinth on field stones
+      band(ctx, x, y, w, 3, '#2a2622'); band(ctx, x, y + 3, w, 3, '#5a5650');
+      for (let c = 0; c < w; c += 5) band(ctx, x + c, y + 3 + (c & 1), 4, 2, '#6a665e');
+    }
+  }
+  function cutWall(ctx, V, x, y, h, Wl) {   // one outer wall seen in section
+    band(ctx, x, y, WALL_T, h, Wl.c);
+    if (Wl.kind === 'brick') for (let r = 0; r < h; r += 3) { band(ctx, x, y + r, WALL_T, 1, Wl.d); band(ctx, x + ((r / 3) & 1) * 2, y + r + 1, 1, 2, Wl.d); }
+    else if (Wl.kind === 'boards') { band(ctx, x + 1, y, 1, h, Wl.d); band(ctx, x + 3, y, 1, h, Wl.d); }
+    if (Wl.timber) { band(ctx, x, y, WALL_T, h, Wl.timber); band(ctx, x + 1, y, 1, h, '#00000033'); }
+    if (Wl.quoins) for (let r = 0; r < h; r += 6) band(ctx, x, y + r, WALL_T, 3, Wl.quoins);
+  }
   function cutaway(key, paint) {
-    const C = CUT[key];
+    const C = CUT[key], R = C.roof, RH = R.h;
+    const thick = R.kind === 'thatch' ? 6 : 3, side = R.kind === 'thatch' ? 8 : 4;
     return function (ctx, V) {
       band(ctx, 0, 0, V.w, V.h, '#07060b');
-      const b = roomBox(V), wl = V.wl, L = b.L, R = b.R, top = b.top;
-      // roof: a gable over the whole house, with the attic inside it
-      const beamY = top - 5, cx = (L + R) / 2;
-      const halfMax = (R - L) / 2 + WALL_T + 7, halfMin = 6;
-      for (let r = 0; r < ROOF_H; r++) {
-        const y = beamY - ROOF_H + r;
-        const half = Math.round(halfMin + r * (halfMax - halfMin) / (ROOF_H - 1));
-        band(ctx, Math.round(cx - half), y, half * 2, 1, (r < 2 || r === ROOF_H - 1) ? C.roofD : C.roof);
-        const inner = half - 8;
-        if (r > 3 && inner > 0) band(ctx, Math.round(cx - inner), y, inner * 2, 1, (r & 3) === 0 ? C.atticD : C.attic);
+      const b = roomBox(V), wl = V.wl, L = b.L, Rr = b.R, top = b.top;
+      const beamY = top - 5, cx = Math.round((L + Rr) / 2), full = Math.round((Rr - L) / 2) + WALL_T + 7;
+      const yTop = beamY - RH, seed = key.length * 7.1;
+      const half = (r) => roofHalf(R.shape, r, RH, full);
+      const inner = (r) => (r < thick ? 0 : Math.min(half(r - thick) - 2, half(r) - side));
+      // roof material, then the attic hollowed out of it
+      for (let r = 0; r < RH; r++) {
+        const h = half(r);
+        roofRow(ctx, V, R, cx - h, yTop + r, h * 2, r, RH, seed);
+        const i = inner(r);
+        if (i > 0) band(ctx, cx - i, yTop + r, i * 2, 1, (r & 3) === 0 ? C.atticD : C.attic);
       }
-      // rafters seen from inside, then what is stored up there
-      for (let i = 1; i < 6; i++) {
-        const fx = L + Math.round((R - L) * i / 6);
-        const d = Math.abs(fx - cx) / halfMax, y0 = beamY - Math.round(ROOF_H * (1 - d)) + 5;
-        if (y0 < beamY) band(ctx, fx, y0, 2, beamY - y0, C.atticD);
+      if (R.kind === 'thatch') {   // crossed ridge pegs
+        const t = half(0);
+        for (let c = -t + 4; c < t - 4; c += 6) { band(ctx, cx + c, yTop - 2, 1, 1, R.ridge); band(ctx, cx + c + 2, yTop - 2, 1, 1, R.ridge); band(ctx, cx + c + 1, yTop - 1, 1, 1, R.ridge); }
       }
-      loftContents(ctx, V, C, b, beamY);
+      // rafters and a collar beam, seen from inside
+      for (let k = 1; k < 8; k++) {
+        const fx = L + Math.round((Rr - L) * k / 8);
+        let r = thick; while (r < RH && inner(r) <= Math.abs(fx - cx) + 1) r++;
+        if (r < RH) band(ctx, fx, yTop + r, 2, beamY - yTop - r, C.atticD);
+      }
+      const cr = thick + Math.round((RH - thick) * 0.3), ci = inner(cr);
+      if (ci > 4) band(ctx, cx - ci, yTop + cr, ci * 2, 2, C.atticD);
+      // a window in the far gable or a dormer in the roof
+      const gy = beamY - 13;
+      if (C.gwin === 'round') {
+        band(ctx, cx - 4, gy - 1, 8, 8, '#1a120c'); band(ctx, cx - 3, gy, 6, 6, C.sky);
+        band(ctx, cx, gy, 1, 6, '#1a120c'); band(ctx, cx - 3, gy + 3, 6, 1, '#1a120c');
+      } else if (C.gwin === 'square') {
+        band(ctx, cx - 5, gy - 2, 10, 10, '#1a120c'); band(ctx, cx - 4, gy - 1, 8, 8, C.lit ? '#f2c76a' : C.sky);
+        band(ctx, cx, gy - 1, 1, 8, '#1a120c'); band(ctx, cx - 4, gy + 3, 8, 1, '#1a120c');
+        if (C.lit) glow(ctx, cx, gy + 3, 12, '#ffc870', 0.08);
+      } else if (C.gwin === 'hatch') {
+        band(ctx, cx - 5, gy - 3, 10, 12, '#1a120c'); band(ctx, cx - 4, gy - 2, 8, 10, C.sky); band(ctx, cx - 4, gy + 6, 8, 2, '#3a6a8a');
+        band(ctx, cx + 4, gy - 2, 3, 10, '#3a5a7a');
+      } else if (C.gwin === 'eyebrow') {
+        const ex = X(V, Math.round(V.ww * 0.45));
+        band(ctx, ex - 5, gy - 1, 10, 7, '#1a120c'); band(ctx, ex - 4, gy, 8, 5, C.sky); band(ctx, ex, gy, 1, 5, '#1a120c');
+        for (let c = -7; c < 7; c++) band(ctx, ex + c, gy - 3 - Math.round(Math.cos(c / 7 * Math.PI / 2) * 2), 1, 2, R.c);
+      }
+      if (C.dormers) for (let k = 0; k < C.dormers; k++) {   // mansard dormers, cut through
+        const dx = L + Math.round((Rr - L) * (k + 1) / (C.dormers + 1)) - 6, dy = beamY - 14;
+        band(ctx, dx, dy, 12, 10, C.atticD); band(ctx, dx + 2, dy + 2, 8, 7, C.lit ? '#f2c76a' : C.sky); band(ctx, dx + 6, dy + 2, 1, 7, C.atticD);
+      }
+      loftContents(ctx, V, C, beamY, b);
+      // chimneys: the flue climbs from the stove below through the attic and roof
+      (C.chim || []).forEach((c, i) => {
+        const w = c.w || 6, x = X(V, c.x) - (w >> 1), mid = x + (w >> 1);
+        let r = 0; while (r < RH - 1 && half(r) - 3 < Math.abs(mid - cx)) r++;
+        const t = Math.max(yTop - 4, yTop + r - 5);
+        houseChimney(ctx, V, x, t + 6, 6, c, C.smoke !== false, i * 0.41);
+        band(ctx, x, t + 6, w, beamY - t - 6, c.c);
+        if (c.kind === 'brick') for (let y = t + 7; y < beamY; y += 2) band(ctx, x, y, w, 1, c.d);
+        else band(ctx, x + w - 1, t + 6, 1, beamY - t - 6, c.d);
+      });
       // ceiling beam, outer walls, floor beam and foundation
-      band(ctx, L - WALL_T, beamY, R - L + WALL_T * 2, 5, C.wallD);
-      band(ctx, L - WALL_T, beamY, R - L + WALL_T * 2, 1, C.wall);
-      for (let x = L + 10; x < R - 4; x += 24) band(ctx, x, beamY + 2, 2, 2, '#1a1410');
-      band(ctx, L - WALL_T, beamY, WALL_T, wl + 3 - beamY, C.wall);
-      band(ctx, R, beamY, WALL_T, wl + 3 - beamY, C.wall);
-      band(ctx, L - 1, beamY + 5, 1, wl - beamY - 2, C.wallD);
-      band(ctx, R, beamY + 5, 1, wl - beamY - 2, C.wallD);
-      if (C.trim) { band(ctx, L - WALL_T, beamY + 5, 1, wl - beamY - 2, C.trim); band(ctx, R + WALL_T - 1, beamY + 5, 1, wl - beamY - 2, C.trim); }
-      inRoom(ctx, V, (RV) => paint(ctx, RV));
-      band(ctx, L - WALL_T, wl + 3, R - L + WALL_T * 2, 5, C.wallD);
-      band(ctx, L - WALL_T, wl + 3, R - L + WALL_T * 2, 1, '#1a1410');
-      band(ctx, L - WALL_T - 2, wl + 8, R - L + WALL_T * 2 + 4, 5, '#4a4038');
-      for (let x = L - WALL_T; x < R + WALL_T; x += 7) band(ctx, x, wl + 8 + ((x >> 3) & 1) * 2, 1, 2, '#2e2822');
+      band(ctx, L - WALL_T, beamY, Rr - L + WALL_T * 2, 5, C.wall.d);
+      band(ctx, L - WALL_T, beamY, Rr - L + WALL_T * 2, 1, C.wall.timber || C.wall.c);
+      for (let x = L + 10; x < Rr - 4; x += 24) band(ctx, x, beamY + 2, 2, 2, '#1a1410');
+      cutWall(ctx, V, L - WALL_T, beamY, wl + 5 - beamY, C.wall);
+      cutWall(ctx, V, Rr, beamY, wl + 5 - beamY, C.wall);
+      band(ctx, L - 1, beamY + 5, 1, wl - beamY - 2, '#00000055');
+      band(ctx, Rr, beamY + 5, 1, wl - beamY - 2, '#00000055');
+      inRoom(ctx, V, (RV) => { paint(ctx, RV); if (STORY[key]) STORY[key](ctx, RV); roomShade(ctx, RV); });
+      if (C.hatch != null) {   // a loft ladder up through a hatch in the ceiling
+        const hx = X(V, C.hatch);
+        band(ctx, hx - 6, beamY, 12, 5, '#0e0a08');
+        band(ctx, hx - 4, beamY - 6, 1, wl - beamY + 6, '#7a5a3a'); band(ctx, hx + 3, beamY - 6, 1, wl - beamY + 6, '#7a5a3a');
+        for (let y = beamY - 3; y < wl; y += 6) band(ctx, hx - 4, y, 8, 1, '#8a6a44');
+      }
+      band(ctx, L - WALL_T, wl + 5, Rr - L + WALL_T * 2, 4, C.wall.d);
+      band(ctx, L - WALL_T, wl + 5, Rr - L + WALL_T * 2, 1, '#1a1410');
+      cutBase(ctx, V, L - WALL_T - 2, wl + 9, Rr - L + WALL_T * 2 + 4, C.base);
     };
   }
   for (const k of Object.keys(INTERIORS)) ROOMS[k] = CUT[k] ? cutaway(k, INTERIORS[k]) : INTERIORS[k];
@@ -1351,8 +2043,8 @@
     hills(ctx, V, '#241528', 8, 8, 0.2);
     ground(ctx, V, '#5c422c', '#4a3424', '#3a2818', '#6a5138', V.wl - 2);
     const savedCam = V.cam; V.cam = Math.round(savedCam * 0.65 + 40);
-    farmhouse(ctx, V, 300, FARM_P);
-    barn(ctx, V, 430, FARM_P);
+    house(ctx, V, 430, B.nybolBarn);
+    house(ctx, V, 300, B.nybolHouse);
     V.cam = savedCam;
     // fence silhouette foreground
     for (let x = 0; x < V.w; x += 26) band(ctx, x, V.wl - 18, 2, 18, '#17101c');
@@ -1360,5 +2052,5 @@
     band(ctx, 0, V.wl - 8, V.w, 2, '#17101c');
   }
 
-  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT };
+  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
 })();

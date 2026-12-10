@@ -65,6 +65,10 @@ that uncertainty rather than inventing a resolution.
     "Nutiden. En læsesal lugter af gammelt papir og grøn lampevarme.",
     "Bedstemors sidste linje lyder: 'Se efter stjernen, når huset tier.' Sagen hedder: faderskabssag, Lorenz, 1932."
   ],
+  "button": [
+    "'Se efter stjernen, når huset tier.' Er det stjernen på knappen, bedstemor mente? Eller noget helt andet?",
+    "Jeg ved det ikke. Så jeg skriver det ikke op, som om jeg vidste det."
+  ],
   "epilogue": [
     "Landsarkivet → alimentationsjournalen → sagen. Sporet er rigtigt. Men sagsmappen er endnu ikke registreret — den mangler.",
     "Nogle historier slutter ikke med et svar. De slutter med en næste generation, der søger. Det er nu, den generation er mig.",

@@ -37,7 +37,11 @@ ALLOWED_ROOMS = {"farm", "street", "coast", "archive", "lango", "nordenbro", "da
 ALLOWED_INTERIORS = {"parlour", "barn", "birthroom", "office", "fishhouse", "archive",
                      "langohouse", "husmandshus", "storstue"}
 ALLOWED_CRITTERS = {"hen", "cat", "dog", "horse", "cow", "sheep", "goose"}
-ALLOWED_SPOT_KINDS = {"clue", "ambience", "door"}
+ALLOWED_SPOT_KINDS = {"clue", "ambience", "door", "secret"}   # secret: no marker
+ACTION_KEYS = {"say", "puzzle", "note", "goto", "give", "take", "flag", "climb", "fx"}
+COND_KEYS = {"has", "lacks", "flag", "noflag", "solved", "unsolved", "met"}
+ALLOWED_ICONS = {"knap", "stige", "ark", "sten", "aeg"}   # pixel icons in engine.js ICONS
+ALLOWED_FX = {"gust"}
 ALLOWED_ROUTINE_STEPS = {"walk", "wait", "anim", "face"}
 ALLOWED_ANIMS = {"work", "write", "reach"}
 ALLOWED_PUZZLE_TYPES = {"match", "order", "slot", "route"}
@@ -168,6 +172,31 @@ def parse_chapter(path: Path) -> dict:
     scene_ids = {"main"} | set(scenes)
     all_ids = set()
     gotos = []
+    conds = []      # (where, owner, condition) — checked once every id is known
+    gives, flags_set = set(), set()
+    items = data.get("items", {})
+
+    def check_actions(where, owner, acts, sc, gotos):
+        for i, a in enumerate(acts):
+            if not isinstance(a, dict) or not set(a) & ACTION_KEYS:
+                fail(f"{where}: '{owner}' has an action that is not one of {sorted(ACTION_KEYS)}")
+            if "puzzle" in a and a["puzzle"] not in puzzle_ids:
+                fail(f"{where}: '{owner}' references unknown puzzle '{a['puzzle']}'")
+            for k in ("give", "take"):
+                if k in a and a[k] not in items:
+                    fail(f"{where}: '{owner}' {k}s '{a[k]}', which is not in the chapter's 'items'")
+            if "give" in a:
+                gives.add(a["give"])
+            if "flag" in a:
+                flags_set.add(a["flag"])
+            if "climb" in a and a["climb"] != "ground" and a["climb"] not in sc.get("levels", {}):
+                fail(f"{where}: '{owner}' climbs to unknown level '{a['climb']}'")
+            if "fx" in a and (a["fx"] not in ALLOWED_FX or not isinstance(a.get("to"), (int, float))):
+                fail(f"{where}: '{owner}' fx needs one of {sorted(ALLOWED_FX)} and a 'to' x")
+            if "goto" in a:
+                if i != len(acts) - 1:
+                    fail(f"{where}: '{owner}': goto must be the last action")
+                gotos.append((where, owner, a))
     for sid, sc in [("main", data)] + list(scenes.items()):
         ww = sc.get("worldWidth", 640)
         where = f"{name} [{sid}]"
@@ -180,6 +209,14 @@ def parse_chapter(path: Path) -> dict:
             if n["id"] in all_ids:
                 fail(f"{where}: duplicate id '{n['id']}'")
             all_ids.add(n["id"])
+            for r in n.get("react", []):
+                if not isinstance(r.get("lines"), list) or not r["lines"]:
+                    fail(f"{where}: npc '{n['id']}' react entry needs lines")
+                conds.append((where, n["id"], r.get("if")))
+                check_actions(where, n["id"], r.get("actions", []), sc, gotos)
+            for c in n.get("chatter", []):
+                if not isinstance(c, (list, str)) or not c:
+                    fail(f"{where}: npc '{n['id']}' chatter entries are lines (a string or a list)")
             for st in n.get("routine", []):
                 acts = set(st) & {"walk", "wait", "anim"} if isinstance(st, dict) else set()
                 if not isinstance(st, dict) or len(acts) > 1 or not (acts or "face" in st) \
@@ -206,15 +243,59 @@ def parse_chapter(path: Path) -> dict:
                 fail(f"{where}: hotspot '{h['id']}' x {h['x']} outside the scene (0..{ww})")
             if h.get("kind", "clue") not in ALLOWED_SPOT_KINDS:
                 fail(f"{where}: hotspot '{h['id']}' kind not in {sorted(ALLOWED_SPOT_KINDS)}")
-            for i, a in enumerate(h["actions"]):
-                if not any(k in a for k in ("say", "puzzle", "note", "goto")):
-                    fail(f"{where}: hotspot '{h['id']}' has an action that is not say/puzzle/note/goto")
-                if "puzzle" in a and a["puzzle"] not in puzzle_ids:
-                    fail(f"{where}: hotspot '{h['id']}' references unknown puzzle '{a['puzzle']}'")
-                if "goto" in a:
-                    if i != len(h["actions"]) - 1:
-                        fail(f"{where}: hotspot '{h['id']}': goto must be the last action")
-                    gotos.append((where, h["id"], a))
+            lvl = h.get("level", "ground")
+            if lvl != "ground" and lvl not in sc.get("levels", {}):
+                fail(f"{where}: hotspot '{h['id']}' is on unknown level '{lvl}'")
+            if "show" in h:
+                conds.append((where, h["id"], h["show"]))
+            if "draw" in h:
+                if h["draw"].get("icon") not in ALLOWED_ICONS:
+                    fail(f"{where}: hotspot '{h['id']}' draws unknown icon (one of {sorted(ALLOWED_ICONS)})")
+                conds.append((where, h["id"], h["draw"].get("if")))
+            states = [(h.get("prompt"), h["actions"])]
+            for st in h.get("when", []):
+                if "if" not in st or "actions" not in st:
+                    fail(f"{where}: hotspot '{h['id']}' has a 'when' entry without if/actions")
+                conds.append((where, h["id"], st["if"]))
+                states.append((st.get("prompt"), st["actions"]))
+            for _, acts in states:
+                check_actions(where, h["id"], acts, sc, gotos)
+    # ---- adventure state: objects, flags and the conditions that read them ----
+    for iid, it in items.items():
+        if not it.get("name") or not it.get("desc"):
+            fail(f"{name}: item '{iid}' needs a name and desc")
+        if iid not in gives:
+            fail(f"{name}: item '{iid}' is never given to Johannes")
+    for k, c in data.get("hide", {}).items():
+        conds.append((name, "hide." + k, c))
+    for sid, sc in scenes.items():
+        for k, c in sc.get("hide", {}).items():
+            conds.append((name, f"{sid}.hide.{k}", c))
+    for g in data.get("goals", []):
+        if not g.get("text"):
+            fail(f"{name}: a goal needs text")
+        conds.append((name, "goals", g.get("if")))
+    npc_ids = {n["id"] for _, sc in [("main", data)] + list(scenes.items()) for n in sc.get("npcs", [])}
+    for where, owner, c in conds:
+        if c is None:
+            continue
+        if not isinstance(c, dict) or set(c) - COND_KEYS:
+            fail(f"{where}: '{owner}' condition {c} may only use {sorted(COND_KEYS)}")
+        L = lambda v: [] if v is None else (v if isinstance(v, list) else [v])
+        for i in L(c.get("has")) + L(c.get("lacks")):
+            if i != "knap" and i not in items:
+                fail(f"{where}: '{owner}' condition names unknown item '{i}'")
+        for f in L(c.get("flag")) + L(c.get("noflag")):
+            if f not in flags_set:
+                fail(f"{where}: '{owner}' condition reads flag '{f}', which no action sets")
+        for k in L(c.get("solved")) + L(c.get("unsolved")):
+            if k not in puzzle_ids:
+                fail(f"{where}: '{owner}' condition names unknown puzzle '{k}'")
+        for k in L(c.get("met")):
+            if k not in npc_ids:
+                fail(f"{where}: '{owner}' condition names unknown npc '{k}'")
+    if "button" in data and (not isinstance(data["button"], list) or not data["button"]):
+        fail(f"{name}: 'button' (Johannes' thoughts about the brass button) must be a list of lines")
     for where, hid, a in gotos:
         if a["goto"] not in scene_ids:
             fail(f"{where}: hotspot '{hid}' goes to unknown scene '{a['goto']}'")
