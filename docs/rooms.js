@@ -785,7 +785,111 @@
       roomEnds(ctx, V);
     }
   };
-  Object.assign(ROOMS, INTERIORS);
+
+  /* ---------- cutaway houses ---------- */
+  // Interiors are shown as a slice through the building: black night around
+  // it, the outer walls, floor beam, foundation and gable roof drawn in the
+  // building's own outdoor colours, and an attic visible under the roof.
+  // The room painter draws into a clipped box ROOM_H px tall whose floor is
+  // the walk line, so painters keep working in their own coordinates.
+  const ROOM_H = 80, ROOF_H = 26, WALL_T = 4;
+  const CUT = {
+    parlour:   { wall: '#d8b060', wallD: '#b8904a', roof: '#8a3a30', roofD: '#6a2a24', attic: '#3a2a20', atticD: '#2a1e16', loft: 'farm' },
+    barn:      { wall: '#7a2e28', wallD: '#5e2420', roof: '#8a3a30', roofD: '#6a2a24', attic: '#2e2018', atticD: '#20160e', loft: 'hay', trim: '#e8dcc8' },
+    birthroom: { wall: '#5a4a3c', wallD: '#46382c', roof: '#3a3040', roofD: '#2a2230', attic: '#2e2620', atticD: '#201a16', loft: 'laundry' },
+    office:    { wall: '#6a6a74', wallD: '#5a5a64', roof: '#4a4a56', roofD: '#3a3a44', attic: '#2a2a30', atticD: '#1e1e24', loft: 'files' },
+    fishhouse: { wall: '#8a7c68', wallD: '#6e6252', roof: '#4a4250', roofD: '#342e3c', attic: '#2e2a26', atticD: '#201e1a', loft: 'nets' }
+  };
+  function roomBox(V) {
+    const top = V.wl - ROOM_H;
+    return { top, L: X(V, 0), R: X(V, V.ww) };
+  }
+  // Run fn with the canvas clipped to the room and shifted so the room's
+  // ceiling is y = 0; fn gets a view whose walk line is the room height.
+  function inRoom(ctx, V, fn) {
+    const b = roomBox(V);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(b.L, b.top, b.R - b.L, ROOM_H + 3); ctx.clip();
+    ctx.translate(0, b.top);
+    fn(Object.assign({}, V, { wl: ROOM_H, h: ROOM_H + 3, horizon: 0 }));
+    ctx.restore();
+  }
+  function loftContents(ctx, V, C, b, base) {
+    const ww = V.ww, cx = X(V, ww >> 1);
+    const sway = Math.sin(V.t * 0.9);
+    if (C.loft === 'farm') {
+      // round gable vent, a trunk and a straw mattress
+      band(ctx, cx - 4, base - 15, 8, 8, '#1a120c'); band(ctx, cx - 3, base - 14, 6, 6, '#6b2f4a');
+      band(ctx, cx, base - 14, 1, 6, '#1a120c'); band(ctx, cx - 3, base - 11, 6, 1, '#1a120c');
+      const t = X(V, Math.round(ww * 0.3));
+      band(ctx, t, base - 7, 14, 7, '#6a4630'); band(ctx, t, base - 7, 14, 2, '#4a3020'); band(ctx, t + 6, base - 5, 2, 2, '#c9a227');
+      const m = X(V, Math.round(ww * 0.62));
+      band(ctx, m, base - 3, 26, 3, '#c8b070'); band(ctx, m + 1, base - 5, 7, 2, '#e8e0d0');
+    } else if (C.loft === 'hay') {
+      for (let wx = 20; wx < ww - 20; wx += 9) {
+        const hx = X(V, wx), d = Math.abs(wx - (ww >> 1)) / (ww >> 1);
+        const hh = Math.max(3, Math.round((1 - d) * 14) - (V.noise(wx) > 0.5 ? 2 : 0));
+        band(ctx, hx, base - hh, 9, hh, V.noise(wx * 1.7) > 0.5 ? '#c8a84a' : '#b08e3a');
+        band(ctx, hx, base - hh, 9, 1, '#e0c060');
+      }
+    } else if (C.loft === 'laundry') {
+      const l = X(V, 40), r = X(V, ww - 40);
+      band(ctx, l, base - 14, r - l, 1, '#8a7c6a');
+      ['#e8e0d0', '#a8b8c8', '#e8e0d0', '#c8a890'].forEach((col, i) => {
+        const x = l + 18 + i * Math.floor((r - l - 30) / 4) + Math.round(sway * (i & 1 ? 1 : -1));
+        band(ctx, x, base - 13, 9, 8 + (i & 1) * 2, col);
+      });
+    } else if (C.loft === 'files') {
+      for (let i = 0; i < 8; i++) {
+        const x = X(V, 30 + i * Math.floor((ww - 60) / 8)), hgt = 4 + (i % 3) * 3;
+        for (let y = 0; y < hgt; y += 4) band(ctx, x + (y & 4 ? 1 : 0), base - y - 4, 11, 4, y & 4 ? '#8a7a5a' : '#a8946a');
+      }
+    } else if (C.loft === 'nets') {
+      ctx.fillStyle = '#8a7c60';
+      const nx = X(V, Math.round(ww * 0.25));
+      for (let i = 0; i < 70; i += 3) for (let y = base - 12; y < base; y += 3) ctx.fillRect(nx + i + ((y / 3) & 1) + Math.round(sway), y, 1, 1);
+      for (let i = 0; i < 4; i++) band(ctx, X(V, Math.round(ww * 0.62)) + i * 8, base - 5, 5, 5, i & 1 ? '#5a9a7a' : '#c85a3a');
+    }
+  }
+  function cutaway(key, paint) {
+    const C = CUT[key];
+    return function (ctx, V) {
+      band(ctx, 0, 0, V.w, V.h, '#07060b');
+      const b = roomBox(V), wl = V.wl, L = b.L, R = b.R, top = b.top;
+      // roof: a gable over the whole house, with the attic inside it
+      const beamY = top - 5, cx = (L + R) / 2;
+      const halfMax = (R - L) / 2 + WALL_T + 7, halfMin = 6;
+      for (let r = 0; r < ROOF_H; r++) {
+        const y = beamY - ROOF_H + r;
+        const half = Math.round(halfMin + r * (halfMax - halfMin) / (ROOF_H - 1));
+        band(ctx, Math.round(cx - half), y, half * 2, 1, (r < 2 || r === ROOF_H - 1) ? C.roofD : C.roof);
+        const inner = half - 8;
+        if (r > 3 && inner > 0) band(ctx, Math.round(cx - inner), y, inner * 2, 1, (r & 3) === 0 ? C.atticD : C.attic);
+      }
+      // rafters seen from inside, then what is stored up there
+      for (let i = 1; i < 6; i++) {
+        const fx = L + Math.round((R - L) * i / 6);
+        const d = Math.abs(fx - cx) / halfMax, y0 = beamY - Math.round(ROOF_H * (1 - d)) + 5;
+        if (y0 < beamY) band(ctx, fx, y0, 2, beamY - y0, C.atticD);
+      }
+      loftContents(ctx, V, C, b, beamY);
+      // ceiling beam, outer walls, floor beam and foundation
+      band(ctx, L - WALL_T, beamY, R - L + WALL_T * 2, 5, C.wallD);
+      band(ctx, L - WALL_T, beamY, R - L + WALL_T * 2, 1, C.wall);
+      for (let x = L + 10; x < R - 4; x += 24) band(ctx, x, beamY + 2, 2, 2, '#1a1410');
+      band(ctx, L - WALL_T, beamY, WALL_T, wl + 3 - beamY, C.wall);
+      band(ctx, R, beamY, WALL_T, wl + 3 - beamY, C.wall);
+      band(ctx, L - 1, beamY + 5, 1, wl - beamY - 2, C.wallD);
+      band(ctx, R, beamY + 5, 1, wl - beamY - 2, C.wallD);
+      if (C.trim) { band(ctx, L - WALL_T, beamY + 5, 1, wl - beamY - 2, C.trim); band(ctx, R + WALL_T - 1, beamY + 5, 1, wl - beamY - 2, C.trim); }
+      inRoom(ctx, V, (RV) => paint(ctx, RV));
+      band(ctx, L - WALL_T, wl + 3, R - L + WALL_T * 2, 5, C.wallD);
+      band(ctx, L - WALL_T, wl + 3, R - L + WALL_T * 2, 1, '#1a1410');
+      band(ctx, L - WALL_T - 2, wl + 8, R - L + WALL_T * 2 + 4, 5, '#4a4038');
+      for (let x = L - WALL_T; x < R + WALL_T; x += 7) band(ctx, x, wl + 8 + ((x >> 3) & 1) * 2, 1, 2, '#2e2822');
+    };
+  }
+  for (const k of Object.keys(INTERIORS)) ROOMS[k] = CUT[k] ? cutaway(k, INTERIORS[k]) : INTERIORS[k];
 
   /* ---------- critters (pixel maps facing right; bottom row on the ground) ---------- */
   const CRIT = {
@@ -854,7 +958,7 @@
         ctx.fillRect(Math.round(x), Math.round(y), i % 5 === 0 ? 2 : 1, 1);
       }
     },
-    barn(ctx, V) { motes(ctx, V, '#f2d68a', 16); },
+    barn(ctx, V) { inRoom(ctx, V, (RV) => motes(ctx, RV, '#f2d68a', 16)); },
     archive(ctx, V) { motes(ctx, V, '#e8e0c8', 12); }
   };
   function motes(ctx, V, color, n) {

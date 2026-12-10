@@ -68,7 +68,10 @@
     // so a farmhouse with its chimney, ~102 px tall, still fits under the top
     // bar); portrait aims at ~190 px of width; never narrower than 200 / 180 px.
     const playDev = (LOGH - CTRL) * SCALE;
-    WS = Math.max(SCALE, PORTRAIT ? Math.floor(vwD / 190) : Math.floor(playDev / 116));
+    // Inside a cutaway house, landscape zooms out to >= 128 px so the whole
+    // house (roof 111 px above the floor, foundation 13 px below) fits.
+    const cut = game && game.sc && INTERIORS[game.sc.room];
+    WS = Math.max(SCALE, PORTRAIT ? Math.floor(vwD / 190) : Math.floor(playDev / (cut ? 128 : 116)));
     while (WS > SCALE && vwD / WS < (PORTRAIT ? 180 : 200)) WS--;
     WW = Math.ceil(LOGW * SCALE / WS);
     WH = Math.ceil(playDev / WS);
@@ -528,6 +531,7 @@
     }
     if (id === 'main' && ch.final) game.spots.push({ type: 'final', id: 'final', x: ch.final.x, label: ch.final.label, prompt: ch.final.prompt || ch.final.label });
     for (const c of (sc.critters || [])) game.critters.push(mkCritter(c));
+    resize();   // cutaway houses use their own zoom
     game.cam = camTarget();
     return true;
   }
@@ -544,8 +548,10 @@
     if (f.t >= FADE * 2) game.fade = null;
   }
   function camTarget() {
-    if (game.ww <= WW) return -Math.floor((WW - game.ww) / 2);   // narrow room: centred
-    return clamp(game.player.x - WW * 0.42, 0, game.ww - WW);
+    // A cutaway house shows its outer walls too, so it gets 10 px of margin.
+    const m = INTERIORS[game.sc.room] ? 10 : 0;
+    if (game.ww + 2 * m <= WW) return -Math.floor((WW - game.ww) / 2);   // narrow room: centred
+    return clamp(game.player.x - WW * 0.42, -m, game.ww - WW + m);
   }
 
   /* ================= people: NPC life ================= */
@@ -719,15 +725,16 @@
   }
 
   /* ================= layout helpers ================= */
-  const INTERIORS = { parlour: 1, barn: 1, birthroom: 1, office: 1, fishhouse: 1, archive: 1 };
+  const INTERIORS = { parlour: 1, barn: 1, birthroom: 1, office: 1, fishhouse: 1 };  // cutaway houses
   function walkline() {
     // World px. Landscape: the ground sits 12 px above the control bar.
     // Portrait: outdoors a little below the middle, with the foreground
-    // underneath; indoors lower, since walls fill the space above and an
-    // empty floor would fill the space below.
+    // underneath; a cutaway house (roof top 111 px above the floor,
+    // foundation 13 px below) is centred in the view.
     if (!PORTRAIT) return WH - 12;
-    const inside = game && game.sc && INTERIORS[game.sc.room];
-    return Math.floor(WH * (inside ? 0.72 : 0.62));
+    const room = game && game.sc && game.sc.room;
+    if (room === 'archive') return Math.floor(WH * 0.72);
+    return INTERIORS[room] ? Math.floor(WH / 2 + 49) : Math.floor(WH * 0.62);
   }
   function titleLine() {
     const base = LOGH - 20;
