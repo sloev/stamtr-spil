@@ -508,6 +508,366 @@
     }
   };
 
+  /* ---------- interiors ---------- */
+  // Interiors are painted in world coordinates like the outdoor rooms; V.ww is
+  // the room's width. A room narrower than the view is centred by the camera
+  // (negative V.cam) and roomEnds() paints the darkness beyond its walls.
+  function X(V, wx) { return Math.round(wx - V.cam); }
+  function inView(V, x, w) { return x + w > -4 && x < V.w + 4; }
+  function mod(a, m) { return ((a % m) + m) % m; }
+  function glow(ctx, x, y, r, color, a) {
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function flicker(V, seed) { return 0.5 + 0.5 * Math.sin(V.t * 9 + seed) * Math.sin(V.t * 5.3 + seed * 2); }
+
+  function walls(ctx, V, P) {
+    band(ctx, 0, 0, V.w, V.wl, P.wall);
+    const st = P.stripe || 12;
+    for (let wx = Math.floor(V.cam / st) * st; wx < V.cam + V.w + st; wx += st) {
+      band(ctx, X(V, wx), 0, 1, V.wl, P.wallD);
+      if (P.dots) for (let y = 12 + ((wx / st) & 1) * 6; y < V.wl - 26; y += 12) band(ctx, X(V, wx + (st >> 1)), y, 1, 1, P.dots);
+    }
+    band(ctx, 0, 0, V.w, 6, P.beam); band(ctx, 0, 6, V.w, 1, '#1a1410');
+    if (P.panel) {
+      band(ctx, 0, V.wl - 22, V.w, 22, P.panel); band(ctx, 0, V.wl - 23, V.w, 1, P.panelD);
+      for (let wx = Math.floor(V.cam / 24) * 24; wx < V.cam + V.w + 24; wx += 24) band(ctx, X(V, wx), V.wl - 22, 1, 22, P.panelD);
+    }
+    band(ctx, 0, V.wl, V.w, V.h - V.wl, P.floor);
+    for (let y = V.wl + 3, gap = 3; y < V.h; gap++, y += gap) band(ctx, 0, y, V.w, 1, P.floorD);
+    for (let wx = Math.floor(V.cam / 5) * 5; wx < V.cam + V.w; wx += 5) {
+      const n = V.noise(wx * 1.7 + 3);
+      if (n > 0.55) band(ctx, X(V, wx), V.wl + 2 + Math.floor(V.noise(wx * 2.3) * Math.max(1, V.h - V.wl - 3)), 2, 1, P.floorD);
+    }
+    band(ctx, 0, V.wl - 2, V.w, 3, P.base);
+  }
+  function roomEnds(ctx, V) {
+    const l = -V.cam, r = V.ww - V.cam;
+    if (l > 0) { band(ctx, 0, 0, l, V.h, '#08070c'); band(ctx, l - 2, 0, 2, V.h, '#2a2228'); }
+    if (r < V.w) { band(ctx, r, 0, V.w - r, V.h, '#08070c'); band(ctx, r, 0, 2, V.h, '#2a2228'); }
+  }
+  // The way out: an open doorway with the outdoor light behind it.
+  function doorway(ctx, V, wx, light) {
+    const x = X(V, wx) - 9, wl = V.wl;
+    if (!inView(V, x, 18)) return;
+    band(ctx, x - 2, wl - 32, 22, 32, '#2a1c14');
+    band(ctx, x, wl - 30, 18, 30, light);
+    band(ctx, x, wl - 8, 18, 8, '#00000033');
+    ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = light;
+    ctx.beginPath(); ctx.moveTo(x, wl); ctx.lineTo(x + 18, wl); ctx.lineTo(x + 30, V.h); ctx.lineTo(x - 6, V.h); ctx.fill();
+    ctx.restore();
+  }
+  function windowAt(ctx, V, wx, y, w, h, kind) {
+    const x = X(V, wx) - (w >> 1);
+    if (!inView(V, x - 3, w + 6)) return;
+    const skies = { dusk: ['#6b2f4a', '#e89a5a'], snow: ['#1c2642', '#4a5272'], sea: ['#8ab0c8', '#c2d8e0'] };
+    const c = skies[kind] || skies.sea;
+    band(ctx, x - 2, y - 2, w + 4, h + 4, '#2a2018');
+    band(ctx, x, y, w, h >> 1, c[0]); band(ctx, x, y + (h >> 1), w, h - (h >> 1), c[1]);
+    if (kind === 'sea') {
+      band(ctx, x, y + h - 6, w, 6, '#3a6a8a');
+      for (let i = 0; i < 3; i++) if (Math.sin(V.t * 3 + i * 2) > 0) band(ctx, x + 2 + i * 6, y + h - 5 + (i & 1), 3, 1, '#d8eef4');
+    } else if (kind === 'dusk') {
+      band(ctx, x, y + h - 4, w, 4, '#3a2438');
+    } else if (kind === 'snow') {
+      band(ctx, x, y + h - 3, w, 3, '#c8c8d8');
+      for (let i = 0; i < 7; i++) {
+        const fx = Math.floor(mod(V.noise(i * 3.1) * w + Math.sin(V.t + i) * 2, w));
+        const fy = Math.floor(mod(V.noise(i * 7.3) * h + V.t * 6, h - 3));
+        band(ctx, x + fx, y + fy, 1, 1, '#f0f0f8');
+      }
+    }
+    band(ctx, x + (w >> 1), y, 1, h, '#2a2018'); band(ctx, x, y + (h >> 1), w, 1, '#2a2018');
+    band(ctx, x - 3, y + h + 2, w + 6, 2, '#5a4434');
+  }
+  function wallClock(ctx, V, wx, y) {
+    const x = X(V, wx);
+    if (!inView(V, x - 6, 12)) return;
+    band(ctx, x - 5, y, 11, 30, '#3a2418'); band(ctx, x - 4, y + 1, 9, 9, '#e8dcc0');
+    band(ctx, x, y + 2, 1, 4, '#1a1410'); band(ctx, x, y + 5, 3, 1, '#1a1410');
+    band(ctx, x - 3, y + 11, 7, 17, '#1e140e');
+    const sw = Math.round(Math.sin(V.t * Math.PI) * 2);  // one swing a second
+    band(ctx, x + (sw >> 1), y + 12, 1, 6, '#a88a3a'); band(ctx, x + sw, y + 17, 1, 5, '#a88a3a');
+    band(ctx, x + sw - 1, y + 22, 3, 3, '#e8c050');
+  }
+  function tileStove(ctx, V, wx) {
+    const x = X(V, wx) - 9, wl = V.wl;
+    if (!inView(V, x, 18)) return;
+    band(ctx, x + 6, 6, 6, wl - 50, '#2a2420');
+    band(ctx, x, wl - 46, 18, 46, '#d8d4c4');
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) band(ctx, x + 1 + c * 6, wl - 45 + r * 7, 5, 6, (r + c) & 1 ? '#5a8a7a' : '#6a9a8a');
+    band(ctx, x - 1, wl - 48, 20, 3, '#bab6a6');
+    band(ctx, x + 5, wl - 14, 8, 7, '#1a1410');
+    const f = flicker(V, 1.3);
+    band(ctx, x + 6, wl - 12, 6, 4, f > 0.5 ? '#f2a03a' : '#d86a2a');
+    glow(ctx, x + 9, wl - 6, 12 + f * 2, '#f2a03a', 0.12);
+  }
+  function ironStove(ctx, V, wx) {
+    const x = X(V, wx) - 8, wl = V.wl;
+    if (!inView(V, x, 16)) return;
+    band(ctx, x + 6, 6, 4, wl - 34, '#1e1c20');
+    band(ctx, x + 2, wl - 30, 12, 4, '#2a2830'); band(ctx, x, wl - 26, 16, 20, '#2a2830');
+    band(ctx, x + 2, wl - 6, 3, 6, '#2a2830'); band(ctx, x + 11, wl - 6, 3, 6, '#2a2830');
+    const f = flicker(V, 4.1);
+    band(ctx, x + 4, wl - 20, 8, 6, f > 0.45 ? '#f2a03a' : '#c8582a');
+    glow(ctx, x + 8, wl - 16, 14 + f * 2, '#f29a4a', 0.12);
+  }
+  function oilLamp(ctx, V, x, y, seed) {
+    const f = flicker(V, seed);
+    band(ctx, x - 2, y, 5, 3, '#a88a3a'); band(ctx, x - 1, y - 6, 3, 6, '#e8e0c8');
+    band(ctx, x, y - 4 - (f > 0.6 ? 1 : 0), 1, 2, '#ffd870');
+    glow(ctx, x, y - 4, 20 + f * 3, '#ffd080', 0.13);
+  }
+  function table(ctx, V, wx, w, top) {
+    const x = X(V, wx) - (w >> 1), wl = V.wl;
+    if (!inView(V, x, w)) return x;
+    band(ctx, x, wl - top, w, 3, '#6a4630'); band(ctx, x, wl - top + 3, w, 1, '#4a3020');
+    band(ctx, x + 2, wl - top + 3, 2, top - 3, '#4a3020'); band(ctx, x + w - 4, wl - top + 3, 2, top - 3, '#4a3020');
+    return x;
+  }
+  function frame(ctx, V, wx, y, w, h, inner) {
+    const x = X(V, wx) - (w >> 1);
+    if (!inView(V, x, w)) return;
+    band(ctx, x, y, w, h, '#a88a3a'); band(ctx, x + 1, y + 1, w - 2, h - 2, inner);
+  }
+  function ledgers(ctx, V, wx, y, w, rows, seed) {
+    const x = X(V, wx);
+    if (!inView(V, x, w)) return;
+    const cols = ['#5a3a2a', '#3a4a3a', '#6a5a3a', '#4a3a4a', '#7a4a3a'];
+    for (let s = 0; s < rows; s++) {
+      const sy = y + s * 20;
+      band(ctx, x, sy + 16, w, 3, '#3a2a1c');
+      for (let b = 0; b * 4 < w - 3; b++) {
+        const n = V.noise(seed + s * 41 + b * 7.3), bh = 11 + Math.floor(n * 5);
+        band(ctx, x + 2 + b * 4, sy + 16 - bh, 3, bh, cols[Math.floor(n * 5) % 5]);
+        if (n > 0.5) band(ctx, x + 2 + b * 4, sy + 16 - bh + 3, 3, 1, '#c9a227');
+      }
+    }
+  }
+
+  const INTERIORS = {
+    parlour(ctx, V) {
+      walls(ctx, V, { wall: '#c8b890', wallD: '#b8a67c', dots: '#9a8a64', beam: '#4a3426', panel: '#6a4a32', panelD: '#4e3624', floor: '#6a4a34', floorD: '#55392a', base: '#3a281c', stripe: 10 });
+      const wl = V.wl;
+      doorway(ctx, V, 30, '#e89a5a');
+      windowAt(ctx, V, 80, wl - 64, 22, 20, 'dusk');
+      frame(ctx, V, 122, wl - 60, 12, 14, '#4a3a30');
+      band(ctx, X(V, 122) - 2, wl - 56, 4, 5, '#c8a888');
+      tileStove(ctx, V, 160);
+      const tx = table(ctx, V, 220, 34, 14);
+      band(ctx, tx + 4, wl - 15, 8, 1, '#f0e8d4'); band(ctx, tx + 6, wl - 16, 7, 1, '#e8e0c8');
+      oilLamp(ctx, V, tx + 24, wl - 17, 2.2);
+      const cx = X(V, 248);
+      band(ctx, cx, wl - 22, 2, 22, '#4a3020'); band(ctx, cx, wl - 10, 9, 2, '#6a4630'); band(ctx, cx + 7, wl - 10, 2, 10, '#4a3020');
+      wallClock(ctx, V, 275, wl - 66);
+      roomEnds(ctx, V);
+    },
+    barn(ctx, V) {
+      walls(ctx, V, { wall: '#4a3426', wallD: '#3a281c', beam: '#2a1c14', floor: '#6a5636', floorD: '#56442a', base: '#3a2a1c', stripe: 8 });
+      const wl = V.wl;
+      // hay loft along the back, with its ladder
+      const lx = X(V, 120);
+      band(ctx, lx, wl - 52, V.ww - 120, 4, '#3a2618'); band(ctx, lx, wl - 48, V.ww - 120, 1, '#1e140c');
+      for (let wx = 124; wx < V.ww - 4; wx += 6) {
+        const hgt = 8 + Math.floor(V.noise(wx * 0.7) * 8);
+        band(ctx, X(V, wx), wl - 52 - hgt, 7, hgt, V.noise(wx * 1.3) > 0.5 ? '#c8a84a' : '#b08e3a');
+      }
+      for (let wx = 150; wx < V.ww; wx += 60) band(ctx, X(V, wx), wl - 48, 3, 48, '#3a2618');
+      const ladX = X(V, 110);
+      band(ctx, ladX, wl - 56, 1, 56, '#7a5a3a'); band(ctx, ladX + 7, wl - 56, 1, 56, '#7a5a3a');
+      for (let y = wl - 52; y < wl; y += 7) band(ctx, ladX, y, 8, 1, '#8a6a44');
+      doorway(ctx, V, 30, '#f2b25c');
+      // horse stall (the horse itself is a critter)
+      const sx = X(V, 196);
+      band(ctx, sx, wl - 22, 40, 22, '#5a3e28');
+      for (let i = 0; i < 40; i += 5) band(ctx, sx + i, wl - 22, 1, 22, '#3a2818');
+      band(ctx, sx - 1, wl - 24, 42, 2, '#7a5a3a');
+      // pitchfork, hay pile, sacks
+      const px = X(V, 262);
+      band(ctx, px, wl - 30, 1, 30, '#8a6a44'); band(ctx, px - 2, wl - 33, 5, 1, '#8a8a90');
+      band(ctx, px - 2, wl - 36, 1, 3, '#8a8a90'); band(ctx, px, wl - 36, 1, 3, '#8a8a90'); band(ctx, px + 2, wl - 36, 1, 3, '#8a8a90');
+      const hx = X(V, 285);
+      ctx.fillStyle = '#c8a84a'; ctx.beginPath(); ctx.arc(hx, wl, 13, Math.PI, 0); ctx.fill();
+      band(ctx, hx - 6, wl - 9, 2, 1, '#e0c060'); band(ctx, hx + 3, wl - 6, 2, 1, '#e0c060');
+      band(ctx, X(V, 150), wl - 34, 1, 2, '#d8d0c0'); band(ctx, X(V, 150) - 1, wl - 32, 3, 3, '#e8e0d0');
+      roomEnds(ctx, V);
+    },
+    birthroom(ctx, V) {
+      walls(ctx, V, { wall: '#b89c84', wallD: '#a8907a', dots: '#c87a6a', beam: '#3a2a20', floor: '#5a4030', floorD: '#4a3426', base: '#2e2018', stripe: 12 });
+      const wl = V.wl;
+      doorway(ctx, V, 30, '#5a5a7e');
+      // washstand with basin and jug
+      const wx = table(ctx, V, 78, 18, 16);
+      band(ctx, wx + 2, wl - 18, 10, 2, '#e8e8f0'); band(ctx, wx + 12, wl - 23, 4, 7, '#d8e0e8');
+      frame(ctx, V, 78, wl - 52, 10, 14, '#8a98a8');
+      // bed with a patchwork quilt
+      const bx = X(V, 112);
+      if (inView(V, bx, 56)) {
+        band(ctx, bx, wl - 26, 4, 26, '#5a3a24'); band(ctx, bx + 52, wl - 16, 4, 16, '#5a3a24');
+        band(ctx, bx + 4, wl - 14, 48, 7, '#e8e0d0'); band(ctx, bx + 5, wl - 18, 10, 4, '#f4f0e8');
+        for (let i = 0; i < 9; i++) band(ctx, bx + 16 + i * 4, wl - 15, 4, 6, ['#a84a4a', '#4a6a8a', '#c8a84a'][i % 3]);
+        band(ctx, bx + 4, wl - 7, 48, 2, '#5a3a24');
+      }
+      // rocking cradle
+      const rock = Math.round(Math.sin(V.t * 1.6) * 1);
+      const cx = X(V, 196);
+      if (inView(V, cx - 12, 24)) {
+        band(ctx, cx - 10, wl - 3 + rock, 20, 2, '#6a4630'); band(ctx, cx - 9, wl - 12 - rock, 18, 9, '#7a5638');
+        band(ctx, cx - 8, wl - 11 - rock, 10, 3, '#f0e8dc'); band(ctx, cx - 7, wl - 12 - rock, 3, 2, '#f0c8a8');
+        band(ctx, cx + 6, wl - 16 - rock, 3, 6, '#7a5638');
+      }
+      const lx = table(ctx, V, 228, 14, 18);
+      oilLamp(ctx, V, lx + 7, wl - 19, 0.7);
+      windowAt(ctx, V, 256, wl - 62, 20, 22, 'snow');
+      ctx.save(); ctx.globalAlpha = 0.07 + 0.02 * flicker(V, 0.7); ctx.fillStyle = '#ffb860'; ctx.fillRect(0, 0, V.w, V.h); ctx.restore();
+      roomEnds(ctx, V);
+    },
+    office(ctx, V) {
+      walls(ctx, V, { wall: '#8a8a78', wallD: '#7a7a6a', beam: '#3a3a34', panel: '#5a4a3a', panelD: '#45382c', floor: '#6a5a44', floorD: '#584a38', base: '#3a3028', stripe: 16 });
+      const wl = V.wl;
+      doorway(ctx, V, 30, '#5a5a7e');
+      ironStove(ctx, V, 72);
+      wallClock(ctx, V, 108, wl - 66);
+      // wall calendar
+      const kw = pixelTextWidth('JANUAR') + 6, kx = X(V, 140) - (kw >> 1);
+      if (inView(V, kx, kw)) {
+        band(ctx, kx, wl - 64, kw, 26, '#e8e0cc'); band(ctx, kx, wl - 64, kw, 8, '#a83a30');
+        pixelText(ctx, 'JANUAR', kx + 3, wl - 63, '#f4ead4');
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) band(ctx, kx + 3 + c * 4, wl - 53 + r * 4, 3, 2, r === 1 && c === 3 ? '#a83a30' : '#8a8274');
+      }
+      // standing desk where the register lies open
+      const dx = X(V, 178);
+      if (inView(V, dx - 12, 26)) {
+        band(ctx, dx - 12, wl - 22, 24, 4, '#6a4630'); band(ctx, dx - 12, wl - 18, 24, 1, '#4a3020');
+        band(ctx, dx - 10, wl - 18, 3, 18, '#4a3020'); band(ctx, dx + 7, wl - 18, 3, 18, '#4a3020');
+        band(ctx, dx - 9, wl - 24, 18, 2, '#f0e8d4'); band(ctx, dx, wl - 24, 1, 2, '#8a7a5a');
+        band(ctx, dx + 8, wl - 27, 1, 4, '#1a1410');
+      }
+      ledgers(ctx, V, 218, wl - 74, 72, 3, 9);
+      windowAt(ctx, V, 300, wl - 64, 20, 22, 'snow');
+      roomEnds(ctx, V);
+    },
+    fishhouse(ctx, V) {
+      walls(ctx, V, { wall: '#6a5a48', wallD: '#584a3a', beam: '#3a2e24', floor: '#5a4a3a', floorD: '#4a3c2e', base: '#342a20', stripe: 7 });
+      const wl = V.wl;
+      doorway(ctx, V, 30, '#c2d8e0');
+      windowAt(ctx, V, 84, wl - 60, 22, 18, 'sea');
+      // nets hanging from the beam, swaying a little
+      const nx = X(V, 112), sway = Math.round(Math.sin(V.t * 0.9) * 1);
+      if (inView(V, nx, 60)) {
+        ctx.fillStyle = '#8a7c60';
+        for (let i = 0; i < 60; i += 4) for (let y = 8; y < wl - 30; y += 4) {
+          const off = Math.round((y - 8) / 30 * sway);
+          ctx.fillRect(nx + i + ((y >> 2) & 1) * 2 + off, y, 1, 1);
+        }
+        for (let i = 0; i < 60; i += 10) band(ctx, nx + i + sway, wl - 31, 3, 3, '#c85a3a');
+      }
+      // lantern swinging on a hook
+      const la = Math.sin(V.t * 1.4) * 2, lx = X(V, 186);
+      band(ctx, lx, 7, 1, 10, '#2a2420');
+      band(ctx, lx - 2 + Math.round(la), 17, 5, 7, '#3a3430'); band(ctx, lx - 1 + Math.round(la), 18, 3, 4, '#f8d878');
+      glow(ctx, lx + la, 21, 14, '#f8d878', 0.1);
+      // oilskins on pegs
+      const ox = X(V, 210);
+      if (inView(V, ox - 4, 26)) {
+        band(ctx, ox - 4, wl - 64, 26, 2, '#3a2e24');
+        band(ctx, ox, wl - 62, 9, 24, '#d8b030'); band(ctx, ox + 1, wl - 62, 7, 2, '#b89020');
+        band(ctx, ox + 13, wl - 62, 8, 5, '#d8b030'); band(ctx, ox + 12, wl - 58, 10, 1, '#b89020');
+      }
+      ironStove(ctx, V, 244);
+      const kx = X(V, 244);
+      band(ctx, kx - 3, V.wl - 33, 7, 4, '#5a5a62'); band(ctx, kx + 4, V.wl - 32, 2, 1, '#5a5a62');
+      // rope coil and glass floats
+      const rx = X(V, 104);
+      band(ctx, rx - 6, wl - 3, 12, 3, '#a8946a'); band(ctx, rx - 4, wl - 5, 8, 2, '#b8a47a');
+      const gx = X(V, 266);
+      band(ctx, gx, wl - 6, 5, 5, '#5a9a7a'); band(ctx, gx + 4, wl - 9, 5, 5, '#4a8a6a'); band(ctx, gx + 1, wl - 5, 1, 1, '#c8f0d8');
+      roomEnds(ctx, V);
+    }
+  };
+  Object.assign(ROOMS, INTERIORS);
+
+  /* ---------- critters (pixel maps facing right; bottom row on the ground) ---------- */
+  const CRIT = {
+    hen: {
+      pal: { w: '#e8e0d0', W: '#b8ac98', r: '#c83a2a', k: '#1a1410', y: '#e0a030' },
+      frames: {
+        idle: ['.....r..', '....wwy.', 'w...wk..', 'Ww.wwww.', '.Wwwwww.', '..WWWW..', '...y.y..'],
+        walk: ['.....r..', '....wwy.', 'w...wk..', 'Ww.wwww.', '.Wwwwww.', '..WWWW..', '..y...y.'],
+        peck: ['........', '........', 'w.......', 'Ww.www..', '.Wwwwwr.', '..WWWwky', '...y.y..']
+      }
+    },
+    cat: {
+      pal: { k: '#2a2430', K: '#3e3646', e: '#a8d04a' },
+      frames: {
+        sit: ['.......k.k', '.......kkk', '.......kek', 'k...KKkkk.', 'k..KKKKkk.', '.kKKKKKkk.', '..kk.kk.k.'],
+        flick: ['.......k.k', '.......kkk', '.k.....kek', 'k...KKkkk.', '...KKKKkk.', '..KKKKKkk.', '..kk.kk.k.'],
+        walk: ['..........', '.......k.k', 'k......kkk', '.k.....kek', '..kkkkkkk.', '..KKKKKKk.', '..k.k.k.k.'],
+        walk2: ['..........', '.......k.k', 'k......kkk', '.k.....kek', '..kkkkkkk.', '..KKKKKKk.', '.k..k..kk.']
+      }
+    },
+    dog: {
+      pal: { b: '#8a5e3a', B: '#5e3e24', k: '#1a1410' },
+      frames: {
+        idle: ['........B...', '.......bbbbk', '.......bkbb.', 'B.....bbbb..', '.BbbbbbbbB..', '..bbbbbbbB..', '..bB...bB...', '..B....B....'],
+        wag: ['B.......B...', '.B.....bbbbk', '.......bkbb.', '......bbbb..', '.BbbbbbbbB..', '..bbbbbbbB..', '..bB...bB...', '..B....B....'],
+        walk: ['........B...', '.......bbbbk', '.......bkbb.', 'B.....bbbb..', '.BbbbbbbbB..', '..bbbbbbbB..', '...bB.bB....', '...B..B.....']
+      }
+    },
+    horse: {
+      pal: { h: '#7a4a30', H: '#4e2e1e', m: '#2a1a12', k: '#0e0a08' },
+      frames: {
+        idle: ['...m.m....', '...mhhh...', '..mhhhhh..', '.mmhkhhhh.', '.mmhhhhhhh', 'mmHh..hhhh', 'mmH....hhk', 'mmH.......', 'mHH.......', 'HHH.......'],
+        down: ['..........', '..m.m.....', '..mhhh....', '.mhhhhh...', 'mmhkhhhh..', 'mmhhhhhhh.', 'mHh...hhhh', 'mH......hk', 'HH........', 'HH........']
+      }
+    }
+  };
+  function pix(ctx, rows, pal, x, y, flip) {
+    const w = rows[0].length;
+    for (let r = 0; r < rows.length; r++) {
+      const row = rows[r];
+      for (let c = 0; c < w; c++) {
+        const ch = row[c];
+        if (ch === '.') continue;
+        ctx.fillStyle = pal[ch];
+        ctx.fillRect(x + (flip ? w - 1 - c : c), y + r, 1, 1);
+      }
+    }
+  }
+  // Draw a critter centred on screen x, standing on screen y (its ground row).
+  function critter(ctx, type, frameName, x, y, flip) {
+    const C = CRIT[type];
+    if (!C) return;
+    const rows = C.frames[frameName] || C.frames[Object.keys(C.frames)[0]];
+    pix(ctx, rows, C.pal, Math.round(x - (rows[0].length >> 1)), Math.round(y - rows.length + 1), flip);
+  }
+
+  /* ---------- foreground effects, drawn over the characters ---------- */
+  const FX = {
+    street(ctx, V) {  // falling snow, January 1932
+      ctx.fillStyle = '#f0f0f8';
+      const W = V.w + 40;
+      for (let i = 0; i < 48; i++) {
+        const depth = 0.7 + (i % 3) * 0.15;
+        const x = mod(V.noise(i * 3.7) * W + Math.sin(V.t * 0.8 + i) * 6 - V.cam * depth, W) - 20;
+        const y = mod(V.noise(i * 9.1) * V.h + V.t * (9 + (i % 3) * 4), V.h);
+        ctx.fillRect(Math.round(x), Math.round(y), i % 5 === 0 ? 2 : 1, 1);
+      }
+    },
+    barn(ctx, V) { motes(ctx, V, '#f2d68a', 16); },
+    archive(ctx, V) { motes(ctx, V, '#e8e0c8', 12); }
+  };
+  function motes(ctx, V, color, n) {
+    ctx.save(); ctx.fillStyle = color;
+    for (let i = 0; i < n; i++) {
+      ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(V.t * 1.5 + i * 2.1));
+      const x = mod(V.noise(i * 5.3 + 1) * V.w + Math.sin(V.t * 0.3 + i) * 8 - V.cam * 0.2, V.w);
+      const y = 8 + mod(V.noise(i * 2.9 + 4) * (V.wl - 12) - V.t * 2, V.wl - 12);
+      ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
+    }
+    ctx.restore();
+  }
+
   function paintTitle(ctx, V) {
     sky(ctx, V, ['#0e0c20', '#1c1630', '#33204a', '#5a2e50', '#8a4250', '#c26a4a']);
     stars(ctx, V, 70, 5, Math.floor(V.horizon), '#e8e0d0', false);
@@ -530,5 +890,5 @@
     band(ctx, 0, V.wl - 8, V.w, 2, '#17101c');
   }
 
-  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle };
+  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT };
 })();

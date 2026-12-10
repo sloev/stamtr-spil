@@ -1,6 +1,7 @@
-/* SPOR engine — fullscreen pixel-art point-and-click adventure.
-   One low-res canvas, integer-scaled to cover the whole viewport on any
-   device (portrait phones get extra sky, never letterboxing). No DOM UI. */
+/* SPOR engine — fullscreen pixel-art adventure.
+   A zoomed world canvas for the scene, a pixel UI canvas and a hi-res text
+   canvas, all integer-scaled to cover the screen. Controlled only by the
+   on-screen buttons (or keyboard). No DOM UI. */
 (function () {
   'use strict';
   const UI = window.SPOR_UI || {};
@@ -8,51 +9,82 @@
   const SPR = window.SPOR_SPRITES, RM = window.SPOR_ROOMS;
 
   /* ================= canvas & scaling ================= */
+  /* Three stacked canvases in one stage:
+       #world  the scene, at its own larger integer zoom (WS device px per world px)
+       #game   pixel-art UI — panels, buttons, control bar — at SCALE
+       #ui     hi-res text layer at device resolution
+     On touch devices the stage is locked to the orientation the player chose;
+     where the OS cannot lock it, the stage itself is rotated 90°. */
   const canvas = document.getElementById('game');
-  const ctx = canvas.getContext('2d');
-  /* Hi-res text/UI layer: same CSS box as the pixel canvas but backed at
-     device resolution. Pixel art stays magnified+pixelated; text rasterizes
-     natively so glyphs are never blurred by the integer upscale. */
-  let uiCv = document.getElementById('ui');
-  if (!uiCv) {
-    uiCv = document.createElement('canvas');
-    uiCv.id = 'ui';
-    document.body.appendChild(uiCv);
+  const gctx = canvas.getContext('2d');
+  let ctx = gctx;            // current pixel target; the world canvas while the scene is drawn
+  const stage = document.getElementById('stage') || document.body;
+  function layer(id) {
+    let c = document.getElementById(id);
+    if (!c) { c = document.createElement('canvas'); c.id = id; }
+    return c;
   }
+  const worldCv = layer('world'), uiCv = layer('ui');
+  stage.insertBefore(worldCv, canvas);
+  stage.appendChild(uiCv);
+  const wctx = worldCv.getContext('2d');
   const ui = uiCv.getContext('2d');
+  const safeProbe = document.createElement('div');
+  safeProbe.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;' +
+    'padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+  document.body.appendChild(safeProbe);
   let SCALE = 1, LOGW = 320, LOGH = 180, CSS_S = 1;
+  let WS = 1, WW = 320, WH = 150, PORTRAIT = false;   // world zoom and world view size (world px)
+  let CTRL = 30, SAFE = { l: 0, r: 0, b: 0 };          // control bar height (UI px) incl. safe area
+  let ROT = false, OFF_X = 0, OFF_Y = 0;
+  function place(cv, w, h) {
+    cv.style.position = 'absolute';
+    cv.style.left = OFF_X + 'px'; cv.style.top = OFF_Y + 'px';
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  }
   function resize() {
     const DPR = Math.min(window.devicePixelRatio || 1, 3);
-    const vwD = Math.max(240, Math.round(window.innerWidth * DPR));
-    const vhD = Math.max(180, Math.round(window.innerHeight * DPR));
-    // Integer scale that covers the whole screen; the leftover pixels widen
-    // or heighten the logical viewport instead of letterboxing it.
-    // Portrait screens target a 240px-wide view (instead of 320) so the scene
-    // and characters are drawn larger rather than shrunk under a huge sky.
-    const minW = vhD > vwD ? 240 : 320;
-    SCALE = Math.max(1, Math.min(Math.floor(vwD / minW), Math.floor(vhD / 180)));
+    const iw = window.innerWidth, ih = window.innerHeight;
+    const want = TOUCH ? settings.orient : null;
+    ROT = !!want && (want === 'landscape') !== (iw >= ih);
+    const sw = ROT ? ih : iw, sh = ROT ? iw : ih;
+    stage.style.width = sw + 'px'; stage.style.height = sh + 'px';
+    stage.style.transform = ROT ? 'translate(' + iw + 'px,0) rotate(90deg)' : '';
+    const ps = getComputedStyle(safeProbe), inset = (k) => parseFloat(ps[k]) || 0;
+    // Rotated clockwise, the stage's left edge is the screen's top and its bottom the screen's left.
+    const ins = ROT ? { l: inset('paddingTop'), r: inset('paddingBottom'), b: inset('paddingLeft') }
+      : { l: inset('paddingLeft'), r: inset('paddingRight'), b: inset('paddingBottom') };
+    const vwD = Math.max(240, Math.round(sw * DPR));
+    const vhD = Math.max(180, Math.round(sh * DPR));
+    PORTRAIT = vhD > vwD;
+    SCALE = Math.max(1, Math.min(Math.floor(vwD / (PORTRAIT ? 240 : 320)), Math.floor(vhD / 180)));
     LOGW = Math.max(240, Math.floor(vwD / SCALE));
     LOGH = Math.max(180, Math.floor(vhD / SCALE));
-    canvas.width = LOGW; canvas.height = LOGH;
     CSS_S = SCALE / DPR;
-    canvas.style.width = (LOGW * CSS_S) + 'px';
-    canvas.style.height = (LOGH * CSS_S) + 'px';
+    SAFE = { l: Math.ceil(ins.l / CSS_S), r: Math.ceil(ins.r / CSS_S), b: Math.ceil(ins.b / CSS_S) };
+    CTRL = 30 + SAFE.b;
+    // The scene is zoomed in past the UI scale so characters read clearly:
+    // landscape aims at ~112 world px of height above the control bar,
+    // portrait at ~190 px of width; never narrower than 200 / 180 px.
+    const playDev = (LOGH - CTRL) * SCALE;
+    WS = Math.max(SCALE, PORTRAIT ? Math.floor(vwD / 190) : Math.floor(playDev / 112));
+    while (WS > SCALE && vwD / WS < (PORTRAIT ? 180 : 200)) WS--;
+    WW = Math.ceil(LOGW * SCALE / WS);
+    WH = Math.ceil(playDev / WS);
+    OFF_X = Math.max(0, Math.floor((sw - LOGW * CSS_S) / 2));
+    OFF_Y = Math.max(0, Math.floor((sh - LOGH * CSS_S) / 2));
+    canvas.width = LOGW; canvas.height = LOGH;
+    worldCv.width = WW; worldCv.height = WH;
     uiCv.width = LOGW * SCALE; uiCv.height = LOGH * SCALE;
-    uiCv.style.position = 'fixed';
-    uiCv.style.zIndex = '1';
-    const r = canvas.getBoundingClientRect();
-    uiCv.style.left = Math.round(r.left) + 'px';
-    uiCv.style.top = Math.round(r.top) + 'px';
-    uiCv.style.width = canvas.style.width;
-    uiCv.style.height = canvas.style.height;
-    uiCv.style.pointerEvents = 'none';
-    uiCv.style.imageRendering = 'auto';
+    place(canvas, LOGW * CSS_S, LOGH * CSS_S);
+    place(uiCv, LOGW * CSS_S, LOGH * CSS_S);
+    place(worldCv, WW * WS / DPR, WH * WS / DPR);
     ui.setTransform(SCALE, 0, 0, SCALE, 0, 0);
     ui.textBaseline = 'top';
-    ctx.imageSmoothingEnabled = false;
-    if (typeof buildButtons === 'function') buildButtons();
+    gctx.imageSmoothingEnabled = false; wctx.imageSmoothingEnabled = false;
   }
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', () => setTimeout(resize, 150));
 
   /* ================= helpers ================= */
   function noise(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -193,13 +225,16 @@
   let selHover = -1;
   let toast = '', toastUntil = 0;
   let buttons = [];     // ui buttons for current screen (hit boxes)
-  let hoverHot = null;
   let pointer = { x: -99, y: -99, active: false };
   let menuOpen = false, journalOpen = false, journalTab = 0, resetArmed = false;
-  let holdL = false, holdR = false;
+  const SET_KEY = 'spor-settings';   // device settings (orientation), kept apart from the save game
+  let settings = (function () { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })();
+  function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (e) {} }
+  const holds = {};   // pointerId -> 'L' | 'R' while a walk button is held down
+  function held(d) { for (const k in holds) if (holds[k] === d) return true; return false; }
   let TOUCH = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
-  try { if (new URLSearchParams(location.search).has('touch')) TOUCH = true; } catch (e) {}
-  const CTRL_STRIP = 48; // reserved opaque control bar at the bottom on touch devices
+  let NOFS = false;  // ?nofs: never request fullscreen (automated tests)
+  try { const q = new URLSearchParams(location.search); if (q.has('touch')) TOUCH = true; NOFS = q.has('nofs'); } catch (e) {}
   const WALK_STEP = 5;   // px walked per walk-cycle frame (8 frames = one stride pair)
 
   // T counts seconds; durations are given in milliseconds.
@@ -218,18 +253,11 @@
 
   function beginPlay(ch) {
     game = {
-      ch, ww: ch.worldWidth || 640,
+      ch, scene: 'main', sc: ch, ww: ch.worldWidth || 640,
       player: { x: 48, tx: 48, face: 1, moving: false, reachUntil: 0, walkDist: 0 },
-      cam: 0, puzzleDone: {}, acting: false, interact: null
+      cam: 0, puzzleDone: {}, seen: {}, acting: false, fade: null, spots: [], critters: []
     };
-    game.spots = [];
-    for (const n of (ch.npcs || [])) {
-      game.spots.push({ type: 'npc', id: n.id, npc: n, x: n.x, label: n.name, prompt: 'Tal med ' + n.name.split(' ')[0] });
-    }
-    for (const h of (ch.hotspots || [])) {
-      game.spots.push({ type: 'spot', id: h.id, hs: h, x: h.x, label: h.label, prompt: h.prompt || h.label });
-    }
-    if (ch.final) game.spots.push({ type: 'final', id: 'final', x: ch.final.x, label: ch.final.label, prompt: ch.final.prompt || ch.final.label });
+    enterScene('main', 48);
     mode = 'play'; menuOpen = false; journalOpen = false;
     showToast('MÅL · ' + (ch.objective || 'Undersøg stedet og tal med folk'), 3400);
   }
@@ -263,6 +291,7 @@
     if (a.say) { say(a.say.who, a.say.lines || [a.say.text], () => runActions(list, i + 1)); }
     else if (a.puzzle) { openPuzzle(a.puzzle, () => runActions(list, i + 1)); }
     else if (a.note) { if (!save.notes.includes(a.note)) { save.notes.push(a.note); persist(); } runActions(list, i + 1); }
+    else if (a.goto) { game.acting = false; gotoScene(a.goto, a.x); }
     else if (a.give) { runActions(list, i + 1); }
     else runActions(list, i + 1);
   }
@@ -315,22 +344,51 @@
   }
 
   /* ================= input ================= */
+  // Only the on-screen buttons and the keyboard control the game; tapping the
+  // scene never walks. Walk buttons are held per pointer, so walking with one
+  // thumb and pressing BRUG with the other works.
   function toLogical(e) {
-    const r = canvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left) / CSS_S, y: (e.clientY - r.top) / CSS_S };
+    let u = e.clientX, v = e.clientY;
+    if (ROT) { u = e.clientY; v = window.innerWidth - e.clientX; }
+    return { x: (u - OFF_X) / CSS_S, y: (v - OFF_Y) / CSS_S };
   }
-  canvas.addEventListener('pointermove', e => {
-    const p = toLogical(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+  window.addEventListener('pointermove', e => {
+    const p = toLogical(e); pointer.x = p.x; pointer.y = p.y; pointer.active = e.pointerType !== 'touch';
   });
-  canvas.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    if (e.pointerType === 'touch') TOUCH = true;
-    const p = toLogical(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+  window.addEventListener('pointerdown', e => {
+    if (e.cancelable) e.preventDefault();
+    if (e.pointerType === 'touch' && !TOUCH) { TOUCH = true; resize(); }
+    goFullscreen();
+    const p = toLogical(e); pointer.x = p.x; pointer.y = p.y;
+    if (mode === 'play') {
+      const b = hitButton(buttons, p.x, p.y);
+      if (b && b.hold) { holds[e.pointerId] = b.hold; return; }
+    }
     onTap(p.x, p.y);
   }, { passive: false });
-  function releaseHolds() { holdL = false; holdR = false; }
-  canvas.addEventListener('pointerup', releaseHolds);
-  canvas.addEventListener('pointercancel', releaseHolds);
+  function releaseHold(e) { delete holds[e.pointerId]; }
+  window.addEventListener('pointerup', releaseHold);
+  window.addEventListener('pointercancel', releaseHold);
+  window.addEventListener('blur', () => { for (const k in holds) delete holds[k]; for (const k in keys) keys[k] = false; });
+
+  /* ---- fullscreen, always; orientation locked to the player's choice ---- */
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  const CAN_FS = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  function lockOrientation() {
+    if (!TOUCH || !settings.orient) return;
+    try { const o = screen.orientation; if (o && o.lock) o.lock(settings.orient).catch(() => {}); } catch (e) {}
+  }
+  function goFullscreen() {
+    if (NOFS || isFull() || !CAN_FS) return;
+    const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+    try { const pr = req.call(el, { navigationUI: 'hide' }); if (pr && pr.then) pr.then(lockOrientation, () => {}); } catch (e) {}
+  }
+  function chooseOrient(o) {
+    settings.orient = o; saveSettings();
+    resize(); lockOrientation();
+    mode = 'select';
+  }
+  function leaveTitle() { mode = (TOUCH && !settings.orient) ? 'orient' : 'select'; }
 
   const keys = {};
   window.addEventListener('keydown', e => {
@@ -338,6 +396,7 @@
     if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', ' ', 'a', 'd', 'e', 'j', 'enter', 'escape'].includes(k)) e.preventDefault();
     if (keys[k]) return;
     keys[k] = true;
+    if (k !== 'escape') goFullscreen();
     if (mode === 'play') {
       if (k === 'j') { toggleJournal(); return; }
       if (k === 'escape') { toggleMenu(); return; }
@@ -349,7 +408,9 @@
       }
       if (k === 'e' || k === 'enter') interactNearest();
     } else if (mode === 'title') {
-      mode = 'select';
+      leaveTitle();
+    } else if (mode === 'orient') {
+      if (k === 'enter' || k === ' ' || k === 'e') chooseOrient('landscape');
     } else if (mode === 'select') {
       if (k === 'enter' || k === ' ' || k === 'e') {
         let i = CHAPTERS.findIndex((c, j) => chapterStatus(j) === 'open');
@@ -369,67 +430,48 @@
 
   function onTap(x, y) {
     if (mode === 'boot') { mode = 'title'; return; }
-    if (mode === 'title') { mode = 'select'; return; }
+    if (mode === 'title') { leaveTitle(); return; }
     if (mode === 'card' || mode === 'epilogue') {
       if (cardReady()) card.onTap();
       return;
     }
-    if (mode === 'select') {
+    if (mode === 'select' || mode === 'orient') {
       const b = hitButton(buttons, x, y);
       if (b && b.fn) b.fn();
       return;
     }
     if (mode === 'ending') { mode = 'select'; return; }
     if (mode !== 'play') return;
-    // screen-level UI first
     const b = hitButton(buttons, x, y);
     if (b) { b.fn && b.fn(); return; }
     if (menuOpen) return;            // menu taps go through its buttons above
     if (journalOpen) { tapJournal(x, y); return; }
     if (pz) return;                  // puzzle taps go through its chips/buttons above
     if (dlg) { advanceDialog(); return; }
-    // world
-    const spot = spotAt(x, y);
-    if (spot) walkToSpot(spot);
-    else walkToGround(x);
+    // the scene itself is not a control
   }
 
-  function spotAt(x, y) {
-    if (!game) return null;
-    const wl = walkline();
-    let best = null, bd = 1e9;
+  const REACH = 22;  // how close Johannes must stand to use something
+  function nearestSpot() {
+    if (!game || game.fade) return null;
+    const p = game.player;
+    let best = null, bd = REACH;
     for (const s of game.spots) {
-      const sx = s.x - game.cam;
-      if (Math.abs(x - sx) <= 16 && y > wl - 96 && y <= wl + 6) {
-        const d = Math.abs(x - sx);
-        if (d < bd) { bd = d; best = s; }
-      }
+      const d = Math.abs(p.x - s.x);
+      if (d < bd) { bd = d; best = s; }
     }
     return best;
   }
-  function walkToGround(x) {
-    const p = game.player;
-    p.tx = clamp(game.cam + x, 24, game.ww - 24);
-    p.interact = null;
-  }
-  function walkToSpot(s) {
-    const p = game.player;
-    const approach = clamp(s.x + (p.x < s.x ? -14 : 14), 24, game.ww - 24);
-    p.tx = approach;
-    p.interact = s;
-  }
   function interactNearest() {
-    const p = game.player;
-    let best = null, bd = 1e9;
-    for (const s of game.spots) {
-      const d = Math.abs(p.x - s.x);
-      if (d < 22 && d < bd) { bd = d; best = s; }
-    }
-    if (best) doInteract(best);
+    const s = nearestSpot();
+    if (!s) return;
+    if (Math.abs(s.x - game.player.x) > 1) game.player.face = s.x > game.player.x ? 1 : -1;
+    doInteract(s);
   }
   function doInteract(s) {
-    if (game.acting || dlg || pz || menuOpen || journalOpen) return;
+    if (game.acting || dlg || pz || menuOpen || journalOpen || game.fade) return;
     game.acting = true;
+    game.seen[s.id] = true;
     game.player.reachUntil = T + 0.7;
     const ch = game.ch;
     if (s.type === 'npc') {
@@ -438,7 +480,7 @@
       const lines = (allDone && npc.after && npc.after.length) ? npc.after : (npc.dialog || ['…']);
       say(npc.name, lines, () => { game.acting = false; });
     } else if (s.type === 'final') {
-      const need = (ch.final.requires || []).filter(k => !game.puzzleDone[k]);
+      const need = (ch.final.requires || []).filter(k => !game.puzzleDone[k] && !game.seen[k]);
       if (need.length) { say('Johannes', ch.final.lockedSay || ['Ikke endnu. Der er mere at finde her.'], () => { game.acting = false; }); return; }
       say(ch.final.sayWho || 'Johannes', ch.final.say || ['Så går rejsen videre.'], () => { game.acting = false; completeChapter(); });
     } else {
@@ -446,6 +488,167 @@
       if (!acts.length) { game.acting = false; return; }
       runActions(acts.slice(), 0);
     }
+  }
+
+  /* ================= scenes ================= */
+  // A chapter's main location is the chapter itself; ch.scenes holds its
+  // interiors. A hotspot action {"goto": id, "x": n} moves between them.
+  function sceneOf(id) { return id === 'main' ? game.ch : (game.ch.scenes || {})[id]; }
+  function enterScene(id, x) {
+    const sc = sceneOf(id);
+    if (!sc) return false;
+    const ch = game.ch;
+    game.scene = id; game.sc = sc; game.ww = sc.worldWidth || 640;
+    const p = game.player;
+    p.x = p.tx = clamp(x == null ? 48 : x, 24, game.ww - 24);
+    p.moving = false; p.walkDist = 0;
+    game.spots = []; game.critters = [];
+    for (const n of (sc.npcs || [])) {
+      game.spots.push({ type: 'npc', id: n.id, npc: n, actor: mkActor(n), x: n.x, label: n.name, prompt: 'Tal med ' + n.name.split(' ')[0] });
+    }
+    for (const h of (sc.hotspots || [])) {
+      const door = (h.actions || []).some(a => a.goto);
+      game.spots.push({ type: 'spot', id: h.id, hs: h, x: h.x, label: h.label, prompt: h.prompt || h.label, kind: h.kind || (door ? 'door' : 'clue') });
+    }
+    if (id === 'main' && ch.final) game.spots.push({ type: 'final', id: 'final', x: ch.final.x, label: ch.final.label, prompt: ch.final.prompt || ch.final.label });
+    for (const c of (sc.critters || [])) game.critters.push(mkCritter(c));
+    game.cam = camTarget();
+    return true;
+  }
+  const FADE = 0.22;  // seconds to black, then the same back in
+  function gotoScene(id, x) { if (game && !game.fade && sceneOf(id)) game.fade = { t: 0, id, x, swapped: false }; }
+  function updateFade(dt) {
+    const f = game.fade;
+    if (!f) return;
+    f.t += dt;
+    if (!f.swapped && f.t >= FADE) {
+      f.swapped = true;
+      if (enterScene(f.id, f.x)) showToast((f.id === 'main' ? game.ch.place : game.sc.title).toUpperCase(), 1500);
+    }
+    if (f.t >= FADE * 2) game.fade = null;
+  }
+  function camTarget() {
+    if (game.ww <= WW) return -Math.floor((WW - game.ww) / 2);   // narrow room: centred
+    return clamp(game.player.x - WW * 0.42, 0, game.ww - WW);
+  }
+
+  /* ================= people: NPC life ================= */
+  // NPCs breathe, blink, turn towards Johannes when he comes close, talk with
+  // their mouths while their line types out, and follow small routines
+  // (npc.routine: walk / wait / anim / face steps). Without a routine they
+  // shuffle a few steps around their spot now and then.
+  const NPC_SPEED = 24;
+  function shade(hex, f) {
+    const v = parseInt(String(hex).slice(1, 7), 16) || 0;
+    return '#' + [(v >> 16) & 255, (v >> 8) & 255, v & 255].map(c => Math.round(c * f).toString(16).padStart(2, '0')).join('');
+  }
+  function npcColors(n) {
+    const lk = n.look || {};
+    const c = { h: lk.hair || '#3a2c20', s: lk.skin || '#e0b090', e: '#1a1410', c: lk.cloth || '#5a5a6a', a: lk.accent || '#8a3a30', b: lk.boot || '#3a3228', w: '#e8f0f4' };
+    c.C = lk.clothDark || shade(c.c, 0.78);
+    c.d = shade(c.C, 0.72);
+    return c;
+  }
+  function mkActor(n) {
+    return {
+      n, x: n.x, home: n.x, face: n.face || -1, moving: false, talk: false, walkDist: 0,
+      anim: null, step: -1, until: T + 1 + Math.random() * 2, target: null,
+      blinkAt: T + 1 + Math.random() * 3, seed: Math.random() * 6, cols: npcColors(n)
+    };
+  }
+  function nextStep(a) {
+    a.anim = null;
+    const R = a.n.routine;
+    if (R && R.length) {
+      a.step = (a.step + 1) % R.length;
+      const st = R[a.step];
+      if (st.walk != null) a.target = clamp(st.walk, 24, game.ww - 24);
+      else if (st.anim) { a.anim = st.anim; a.until = T + (st.t || 3); if (st.face) a.face = st.face; }
+      else if (st.face) { a.face = st.face; a.until = T + (st.t || 0.5); }
+      else a.until = T + (st.wait || 2);
+      return;
+    }
+    a.step++;
+    if (a.step % 2 === 0) a.until = T + 3 + noise(a.seed + a.step) * 4;
+    else if (Math.abs(a.x - a.home) > 2) a.target = a.home;
+    else a.target = clamp(a.home + (noise(a.seed * 3 + a.step) > 0.5 ? 1 : -1) * (6 + Math.floor(noise(a.step + a.seed) * 8)), 24, game.ww - 24);
+  }
+  function updateActors(dt) {
+    const p = game.player;
+    for (const s of game.spots) {
+      if (s.type !== 'npc') continue;
+      const a = s.actor;
+      a.talk = !!(dlg && dlg.who === a.n.name);
+      if (a.talk || Math.abs(p.x - a.x) < 34) {
+        // stop for Johannes and look at him
+        a.moving = false; a.anim = null; a.walkDist = 0;
+        if (Math.abs(p.x - a.x) > 1) a.face = p.x > a.x ? 1 : -1;
+        a.until = Math.max(a.until, T + 1.5);
+      } else if (a.target != null) {
+        const dx = a.target - a.x, st = Math.sign(dx) * Math.min(Math.abs(dx), NPC_SPEED * dt);
+        if (dx) a.face = dx > 0 ? 1 : -1;
+        a.x += st; a.walkDist += Math.abs(st); a.moving = true;
+        if (Math.abs(a.target - a.x) < 0.5) { a.x = a.target; a.target = null; a.moving = false; a.walkDist = 0; a.until = T + 0.6; }
+      } else if (T >= a.until) nextStep(a);
+      s.x = a.x;
+    }
+  }
+  function actorFrame(a) {
+    const I = SPR.actorIdx;
+    if (a.moving) return I.walk[Math.floor(a.walkDist / WALK_STEP) % I.walk.length];
+    if (a.talk) return (dlg && dlg.chars < dlgCap()) ? [I.talk[0], I.idle, I.talk[0], I.talk[1]][Math.floor(T * 8) % 4] : I.idle;
+    if (a.anim === 'work') return I.work[Math.floor(T * 2.5 + a.seed) % 2];
+    if (a.anim === 'write') return I.write[Math.floor(T * 3 + a.seed) % 2];
+    if (a.anim === 'reach') return I.reach;
+    if (T > a.blinkAt) {
+      if (T < a.blinkAt + 0.14) return I.blink;
+      a.blinkAt = T + 2.5 + noise(T) * 3;
+    }
+    return Math.sin(T * 1.7 + a.seed) > 0.4 ? I.breathe : I.idle;
+  }
+
+  /* ================= animals ================= */
+  // Hens peck and scatter, cats keep their distance, dogs trot after
+  // Johannes, a horse looks out over its stall.
+  function mkCritter(c) {
+    return { type: c.type, x: c.x, home: c.x, range: c.range || 30, face: c.face || 1, st: 'idle', until: T + Math.random() * 2, target: null, speed: 14, dist: 0, flee: false, seed: Math.random() * 9, dy: c.dy || 0 };
+  }
+  function updateCritters(dt) {
+    const p = game.player, lo = 10, hi = game.ww - 10;
+    for (const c of game.critters) {
+      if (c.type === 'horse') continue;
+      const d = p.x - c.x, ad = Math.abs(d);
+      if (c.type === 'dog' && ad > 44 && ad < 150) { c.target = clamp(p.x - Math.sign(d) * 26, lo, hi); c.speed = 36; }
+      if (!c.flee && ((c.type === 'hen' && ad < 18) || (c.type === 'cat' && ad < 26))) {
+        c.target = clamp(c.x - (d >= 0 ? 1 : -1) * (c.type === 'cat' ? 44 : 26), lo, hi);
+        c.speed = c.type === 'cat' ? 40 : 34; c.flee = true;
+      }
+      if (c.target != null) {
+        const dx = c.target - c.x, st = Math.sign(dx) * Math.min(Math.abs(dx), c.speed * dt);
+        if (dx) c.face = dx > 0 ? 1 : -1;
+        c.x += st; c.dist += Math.abs(st);
+        if (Math.abs(c.target - c.x) < 0.5) { c.target = null; c.flee = false; c.st = 'idle'; c.until = T + 1 + noise(c.seed + T) * 2; }
+      } else if (T >= c.until) {
+        const r = noise(c.seed + Math.floor(T * 10)), r2 = noise(c.seed * 2 + Math.floor(T * 7));
+        if (c.type === 'hen') {
+          if (r < 0.5) { c.st = 'peck'; c.until = T + 0.8 + r * 2; }
+          else { c.st = 'idle'; c.target = clamp(c.home + (r2 - 0.5) * 2 * c.range, lo, hi); c.speed = 14; }
+        } else if (c.type === 'cat') {
+          c.st = r < 0.5 ? 'flick' : 'sit'; c.until = T + 1 + r * 2;
+          if (r > 0.8 && Math.abs(c.x - c.home) > 8 && ad > 40) { c.target = c.home; c.speed = 18; }
+        } else if (c.type === 'dog') {
+          c.st = 'idle'; c.until = T + 1.5;
+          if (Math.abs(c.x - c.home) > c.range && ad >= 150) { c.target = c.home; c.speed = 24; }
+        }
+      }
+    }
+  }
+  function critterFrame(c) {
+    const moving = c.target != null, step = Math.floor(c.dist / 3) % 2;
+    if (c.type === 'hen') return moving ? (step ? 'walk' : 'idle') : (c.st === 'peck' && Math.floor(T * 6) % 2 ? 'peck' : 'idle');
+    if (c.type === 'cat') return moving ? (step ? 'walk' : 'walk2') : (c.st === 'flick' && Math.floor(T * 3) % 2 ? 'flick' : 'sit');
+    if (c.type === 'dog') return moving ? (step ? 'walk' : 'idle') : (Math.abs(game.player.x - c.x) < 60 && Math.floor(T * 6) % 2 ? 'wag' : 'idle');
+    return Math.sin(T * 0.5 + c.seed) > 0.6 ? 'down' : 'idle';
   }
 
   /* ================= journal & menu ================= */
@@ -458,11 +661,11 @@
     const mb = [
       { label: UI.resume || 'FORTSÆT', fn: () => { menuOpen = false; card = null; } }
     ];
-    const fsEl = document.documentElement;
-    if (fsEl && fsEl.requestFullscreen) {
-      mb.push({ label: document.fullscreenElement ? (UI.fsExit || 'FORLAD FULDSKÆRM') : (UI.fsEnter || 'FULDSKÆRM'), fn: () => {
-        try { if (document.fullscreenElement) fsEl.ownerDocument.exitFullscreen(); else fsEl.requestFullscreen(); } catch (e) {}
-        menuOpen = false; card = null;
+    if (TOUCH) {
+      const toP = settings.orient !== 'portrait';
+      mb.push({ label: toP ? (UI.toPortrait || 'SKIFT TIL STÅENDE') : (UI.toLandscape || 'SKIFT TIL LIGGENDE'), fn: () => {
+        settings.orient = toP ? 'portrait' : 'landscape'; saveSettings();
+        resize(); lockOrientation(); menuOpen = false; card = null;
       } });
     }
     mb.push({ label: UI.toStories || 'TIL HISTORIERNE', fn: () => { menuOpen = false; card = null; mode = 'select'; game = null; toast = ''; } });
@@ -501,12 +704,14 @@
 
   /* ================= layout helpers ================= */
   function walkline() {
-    // On tall (portrait) views, lift the scene off the bottom edge so it sits
-    // nearer the middle; the room painters fill the foreground below it.
-    const base = LOGH - 20 - (TOUCH ? CTRL_STRIP : 0);
+    // World px. Landscape: the ground sits 18 px above the control bar;
+    // portrait: a little below the middle, with the foreground underneath.
+    return PORTRAIT ? Math.floor(WH * 0.62) : WH - 18;
+  }
+  function titleLine() {
+    const base = LOGH - 20;
     return base - Math.max(0, Math.floor((base - 200) * 0.4));
   }
-  function uiTop() { return 0; }
 
   /* ================= update ================= */
   function update(dt) {
@@ -516,28 +721,20 @@
     // pause its clock so it is still seen once that closes.
     if (mode === 'play' && (dlg || pz || journalOpen || menuOpen) && toast && T <= toastUntil) toastUntil += dt;
     if (mode !== 'play' || !game) return;
+    updateFade(dt);
     const p = game.player;
-    // keyboard walk
-    if (!dlg && !pz && !journalOpen && !menuOpen) {
-      if (holdL || keys['arrowleft'] || keys['a']) { p.tx = clamp(p.x - 40, 24, game.ww - 24); p.interact = null; }
-      if (holdR || keys['arrowright'] || keys['d']) { p.tx = clamp(p.x + 40, 24, game.ww - 24); p.interact = null; }
+    let dir = 0;
+    if (!dlg && !pz && !journalOpen && !menuOpen && !game.fade) {
+      if (held('L') || keys['arrowleft'] || keys['a']) dir -= 1;
+      if (held('R') || keys['arrowright'] || keys['d']) dir += 1;
     }
-    const dx = p.tx - p.x;
-    p.moving = Math.abs(dx) > 2;
-    if (!p.moving) p.walkDist = 0;
-    if (p.moving) {
-      const sp = 74;
-      p.face = dx > 0 ? 1 : -1;
-      const step = clamp(dx, -sp * dt, sp * dt);
-      p.x += step;
-      p.walkDist += Math.abs(step);
-    } else if (p.interact && Math.abs(p.x - p.interact.x) < 20) {
-      const s = p.interact; p.interact = null;
-      p.face = s.x >= p.x ? 1 : -1;
-      doInteract(s);
-    }
-    // camera
-    const target = clamp(p.x - LOGW * 0.42, 0, Math.max(0, game.ww - LOGW));
+    if (dir) p.face = dir;
+    const nx = clamp(p.x + dir * 74 * dt, 24, game.ww - 24);
+    p.moving = nx !== p.x;
+    if (p.moving) { p.walkDist += Math.abs(nx - p.x); p.x = p.tx = nx; } else p.walkDist = 0;
+    updateActors(dt);
+    updateCritters(dt);
+    const target = camTarget();
     game.cam += (target - game.cam) * Math.min(1, dt * 6);
     if (Math.abs(target - game.cam) < 0.6) game.cam = target;
   }
@@ -546,7 +743,7 @@
   function drawCursor() {
     if (TOUCH || !pointer.active || pointer.x < 0) return;
     const x = Math.round(pointer.x), y = Math.round(pointer.y);
-    const over = hitButton(buttons, x, y) || (mode === 'play' && !dlg && !pz && !journalOpen && !menuOpen && spotAt(x, y));
+    const over = hitButton(buttons, x, y);
     ui.fillStyle = over ? '#f4d67c' : '#e8e0d0';
     if (over) { ui.fillRect(x - 3, y - 3, 7, 7); ui.fillStyle = '#241c08'; ui.fillRect(x - 1, y - 1, 3, 3); }
     else { ui.fillRect(x, y, 5, 3); ui.fillRect(x, y, 3, 5); ui.fillRect(x + 1, y + 1, 1, 1); }
@@ -572,29 +769,59 @@
     ctx.fillRect(0, 0, 2, LOGH); ctx.fillRect(LOGW - 2, 0, 2, LOGH);
   }
 
-  /* ================= touch controls ================= */
-  function padBtn(x, y, w, h, label, active, fn) {
+  /* ================= control bar (always shown in play) ================= */
+  function padBtn(x, y, w, h, label, active, fn, hold) {
     ctx.fillStyle = '#000'; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
-    ctx.fillStyle = active ? '#c9a227' : 'rgba(14,12,22,0.78)';
+    ctx.fillStyle = active ? '#c9a227' : '#16131f';
     ctx.fillRect(x, y, w, h);
     ctx.fillStyle = active ? '#f4d67c' : 'rgba(201,162,39,0.9)';
     ctx.fillRect(x, y, w, 1); ctx.fillRect(x, y + h - 1, w, 1); ctx.fillRect(x, y, 1, h); ctx.fillRect(x + w - 1, y, 1, h);
     text(label, x + w / 2, y + Math.floor(h / 2 - 5), FONT_SMALL, active ? '#241c08' : '#f2e4b8', 'center');
-    buttons.push({ x, y, w, h, fn });
+    buttons.push({ x, y, w, h, fn, hold });
   }
   function drawControls() {
-    if (!TOUCH) return;
-    const bw = 46, bh = 34, gy = LOGH - bh - 7;
-    // Opaque bar so the ground line and scene stay fully visible above the controls.
-    ctx.fillStyle = '#0b0a12'; ctx.fillRect(0, LOGH - CTRL_STRIP, LOGW, CTRL_STRIP);
-    ctx.fillStyle = '#2e2a3c'; ctx.fillRect(0, LOGH - CTRL_STRIP, LOGW, 1);
-    if (!dlg) {
-      padBtn(8, gy, bw, bh, '\u25C0', holdL, () => { holdL = true; });
-      padBtn(12 + bw, gy, bw, bh, '\u25B6', holdR, () => { holdR = true; });
-      padBtn(LOGW - 72, gy, 62, bh, UI.use || 'BRUG', false, () => interactNearest());
+    const top = LOGH - CTRL, bh = 22, gy = top + 4, bw = 40;
+    const x0 = 6 + SAFE.l, x1 = LOGW - 6 - SAFE.r;
+    ctx.fillStyle = '#0b0a12'; ctx.fillRect(0, top, LOGW, CTRL);
+    ctx.fillStyle = '#2e2a3c'; ctx.fillRect(0, top, LOGW, 1);
+    let hint;
+    if (dlg) {
+      padBtn(x1 - 62, gy, 62, bh, '▶', false, () => advanceDialog());
+      hint = 'E / MELLEMRUM · VIDERE';
     } else {
-      padBtn(LOGW - 72, gy, 62, bh, '\u25B6', false, () => advanceDialog());
+      padBtn(x0, gy, bw, bh, '◀', held('L'), null, 'L');
+      padBtn(x0 + bw + 4, gy, bw, bh, '▶', held('R'), null, 'R');
+      const near = nearestSpot();
+      padBtn(x1 - 62, gy, 62, bh, UI.use || 'BRUG', !!near && Math.sin(T * 5) > -0.6, () => interactNearest());
+      hint = '◀ ▶ GÅ · E BRUG · J LOMMEBOG';
     }
+    if (!TOUCH) {
+      setFont(FONT_SMALL);
+      const room = (x1 - 66) - (x0 + bw * 2 + 10);
+      if (ui.measureText(hint).width < room) text(hint, (x0 + bw * 2 + 10 + x1 - 66) / 2, gy + 6, FONT_SMALL, '#6a6478', 'center');
+    }
+  }
+
+  /* ================= orientation choice (touch, first start) ================= */
+  function drawOrient() {
+    ctx.fillStyle = '#0d0b14'; ctx.fillRect(0, 0, LOGW, LOGH);
+    diamond(Math.round(LOGW / 2), 16, 3, '#c9a227');
+    text(UI.orientTitle || 'VÆLG RETNING', LOGW / 2, 26, FONT_HEAD, '#f4d67c', 'center');
+    text(UI.orientHint || 'Spillet holder sig til den. Skift i MENY.', LOGW / 2, 40, FONT_SMALL, '#9a92a8', 'center');
+    buttons = [];
+    const bw = Math.min(110, Math.floor((LOGW - 36) / 2)), bh = 92;
+    const y = Math.max(56, Math.round(LOGH / 2 - bh / 2));
+    [['landscape', UI.landscape || 'LIGGENDE', 44, 26], ['portrait', UI.portrait || 'STÅENDE', 26, 44]].forEach(([o, label, pw, ph], i) => {
+      const x = i === 0 ? Math.round(LOGW / 2 - bw - 6) : Math.round(LOGW / 2 + 6);
+      panel(x, y, bw, bh, '#181426', '#c9a227');
+      const px = Math.round(x + bw / 2 - pw / 2), py = Math.round(y + 8 + (48 - ph) / 2);
+      ctx.fillStyle = '#d8d0c0'; ctx.fillRect(px, py, pw, ph);
+      ctx.fillStyle = '#2a3a5a'; ctx.fillRect(px + 2, py + 2, pw - 4, ph - 4);
+      ctx.fillStyle = '#f4d67c'; ctx.fillRect(px + Math.floor(pw / 2) - 2, py + ph - 8, 4, 4);
+      text(label, x + bw / 2, y + bh - 20, FONT_HEAD, '#f2ead4', 'center');
+      buttons.push({ x, y, w: bw, h: bh, fn: () => chooseOrient(o) });
+    });
+    drawVignette();
   }
 
   /* ================= draw: screens ================= */
@@ -604,7 +831,7 @@
   }
 
   function drawTitle() {
-    const V = { w: LOGW, h: LOGH, wl: walkline(), horizon: Math.max(60, walkline() - 80), cam: 0, t: T, noise };
+    const V = { w: LOGW, h: LOGH, wl: titleLine(), horizon: Math.max(60, titleLine() - 80), cam: 0, t: T, noise };
     RM.title(ctx, V);
     // logo
     text('SPOR', LOGW / 2 + 1, LOGH * 0.2 + 2, '22px "Press Start 2P", monospace', '#000000', 'center');
@@ -614,7 +841,9 @@
     diamond(Math.round(LOGW / 2), Math.round(LOGH * 0.2 - 16), 3, '#f4d67c');
     if (Math.sin(T * 2.4) > -0.2) text(UI.start || 'TRYK FOR AT BEGYNDE', LOGW / 2, LOGH - 34, FONT_HEAD, '#fff2cc', 'center');
     text(UI.basedOn || 'BASERET PÅ FAMILIENS EGNE HISTORIER', LOGW / 2, LOGH - 16, '8px VT323, monospace', '#8a8298', 'center');
-    if (LOGH > LOGW) text(UI.rotateTip || 'TIP: VEND TELEFONEN FOR ET STØRRE BILLEDE', LOGW / 2, LOGH - 50, FONT_SMALL, '#b8b0c8', 'center');
+    // iPhone Safari has no fullscreen API for pages: point to the home-screen app instead
+    const standalone = navigator.standalone || (typeof matchMedia === 'function' && matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches);
+    if (TOUCH && !CAN_FS && !standalone) text(UI.iosTip || 'FULD SKÆRM: DEL → FØJ TIL HJEMMESKÆRM', LOGW / 2, LOGH - 50, FONT_SMALL, '#b8b0c8', 'center');
     drawVignette();
   }
 
@@ -737,73 +966,67 @@
   }
 
   /* ================= draw: play ================= */
-  function drawPlay() {
+  function worldView() {
     const wl = walkline();
-    const horizon = Math.max(60, wl - 80);
-    const V = { w: LOGW, h: LOGH, wl, horizon, cam: Math.round(game.cam), t: T, noise };
-    (RM.painters[game.ch.room] || RM.painters.farm)(ctx, V);
-    for (const pr of (game.ch.props || [])) {
+    return { w: WW, h: WH, wl, horizon: Math.max(14, wl - 78), cam: Math.round(game.cam), ww: game.ww, t: T, noise };
+  }
+  function drawPlay() {
+    gctx.clearRect(0, 0, LOGW, LOGH);
+    const V = worldView(), wl = V.wl, cam = V.cam, room = game.sc.room || 'farm';
+    const p = game.player;
+    const calm = !dlg && !pz && !journalOpen && !menuOpen && !game.fade;
+    // ---- the scene, on the zoomed world canvas ----
+    ctx = wctx;
+    (RM.painters[room] || RM.painters.farm)(ctx, V);
+    for (const pr of (game.sc.props || [])) {
       const paint = RM.props[pr.type];
       if (paint) paint(ctx, V, pr.x, pr.text);
     }
-
-    // ---- spots markers + npcs + player ----
-    // npcs
+    for (const c of game.critters) RM.critter(ctx, c.type, critterFrame(c), c.x - cam, wl - 1 + c.dy, c.face < 0);
     for (const s of game.spots) {
       if (s.type !== 'npc') continue;
-      const n = s.npc;
-      const base = SPR.bases[n.base] || SPR.bases.man;
-      const speaking = dlg && dlg.who === n.name;
-      const frame = speaking ? 1 : (Math.sin(T * 2 + s.x) > 0.6 ? 1 : 0);
-      const lk = n.look || {};
-      const cols = { h: '#3a2c20', s: '#e0b090', e: '#1a1410', c: '#5a5a6a', C: '#44444e', a: '#8a3a30', b: '#3a3228', w: '#d8d0c0' };
-      if (lk.hair) cols.h = lk.hair;
-      if (lk.skin) cols.s = lk.skin;
-      if (lk.cloth) cols.c = lk.cloth;
-      cols.C = lk.clothDark || cols.C;
-      if (lk.accent) cols.a = lk.accent;
-      if (lk.boot) cols.b = lk.boot;
-      drawSpriteMap(base.frames[frame], cols, frame, Math.round(s.x - game.cam - 6), wl - 20, false);
+      const a = s.actor, base = SPR.bases[a.n.base] || SPR.bases.man, f = actorFrame(a);
+      drawSpriteMap(base.frames[f], a.cols, f, Math.round(a.x - cam - 6), wl - 20, a.face < 0);
     }
     // player — sprite-sheet atlas first, compiled pixel maps as fallback
-    const p = game.player;
     const IX = johannes.idx || { idle: 0, blink: 6, reach: 5, walk: SPR.johannes.walkFrames };
     let frame = IX.idle;
     if (T < p.reachUntil) frame = IX.reach;
     // one walk frame per WALK_STEP px travelled, so the feet don't slide
     else if (p.moving) frame = IX.walk[Math.floor(p.walkDist / WALK_STEP) % IX.walk.length];
     else frame = (Math.sin(T * 1.4) > 0.92) ? IX.blink : IX.idle;
-    const px = Math.round(p.x - game.cam - 6), py = wl - 20, flip = p.face < 0;
+    const px = Math.round(p.x - cam - 6), py = wl - 20, flip = p.face < 0;
     if (!drawAtlasFrame(frame, px, py, flip)) {
       drawSpriteMap(johannes.frames[frame], johannes.colors, frame, px, py, flip);
     }
-
-    // interaction labels & markers
-    hoverHot = null;
-    if (!dlg && !pz && !journalOpen && !menuOpen) {
+    if (RM.fx[room]) RM.fx[room](ctx, V);
+    // markers: gold = clue or person, pale blue = something to look at, arrow = a door
+    if (calm) {
       for (const s of game.spots) {
-        const sx = Math.round(s.x - game.cam);
-        if (sx < -30 || sx > LOGW + 30) continue;
-        const done = (s.type === 'spot' && spotDone(s));
-        // marker
-        if (!done) {
-          const bob = Math.round(Math.sin(T * 3 + s.x) * 1.5);
-          diamond(sx, wl - 34 + bob, 2, '#e8b84a');
-        }
-        const near = Math.abs(p.x - s.x) < 26;
-        const hovered = pointer.active && Math.abs(pointer.x - sx) <= 16 && pointer.y > wl - 96 && pointer.y <= wl + 6;
-        if (hovered) hoverHot = s;
-        if (hovered || near) {
-          const label = (hovered ? s.prompt : s.label).toUpperCase();
-          setFont(FONT_SMALL);
-          const lw = ui.measureText(label).width + 10;
-          const lx = clamp(Math.round(sx - lw / 2), 4, LOGW - lw - 4);
-          const ly = wl - 52;
-          ctx.fillStyle = '#000'; ctx.fillRect(lx - 1, ly - 1, lw + 2, 12);
-          ctx.fillStyle = hovered ? '#2a2410' : '#14121e'; ctx.fillRect(lx, ly, lw, 10);
-          text(label, lx + lw / 2, ly + 1, FONT_SMALL, hovered ? '#f4d67c' : '#c8c0a8', 'center');
-        }
+        const sx = Math.round(s.x - cam);
+        if (sx < -10 || sx > WW + 10 || spotDone(s)) continue;
+        const my = wl - 31 + Math.round(Math.sin(T * 3 + s.x) * 1.5);
+        if (s.kind === 'door') {
+          ctx.fillStyle = '#000'; ctx.fillRect(sx - 3, my - 2, 7, 5);
+          ctx.fillStyle = '#e8e0d0';
+          ctx.fillRect(sx, my - 1, 1, 1); ctx.fillRect(sx - 1, my, 3, 1); ctx.fillRect(sx - 2, my + 1, 5, 1); ctx.fillRect(sx, my + 2, 1, 2);
+        } else diamond(sx, my, 2, s.kind === 'ambience' ? '#a8c8e8' : '#e8b84a');
       }
+    }
+    ctx = gctx;
+
+    // ---- label for what BRUG would use (UI layer, mapped from world px) ----
+    const near = calm ? nearestSpot() : null;
+    if (near) {
+      const k = WS / SCALE;
+      const label = (near.prompt || near.label).toUpperCase();
+      setFont(FONT_SMALL);
+      const lw = Math.round(ui.measureText(label).width + 10);
+      const lx = clamp(Math.round((near.x - cam) * k - lw / 2), 4, LOGW - lw - 4);
+      const ly = Math.max(19, Math.round((wl - 34) * k) - 14);
+      ctx.fillStyle = '#000'; ctx.fillRect(lx - 1, ly - 1, lw + 2, 12);
+      ctx.fillStyle = '#2a2410'; ctx.fillRect(lx, ly, lw, 10);
+      text(label, lx + lw / 2, ly + 1, FONT_SMALL, '#f4d67c', 'center');
     }
 
     // ---- overlays ----
@@ -816,7 +1039,7 @@
     ctx.fillStyle = 'rgba(5,4,10,0.55)';
     ctx.fillRect(0, 0, LOGW, 16);
     diamond(7, 4, 3, '#c9a227');
-    let barTitle = 'KAP ' + pad(game.ch.order) + ' · ' + game.ch.place.toUpperCase();
+    let barTitle = 'KAP ' + pad(game.ch.order) + ' · ' + (game.scene === 'main' ? game.ch.place : game.sc.title).toUpperCase();
     setFont(FONT_HEAD);
     if (ui.measureText(barTitle).width > LOGW - 104 - 18) barTitle = 'KAP ' + pad(game.ch.order);
     text(barTitle, 14, 4, FONT_HEAD, '#c9a227');
@@ -824,6 +1047,11 @@
     buttons.push({ x: LOGW - 104, y: 2, w: 62, h: 13, fn: toggleJournal });
     button(LOGW - 36, 2, 32, 13, UI.menu || 'MENY', false);
     buttons.push({ x: LOGW - 36, y: 2, w: 32, h: 13, fn: toggleMenu });
+    if (game.fade) {
+      const f = game.fade.t;
+      ctx.save(); ctx.globalAlpha = clamp(f < FADE ? f / FADE : 2 - f / FADE, 0, 1);
+      ctx.fillStyle = '#05040a'; ctx.fillRect(0, 0, LOGW, LOGH - CTRL); ctx.restore();
+    }
     if (!pz && !journalOpen && !menuOpen) drawControls();
     drawToast();
     drawVignette();
@@ -831,18 +1059,19 @@
   }
 
   function spotDone(s) {
-    if (s.type !== 'spot') return false;
-    const acts = s.hs.actions || [];
-    const pzId = acts.find(a => a.puzzle);
-    if (pzId && game.puzzleDone[pzId.puzzle]) return true;
-    return false;
+    if (s.type === 'final' || s.kind === 'door') return false;
+    if (s.type === 'spot') {
+      const pzA = (s.hs.actions || []).find(a => a.puzzle);
+      if (pzA) return !!game.puzzleDone[pzA.puzzle];
+    }
+    return !!game.seen[s.id];
   }
 
   function drawDialog() {
     // Drawn at the top, under the top bar, so the speaker and Johannes stay
     // visible on the walkline below. Height adapts to the space above heads.
     const px = 8, pw = LOGW - 16, py = 20;
-    const room = (walkline() - 26) - py;
+    const room = Math.floor((walkline() - 24) * WS / SCALE) - 4 - py;  // keep the speakers' heads visible
     const maxPer = clamp(Math.floor((room - 25) / 15), 2, 4);
     if (dlg._w !== LOGW) {  // box height fits the longest line of this conversation
       dlg._w = LOGW;
@@ -1130,10 +1359,13 @@
   /* ================= main loop ================= */
   function draw() {
     buttons = [];
+    const wv = mode === 'play' ? 'visible' : 'hidden';
+    if (worldCv.style.visibility !== wv) worldCv.style.visibility = wv;
     ui.clearRect(0, 0, LOGW, LOGH);
     if (mode === 'boot') drawBoot();
     else if (mode === 'title') drawTitle();
     else if (mode === 'select') drawSelect();
+    else if (mode === 'orient') drawOrient();
     else if (mode === 'card' || mode === 'epilogue') drawCard();
     else if (mode === 'play') drawPlay();
     else if (mode === 'ending') drawCard();
@@ -1155,13 +1387,20 @@
     puzzle: () => (pz ? { id: pz.id, sel: pz.sel, matched: Object.keys(pz.matched || {}), round: pz.round, step: pz.step, slots: (pz.slots || []).length } : null),
     save: () => save,
     buttonCount: () => buttons.length,
-    player: () => (game ? { x: Math.round(game.player.x), cam: Math.round(game.cam) } : null),
+    player: () => (game ? { x: Math.round(game.player.x), cam: Math.round(game.cam), face: game.player.face } : null),
+    scene: () => (game ? game.scene : null),
+    goto: (id, x) => (game ? enterScene(id, x) : false),
+    use: () => interactNearest(),
+    near: () => { const s = nearestSpot(); return s ? s.id : null; },
+    orient: (o) => chooseOrient(o),
+    actors: () => (game ? game.spots.filter(s => s.type === 'npc').map(s => ({ id: s.id, x: Math.round(s.x), face: s.actor.face, moving: s.actor.moving })) : []),
+    critters: () => (game ? game.critters.map(c => ({ type: c.type, x: Math.round(c.x) })) : []),
     enter: (i) => { if (CHAPTERS[i]) beginPlay(CHAPTERS[i]); },
     warp: (x) => { if (game) { game.player.x = clamp(x, 24, game.ww - 24); game.player.tx = game.player.x; } },
     atlas: () => ({ ready: AT.ready, n: AT.n, fw: AT.fw, fh: AT.fh }),
-    view: () => ({ w: LOGW, h: LOGH, scale: SCALE, wl: walkline(), touch: TOUCH }),
-    spots: () => (game ? game.spots.map(s => ({ id: s.id, type: s.type, x: s.x })) : []),
-    buttons: () => buttons.map(b => ({ x: b.x, y: b.y, w: b.w, h: b.h })),
+    view: () => ({ w: LOGW, h: LOGH, scale: SCALE, wl: walkline(), touch: TOUCH, ws: WS, ww: WW, wh: WH, ctrl: CTRL, rot: ROT, portrait: PORTRAIT }),
+    spots: () => (game ? game.spots.map(s => ({ id: s.id, type: s.type, kind: s.kind, x: Math.round(s.x), seen: !!game.seen[s.id] })) : []),
+    buttons: () => buttons.map(b => ({ x: b.x, y: b.y, w: b.w, h: b.h, hold: b.hold || null })),
     dialog: () => (dlg ? { who: dlg.who, i: dlg.i, n: dlg.lines.length } : null),
     toast: () => (toast && T <= toastUntil ? toast : '')
   };

@@ -14,7 +14,7 @@
   forekomme sammen med ordet *familie* (familieoplysning/hypotese) eller som
   *registreret/juridisk* far.
 - Alle datoer, navne og dokumentreferencer SKAL findes i forskningsgrundlaget ovenfor.
-- room er en af: `farm`, `street`, `coast`, `archive`. Puzzle-typer: `match`,
+- room er en af: `farm`, `street`, `coast`, `archive` (interiører: se nederst). Puzzle-typer: `match`,
   `order`, `slot`, `route`.
 - Ingen oplysninger om levende personer. Ingen private kilder.
 
@@ -132,3 +132,23 @@ Documented facts used in this chapter:
   `{1}`…), `blanks` [{`options`, `correct`}], `wrongFeedback`.
 - **route** — arkivrouting med tomme-but-plausible resultater. Felter: `steps`
   [{`prompt`, `options` [{id,label,correct?,outcome}]}].
+
+### Bygninger, stemning og liv
+
+- **scenes** — interiører man kan gå ind i: `{"laden": {"title": "Laden", "room":
+  "barn", "worldWidth": 320, "npcs": [], "hotspots": [], "critters": []}}`.
+  Interiør-rum: `parlour`, `barn`, `birthroom`, `office`, `fishhouse`, `archive`.
+- **Døre** — en hotspot hvis sidste handling er `{"goto": "laden", "x": 40}`
+  (`"main"` er stedet udenfor). Sæt `"kind": "door"`. Hver scene skal have en dør
+  ind og en dør ud; `x` er hvor Johannes står efter døren.
+- **kind** — `clue` (guld markør, standard), `ambience` (blå markør, bare stemning,
+  forsvinder når den er set) eller `door` (pil).
+- **Stemningstekster må gerne være digtede**, men noter (`note`) er kun til det,
+  der står i kilderne — mærket [DOKUMENTERET] eller [FORTOLKNING].
+- **critters** — dyr: `{"type": "hen"|"cat"|"dog"|"horse", "x": 200, "range": 30}`
+  (`dy` løfter hesten op over båsen).
+- **routine** — hvad en NPC gør, i løkke: `{"walk": x}`, `{"wait": s}`,
+  `{"anim": "work"|"write"|"reach", "t": s, "face": 1|-1}`, `{"face": -1, "t": s}`.
+  Uden rutine tripper NPC'en lidt omkring sin plads. Alle stopper og vender sig mod
+  Johannes, når han kommer tæt på.
+- `final.requires` må også nævne hotspot-id'er, der skal være set.

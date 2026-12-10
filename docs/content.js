@@ -88,6 +88,26 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Listen er i orden nu. Det er mere, end tælleren selv fik ud af os."
+    ],
+    "routine": [
+     {
+      "anim": "work",
+      "t": 5,
+      "face": -1
+     },
+     {
+      "walk": 300
+     },
+     {
+      "wait": 2
+     },
+     {
+      "walk": 330
+     },
+     {
+      "face": -1,
+      "t": 2
+     }
     ]
    }
   ],
@@ -106,7 +126,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "type": "crate",
-    "x": 395
+    "x": 425
    },
    {
     "type": "fence",
@@ -141,7 +161,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "sophus-crate",
-    "x": 395,
+    "x": 425,
     "label": "Sophus' kasse",
     "prompt": "Undersøg kassen",
     "actions": [
@@ -170,6 +190,49 @@ window.SPOR_CHAPTERS = [
        "who": "Johannes",
        "lines": [
         "Vognen er tømt og skrabet. Hjulsporene i mudderet er friske — nogen har kørt tom herfra tidligt i morges."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "door-stuen",
+    "x": 387,
+    "kind": "door",
+    "label": "Stuehuset",
+    "prompt": "Gå ind i stuehuset",
+    "actions": [
+     {
+      "goto": "stuen",
+      "x": 40
+     }
+    ]
+   },
+   {
+    "id": "door-laden",
+    "x": 515,
+    "kind": "door",
+    "label": "Laden",
+    "prompt": "Gå ind i laden",
+    "actions": [
+     {
+      "goto": "laden",
+      "x": 40
+     }
+    ]
+   },
+   {
+    "id": "well-spot",
+    "x": 80,
+    "kind": "ambience",
+    "label": "Brønden",
+    "prompt": "Se på brønden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vandet ligger dybt og sort. Spanden er kold og våd — nogen har lige trukket vand op."
        ]
       }
      }
@@ -245,6 +308,225 @@ window.SPOR_CHAPTERS = [
     "Stjernemærket på messingknappen gløder svagt.",
     "To år springer frem: januar 1932. En fødsel. Jeg skal være der."
    ]
+  },
+  "critters": [
+   {
+    "type": "hen",
+    "x": 270,
+    "range": 28
+   },
+   {
+    "type": "hen",
+    "x": 292,
+    "range": 24
+   },
+   {
+    "type": "dog",
+    "x": 150,
+    "range": 40
+   }
+  ],
+  "scenes": {
+   "stuen": {
+    "title": "Stuehuset",
+    "room": "parlour",
+    "worldWidth": 300,
+    "critters": [
+     {
+      "type": "cat",
+      "x": 150,
+      "range": 20
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "stue-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud på gårdspladsen",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 387
+       }
+      ]
+     },
+     {
+      "id": "stue-window",
+      "x": 80,
+      "kind": "ambience",
+      "label": "Vinduet",
+      "prompt": "Se på vinduet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Gennem ruden: markerne, laden og en himmel, der allerede bliver lilla. November."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "stue-stove",
+      "x": 160,
+      "kind": "ambience",
+      "label": "Kakkelovnen",
+      "prompt": "Se på kakkelovnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kakkelovnen knitrer. Nogen har fyret op til aften — det bliver en lang dag med papirer."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "stue-table",
+      "x": 220,
+      "label": "Stuebordet",
+      "prompt": "Undersøg stuebordet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Blæk, en pen og et kladdeark med husstandens navne. Tælleren har allerede været her én gang i dag.",
+          "Kladden og listen på bordet udenfor skal sige det samme. Det er dén, der skal passe."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "stue-clock",
+      "x": 275,
+      "kind": "ambience",
+      "label": "Stueuret",
+      "prompt": "Se på stueuret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Uret tikker højt i den stille stue. Pendulet går, som om det har god tid. Det har ingen andre i dag."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "laden": {
+    "title": "Laden",
+    "room": "barn",
+    "worldWidth": 320,
+    "critters": [
+     {
+      "type": "horse",
+      "x": 216,
+      "dy": -22
+     },
+     {
+      "type": "hen",
+      "x": 280,
+      "range": 18
+     },
+     {
+      "type": "cat",
+      "x": 90,
+      "range": 16
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "lade-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Porten",
+      "prompt": "Gå ud på gårdspladsen",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 515
+       }
+      ]
+     },
+     {
+      "id": "lade-loft",
+      "x": 110,
+      "kind": "ambience",
+      "label": "Høloftet",
+      "prompt": "Se på høloftet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Høloftet er fyldt til bjælkerne. Det dufter af sommer, selv i november."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "lade-wool",
+      "x": 150,
+      "kind": "ambience",
+      "label": "Uldtotten",
+      "prompt": "Se på uldtotten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "En tot uld sidder fast på et søm. Fårene har været herinde — fårsvenden er ikke langt væk."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "lade-horse",
+      "x": 216,
+      "kind": "ambience",
+      "label": "Hesten",
+      "prompt": "Se på hesten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Hesten puster varmt mod min hånd og vender så tilbage til krybben. Den har trukket vognen i morges."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "lade-fork",
+      "x": 262,
+      "kind": "ambience",
+      "label": "Høtyven",
+      "prompt": "Se på høtyven",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Høtyven er slidt blank på skaftet. Den er brugt hver dag hele efteråret."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   }
  },
  {
@@ -272,50 +554,7 @@ window.SPOR_CHAPTERS = [
   "notes": [
    "[DOKUMENTERET] Egernsund civile fødselsregister 1932 nr. 4 (Rigsarkivet, Arkivalieronline, BSID 37658, billede 125): Lorenz Heinrich Frederiksen født 12. januar 1932 kl. 05:30. Marginalnoten af 11. juli 1932 føres Wilhelm Krogh som far — se kapitel 3."
   ],
-  "npcs": [
-   {
-    "id": "else2",
-    "base": "woman",
-    "name": "Else",
-    "x": 130,
-    "look": {
-     "hair": "#6b3a20",
-     "cloth": "#7a4a52",
-     "accent": "#e8e0d0",
-     "boot": "#3a2c22",
-     "skin": "#e8b088"
-    },
-    "dialog": [
-     "Han er her. Klokken er halv seks om morgenen, og verden har ham nu.",
-     "Lorenz hedder han. Lorenz Heinrich Frederiksen. Så lille en hånd kan ikke engang holde min finger fast.",
-     "Registerkontoret åbner snart. Jeg vil have ham indført, mens alt det her er varmt. Vil du følge med over?"
-    ],
-    "after": [
-     "Nu står navnet med blæk. En dag læser han det selv — eller måske en, der kommer efter os."
-    ]
-   },
-   {
-    "id": "clerk",
-    "base": "man",
-    "name": "Kontorist Anders",
-    "x": 445,
-    "look": {
-     "hair": "#5a5248",
-     "cloth": "#3c4048",
-     "accent": "#2e3238",
-     "boot": "#22242a",
-     "skin": "#d8b090"
-    },
-    "dialog": [
-     "Egernsund civile fødselsregister, årgang 1932. Ja — barnet fra i nat. Nummer fire.",
-     "Reglen er enkel: Skriv det ind, som bogen dikterer. Aldrig som hukommelsen husker det. Det er hele hemmeligheden ved arkiver.",
-     "Facsimilekortet ligger ved siden af indførslen. Slå op, tjek, skriv."
-    ],
-    "after": [
-     "Pæne bogstaver. Bogen takker — og margenen tager imod resten til sommer."
-    ]
-   }
-  ],
+  "npcs": [],
   "props": [
    {
     "type": "crate",
@@ -324,16 +563,12 @@ window.SPOR_CHAPTERS = [
    {
     "type": "crate",
     "x": 271
-   },
-   {
-    "type": "table",
-    "x": 505
    }
   ],
   "hotspots": [
    {
     "id": "birth-window",
-    "x": 160,
+    "x": 140,
     "label": "Fødselsværelset",
     "prompt": "Se ind ad vinduet",
     "actions": [
@@ -345,26 +580,6 @@ window.SPOR_CHAPTERS = [
         "Jeg hører min egen families historie trække vejret. Den er lige så ny som klokken halv seks."
        ]
       }
-     }
-    ]
-   },
-   {
-    "id": "register-book",
-    "x": 500,
-    "label": "Fødselsregistret",
-    "prompt": "Slå indførslen op",
-    "actions": [
-     {
-      "say": {
-       "who": "Johannes",
-       "lines": [
-        "Indførsel nummer fire, årgang 1932. Facsimilekortet ligger ved siden af: navn, dato, klokkeslæt.",
-        "Kontoristen kigger over skuldrene. 'Skriv det, som bogen siger,' mumler han."
-       ]
-      }
-     },
-     {
-      "puzzle": "register"
      }
     ]
    },
@@ -381,6 +596,33 @@ window.SPOR_CHAPTERS = [
         "Lyset flakker i vintermorgenen. Snøen knirker under mine støvler, når jeg venter med Else."
        ]
       }
+     }
+    ],
+    "kind": "ambience"
+   },
+   {
+    "id": "door-hjem",
+    "x": 178,
+    "kind": "door",
+    "label": "Huset",
+    "prompt": "Gå ind til Else",
+    "actions": [
+     {
+      "goto": "hjemmet",
+      "x": 40
+     }
+    ]
+   },
+   {
+    "id": "door-kontor",
+    "x": 444,
+    "kind": "door",
+    "label": "Registerkontoret",
+    "prompt": "Gå ind på kontoret",
+    "actions": [
+     {
+      "goto": "kontoret",
+      "x": 40
      }
     ]
    }
@@ -439,6 +681,294 @@ window.SPOR_CHAPTERS = [
     "Navnet står nu med blæk. Klokken er halv syv, og snøen falder tættere.",
     "Forår 1932 venter med tre datoer — erklæring, dom og en marginalnote. Jeg skal se dem alle tre."
    ]
+  },
+  "critters": [
+   {
+    "type": "cat",
+    "x": 262,
+    "range": 20
+   }
+  ],
+  "scenes": {
+   "hjemmet": {
+    "title": "Fødselsstuen",
+    "room": "birthroom",
+    "worldWidth": 280,
+    "npcs": [
+     {
+      "id": "else2",
+      "base": "woman",
+      "name": "Else",
+      "x": 172,
+      "look": {
+       "hair": "#6b3a20",
+       "cloth": "#7a4a52",
+       "accent": "#e8e0d0",
+       "boot": "#3a2c22",
+       "skin": "#e8b088"
+      },
+      "dialog": [
+       "Han er her. Klokken er halv seks om morgenen, og verden har ham nu.",
+       "Lorenz hedder han. Lorenz Heinrich Frederiksen. Så lille en hånd kan ikke engang holde min finger fast.",
+       "Registerkontoret åbner snart. Jeg vil have ham indført, mens alt det her er varmt. Vil du følge med over?"
+      ],
+      "after": [
+       "Nu står navnet med blæk. En dag læser han det selv — eller måske en, der kommer efter os."
+      ],
+      "routine": [
+       {
+        "wait": 4
+       },
+       {
+        "walk": 182
+       },
+       {
+        "anim": "reach",
+        "t": 2,
+        "face": 1
+       },
+       {
+        "walk": 172
+       },
+       {
+        "wait": 3
+       }
+      ]
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "hjem-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud på gaden",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 178
+       }
+      ]
+     },
+     {
+      "id": "hjem-wash",
+      "x": 78,
+      "kind": "ambience",
+      "label": "Vaskefadet",
+      "prompt": "Se på vaskefadet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Vandet i fadet er stadig lunt. Her er vasket hænder for ganske nylig."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "hjem-bed",
+      "x": 130,
+      "kind": "ambience",
+      "label": "Sengen",
+      "prompt": "Se på sengen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Dynen er syet af mange farvede lapper. Den har varmet mere end én vinternat."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "hjem-cradle",
+      "x": 206,
+      "kind": "ambience",
+      "label": "Vuggen",
+      "prompt": "Se på vuggen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Han sover. En lille knyttet hånd over dynen. Få timer gammel — og allerede en del af alle mine papirer."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "hjem-window",
+      "x": 256,
+      "kind": "ambience",
+      "label": "Vinduet",
+      "prompt": "Se på vinduet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Sneen falder stille på gaden. Herinde er der varmt af lampen."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "kontoret": {
+    "title": "Registerkontoret",
+    "room": "office",
+    "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "clerk",
+      "base": "man",
+      "name": "Kontorist Anders",
+      "x": 196,
+      "look": {
+       "hair": "#5a5248",
+       "cloth": "#3c4048",
+       "accent": "#2e3238",
+       "boot": "#22242a",
+       "skin": "#d8b090"
+      },
+      "dialog": [
+       "Egernsund civile fødselsregister, årgang 1932. Ja — barnet fra i nat. Nummer fire.",
+       "Reglen er enkel: Skriv det ind, som bogen dikterer. Aldrig som hukommelsen husker det. Det er hele hemmeligheden ved arkiver.",
+       "Facsimilekortet ligger ved siden af indførslen. Slå op, tjek, skriv."
+      ],
+      "after": [
+       "Pæne bogstaver. Bogen takker — og margenen tager imod resten til sommer."
+      ],
+      "routine": [
+       {
+        "anim": "write",
+        "t": 5,
+        "face": -1
+       },
+       {
+        "walk": 232
+       },
+       {
+        "anim": "reach",
+        "t": 2,
+        "face": 1
+       },
+       {
+        "walk": 196
+       }
+      ]
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "kontor-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud på gaden",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 444
+       }
+      ]
+     },
+     {
+      "id": "kontor-stove",
+      "x": 72,
+      "kind": "ambience",
+      "label": "Ovnen",
+      "prompt": "Se på ovnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Jernovnen gløder. Her har nogen fyret, siden før lygterne blev slukket."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kontor-clock",
+      "x": 108,
+      "kind": "ambience",
+      "label": "Uret",
+      "prompt": "Se på uret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Uret på væggen tikker tungt. Kontoret har lige åbnet."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kontor-calendar",
+      "x": 140,
+      "kind": "ambience",
+      "label": "Kalenderen",
+      "prompt": "Se på kalenderen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Januar 1932. En enkelt dato er krydset af med rødt."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "register-book",
+      "x": 172,
+      "label": "Fødselsregistret",
+      "prompt": "Slå indførslen op",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Indførsel nummer fire, årgang 1932. Facsimilekortet ligger ved siden af: navn, dato, klokkeslæt.",
+          "Kontoristen kigger over skuldrene. 'Skriv det, som bogen siger,' mumler han."
+         ]
+        }
+       },
+       {
+        "puzzle": "register"
+       }
+      ]
+     },
+     {
+      "id": "kontor-shelves",
+      "x": 262,
+      "kind": "ambience",
+      "label": "Protokollerne",
+      "prompt": "Se på protokollerne",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Rygge med guldtryk. Hver protokol rummer et helt års fødsler, vielser og dødsfald."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   }
  },
  {
@@ -490,13 +1020,29 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Tre datoer og tre roller. Hold dem adskilt, så længe du søger. Det er det ærligste, et arkiv kan lære dig."
+    ],
+    "routine": [
+     {
+      "walk": 250
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": 1
+     },
+     {
+      "walk": 210
+     },
+     {
+      "wait": 3
+     }
     ]
    },
    {
     "id": "budet",
     "base": "man",
     "name": "Retsbudet",
-    "x": 440,
+    "x": 395,
     "look": {
      "hair": "#4a4438",
      "cloth": "#3a3442",
@@ -535,15 +1081,15 @@ window.SPOR_CHAPTERS = [
   "hotspots": [
    {
     "id": "court-notice",
-    "x": 470,
-    "label": "Døren med domsnumret",
+    "x": 440,
+    "label": "Opslaget ved døren",
     "prompt": "Læs døren",
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Et forkromet skilt på døren: 'RETTENS AFGØRELSE — SAG NR. …'. Tallet er udslettet af regn.",
+        "Et forkromet skilt ved døren: 'RETTENS AFGØRELSE — SAG NR. …'. Tallet er udslettet af regn.",
         "Men datoen står klar: 10. juni 1932. Og i margenen på en bog i Egernsund venter 11. juli.",
         "Jeg har fire hændelser og fire dokumenter. Lad os se, hvad der kom først."
        ]
@@ -585,6 +1131,36 @@ window.SPOR_CHAPTERS = [
        "who": "Johannes",
        "lines": [
         "Renensen tørrer i forårsvinden. Knuderne er slået af nogen, der gør det hundrede gange om dagen."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "door-fisk",
+    "x": 470,
+    "kind": "door",
+    "label": "Fiskerhuset",
+    "prompt": "Gå ind i fiskerhuset",
+    "actions": [
+     {
+      "goto": "fiskerhuset",
+      "x": 40
+     }
+    ]
+   },
+   {
+    "id": "boat-spot",
+    "x": 175,
+    "kind": "ambience",
+    "label": "Jollen",
+    "prompt": "Se på jollen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Jollen er trukket op over tangranden. Årerne ligger klar, som om nogen bare er gået op efter kaffe."
        ]
       }
      }
@@ -676,6 +1252,110 @@ window.SPOR_CHAPTERS = [
     "Tre datoer. Tre roller. Og ét spørgsmål, ingen kilde kan svare på: hvem var den biologiske far?",
     "Det spørgsmål bor ikke her på kysten. Det bor i arkivet. Nutiden venter."
    ]
+  },
+  "critters": [
+   {
+    "type": "dog",
+    "x": 300,
+    "range": 40
+   }
+  ],
+  "scenes": {
+   "fiskerhuset": {
+    "title": "Fiskerhuset",
+    "room": "fishhouse",
+    "worldWidth": 280,
+    "critters": [
+     {
+      "type": "cat",
+      "x": 236,
+      "range": 14
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "fisk-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud til kysten",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 470
+       }
+      ]
+     },
+     {
+      "id": "fisk-window",
+      "x": 84,
+      "kind": "ambience",
+      "label": "Vinduet",
+      "prompt": "Se på vinduet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Gennem ruden: fjorden, blank som tin. En måge sidder helt stille på en pæl."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "fisk-nets",
+      "x": 140,
+      "kind": "ambience",
+      "label": "Garnene",
+      "prompt": "Se på garnene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Garn hænger fra loftet til tørre. Korkflåd og blyline — hver knude slået med vante fingre."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "fisk-oilskin",
+      "x": 214,
+      "kind": "ambience",
+      "label": "Olietøjet",
+      "prompt": "Se på olietøjet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Gult olietøj og en sydvest på knagen. Det har været ude i mere end én storm."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "fisk-stove",
+      "x": 250,
+      "kind": "ambience",
+      "label": "Ovnen",
+      "prompt": "Se på ovnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kedlen på ovnen er stadig varm. Her drikker man kaffe, før man går på vandet."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   }
  },
  {
@@ -725,6 +1405,27 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Du fandt sporet og lod spørgsmålet stå åbent. Det er det sværeste — og det mest rigtige."
+    ],
+    "routine": [
+     {
+      "anim": "write",
+      "t": 4,
+      "face": -1
+     },
+     {
+      "walk": 250
+     },
+     {
+      "anim": "reach",
+      "t": 2,
+      "face": 1
+     },
+     {
+      "walk": 150
+     },
+     {
+      "wait": 3
+     }
     ]
    }
   ],
@@ -799,6 +1500,23 @@ window.SPOR_CHAPTERS = [
        "lines": [
         "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
         "Jeg vil gerne have et svar så meget. Berit ser det. 'Ønske er ikke en kilde,' siger hun mildt."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "archive-boxes",
+    "x": 508,
+    "kind": "ambience",
+    "label": "Flyttekasserne",
+    "prompt": "Se på flyttekasserne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kasser med påskriften 'AFLEVERET'. Et helt sogns papirer, der venter på et nummer i systemet."
        ]
       }
      }

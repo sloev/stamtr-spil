@@ -71,7 +71,10 @@ that uncertainty rather than inventing a resolution.
     "Biologisk faderskab forbliver uafklaret i de offentlige kilder. Og det er den mest ærlige slutning, historien har."
   ],
   "conclusion": "Biologisk faderskab forbliver uafklaret i de offentlige kilder. Søgeplanen (dokumenteret): landsarkiv → alimentationsjournal → alimentationssager; Sønderborg Amt 1920–1932 OG Aabenraa-Sønderborg Amt 1920–1971 begge skal tjekkes; reservedel: Gråsten politis faderskabsprotokoller 1920–1976; brug 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk vejledningen 'Faderskabssager — kom godt i gang'.",
-  "keepsake": { "id": "search-plan", "name": "Søgeplanen — næste spor i arkiverne" },
+  "keepsake": {
+    "id": "search-plan",
+    "name": "Søgeplanen — næste spor i arkiverne"
+  },
   "notes": [
     "[SØGEPLAN — DOKUMENTERET] 1919–1970: start i landsarkivet → register til alimentationsjournalen → journalen → alimentationssager/journalsager. Amtsdeling: Sønderborg Amt 1920–1932 / Aabenraa-Sønderborg Amt 1920–1971 (fusion 1.4.1932) — tjek BEGGE. Reservedel: Gråsten politis faderskabsprotokoller 1920–1976. For dommen: 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk/vejledning/faderskab-og-adoption/faderskabssager-kom-godt-i-gang/"
   ],
@@ -81,7 +84,13 @@ that uncertainty rather than inventing a resolution.
       "base": "elder",
       "name": "Arkivar Berit",
       "x": 150,
-      "look": { "hair": "#8a8a90", "cloth": "#4e4652", "accent": "#2e5a3c", "boot": "#2a2624", "skin": "#e0b490" },
+      "look": {
+        "hair": "#8a8a90",
+        "cloth": "#4e4652",
+        "accent": "#2e5a3c",
+        "boot": "#2a2624",
+        "skin": "#e0b490"
+      },
       "dialog": [
         "En ny generation. Godt — arkiver lever af dem. Hvad søger vi i dag?",
         "Sager fra 1919 til 1970 begynder altid i landsarkivet. Derefter: registeret til alimentationsjournalen, journalen selv — og til sidst selve sagen.",
@@ -90,15 +99,51 @@ that uncertainty rather than inventing a resolution.
       ],
       "after": [
         "Du fandt sporet og lod spørgsmålet stå åbent. Det er det sværeste — og det mest rigtige."
+      ],
+      "routine": [
+        {
+          "anim": "write",
+          "t": 4,
+          "face": -1
+        },
+        {
+          "walk": 250
+        },
+        {
+          "anim": "reach",
+          "t": 2,
+          "face": 1
+        },
+        {
+          "walk": 150
+        },
+        {
+          "wait": 3
+        }
       ]
     }
   ],
   "props": [
-    { "type": "lampdesk", "x": 90 },
-    { "type": "papers", "x": 240 },
-    { "type": "drawers", "x": 430 },
-    { "type": "crate", "x": 500 },
-    { "type": "crate", "x": 516 }
+    {
+      "type": "lampdesk",
+      "x": 90
+    },
+    {
+      "type": "papers",
+      "x": 240
+    },
+    {
+      "type": "drawers",
+      "x": 430
+    },
+    {
+      "type": "crate",
+      "x": 500
+    },
+    {
+      "type": "crate",
+      "x": 516
+    }
   ],
   "hotspots": [
     {
@@ -107,10 +152,15 @@ that uncertainty rather than inventing a resolution.
       "label": "Reolerne",
       "prompt": "Se på reolerne",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Hylderne gemmer på årtier. Jeg søger ét år: 1932 — et år, der deler to arkiver ved en amtsgrænse.",
-          "Fødsel i januar. Erklæring og dom i april og juni. Grænsen flyttede 1. april. Sagen bor måske på begge sider."
-        ] } }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Hylderne gemmer på årtier. Jeg søger ét år: 1932 — et år, der deler to arkiver ved en amtsgrænse.",
+              "Fødsel i januar. Erklæring og dom i april og juni. Grænsen flyttede 1. april. Sagen bor måske på begge sider."
+            ]
+          }
+        }
       ]
     },
     {
@@ -119,10 +169,17 @@ that uncertainty rather than inventing a resolution.
       "label": "Skuffene",
       "prompt": "Søg i skuffene",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Berit vender sig mod skuffevæggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
-        ] } },
-        { "puzzle": "archive" }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Berit vender sig mod skuffevæggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
+            ]
+          }
+        },
+        {
+          "puzzle": "archive"
+        }
       ]
     },
     {
@@ -131,10 +188,32 @@ that uncertainty rather than inventing a resolution.
       "label": "Læsebordet",
       "prompt": "Undersøg læsebordet",
       "actions": [
-        { "say": { "who": "Johannes", "lines": [
-          "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
-          "Jeg vil gerne have et svar så meget. Berit ser det. 'Ønske er ikke en kilde,' siger hun mildt."
-        ] } }
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
+              "Jeg vil gerne have et svar så meget. Berit ser det. 'Ønske er ikke en kilde,' siger hun mildt."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "archive-boxes",
+      "x": 508,
+      "kind": "ambience",
+      "label": "Flyttekasserne",
+      "prompt": "Se på flyttekasserne",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kasser med påskriften 'AFLEVERET'. Et helt sogns papirer, der venter på et nummer i systemet."
+            ]
+          }
+        }
       ]
     }
   ],
@@ -147,25 +226,64 @@ that uncertainty rather than inventing a resolution.
         {
           "prompt": "Hvor begynder du? Sager fra 1919–1970 starter et bestemt sted.",
           "options": [
-            { "id": "a1", "label": "Landsarkivet for Sønderjylland", "correct": true, "outcome": "Rigtigt. Registerkontoret peger på alimentationssagerne. Kvittering i hånden — videre." },
-            { "id": "a2", "label": "Rigsarkivet i København", "outcome": "Ingen sag her — den bor på landsdelsarkivet. 1919–1970 begynder lokalt. Toget var spildt." },
-            { "id": "a3", "label": "Lokalhistorisk arkiv i Egernsund", "outcome": "Venlige mennesker og lokalhistorie — men ingen retssager. Tom skuffe. Ikke et svar." }
+            {
+              "id": "a1",
+              "label": "Landsarkivet for Sønderjylland",
+              "correct": true,
+              "outcome": "Rigtigt. Registerkontoret peger på alimentationssagerne. Kvittering i hånden — videre."
+            },
+            {
+              "id": "a2",
+              "label": "Rigsarkivet i København",
+              "outcome": "Ingen sag her — den bor på landsdelsarkivet. 1919–1970 begynder lokalt. Toget var spildt."
+            },
+            {
+              "id": "a3",
+              "label": "Lokalhistorisk arkiv i Egernsund",
+              "outcome": "Venlige mennesker og lokalhistorie — men ingen retssager. Tom skuffe. Ikke et svar."
+            }
           ]
         },
         {
           "prompt": "Amtsgrænsen flyttede 1. april 1932. Hvilken serie spørger du efter?",
           "options": [
-            { "id": "b1", "label": "Alimentationsjournalen 1932", "correct": true, "outcome": "Journalen findes. Den peger videre til selve sagen — en sagsmappe." },
-            { "id": "b2", "label": "Gråsten politi: faderskabsprotokoller 1920–1976", "outcome": "En reel serie — men sagen er ikke ført dér. Notér den alligevel: godt spor, hvis amt-sporet tørrer ud." },
-            { "id": "b3", "label": "Fødselsregistret 1932 (kopieret igen)", "outcome": "Du har den allerede. Registret nævner sagen — men opbevarer den ikke." }
+            {
+              "id": "b1",
+              "label": "Alimentationsjournalen 1932",
+              "correct": true,
+              "outcome": "Journalen findes. Den peger videre til selve sagen — en sagsmappe."
+            },
+            {
+              "id": "b2",
+              "label": "Gråsten politi: faderskabsprotokoller 1920–1976",
+              "outcome": "En reel serie — men sagen er ikke ført dér. Notér den alligevel: godt spor, hvis amt-sporet tørrer ud."
+            },
+            {
+              "id": "b3",
+              "label": "Fødselsregistret 1932 (kopieret igen)",
+              "outcome": "Du har den allerede. Registret nævner sagen — men opbevarer den ikke."
+            }
           ]
         },
         {
           "prompt": "Journalen peger på sagen. Hvad finder du i kassen?",
           "options": [
-            { "id": "c1", "label": "Sagsmappen er ikke registreret — endnu", "correct": true, "outcome": "Sandheden: sagen er ikke fundet endnu. Dommen er uinspiceret. Spørgsmålet forbliver åbent — ærligt." },
-            { "id": "c2", "label": "Dommen — komplet med bevis", "outcome": "Tiltrækkende — men forkert. At ønske sig et svar er ikke det samme som at have det i hånden." },
-            { "id": "c3", "label": "Gråstens navngivne faderskabsserie (fra 1962)", "outcome": "Forkert serie — den begynder i 1962 og kan aldrig indeholde en sag fra 1932." }
+            {
+              "id": "c1",
+              "label": "Sagsmappen er ikke registreret — endnu",
+              "correct": true,
+              "outcome": "Sandheden: sagen er ikke fundet endnu. Dommen er uinspiceret. Spørgsmålet forbliver åbent — ærligt."
+            },
+            {
+              "id": "c2",
+              "label": "Dommen — komplet med bevis",
+              "outcome": "Tiltrækkende — men forkert. At ønske sig et svar er ikke det samme som at have det i hånden."
+            },
+            {
+              "id": "c3",
+              "label": "Gråstens navngivne faderskabsserie (fra 1962)",
+              "outcome": "Forkert serie — den begynder i 1962 og kan aldrig indeholde en sag fra 1932."
+            }
           ]
         }
       ],
@@ -181,8 +299,12 @@ that uncertainty rather than inventing a resolution.
   "final": {
     "x": 560,
     "label": "Udgangen",
-    "requires": ["archive"],
-    "lockedSay": ["Berit ryster på hovedet. 'Vis mig ruten først — alle tre trin.'"],
+    "requires": [
+      "archive"
+    ],
+    "lockedSay": [
+      "Berit ryster på hovedet. 'Vis mig ruten først — alle tre trin.'"
+    ],
     "say": [
       "Berit lukker skuffen forsigtigt, som var der en sovende inde.",
       "Sporet er skrevet ned til den, der søger efter os. Det er nok. Det var det altid."

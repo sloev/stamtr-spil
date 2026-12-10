@@ -33,6 +33,12 @@ REQUIRED_SECTIONS = [
 ]
 
 ALLOWED_ROOMS = {"farm", "street", "coast", "archive"}
+# Interior rooms, used by a chapter's "scenes" (buildings you can enter).
+ALLOWED_INTERIORS = {"parlour", "barn", "birthroom", "office", "fishhouse", "archive"}
+ALLOWED_CRITTERS = {"hen", "cat", "dog", "horse"}
+ALLOWED_SPOT_KINDS = {"clue", "ambience", "door"}
+ALLOWED_ROUTINE_STEPS = {"walk", "wait", "anim", "face"}
+ALLOWED_ANIMS = {"work", "write", "reach"}
 ALLOWED_PUZZLE_TYPES = {"match", "order", "slot", "route"}
 ALLOWED_NPC_BASES = {"woman", "man", "elder"}
 ALLOWED_PROPS = {"sign", "fence", "well", "cart", "table", "crate", "boat", "net",
@@ -144,39 +150,81 @@ def parse_chapter(path: Path) -> dict:
         if CLAIM_RE.search(s) and not PROVENANCE_RE.search(s):
             fail(f"{name}: definitive father claim without provenance wording:\n      «{s[:120]}…»")
 
-    # ---- npcs ----
-    npc_ids = set()
-    for n in data.get("npcs", []):
-        for key in ("id", "base", "name", "x", "dialog"):
-            if key not in n:
-                fail(f"{name}: npc missing key '{key}'")
-        if n["base"] not in ALLOWED_NPC_BASES:
-            fail(f"{name}: npc base '{n['base']}' not in {sorted(ALLOWED_NPC_BASES)}")
-        if n["id"] in npc_ids:
-            fail(f"{name}: duplicate npc id '{n['id']}'")
-        npc_ids.add(n["id"])
-
-    # ---- props ----
-    for p in data.get("props", []):
-        if p.get("type") not in ALLOWED_PROPS:
-            fail(f"{name}: prop type '{p.get('type')}' not in {sorted(ALLOWED_PROPS)}")
-
-    # ---- hotspots ----
+    # ---- scenes: the main location plus enterable interiors ----
     puzzle_ids = set(data.get("puzzles", {}).keys())
-    spot_ids = set()
-    for h in data.get("hotspots", []):
-        for key in ("id", "x", "label", "actions"):
-            if key not in h:
-                fail(f"{name}: hotspot missing key '{key}'")
-        if h["id"] in spot_ids or h["id"] in npc_ids:
-            fail(f"{name}: duplicate hotspot id '{h['id']}'")
-        spot_ids.add(h["id"])
-        for a in h["actions"]:
-            if "say" not in a and "puzzle" not in a and "note" not in a:
-                fail(f"{name}: hotspot '{h['id']}' has an action that is say/puzzle/note")
-            if "puzzle" in a and a["puzzle"] not in puzzle_ids:
-                fail(f"{name}: hotspot '{h['id']}' references unknown puzzle '{a['puzzle']}'")
-
+    scenes = data.get("scenes", {})
+    if not isinstance(scenes, dict) or "main" in scenes:
+        fail(f"{name}: 'scenes' must be an object of interiors (the id 'main' is reserved)")
+    for sid, sc in scenes.items():
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", sid):
+            fail(f"{name}: scene id '{sid}' must be lowercase a-z/0-9/-")
+        if sc.get("room") not in ALLOWED_INTERIORS:
+            fail(f"{name}: scene '{sid}' room '{sc.get('room')}' not in {sorted(ALLOWED_INTERIORS)}")
+        if not isinstance(sc.get("worldWidth"), int) or not 160 <= sc["worldWidth"] <= 1200:
+            fail(f"{name}: scene '{sid}' needs an integer worldWidth 160..1200")
+        if not sc.get("title"):
+            fail(f"{name}: scene '{sid}' needs a title")
+    scene_ids = {"main"} | set(scenes)
+    all_ids = set()
+    gotos = []
+    for sid, sc in [("main", data)] + list(scenes.items()):
+        ww = sc.get("worldWidth", 640)
+        where = f"{name} [{sid}]"
+        for n in sc.get("npcs", []):
+            for key in ("id", "base", "name", "x", "dialog"):
+                if key not in n:
+                    fail(f"{where}: npc missing key '{key}'")
+            if n["base"] not in ALLOWED_NPC_BASES:
+                fail(f"{where}: npc base '{n['base']}' not in {sorted(ALLOWED_NPC_BASES)}")
+            if n["id"] in all_ids:
+                fail(f"{where}: duplicate id '{n['id']}'")
+            all_ids.add(n["id"])
+            for st in n.get("routine", []):
+                acts = set(st) & {"walk", "wait", "anim"} if isinstance(st, dict) else set()
+                if not isinstance(st, dict) or len(acts) > 1 or not (acts or "face" in st) \
+                        or set(st) - ALLOWED_ROUTINE_STEPS - {"t"}:
+                    fail(f"{where}: npc '{n['id']}' routine step {st}: one of walk/wait/anim (or face alone), plus optional face/t")
+                if "walk" in st and not 24 <= st["walk"] <= ww - 24:
+                    fail(f"{where}: npc '{n['id']}' walks outside the scene ({st['walk']})")
+                if "anim" in st and st["anim"] not in ALLOWED_ANIMS:
+                    fail(f"{where}: npc '{n['id']}' anim '{st['anim']}' not in {sorted(ALLOWED_ANIMS)}")
+        for p in sc.get("props", []):
+            if p.get("type") not in ALLOWED_PROPS:
+                fail(f"{where}: prop type '{p.get('type')}' not in {sorted(ALLOWED_PROPS)}")
+        for c in sc.get("critters", []):
+            if c.get("type") not in ALLOWED_CRITTERS or not isinstance(c.get("x"), (int, float)):
+                fail(f"{where}: critter {c} needs type in {sorted(ALLOWED_CRITTERS)} and x")
+        for h in sc.get("hotspots", []):
+            for key in ("id", "x", "label", "actions"):
+                if key not in h:
+                    fail(f"{where}: hotspot missing key '{key}'")
+            if h["id"] in all_ids:
+                fail(f"{where}: duplicate id '{h['id']}'")
+            all_ids.add(h["id"])
+            if not 0 <= h["x"] <= ww:
+                fail(f"{where}: hotspot '{h['id']}' x {h['x']} outside the scene (0..{ww})")
+            if h.get("kind", "clue") not in ALLOWED_SPOT_KINDS:
+                fail(f"{where}: hotspot '{h['id']}' kind not in {sorted(ALLOWED_SPOT_KINDS)}")
+            for i, a in enumerate(h["actions"]):
+                if not any(k in a for k in ("say", "puzzle", "note", "goto")):
+                    fail(f"{where}: hotspot '{h['id']}' has an action that is not say/puzzle/note/goto")
+                if "puzzle" in a and a["puzzle"] not in puzzle_ids:
+                    fail(f"{where}: hotspot '{h['id']}' references unknown puzzle '{a['puzzle']}'")
+                if "goto" in a:
+                    if i != len(h["actions"]) - 1:
+                        fail(f"{where}: hotspot '{h['id']}': goto must be the last action")
+                    gotos.append((where, h["id"], a))
+    for where, hid, a in gotos:
+        if a["goto"] not in scene_ids:
+            fail(f"{where}: hotspot '{hid}' goes to unknown scene '{a['goto']}'")
+        target_ww = (data if a["goto"] == "main" else scenes[a["goto"]]).get("worldWidth", 640)
+        if not isinstance(a.get("x"), int) or not 24 <= a["x"] <= target_ww - 24:
+            fail(f"{where}: hotspot '{hid}' goto needs an arrival x inside '{a['goto']}' (24..{target_ww - 24})")
+    for sid in scenes:
+        if not any(a["goto"] == sid for _, _, a in gotos):
+            fail(f"{name}: scene '{sid}' has no door leading into it")
+        if not any(w.endswith(f"[{sid}]") and a["goto"] != sid for w, _, a in gotos):
+            fail(f"{name}: scene '{sid}' has no way out")
     # ---- puzzles ----
     for pid, pz in data.get("puzzles", {}).items():
         if pz.get("type") not in ALLOWED_PUZZLE_TYPES:
@@ -218,8 +266,8 @@ def parse_chapter(path: Path) -> dict:
         if key not in fin:
             fail(f"{name}: final missing key '{key}'")
     for req in fin["requires"]:
-        if req not in puzzle_ids:
-            fail(f"{name}: final requires unknown puzzle '{req}'")
+        if req not in puzzle_ids and req not in all_ids:
+            fail(f"{name}: final requires unknown puzzle or hotspot '{req}'")
 
     return data
 
