@@ -30,9 +30,13 @@ Play: https://sloev.github.io/stamtr-spil/ (works offline after first load — P
 | 02 | Klokken halv seks om morgenen | Egernsund, 12. jan. 1932 | Transskribér fødselsindførslen (nr. 4, kl. 05:30) |
 | 03 | Tre datoer | Snogbæk, april–juli 1932 | Sortér hændelser og dokumenter (5.4. / 10.6. / 11.7.) |
 | 04 | Hvor sagerne bor | Arkivet, nutiden | Arkivrouting med ærligt tomt resultat |
+| 05 | Kongen af Langø | Langø, 1894/1911 | Øens tidslinje: køb, dæmning, ejerskifte, hæder |
+| 06 | Husmændene i Nordenbro | Magleby, 1877–1915 | Ret dødsdatoen ud fra registret (24.4.1907, ikke 1904) |
+| 07 | Tolv børn og et navn | Dalsgård, 1895 | Søskendes skæbner på tværs af verdensdele; navnet Gedde vs. Gjedde |
 
 Source of truth: `docs/chapters/lorenz-1932.md` (pinned to `sloev/tree` commit
-`be10c04ef78e790c7faee348b6e4e10237b81a86`).
+`be10c04ef78e790c7faee348b6e4e10237b81a86`). Chapters 05–07 are pinned to
+`sloev/tree` commit `bc2eaecd3b2ee69d54b3fe19b3500161e12406f1`.
 
 ## The chapter pipeline
 

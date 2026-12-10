@@ -16,12 +16,15 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 
 ## Project status
 
-**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Four chapters ship, gated one story at a time:
+**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Seven chapters ship, gated one story at a time:
 
 1. **En pige på avlsgården** — Nybøl, 5 November 1930 (the census day)
 2. **Klokken halv seks om morgenen** — Egernsund, 12 January 1932 (the birth and the civil register)
 3. **Tre datoer** — spring/summer 1932 (declaration, court decision, marginal note)
 4. **Hvor sagerne bor** — the present day (the archive search, ending honestly open)
+5. **Kongen af Langø** — Lindelse Nor, 1894–1911 (the island purchase, the 334-metre causeway, provenance layers)
+6. **Husmændene i Nordenbro** — Magleby, Langeland, 1877–1915 (the corrected death register; which-Marthe stays open)
+7. **Tolv børn og et navn** — Dalsgård, Rinkenæs, 1895 (the 1895 family photograph; Gedde vs. Gjedde)
 
 All art is procedural pixel art drawn at native resolution — no vector or smooth-scaled assets. Progress saves locally; the game is installable and playable offline (PWA).
 
