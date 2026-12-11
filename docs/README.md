@@ -44,13 +44,18 @@ Play: https://sloev.github.io/stamtr-spil/ (works offline after first load — P
 | 16 | Typografen fra København | København/Slagelse, 1857–1932 | Match erhvervene; sortér Aages fire stationer (fødestedet Hove/Høje/Høve forbliver uafklaret) |
 | 17 | Sognefogederne i Fuglslev | Fuglslev, Djursland, ca. 1755–1922 | Sortér fire generationer; adskil beviser fra hypoteser (husstanden 1801; Visbeholm-manden holdes adskilt) |
 | 18 | Fra møllen til Silkeborg | Hoven/Sønder Felding/Silkeborg, 1834–1931 | Sortér hedelægtens fire led; bevar datokonflikten (29.8. vs. 29.7.1852) — mølle-sporet er ikke alene et slægtskabsbevis |
+| 19 | Dåben i Fredrikstad | Fredrikstad, juni 1778 (læst i nutiden) | Rout arkivsøgningen til originalen; match kildernes status; sortér sporet fra udtræk til original (dagstallet 4/14 og fødselsdatoen forbliver uafklaret) |
+| 20 | Kaptajnen ved Kronens Regiment | Helsingør, 1778–1843 | Sortér nekrologens otte grader; match de tre brødres roller (Kartverket-attributionen holdes adskilt og uafklaret) |
+| 21 | Stamtavlen og brevet | Arkivet, nutiden (1782–1913) | Match tre udsigters status; sortér kæden Christian → Ove Samuel; rout brevjagten (brevet af 17.2.1782 er endnu ikke fundet; Trankebar er familiefortælling) |
 
 Source of truth: `docs/chapters/lorenz-1932.md` (pinned to `sloev/tree` commit
 `be10c04ef78e790c7faee348b6e4e10237b81a86`). Chapters 05–09 are pinned to
 `sloev/tree` commit `bc2eaecd3b2ee69d54b3fe19b3500161e12406f1`. Chapters
 10–15 are pinned to `sloev/tree` commit
 `b7ddca5b6a897cec462cd578ac812748117602f5`. Chapters 16–18 are pinned to
-`sloev/tree` commit `9d14892bb35196ed35e6584f3ae7d917642814fd`.
+`sloev/tree` commit `9d14892bb35196ed35e6584f3ae7d917642814fd`. Chapters
+19–21 are pinned to `sloev/tree` commit
+`88f913a819779cbc9ccef67501d5b057f34f0a11`.
 
 ## The chapter pipeline
 

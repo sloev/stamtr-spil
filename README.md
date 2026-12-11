@@ -16,7 +16,7 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 
 ## Project status
 
-**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Eighteen chapters ship, gated one story at a time:
+**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Twenty-one chapters ship, gated one story at a time:
 
 1. **En pige på avlsgården** — Nybøl, 5 November 1930 (the census day)
 2. **Klokken halv seks om morgenen** — Egernsund, 12 January 1932 (the birth and the civil register)
@@ -36,6 +36,9 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 16. **Typografen fra København** — København/Slagelse, 1857–1932 (the city line: typographer, night watchman, farm manager, poorhouse keeper; the 1854 birthplace reading stays unread)
 17. **Sognefogederne i Fuglslev** — Fuglslev, Djursland, ca. 1755–1922 (four generations of selvejere and the parish constable; the pre-1801 links stay probable, not proven)
 18. **Fra møllen til Silkeborg** — Hoven, Sønder Felding and Silkeborg, 1834–1931 (the heath family: mill owner, husmand, machine worker; a preserved date conflict)
+19. **Dåben i Fredrikstad** — the archive, present day (the 1778 baptism read in the original parish book against the wrong register extract; the birth year documented, the birth date stays a preserved conflict)
+20. **Kaptajnen ved Kronens Regiment** — Helsingør, 1778–1843 (the necrology's eight ranks from cadet to major; the brothers' roles kept apart; the Kartverket map attribution stays open)
+21. **Stamtavlen og brevet** — the archive, present day (the 1882 printed pedigree, the cited-but-unfound 1782 Bertouch letter, and the rejected noble/Trankebar route — a family tale, not a source)
 
 All art is procedural pixel art drawn at native resolution — no vector or smooth-scaled assets. Progress saves locally; the game is installable and playable offline (PWA).
 

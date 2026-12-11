@@ -7940,6 +7940,1269 @@ window.SPOR_CHAPTERS = [
     ]
    }
   }
+ },
+ {
+  "id": "ch19",
+  "order": 19,
+  "title": "Dåben i Fredrikstad",
+  "place": "Fredrikstad",
+  "date": "juni 1778 — læst i nutiden",
+  "room": "archive",
+  "worldWidth": 600,
+  "objective": "Find Ove Samuels dåb i originalministerialbogen — og hold årstallet, dagstallet og faddernes identitet adskilt.",
+  "intro": [
+   "Læsesalen igen. Berit har lagt et gammelt notat frem: «Ove Samuel er ikke blandt børnene i Fredrikstad» — bygget på et registerudtræk, ikke på bogen.",
+   "På skærmen venter Fredrikstad prestekontor, Ministerialbok 1750–1804. Uddraget kan tage fejl. Originalen kan ikke — den kan kun aflæses."
+  ],
+  "epilogue": [
+   "Side 440, under Junij: «d. 4 Döbt hr Major Hans Christopher Geddes og Fruees Fridricha Christiana Ge[ddes] — F[ødte] B[arn]: Kaldet Ove Samuel.»",
+   "Uddraget sagde nej. Originalen siger ja. Årstallet 1778 står nu i primærkilde — og 1788-traditionen er død, ikke uskyldigt ignoreret: moderen døde 28. februar 1787, og farens anden vielse var først i december 1789.",
+   "Men dagstallet er læst som 4 — eller 14. Og fødselsdatoen? 28. maj siger nekrologen, 28. februar siger Harbou. Indførslen oplyser kun året. Datoen forbliver uafklaret — og det er ikke en fejl, det er en kildekonflikt, der opbevares."
+  ],
+  "conclusion": "Dokumenteret: Ove Samuel Gedde blev døbt i Fredrikstad i juni 1778 (Ministerialbok 1750–1804, trykt s. 440, Digitalarkivet kb 7448, bilde 231) som søn af major Hans Christopher Gedde og hustruen Fridricha Christiana (født Fischer); faddere: kommandant von Brockenhuus, agent Ancher, kaptajn von Henricksen [?], «Frue Majorinne Fischer» og «Fröken Fischer»; moderen Frederikke Christiane Fischer døde 28.2.1787, og farens anden vielse (til søsteren Øllegaard Sophie Fischer) var 15.12.1789, så 1788 er umulig. Moderens egen dåb: Toten, 4.11.1745, «Lieut. Fischers Datter», med Anna Sophie Gedde (gift Heusner) som fadder. Uafklaret: dagstallet i dåbsindførslen (læst som 4, kan være 14); Ove Samuels præcise fødselsdato (28.5.1778 afledt af nekrologen 1843 — Harbous 28.2.1778 er nu usandsynlig efter junidåben, men konflikten bevares); faddernes og Øllegaar Sophies identitet (arbejdshypoteser); Tønsberg-skiftets protokol 4b, s. 528b, er endnu ikke læst som billede.",
+  "keepsake": {
+   "id": "side-440-juni-1778",
+   "name": "Minde om dåbsindførslen, Fredrikstad s. 440 (juni 1778)"
+  },
+  "notes": [
+   "[DOKUMENTERET] Dåb fundet i original: Fredrikstad Ministerialbok 1750–1804, døpte 1778, trykt s. 440 (Digitalarkivet kb 7448, bilde 231): «d. 4 Döbt hr Major Hans Christopher Geddes og Fruees Fridricha Christiana Ge[ddes] — F[ødte] B[arn]: Kaldet Ove Samuel.» (claim fredrikstad-1778-ove-samuel-gedde-daab).",
+   "[DOKUMENTERET] Faddere i indførslen: comandant von Brockenhuus, agent Ancher, kaptajn von Henricksen [?], «Frue Majorinne Fischer», «Fröcken Fischer». Dagstallet læst som 4; 14 kan ikke udelukkes (foregående indførsel 15. maj, næste 17. juni).",
+   "[DOKUMENTERET] Moderen Frederikke Christiane Fischer døde 28.2.1787 i Fredrikstad; farens anden vielse med hendes søster Øllegaard Sophie Fischer 15.12.1789 (DBL, H.C. Gedde). Derfor er fødselsår 1788 umulig — Anker 1885 og Norske Slægter 1912 er incompatible med dokumenteret moderskab (claim ove-samuel-gedde-1788-excluded-by-maternal-chronology).",
+   "[FORTOLKNING] Fødselsdatoen står ikke i dåbsindførslen. 28. maj 1778 (nekrologen 1843, s. 24–25; Liebe/Borgstrøm) passer med en dåb ca. en uge senere; Harbou 1897's 28. februar er nu usandsynlig. Konflikten registreres som kildekonflikt — den slettes ikke stille (claim fredrikstad-1778-ove-samuel-gedde-daab).",
+   "[DOKUMENTERET] Moderens egen dåb: Toten ministerialbok 1734–1751, døpte 1745, s. 207: «Döbt d. 4 Nov Lieut. Fischers D[atter] Friderica Christiana» — fadder «Fru Major Heusner» (Anna Sophie Gedde, gift med oberst C. F. Heusner 1740). Moderens navn Øllegaar Sophie står i margen; hendes fødenavn står IKKE i indførslen (claim fischer-gedde-toten-1745-hirsch).",
+   "[FORTOLKNING] «Frue Majorinne Fischer» og «Fröken Fischer» ved dåben 1778 er sandsynligvis moderens mor og en ugift søster; søsteren kan være Øllegaard, farens senere anden hustru. Pencil-noten i Hirsch (Anna Sophie Gedde som datter af Frederik Wilhelm Gedde) er en arbejdshypotese — ikke dokumenteret slægtskab."
+  ],
+  "npcs": [
+   {
+    "id": "berit",
+    "base": "elder",
+    "name": "Arkivar Berit",
+    "x": 170,
+    "look": {
+     "hair": "#5a4a3a",
+     "cloth": "#4a5a6a",
+     "accent": "#c8b898",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Arkivar Berit. Det her notat har fulgt forskningen længe: «Ove Samuel er ikke blandt børnene i Fredrikstad.» Bygget på et registerudtræk.",
+     "Et udtræk er et øjebliksbillede af et register. Originalbogen venter stadig på at blive læst — side for side.",
+     "Regel nummer ét her i huset: når uddraget og originalen er uenige, vinder originalen. Og når to trykte kilder er uenige, bevares begge."
+    ],
+    "after": [
+     "Dåben står nu i primærkilde: juni 1778, forældrene dokumenteret. Det, der er tilbage, er dagstallet — og datoer afledt af trykke.",
+     "Læg mærke til fadderækken: navnene står i indførslen. Hvem de var, står ikke nogen steder. Det er en anden opgave — til en anden dag."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 230
+     },
+     {
+      "anim": "write",
+      "t": 4,
+      "face": -1
+     },
+     {
+      "walk": 170
+     },
+     {
+      "wait": 3
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "lampdesk",
+    "x": 70
+   },
+   {
+    "type": "papers",
+    "x": 280
+   },
+   {
+    "type": "drawers",
+    "x": 410
+   },
+   {
+    "type": "crate",
+    "x": 520
+   },
+   {
+    "type": "table",
+    "x": 575
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "udtraeket",
+    "x": 120,
+    "label": "Uddraget, der tog fejl",
+    "prompt": "Læs det gamle notat",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "«Ove Samuel er ikke blandt børnene i Fredrikstad.» Én linje, der har sendt forskningen på afveje — fordi den byggede på et udtræk.",
+        "Et registerudtræk er hvad én har skrevet ned fra et register. Originalen er selve bogen. I dag kan forskellen aflæses."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Det tidligere notat byggede på et registerudtræk og er nu afkræftet af originalministerialbogen (claim fredrikstad-1778-ove-samuel-gedde-daab)."
+     }
+    ]
+   },
+   {
+    "id": "kronologien",
+    "x": 240,
+    "label": "Maternal kronologi",
+    "prompt": "Sortér sporets rækkefølge",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Moderen døde 28. februar 1787. Faren giftede sig igen 15. december 1789 — med hendes søster.",
+        "Prøv at sætte et barn i 1788 ind i den kronologi. Det passer ikke. Uanset hvad trykket siger."
+       ]
+      }
+     },
+     {
+      "puzzle": "sporets-raekkefoelge"
+     }
+    ]
+   },
+   {
+    "id": "arkivsogningen",
+    "x": 360,
+    "label": "Arkivsøgningen",
+    "prompt": "Søg i Digitalarkivet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Fredrikstad prestekontor. Ministerialbok 1750–1804. Hvilken årgang? Hvilket billede?",
+        "Søgningen skal føres derhen, hvor indførslen står — ikke derhen, hvor traditionen troede, den var."
+       ]
+      }
+     },
+     {
+      "puzzle": "arkivsogningen"
+     }
+    ]
+   },
+   {
+    "id": "ministerialbogen",
+    "x": 470,
+    "label": "Indførslen på side 440",
+    "prompt": "Aflæs dåbsindførslen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "«d. 4 Döbt hr Major Hans Christopher Geddes og Fruees Fridricha Christiana Ge[ddes] — F[ødte] B[arn]: Kaldet Ove Samuel.»",
+        "Fire kilder, fire udsigter. Hver kilde beviser noget forskelligt — og noget forskelligt usikkert."
+       ]
+      }
+     },
+     {
+      "puzzle": "kilderne"
+     }
+    ]
+   },
+   {
+    "id": "fadderraekken",
+    "x": 545,
+    "label": "Fadderækken",
+    "prompt": "Læs fadderækken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kommandant von Brockenhuus. Agent Ancher. Kaptajn von Henricksen [?]. «Frue Majorinne Fischer». «Fröcken Fischer».",
+        "Faddere dokumenterer et netværk — en garnisons- og handelsby i miniature. De dokumenterer IKKE slægtskab.",
+        "At «Fröken Fischer» kan være Øllegaard, farens senere anden hustru, er en arbejdshypotese. Hypoteser skrives i margen — ikke i træet."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Fadderækken (von Brockenhuus, Ancher, von Henricksen [?], Majorinne Fischer, Frøken Fischer) dokumenterer netværket ved dåben 1778. Identifikationen af Fischer-fadderne er en arbejdshypotese (claim fredrikstad-1778-ove-samuel-gedde-daab)."
+     }
+    ]
+   },
+   {
+    "id": "totensporet",
+    "x": 60,
+    "label": "Sporet til Toten",
+    "prompt": "Åbn sporet til Toten 1745",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Moderens egen dåb: Toten, 4. november 1745. «Lieut. Fischers Datter Friderica Christiana» — faderen lieutenant i et oplandsregiment, moderen Øllegaar Sophie.",
+        "Fadderen «Fru Major Heusner» er Anna Sophie Gedde, gift Heusner 1740. En blyantsnote i Hirsch gør hende til datter af Frederik Wilhelm Gedde — men noten er blyant, og resten er sekundære kilder.",
+        "Hendes fødenavn står ikke i indførslen. Sådan er det: nogle tomme pladser venter på en kilde, der endnu ikke er læst."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Toten ministerialbok 1734–1751, døpte 1745, s. 207: «Döbt d. 4 Nov Lieut. Fischers Datter Friderica Christiana» — læst i original (claim fischer-gedde-toten-1745-hirsch)."
+     },
+     {
+      "note": "[FORTOLKNING] Øllegaar Sophies fødenavn står ikke i indførslen; forbindelsen til oberstløjtnant Frederik Wilhelm Gedde er en arbejdshypotese (blyantsnote i Hirsch + sekundære kilder)."
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "arkivsogningen": {
+    "type": "route",
+    "title": "Ruten til side 440",
+    "brief": "Vælg ruten trin for trin — og bemærk de tomme resultater.",
+    "wrongFeedback": "Ikke denne rute. Følg arkivets opbygning: serie, årgang, billede.",
+    "steps": [
+     {
+      "prompt": "Hvilken serie åbner du for at finde en dåb i Fredrikstad 1770'erne?",
+      "options": [
+       {
+        "id": "a1",
+        "label": "Ministerialbok nr. 2 (1750–1804), Fredrikstad prestekontor",
+        "correct": true,
+        "outcome": "Rigtigt. Dåbsårgangene ligger her — også 1778."
+       },
+       {
+        "id": "a2",
+        "label": "Klokkerboken 1750–1804",
+        "outcome": "En reel parallelbog — men dåbene føres i ministerialboken. Tomme sider."
+       },
+       {
+        "id": "a3",
+        "label": "Konfirmasjonsprotokoll 1805–1833",
+        "outcome": "Serien findes — men en konfirmationsprotokol fra 1805 kan aldrig indeholde en dåb fra 1778."
+       }
+      ]
+     },
+     {
+      "prompt": "Hvilken årgang slår du op i?",
+      "options": [
+       {
+        "id": "b1",
+        "label": "Døpte 1778",
+        "correct": true,
+        "outcome": "Junij-blokken ligger midt i bindet: trykt side 440."
+       },
+       {
+        "id": "b2",
+        "label": "Døpte 1788 — traditionens år",
+        "outcome": "Årgangen findes. Men ingen Gedde-dåb: traditionens årstal var forkert — moderen var død i 1787."
+       },
+       {
+        "id": "b3",
+        "label": "Døpte 1777",
+        "outcome": "Kun fadderindførsler: «Major Gedde» og «Frue Gedde» som faddere i efteråret 1777. Kontekst — ikke selve dåben."
+       }
+      ]
+     },
+     {
+      "prompt": "Hvilket billede viser selve indførslen?",
+      "options": [
+       {
+        "id": "c1",
+        "label": "Bilde 231 — trykt s. 440",
+        "correct": true,
+        "outcome": "Der står den: «Kaldet Ove Samuel». Dåben er fundet i originalen."
+       },
+       {
+        "id": "c2",
+        "label": "Bilde 230 — s. 438–439",
+        "outcome": "Fadderindførslerne: «Frue Majorinne Gedde» som fadder i januar og marts 1778. Vigtig kontekst — ikke selve dåben."
+       },
+       {
+        "id": "c3",
+        "label": "Bilde 229 — maj-siderne",
+        "outcome": "Indførslerne fra maj. 15. maj er den foregående — dagstallet 4 [?14] læses mellem den og 17. juni."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Serie → årgang → billede. Ministerialbok nr. 2, døpte 1778, bilde 231.",
+     "Og undervejs to tomme resultater, der hver især fortæller noget: 1788-årgangen er tom, fordi traditionen var forkert — ikke fordi bogen mangler."
+    ],
+    "note": "[DOKUMENTERET] Søgerute: Fredrikstad prestekontor, Ministerialbok nr. 2 (1750–1804), døpte 1778, trykt s. 440, Digitalarkivet kb 7448, bilde 231 (claim fredrikstad-1778-ove-samuel-gedde-daab).",
+    "successWho": "Johannes"
+   },
+   "sporets-raekkefoelge": {
+    "type": "order",
+    "title": "Sådan blev 1788 afkræftet",
+    "brief": "Læg forskningens spor i rækkefølge — fra notatet til originalen.",
+    "wrongFeedback": "Rækkefølgen passer ikke. Følg sporet: notat, trykke, kronologi, original.",
+    "rounds": [
+     {
+      "prompt": "Fra det gamle notat til dåben i originalen.",
+      "cards": [
+       {
+        "id": "s1",
+        "label": "Registerudtrækket: «ikke blandt børnene i Fredrikstad»"
+       },
+       {
+        "id": "s2",
+        "label": "Trykke traditioner: nekrolog 1843 siger 1778; Anker 1885 og Steffens 1912 siger 1788"
+       },
+       {
+        "id": "s3",
+        "label": "Kronologien: moderen død 28.2.1787, far gift igen 15.12.1789 — 1788 umulig"
+       },
+       {
+        "id": "s4",
+        "label": "Originalministerialbogen: dåb læst i juni 1778, forældrene dokumenteret"
+       }
+      ],
+      "solution": [
+       "s1",
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "wrongFeedback": "Tjek sporet igen: uddrag → trykte årstal → maternal kronologi → original."
+     }
+    ],
+    "success": [
+     "Uddraget tog fejl. Trykkene var uenige. Kronologien udelukkede 1788. Og originalbogen lukkede sagen om ÅRSTALLET.",
+     "Kun datoen venter stadig på sin kilde."
+    ],
+    "note": "[DOKUMENTERET] Sporet efter claimsene fredrikstad-1778-ove-samuel-gedde-daab og ove-samuel-gedde-1788-excluded-by-maternal-chronology: udtræk → trykte 1778/1788-konflikter → maternal kronologi → dåb dokumenteret juni 1778.",
+    "successWho": "Johannes"
+   },
+   "kilderne": {
+    "type": "match",
+    "title": "Hver kilde beviser hver sit",
+    "brief": "Sæt hver kilde ved det, den faktisk etablerer.",
+    "wrongFeedback": "Ikke helt. Kilderne beviser forskellige ting — læs felterne igen.",
+    "left": [
+     {
+      "id": "l-nekrolog",
+      "label": "Nekrologen 1843 (s. 24–25)"
+     },
+     {
+      "id": "l-harbou",
+      "label": "Harbou 1897"
+     },
+     {
+      "id": "l-indfoerslen",
+      "label": "Dåbsindførslen (s. 440)"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-maj",
+      "label": "28. maj 1778 — afledt dato, bedst understøttet"
+     },
+     {
+      "id": "r-feb",
+      "label": "28. februar 1778 — nu usandsynlig efter junidåben"
+     },
+     {
+      "id": "r-aar",
+      "label": "Årstallet 1778 — dokumenteret; dagstallet læst som 4 [?14]"
+     }
+    ],
+    "solution": [
+     [
+      "l-nekrolog",
+      "r-maj"
+     ],
+     [
+      "l-harbou",
+      "r-feb"
+     ],
+     [
+      "l-indfoerslen",
+      "r-aar"
+     ]
+    ],
+    "success": [
+     "Nekrologen giver den afledte dato. Harbou giver den nu usandsynlige. Indførslen giver det dokumenterede år — og et dagstal med et spørgsmålstegn.",
+     "Tre kilder, tre statusser. Ingen af dem beviser det, de ikke beviser."
+    ],
+    "note": "[FORTOLKNING] Kildeforholdet efter claim fredrikstad-1778-ove-samuel-gedde-daab: nekrologen 1843 → 28.5.1778 (afledt); Harbou 1897 → 28.2.1778 (usandsynlig); indførslen → årstallet 1778 dokumenteret, dagstallet usikkert (4/14).",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 585,
+   "label": "Udgangen",
+   "requires": [
+    "arkivsogningen",
+    "sporets-raekkefoelge",
+    "kilderne"
+   ],
+   "lockedSay": [
+    "Berit lagde blyanten ned. «Originalen først,' siger hun. 'Året er på plads — resten venter på sin kilde.'"
+   ],
+   "say": [
+    "Uddraget sagde nej. Originalen siger ja: Ove Samuel Gedde, døbt i Fredrikstad i juni 1778, søn af major Hans Christopher Gedde og Frederikke Christiana Fischer.",
+    "Årstallet er nu dokumenteret. Datoen forbliver afledt — 28. maj mod 28. februar, med konflikten bevaret.",
+    "Og fadderækken? Den dokumenterer et netværk. Slægtskab er en anden opgave — med andre kilder."
+   ]
+  },
+  "critters": [
+   {
+    "type": "cat",
+    "x": 480,
+    "range": 12
+   }
+  ]
+ },
+ {
+  "id": "ch20",
+  "order": 20,
+  "title": "Kaptajnen ved Kronens Regiment",
+  "place": "Helsingør",
+  "date": "1778–1843",
+  "room": "street",
+  "worldWidth": 640,
+  "objective": "Læg nekrologens dokumenterede karriere i rækkefølge — og hold de tre brødres roller adskilt.",
+  "intro": [
+   "Helsingør, 1829. Kronborg ligger i horisonten, og Kronens Regiment til Fods har hovedkvarter i byen. Hof- og Stats-Calenderen ligger åben på skrivebordet i regimentets kontor.",
+   "I kalenderen står et navn: major Ove Samuel v. Gedde. Nekrologen fra 1843 fortæller, hvordan en norsk født kadet blev dansk major — og Kartverkets katalog forsøger stadig at gøre ham til korttegner. Tre brødre, to våbenarter, ét åbent spørgsmål."
+  ],
+  "epilogue": [
+   "Fra kadet 1788 til major 1818: hver grad står i nekrologen med årstal og regiment. Overførslen 1803 — fra den norske til den danske armé — er vejen fra Fredrikstad til Helsingør.",
+   "Kalenderen 1829 placerer ham som major og bataljonskommandør ved Kronens Regiment, hovedkvarter Helsingør. Link-Lives tilføjer borgerrepræsentant i byen 1823–38 — og datoen 10. marts 1843.",
+   "Og kortene? Kartverkets katalog tilskriver ham Smålenenes amt nr. 204 og Hedmark-kortet 32C-6-øst. Men nekrologen nævner ingen korttegning, og ingen originalsignatur er kontrolleret. Attributionen forbliver uafklaret — adskilt fra kapitel femtens dokumenterede kort."
+  ],
+  "conclusion": "Dokumenteret: Ove Samuel Gedde (født i Norge 1778 — døbt i Fredrikstad juni 1778, død 10.3.1843 i Helsingør) var kadet ved den norske armé fra 1788, officer fra 1790 (fænrik, nordenfjeldske regiment), sekondløjtnant i det søndenfjeldske regiment fra 1795, premierløjtnant fra 1800, overført til den danske armé 1803 (Kongens Regiment), stabskaptajn 1805, kompagnichef 1811 og major 1818 (Fædrenelandsk Nekrolog 1843, s. 24–25); major og bataljonskommandør ved Kronens Regiment til Fods, hovedkvarter Helsingør, fra 1.8.1829 (Hof- og Stats-Calender 1829); borgerrepræsentant i Helsingør 1823–38, ridder af Dannebrog, karakteriseret oberst (Link-Lives; Meddelelser fra Krigsarkiverne); gift 24.6.1806 med Frederikke Louise Dorthea von Kleist. Brødrene: Nicolai Wilhelm ingeniørpremierløjtnant 1804, Trondheim fra 1808; Frederik Christopher dessinateur 1794, kanal- og havneinspektør 1813. Uafklaret: hvem der tegnede de to kort, Kartverkets katalog tilskriver Ove Samuel (1796 og 1805) — ingen originalsignatur eller tjenesteordre er kontrolleret, og brødrene er dokumenterede alternativer; 1801-folketællingens «Ove Gedde» på Fredriksten er en arbejdshypotese.",
+  "keepsake": {
+   "id": "kalenderen-1829",
+   "name": "Minde om Hof- og Stats-Calenderen 1829"
+  },
+  "notes": [
+   "[DOKUMENTERET] Nekrologens karriere (Fædrenelandsk Nekrolog, Ny Samling, bind 2, 1843, trykt s. 24–25): kadet 1788; officer 1790 (fænrik, nordenfjeldske); sekondløjtnant (søndenfjeldske) 1795; premierløjtnant 1800; overført til den danske armé 1803 (premierløjtnant, Kongens Regiment); stabskaptajn 1805; kompagnichef 1811; major 1818.",
+   "[DOKUMENTERET] Nekrologen dokumenterer også to års tjeneste ved det holstenske armékorps, tjeneste 1801 ved divisionen omkring Frederiksværn, og at Kronens Regiment i 1807 lå på Kronborg.",
+   "[DOKUMENTERET] Kongelig Dansk Hof- og Stats-Calender for Aar 1829 (s. 233–234): Ove Samuel v. Gedde, major ved Kronens Regiment til Fods; major og bataljonskommandør fra 1.8.1829; regimentets hovedkvarter Helsingør.",
+   "[DOKUMENTERET] Borgerrepræsentant i Helsingør 1823–38; ridder af Dannebrog; karakteriseret oberst; død 10.3.1843 i Helsingør; 1834-folketællingen: familien i Helsingør, kaldet «von Gedde», datter Henriette født 1819 (Link-Lives; Meddelelser fra Krigsarkiverne; p216).",
+   "[DOKUMENTERET] Vielsen 24.6.1806 med Frederikke Louise Dorthea von Kleist (PHT 1882 stamtavle; p216). Hendes slægtslinje til Sophie Rosenkrantz er kapitel 14's emne.",
+   "[DOKUMENTERET] Nicolai Wilhelm Gedde (1779–1833): fænrik 3.12.1790, ingeniørpremierløjtnant 20.4.1804, Trondheim fra 1808. Frederik Christopher Gedde (1781–1840): dessinateur 23.5.1794, sekondløjtnant 2.10.1796, kaptajn 19.6.1806, kanal- og havneinspektør 1813 (Norsk kunstnerleksikon; PHT 1882 s. 170–171; NVE-rapport 32, 2014).",
+   "[FORTOLKNING] Kartverkets katalog tilskriver Ove Samuel Gedde to kort (Smålenenes amt nr. 204, 1796; 32C-6-øst, Hedmark, 1805), men hans kendte tjeneste var infanteri, nekrologen nævner ingen korttegning, og ingen originalsignatur er kontrolleret. Brødrene er dokumenterede alternative kandidater. Attributionen holdes adskilt — som i kapitel 15 (claim ove-samuel-gedde-cartography-lead).",
+   "[FORTOLKNING] Folketællingen 1801: «Ove Gedde», 24 år, ugift, premierløjtnant, Borgerskandsen på Fredriksten. Ingen anden Ove Gedde kendes — men aldersoplysningen passer ikke helt med fødselsåret 1778. Arbejdshypotese (p216)."
+  ],
+  "npcs": [
+   {
+    "id": "ove-samuel",
+    "base": "elder",
+    "name": "Major Ove Samuel Gedde",
+    "x": 420,
+    "look": {
+     "hair": "#8a8a8a",
+     "cloth": "#3a4048",
+     "accent": "#b03030",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Major Ove Samuel Gedde, Kronens Regiment til Fods. Født i Norge 1778 — døbt i Fredrikstad som major Hans Christophers søn.",
+     "Kadet 1788. Officer 1790. Sekondløjtnant 1795, premierløjtnant 1800. I 1803 søgte jeg overførsel — fra den norske til den danske armé.",
+     "Stabskaptajn 1805. Kompagnichef 1811. Major 1818. I 1829 står jeg her i kalenderen — Kronens Regiment, hovedkvarter Helsingør."
+    ],
+    "after": [
+     "Byens råd? Det også: borgerrepræsentant fra 1823. En officerspapirspor er langt — men hver grad har sit dokument.",
+     "Kortene, du spørger om? Kartverket skriver mit navn. Min nekrolog gør ikke. Ingen af os har set en signatur. Lad sporet stå åbent — det er mere ærligt."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 470
+     },
+     {
+      "face": -1,
+      "t": 3
+     },
+     {
+      "walk": 420
+     },
+     {
+      "anim": "work",
+      "t": 3,
+      "face": 1
+     }
+    ]
+   },
+   {
+    "id": "frederikke-louise",
+    "base": "woman",
+    "name": "Frederikke Louise Dorthea von Kleist",
+    "x": 540,
+    "look": {
+     "hair": "#4a3a2a",
+     "cloth": "#6a4a5a",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Frederikke Louise Dorthea von Kleist — viet til majoren 24. juni 1806.",
+     "Min slægt bærer gamle navne: Rosenkrantz, Krag — og admiralen Niels Juel i den ældste linje. Det er kapitel fjortens historie; her i Helsingør er jeg regimentets.",
+     "I 1834 skriver folketællingen familien som «von Gedde» — med datteren Henriette, født 1819. Navnet følger dokumenterne, ikke omvendt."
+    ],
+    "after": [
+     "Majorens grad står i nekrologen; vores hjem står i folketaellingerne. To kilder, to slags hverdage."
+    ],
+    "routine": [
+     {
+      "wait": 5
+     },
+     {
+      "walk": 580
+     },
+     {
+      "anim": "work",
+      "t": 3,
+      "face": -1
+     },
+     {
+      "walk": 540
+     },
+     {
+      "wait": 2
+     }
+    ]
+   },
+   {
+    "id": "krivaren",
+    "base": "man",
+    "name": "Regimentskrivaren",
+    "x": 130,
+    "look": {
+     "hair": "#2e2a26",
+     "cloth": "#4a4438",
+     "accent": "#6a6a5a",
+     "boot": "#2a2622",
+     "skin": "#dcab8a"
+    },
+    "dialog": [
+     "Regimentskrivaren — papirerne er mine soldater. Kongelig Dansk Hof- og Stats-Calender: den registrerer hver major, hver bataljonskommandør, hver hovedkvarter.",
+     "Fra 1. august 1829 står majoren her: Kronens Regiment til Fods. Kalenderen er trykt — men den er også en kilde, hvis man husker, hvad den kan: rang og sted. Ikke mere.",
+     "Spørger du efter underskrifter på kort eller tjenesteordrer? Det ligger i arkiverne — ikke i min kalender. Jeg fører kun, hvad kalenderen fører."
+    ],
+    "after": [
+     "En kalender registrerer en stilling. En nekrolog registrerer et liv. Et kort registrerer en hånd. Tre kilder — tre forskellige sandheder."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 180
+     },
+     {
+      "anim": "write",
+      "t": 4,
+      "face": -1
+     },
+     {
+      "walk": 130
+     },
+     {
+      "wait": 2
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "fence",
+    "x": 90
+   },
+   {
+    "type": "cart",
+    "x": 300
+   },
+   {
+    "type": "tree",
+    "x": 480
+   },
+   {
+    "type": "bush",
+    "x": 570
+   },
+   {
+    "type": "sign",
+    "x": 622,
+    "text": "HELSINGØR"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "kalenderen",
+    "x": 100,
+    "label": "Kalenderen 1829",
+    "prompt": "Læs Hof- og Stats-Calenderen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kongelig Dansk Hof- og Stats-Calender for Aar 1829, «Land-Militair-Etaten»: Ove Samuel v. Gedde, major ved Kronens Regiment til Fods — hovedkvarter Helsingør.",
+        "Kalenderen registrerer også udnævnelsen: major og bataljonskommandør fra 1. august 1829. Rang og sted — det er, hvad en kalender kan beviser."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Hof- og Stats-Calender 1829 (s. 233–234): major ved Kronens Regiment til Fods; major og bataljonskommandør fra 1.8.1829; hovedkvarter Helsingør (claim ove-samuel-gedde-cartography-lead)."
+     }
+    ]
+   },
+   {
+    "id": "karrieren",
+    "x": 210,
+    "label": "Nekrologens karriere",
+    "prompt": "Sortér karrieren",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Nekrologen fra 1843 fortæller karrieren grad for grad — fra norsk kadet til dansk major.",
+        "Tryk årene på plads: 1788 til 1800 først, derefter den danske armés år."
+       ]
+      }
+     },
+     {
+      "puzzle": "karrieren"
+     }
+    ]
+   },
+   {
+    "id": "kronborgen",
+    "x": 330,
+    "label": "Kronborg i horisonten",
+    "prompt": "Tænk på 1807",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Nekrologen dokumenterer tre steder undervejs: to års tjeneste ved det holstenske armékorps, 1801 ved divisionen omkring Frederiksværn — og 1807, da Kronens Regiment lå på Kronborg.",
+        "Ingen af dem er i spillet som scener. De står i nekrologen — og der læses de."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Nekrologen 1843: to års tjeneste ved det holstenske armékorps; 1801 ved divisionen omkring Frederiksværn; 1807 lå Kronens Regiment på Kronborg (claim ove-samuel-gedde-cartography-lead)."
+     }
+    ]
+   },
+   {
+    "id": "broedrene",
+    "x": 440,
+    "label": "De tre brødres roller",
+    "prompt": "Match brødrenes dokumenterede roller",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tre brødre, tre dokumenterede forløb. Infanteri og ingeniørkorps skal holdes adskilt — grad for grad.",
+        "Kapitel femten dokumenterede familien som korttegnere. Her handler det om roller: hvem var hvor, og hvornår."
+       ]
+      }
+     },
+     {
+      "puzzle": "broedrenes-roller"
+     }
+    ]
+   },
+   {
+    "id": "kortsporet",
+    "x": 545,
+    "label": "Kortsporet, der stadig er åbent",
+    "prompt": "Gennemgå kortsporet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kartverkets katalog tilskriver majoren to kort: Smålenenes amt nr. 204 (1796) og 32C-6-øst, Hedmark (1805).",
+        "Men hans kendte tjeneste var infanteri, nekrologen nævner ingen korttegning — og brødrene er dokumenterede kandidater: Frederik Christopher var dessinateur fra 1794, Nicolai Wilhelm ingeniørpremierløjtnant fra 1804.",
+        "Kapitel femten holdt dette spor adskilt — det gør dette kapitel også. Ingen originalsignatur er kontrolleret. Attributionen forbliver uafklaret."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Kartverket-krediteringen (1796 og 1805) er et biografisk spor — ikke et bevist værk. Ingen originalsignatur, tjenesteordre eller personalmappe er kontrolleret; Frederik Christopher og Nicolai Wilhelm er dokumenterede alternativer (claim ove-samuel-gedde-cartography-lead; kapitel 15 holder sporet adskilt)."
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "karrieren": {
+    "type": "order",
+    "title": "Nekrologens fireogtyve år",
+    "brief": "Læg de dokumenterede grader i rækkefølge efter nekrologen 1843.",
+    "wrongFeedback": "Rækkefølgen passer ikke. Tjek årstallene i lommebogen.",
+    "rounds": [
+     {
+      "prompt": "Den norske armés år.",
+      "cards": [
+       {
+        "id": "c1",
+        "label": "Kadet ved den norske armé (1788)"
+       },
+       {
+        "id": "c2",
+        "label": "Officer — fænrik, nordenfjeldske regiment (1790)"
+       },
+       {
+        "id": "c3",
+        "label": "Sekondløjtnant, søndenfjeldske regiment (1795)"
+       },
+       {
+        "id": "c4",
+        "label": "Premierløjtnant (1800)"
+       }
+      ],
+      "solution": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "wrongFeedback": "Norge først: 1788, 1790, 1795, 1800."
+     },
+     {
+      "prompt": "Den danske armés år — fra overførslen til majoren.",
+      "cards": [
+       {
+        "id": "d1",
+        "label": "Overført til den danske armé, Kongens Regiment (1803)"
+       },
+       {
+        "id": "d2",
+        "label": "Stabskaptajn (1805)"
+       },
+       {
+        "id": "d3",
+        "label": "Kompagnichef (1811)"
+       },
+       {
+        "id": "d4",
+        "label": "Major (1818)"
+       }
+      ],
+      "solution": [
+       "d1",
+       "d2",
+       "d3",
+       "d4"
+      ],
+      "wrongFeedback": "Danmark sidst: 1803, 1805, 1811, 1818."
+     }
+    ],
+    "success": [
+     "Kadet 1788 — officer 1790 — sekondløjtnant 1795 — premierløjtnant 1800.",
+     "Overførsel 1803 — stabskaptajn 1805 — kompagnichef 1811 — major 1818. Otte grader, alle med årstal i nekrologen.",
+     "I 1829 tilføjer kalenderen bataljonskommandør ved Kronens Regiment — og Link-Lives afslutter med 10. marts 1843."
+    ],
+    "note": "[DOKUMENTERET] Karrieren efter Fædrenelandsk Nekrolog 1843 (s. 24–25): kadet 1788; officer 1790; sekondløjtnant 1795; premierløjtnant 1800; overførsel 1803; stabskaptajn 1805; kompagnichef 1811; major 1818. Major og bataljonskommandør fra 1.8.1829 (Hof- og Stats-Calender). Død 10.3.1843 (Link-Lives).",
+    "successWho": "Johannes"
+   },
+   "broedrenes-roller": {
+    "type": "match",
+    "title": "Tre brødre, tre dokumenterede forløb",
+    "brief": "Sæt hver bror ved det dokumenterede forløb fra kilderne.",
+    "wrongFeedback": "Ikke helt. Infanteri og ingeniørkorps skal holdes adskilt — tjek årstallene.",
+    "left": [
+     {
+      "id": "l-ove",
+      "label": "Ove Samuel (1778–1843)"
+     },
+     {
+      "id": "l-nicolai",
+      "label": "Nicolai Wilhelm (1779–1833)"
+     },
+     {
+      "id": "l-frederik",
+      "label": "Frederik Christopher (1781–1840)"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-infanteri",
+      "label": "Infanteri: premierløjtnant ved Kongens Regiment 1803, major 1818"
+     },
+     {
+      "id": "r-nicolai",
+      "label": "Ingeniørpremierløjtnant 20.4.1804 — Trondheim fra 1808"
+     },
+     {
+      "id": "r-frederik",
+      "label": "Dessinateur i Ingeniørerne 1794 — kanal- og havneinspektør 1813"
+     }
+    ],
+    "solution": [
+     [
+      "l-ove",
+      "r-infanteri"
+     ],
+     [
+      "l-nicolai",
+      "r-nicolai"
+     ],
+     [
+      "l-frederik",
+      "r-frederik"
+     ]
+    ],
+    "success": [
+     "Majoren i infanteriet. Ingeniøren i Trondheim. Tegneren ved kanalerne og havnene.",
+     "Tre brødre, tre forløb — hver med sit dokument. Rollerne holder adskilt, indtil kilderne siger noget andet."
+    ],
+    "note": "[DOKUMENTERET] Brødrenes roller: Ove Samuel — infanteri (nekrolog 1843; kalender 1829); Nicolai Wilhelm — ingeniørpremierløjtnant 1804, Trondheim 1808 (Norsk kunstnerleksikon; PHT 1882); Frederik Christopher — dessinateur 1794, kanal- og havneinspektør 1813 (PHT 1882 s. 170–171; NVE-rapport 32, 2014).",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 630,
+   "label": "Tilbage til nutiden",
+   "requires": [
+    "karrieren",
+    "broedrenes-roller"
+   ],
+   "lockedSay": [
+    "Krivaren holder kalenderen fast. «Graderne først,' siger han. 'Så rolle-for-rolle. Papirerne går i den rækkefølge.'"
+   ],
+   "say": [
+    "En norsk født kadet, der blev dansk major — hver grad læsbar i nekrologen, kalenderen og folketaellingerne.",
+    "Kortsporet er stadig åbent, og brødrenes roller er dokumenteret. Slægtens navnespil venter i næste kapitel."
+   ]
+  },
+  "critters": [
+   {
+    "type": "horse",
+    "x": 160,
+    "range": 40
+   },
+   {
+    "type": "cat",
+    "x": 520,
+    "range": 14
+   }
+  ]
+ },
+ {
+  "id": "ch21",
+  "order": 21,
+  "title": "Stamtavlen og brevet",
+  "place": "Arkivet — trykte stamtavler og brevfromler",
+  "date": "1782–1913 — læst i nutiden",
+  "room": "archive",
+  "worldWidth": 600,
+  "objective": "Adskil stamtavlernes udsigter, læg den dokumenterede kæde i rækkefølge — og førs brevjagten derhen, hvor brevet endnu ikke er fundet.",
+  "intro": [
+   "Læsesalen igen. Berit har fjernbredt tre ting: Hofmans gamle stamtavle, Personalhistorisk Tidsskrifts årgang 1882 — og en registraturudskrift fra Rigsarkivet, der peker på pakkerne «33 Bertouch, E.A. von».",
+   "Officersslægten Gedde bar et navn, der ligner den uddøde adelsslægt Gjedde — og et våben, der ligner. Navne og våben er ikke beviser. Spørgsmålet er, hvad der faktisk kan dokumenteres: en kæde, et citeret brev — og en familiefortælling om Trankebar."
+  ],
+  "epilogue": [
+   "Den dokumenterede kæde læses frem: oberst Christian Gjedde (død 1707) → Samuel Christoffer Gjedde (1691–1766) → Hans Christoffer Gjedde (1738–1817) → Ove Samuel Gedde (1778–1843) — og fra Ove Samuel frem i slægten: kaptajnen i 1808, Else Gedde Jensens tipoldefar.",
+   "Brevet af 17. februar 1782 er den stærkeste direkte kilde til generationen før Samuel Christoffer — men det er kun CITERET: originalen er ikke fundet, hverken i Generalia in folio «33 Bertouch» eller i Privatarkiv 5134.",
+   "Og admiralen? Danmarks Adels Aarbog 1894 kaldte slægtens egen tro på forbindelsen absolut urigtig. Forskningens egen regel står fast: navnet og våbenet er ikke bevis. Trankebar-forbindelsen forbliver en familiefortælling — og spørgsmålet uafklaret."
+  ],
+  "conclusion": "Dokumenteret: PHT 1882 (s. 170–174) trykker stamtavlen over officersfamilien Gedde/Gjedde — Samuel Christoffer Gjedde (1691–1766) fader til Hans Christoffer Gjedde (1738–1817), fader til Ove Samuel Gedde (1778–1843, gift 24.6.1806 med Frederikke Louise Dorthea Kleist); stamtavlen bygger på egne optegnelser, Benzons stamtavler, Lengnicks kirkebogsuddrag, Geheimearkivets samling og Rasmussens Gisselfeld-tavle; brevet af 17.2.1782 (citeret af Thiset 1882, s. 173) siger, at Samuel Christoffers far var oberst Christian Gjedde, kommandant på Møn, død 1707, gift med Charlotte von Geidem fra Kurland, søn af major Knud Gjedde — og IKKE kanselliråd Knud til Vadskærgaard (Hofmans rute er afvist); DAA 1894 kaldte brodersøn-antagelsen om ritmester Christian absolut urigtig; officerfamilien regnes for en anden familie end den uddøde adelsslægt Gjedde, og Trankebar-historien behandles som familiefortælling. Uafklaret: nedstamning fra admiral Ove Gjedde — den påståede rute er afvist, men fælles fjern oprindelse er ikke modbevist; originalbrevet af 1782 er ikke fundet (søgeruten er dokumenteret, søgningen uafsluttet); Christians fødselsår står i konflikt (1648 / ca. 1646 / 1639) indtil Stambog-opslaget er læst; de tre Knuds (major Knud d. 1658; kanselliråd Knud til Vadskærgaard d. 1707; brevbogenes Knud 1657) skal holdes adskilt.",
+  "keepsake": {
+   "id": "stamtavlen-1882",
+   "name": "Minde om stamtavlen i PHT 1882"
+  },
+  "notes": [
+   "[DOKUMENTERET] PHT 1882 (1. række, 3. bind, s. 170–174): trykt stamtavle — Hans Christoffer Gjedde (1738–1817) søn af Samuel Christoffer Gjedde (1691–1766); Ove Samuel (1778–1843) søn af første ægteskab, viet 24.6.1806 til Frederikke Louise Dorthea Kleist; brødre Nicolai Wilhelm og Frederik Christoffer (claim gedde-officer-family-1882-lineage-correction).",
+   "[DOKUMENTERET] Brevet af 17. februar 1782 (citeret af A. Thiset, PHT 1882, s. 173): Samuel Christoffers far var oberst Christian Gjedde, kommandant på Møn, død 1707, 59 år, gift med Charlotte von Geidem fra Kurland — søn af major Knud Gjedde, der faldt i Ulfeldt-krigen. IKKE kanselliråd Knud Gjedde til Vadskærgaard, som Hofmans stamtavle hævdede.",
+   "[FORTOLKNING] Arbejdskæden major Knud Gjedde → oberst Christian Gjedde (d. 1707) → Samuel Christoffer (1691–1766) → Hans Christoffer (1738–1817) → Ove Samuel (1778–1843): ledet før 1707 hviler på det citerede brev — originalen er ikke fundet. Benzons forbindelse mellem major Knud og Brostrup Gjedde/Dorte Pallesdatter Ulfeld er afvist som utilstrækkeligt underbygget (claim gedde-officer-family-1882-lineage-correction).",
+   "[DOKUMENTERET] Danmarks Adels Aarbog 1894, s. 123: officerfamilien troede, at ritmester Christian Giedde (d. 1705) var brodersøn af rigsadmiral Ove Giedde — påstanden var «absolut urigtig»; ingen anden forbindelse til den adelige slægt var påvist, og en sådan var ikke sandsynlig (claim gedde-early-officer-line-and-ove-giedde-dispute).",
+   "[DOKUMENTERET] Forskningens framing (story navnet-gedde-og-kaptajnen): den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde; Trankebar-forbindelsen (admiral Ove Gjedde, kolonien 1620) behandles som familiefortælling, indtil et bevis dukker op. p216: intet i kilderne om, at Ove Samuel var i Trankebar.",
+   "[FORTOLKNING] De tre Knuds skal holdes adskilt: major Knud Gjedde (d. 1658, faldt i Ulfeldt-krigen — brevets forfader); kanselliråd Knud Gjedde til Vadskærgaard (d. 1707, admiralsønnen — Hofmans afviste rute); Knud Giedde i Kancelliets Brevbøger 1657 (officer 1657, major 1659, senere amtmand — brevene navngiver ingen far; mest sandsynlig Oves søn, som arbejdshypotese). Navnesammenfald har gjort fejlslutninger sandsynlige (claim gedde-early-officer-line-and-ove-giedde-dispute).",
+   "[DOKUMENTERET] Historisk parallel: H. D. Lind, PHT 1913, s. 59–62 — viceadmiral Frederik Ejler Gedde (1641–1717, Oves søn) blev forvekslet med en yngre Frederik Ejler (Brostrups søn, født ca. 1652); en retsprotokol fra 1683 gentog fejlagtigt den yngre mands faderskab (claim gedde-officer-family-1882-lineage-correction).",
+   "[DOKUMENTERET] Brevjagtens søgerute: Rigsarkivets registratur Generalia in folio (1777–1944), delserie «33 Bertouch, E.A. von», pakker 180–199 (180: nr. 1–20; 181: nr. 21–50; op til nr. 77), styret af papirregistratur s. 340–353 og folioregistratur 112; supplerende: Privatarkiv nr. 5134, Familien Bertouch (1636–1975). Brevet er endnu ikke fundet i nogen af samlingerne."
+  ],
+  "npcs": [
+   {
+    "id": "berit",
+    "base": "elder",
+    "name": "Arkivar Berit",
+    "x": 170,
+    "look": {
+     "hair": "#5a4a3a",
+     "cloth": "#4a5a6a",
+     "accent": "#c8b898",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Arkivar Berit. I dag står der tre udsigter på bordet — Hofmans stamtavle, redegørelsen fra 1882 og et brev, som ingen af os har set i originalen.",
+     "Stamtavler er kilder med kildefortegnelse. Den gode står og viser, hvad den bygger på — og hvad den afviser. PHT 1882 gør begge dele.",
+     "Og reglen, når et slægtsnavn ligner et adelsnavn? Navnet er ikke beviset. Våbenet er ikke beviset. Kilderne er beviset — eller tavsheden."
+    ],
+    "after": [
+     "Kæden står nu i rækkefølge, udsigterne er adskilt — og brevjagten har en dokumenteret rute, der ender i et ærligt «endnu ikke fundet».",
+     "Nogle kapitler slutter med et svar. Dette slutter med en bestillingsliste — pakke 180 og 181 ligger klar til en næste arbejdsdag."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 225
+     },
+     {
+      "anim": "write",
+      "t": 4,
+      "face": -1
+     },
+     {
+      "walk": 170
+     },
+     {
+      "wait": 3
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "lampdesk",
+    "x": 75
+   },
+   {
+    "type": "papers",
+    "x": 250
+   },
+   {
+    "type": "drawers",
+    "x": 390
+   },
+   {
+    "type": "crate",
+    "x": 500
+   },
+   {
+    "type": "table",
+    "x": 555
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "hofmans-tavlen",
+    "x": 110,
+    "label": "Hofmans stamtavle",
+    "prompt": "Læs Hofmans rute",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hofmans stamtavle fører officersfamilien gennem kanselliråd Knud Gjedde til Vadskærgaard — admiralsønnen.",
+        "Redegørelsen i PHT 1882 afviser ruten: brevet af 1782 kalder Samuel Christoffers far oberst Christian på Møn — ikke kanselliråd Knud.",
+        "Og Benzons forbindelse mellem major Knud og Brostrup Gjedde/Dorte Ulfeld? Afvist som utilstrækkeligt underbygget."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Hofmans rute (kanselliråd Knud til Vadskærgaard) er afvist af redegørelsen i PHT 1882; Benzons forbindelse er afvist som utilstrækkeligt underbygget (claim gedde-officer-family-1882-lineage-correction)."
+     }
+    ]
+   },
+   {
+    "id": "tre-udsigter",
+    "x": 220,
+    "label": "Tre udsigter, tre statusser",
+    "prompt": "Adskil udsigterne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hofmans tavle. Brevet af 1782. Trankebar-historien. Tre udsigter om samme slægt — med tre forskellige statusser.",
+        "En afviset rute. Et citeret brev uden original. Og en familiefortælling. Sæt dem på plads."
+       ]
+      }
+     },
+     {
+      "puzzle": "tre-udsigter"
+     }
+    ]
+   },
+   {
+    "id": "kaeden",
+    "x": 340,
+    "label": "Kæden fra Christian til Ove Samuel",
+    "prompt": "Læg kæden i rækkefølge",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Fra obersten på Møn til majoren i Helsingør: fire generationer i rækkefølge.",
+        "Ledene før 1707 hviler på det citerede brev. Ledene fra Samuel Christoffer og frem står i stamtavlen — og i de kilder, kapitlerne 19 og 20 brugte."
+       ]
+      }
+     },
+     {
+      "puzzle": "kaeden"
+     }
+    ]
+   },
+   {
+    "id": "brevet-1782",
+    "x": 450,
+    "label": "Brevet af 17. februar 1782",
+    "prompt": "Følg brevjagten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "«33 Bertouch, E.A. von» — Generalia in folio (1777–1944), pakker 180–199. Og til sidst Privatarkiv 5134, Familien Bertouch.",
+        "Registraturen er dokumenteret. Brevet er endnu ikke fundet. Ruten følges — resultatet er et ærligt «endnu ikke»."
+       ]
+      }
+     },
+     {
+      "puzzle": "brevjagten"
+     }
+    ]
+   },
+   {
+    "id": "forvekslingen",
+    "x": 540,
+    "label": "Forvekslingernes register",
+    "prompt": "Åbn forvekslingerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tre Knuds: major Knud, faldt 1658 i Ulfeldt-krigen — brevets forfader. Kanselliråd Knud til Vadskærgaard, død 1707 — admiralsønnen, Hofmans afviste rute. Og Knud i brevbøgerne 1657 — officer, senere amtmand; brevene navngiver ingen far.",
+        "Og to Frederik Ejlers: viceadmiralen (1641–1717, Oves søn) og den yngre (Brostrups søn). En retsprotokol fra 1683 gentog den yngres faderskab om viceadmiralen — en fejl, der først blev rettet i tryk 1913.",
+        "Navnesammenfald er ikke slægtskab. Det er dokumenteret — i denne slægt, med retslige konsekvenser."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] De tre Knuds (major Knud d. 1658; kanselliråd Knud d. 1707; brevbogenes Knud 1657) og de to Frederik Ejlers forveksling (retsprotokol 1683, rettet af Lind i PHT 1913) dokumenterer navneforvirringens risiko i slægten (claims gedde-early-officer-line-and-ove-giedde-dispute; gedde-officer-family-1882-lineage-correction)."
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "tre-udsigter": {
+    "type": "match",
+    "title": "Hvem hævder hvad — og hvad er status?",
+    "brief": "Sæt hvert udsigt ved dets dokumenterede status.",
+    "wrongFeedback": "Ikke helt. Én rute er afvist, ét brev er kun citeret, én historie er familiefortælling.",
+    "left": [
+     {
+      "id": "l-hofman",
+      "label": "Hofmans stamtavle"
+     },
+     {
+      "id": "l-brev",
+      "label": "Brevet af 17.2.1782"
+     },
+     {
+      "id": "l-trankebar",
+      "label": "Trankebar-historien"
+     }
+    ],
+    "right": [
+     {
+      "id": "r-kansellirad",
+      "label": "Kanselliråd Knud til Vadskærgaard — ruten er afvist af 1882-redegørelsen"
+     },
+     {
+      "id": "r-christian",
+      "label": "Oberst Christian Gjedde, Møn, død 1707 — citeret; originalen ikke fundet"
+     },
+     {
+      "id": "r-admiral",
+      "label": "Admiral Ove Gjedde — familiefortælling; ingen kilde viser forbindelsen"
+     }
+    ],
+    "solution": [
+     [
+      "l-hofman",
+      "r-kansellirad"
+     ],
+     [
+      "l-brev",
+      "r-christian"
+     ],
+     [
+      "l-trankebar",
+      "r-admiral"
+     ]
+    ],
+    "success": [
+     "Hofmans rute: afvist. Brevet: citeret — men stadig ufinderet i original. Trankebar: familiefortælling.",
+     "Tre statusser, tre forskellige grader af vished — og navnet og våbenet tæller ikke med i nogen af dem."
+    ],
+    "note": "[FORTOLKNING] Statusserne efter claimsene: Hofmans rute afvist (PHT 1882); brevet af 1782 citeret af Thiset, original ikke fundet; Trankebar-historien som familiefortælling (story navnet-gedde-og-kaptajnen; DAA 1894: brodersøn-antagelsen «absolut urigtig»).",
+    "successWho": "Johannes"
+   },
+   "kaeden": {
+    "type": "order",
+    "title": "Den arbejdede kæde, led for led",
+    "brief": "Læg kædens fire led i rækkefølge efter brevet og stamtavlen.",
+    "wrongFeedback": "Rækkefølgen passer ikke. Følg ledene: Christian, Samuel Christoffer, Hans Christoffer, Ove Samuel.",
+    "rounds": [
+     {
+      "prompt": "Fra kommandanten på Møn til majoren i Helsingør.",
+      "cards": [
+       {
+        "id": "k1",
+        "label": "Oberst Christian Gjedde — kommandant på Møn, død 1707 (brevet af 1782)"
+       },
+       {
+        "id": "k2",
+        "label": "Samuel Christoffer Gjedde (1691–1766)"
+       },
+       {
+        "id": "k3",
+        "label": "Hans Christoffer Gjedde (1738–1817)"
+       },
+       {
+        "id": "k4",
+        "label": "Ove Samuel Gedde (1778–1843), major ved Kronens Regiment"
+       }
+      ],
+      "solution": [
+       "k1",
+       "k2",
+       "k3",
+       "k4"
+      ],
+      "wrongFeedback": "Følg ledene igen: 1707, 1691–1766, 1738–1817, 1778–1843."
+     }
+    ],
+    "success": [
+     "Oberst Christian. Samuel Christoffer. Hans Christoffer. Ove Samuel.",
+     "Ledene før 1707 hviler på det citerede brev — originalen er ikke fundet. Ledene fra Samuel Christoffer og frem står i stamtavlen og i de andre kapitlers kilder."
+    ],
+    "note": "[FORTOLKNING] Kæden følger claim gedde-officer-family-1882-lineage-correction: ledet før 1707 (major Knud → oberst Christian) hviler på brevet af 1782 som CITERET kilde; Samuel Christoffer og frem er stamtavlens dokumenterede led.",
+    "successWho": "Johannes"
+   },
+   "brevjagten": {
+    "type": "route",
+    "title": "Jagten på Bertouch-brevet",
+    "brief": "Vælg ruten trin for trin — og bemærk, hvor den ender.",
+    "wrongFeedback": "Ikke denne rute. Følg registraturen: opslag, delserie, pakke.",
+    "steps": [
+     {
+      "prompt": "Hvor slår du op først, før du bestiller noget?",
+      "options": [
+       {
+        "id": "a1",
+        "label": "Papirregistraturen s. 340–353 og folioregistratur 112",
+        "correct": true,
+        "outcome": "Rigtigt. Registraturen peger på delserien — før nogen pakke bestilles."
+       },
+       {
+        "id": "a2",
+        "label": "Kirkebøgerne for Møn",
+        "outcome": "Kirkebøger kan bekræfte navne — men de opbevarer ikke et brev. Tom skuffe her."
+       },
+       {
+        "id": "a3",
+        "label": "Hirsch' officerskartotek",
+        "outcome": "Et stærkt opslagsspor for officerer — men brevet er korrespondance, ikke persondata. Ikke her."
+       }
+      ]
+     },
+     {
+      "prompt": "Hvilken serie bestiller du efter registraturen?",
+      "options": [
+       {
+        "id": "b1",
+        "label": "Generalia in folio (1777–1944), delserie «33 Bertouch, E.A. von»",
+        "correct": true,
+        "outcome": "Delserien findes: pakker 180–199, nummereret op til nr. 77."
+       },
+       {
+        "id": "b2",
+        "label": "Privatarkiv 5134, Familien Bertouch — som første trin",
+        "outcome": "Et reelt supplerende spor — men søgeplanen siger Generalia først. Privatarkivet venter til sidst."
+       },
+       {
+        "id": "b3",
+        "label": "Konventsprotokollerne 1782",
+        "outcome": "En reel serie for centrale sager — men et privat brev til en kammerherre føres ikke her. Tomt."
+       }
+      ]
+     },
+     {
+      "prompt": "Hvilken pakke åbner du først — og hvad finder du?",
+      "options": [
+       {
+        "id": "c1",
+        "label": "Pakke 180 (nr. 1–20), siden 181 (nr. 21–50)",
+        "correct": true,
+        "outcome": "Søgeplanen er fulgt. Og resultatet er ærligt: brevet er endnu ikke fundet i nogen af samlingerne — svaret forbliver uafklaret."
+       },
+       {
+        "id": "c2",
+        "label": "Pakke 199 — de højeste numre",
+        "outcome": "Pakken findes (op til nr. 77) — men bestillingsrækkefølgen begynder med 180 og 181. Omvendt rækkefølge er ikke en søgeplan."
+       },
+       {
+        "id": "c3",
+        "label": "Brevet — komplet, i original",
+        "outcome": "Tiltrækkende — men forkert. At ønske sig brevet er ikke det samme som at have det på læsebordet."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Registratur → delserie «33 Bertouch» → pakke 180 og 181 → (om nødvendigt) 182–199 → Privatarkiv 5134.",
+     "Ruten er dokumenteret. Brevet er endnu ikke fundet. Jagten fortsætter — med en bestillingsliste, ikke med et svar."
+    ],
+    "note": "[DOKUMENTERET] Søgeruten efter claim gedde-officer-family-1882-lineage-correction: registraturen (s. 340–353; folioregistratur 112) → Generalia in folio (1777–1944), «33 Bertouch, E.A. von», pakker 180–199 → Privatarkiv 5134. Brevet af 17.2.1782 er endnu ikke fundet.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 585,
+   "label": "Udgangen",
+   "requires": [
+    "tre-udsigter",
+    "kaeden",
+    "brevjagten"
+   ],
+   "lockedSay": [
+    "Berit lagde registraturudskriften øverst. «Udsigterne først,' siger hun. 'Kæden så — og bestillingslisten sidst.'"
+   ],
+   "say": [
+    "Kæden står i rækkefølge. Udsigterne står adskilt: en afvist rute, et citeret brev, en familiefortælling.",
+    "Officersslægtens navn ligner adelsslægtens — men navnet er ikke beviset, og admiralen venter stadig på sin kilde.",
+    "Kapitlet slutter, hvor forskningen er: med en dokumenteret bestillingsliste og et spørgsmål, der forbliver uafklaret."
+   ]
+  },
+  "critters": [
+   {
+    "type": "cat",
+    "x": 450,
+    "range": 12
+   }
+  ]
  }
 ];
 // ===CHAPTERS:END===
