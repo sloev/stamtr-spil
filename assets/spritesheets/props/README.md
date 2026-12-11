@@ -6,9 +6,12 @@ built from `docs/SPRITESHEET_PROMPTS_16_24.md` (farm, heath and printing
 props the first sheet does not carry).
 
 - Grid: 6 columns × 3 rows, row-major.
-- Logical cell: 32 × 32 game pixels.
-- PNG: 1536 × 768; each logical pixel is an 8 × 8 block.
+- Logical cell: **64 × 64 game pixels** (doubled December 2026; was 32 × 32).
+- PNG: 3072 × 1536; each logical pixel is an 8 × 8 block.
 - Background: flat magenta (`#FF00FF`).
+
+**December 2026 pass:** both sheets re-exported at double cell resolution
+from their sources; import with `--cell 64x64 --grid 6x3`.
 
 `outdoor_6x3_import.png`:
 

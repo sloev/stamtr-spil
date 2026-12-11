@@ -4,8 +4,8 @@
 sheet 5 in `docs/SPRITESHEET_PROMPTS.md`.
 
 - Grid: 4 columns × 6 rows, row-major.
-- Logical cell: 16 × 12 game pixels.
-- PNG: 512 × 576 pixels; each logical pixel is an 8 × 8 block.
+- Logical cell: **32 × 24 game pixels** (doubled December 2026; was 16 × 12).
+- PNG: 1024 × 1152 pixels; each logical pixel is an 8 × 8 block.
 - Background: flat magenta (`#FF00FF`), intended to become transparent.
 - Rows: horse, mule, goat, mongoose, toucan, gull.
 - Each row contains four poses.

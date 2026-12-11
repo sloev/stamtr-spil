@@ -4,22 +4,27 @@ Processed sheets 6–10 from `docs/SPRITESHEET_PROMPTS.md`, plus the second
 pack of location sheets for chapters 16–24 built from
 `docs/SPRITESHEET_PROMPTS_16_24.md`. Each PNG is an exact
 game grid: flat `#FF00FF` background, nearest-neighbour blocks, colours snapped
-to that sheet's palette. Not wired into the runtime. Chapters 08–15 and
-`tools/import_sheet.py` are not on this branch; these files are source art for
-the room painters.
+to that sheet's palette. Not wired into the runtime; these files are source art
+for the room painters.
 
-| Sheet | File | Grid | Cell | Block | PNG |
+**December 2026 pass:** every sheet was re-exported at **double logical
+cell size** (256 × 192 per cell, block 4 → 2048 × 1536). Pack-2 sheets were
+re-normalized from their 1152 × 864 sources with a tightened background
+keyer that no longer eats pale thatch/wheat/stone (the Helsingør bastion
+base, Herlufmagle field and thatch roofs are repaired).
+
+| Sheet | File | Grid | Cell (game px) | Block | PNG |
 |---|---|---:|---:|---:|---:|
-| 6 St. Croix | `stcroix_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
-| 7 Eldorado | `eldorado_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
-| 8 Copenhagen 1807 | `kobenhavn1807_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
-| 9 Fredrikstad | `fredrikstad_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
-| 10 Kimberley | `kimberley_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
-| 13 Bogtrykkeri (ch16) | `bogtrykkeri_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
-| 14 Fuglslev (ch17) | `fuglslev_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
-| 15 Silkeborg (ch18) | `silkeborg_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
-| 16 Helsingør/Kronborg (ch20) | `helsingor_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
-| 17 Herlufmagle (ch23) | `herlufmagle_2x2_import.png` | 2×2 | 128×96 | 4 | 1024×768 |
+| 6 St. Croix | `stcroix_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 7 Eldorado | `eldorado_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 8 Copenhagen 1807 | `kobenhavn1807_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 9 Fredrikstad | `fredrikstad_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 10 Kimberley | `kimberley_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 13 Bogtrykkeri (ch16) | `bogtrykkeri_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 14 Fuglslev (ch17) | `fuglslev_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 15 Silkeborg (ch18) | `silkeborg_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 16 Helsingør/Kronborg (ch20) | `helsingor_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 17 Herlufmagle (ch23) | `herlufmagle_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
 
 Cell order is row-major, left to right, top to bottom, matching the prompt.
 
@@ -45,10 +50,11 @@ match the prompts, but small shapes (araucaria tiers, furled rigging, haulage
 ropes) are simplified by the snap. Re-check door hotspots before a room uses
 the centre of cell 1 (St. Croix, Eldorado) or cell 4 (Copenhagen).
 
-Rebuild a sheet with `tools/normalize_sheet.py` if a new source is generated:
+Rebuild a sheet with `tools/normalize_sheet.py` if a new source is generated
+(use `--cell 256x192` for the doubled export):
 
 ```sh
 python3 tools/normalize_sheet.py source.png assets/spritesheets/setpieces/stcroix_2x2_import.png \
-  --grid 2x2 --cell 128x96 --block 4 \
+  --grid 2x2 --cell 256x192 --block 4 \
   --palette "#e8e0cc,#c8bca4,#a84a38,#7a3428,#3e6a5a,#8a7c68,#6e6252,#4e6a3e,#3e5a36,#6a8a54,#b8b0a0,#3a2e22,#1a1410"
 ```
