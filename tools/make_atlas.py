@@ -52,42 +52,54 @@ PALETTE = {
 
 # ---- head (rows 0-7) -----------------------------------------------------------
 HEAD = [
-    '....hhhh....',
+    '...hhhhh....',
     '...hhhhhh...',
     '..hhhhhhhh..',
     '..hhhsssss..',
     '..hhsssess..',
     '..hhsssssss.',   # nose
-    '...hsssss...',
+    '..hhsssss...',   # fuller hair falling past the ear
     '...aaaaaa...',   # scarf
 ]
 BLINK_ROW4 = '..hhssssss..'  # eye closed
 
+# The scarf tail hangs just below the neck (torso rows 1-2, front chest) —
+# a short flap with a tapered tip, so it reads as clothing, not a slab.
+def with_tail(rows):
+    out = []
+    for i, r in enumerate(rows):
+        if i == 1 and len(r) == 12 and r[8:10] == 'cc':
+            r = r[:8] + 'aa' + r[10:]
+        elif i == 2 and len(r) == 12 and r[9] == 'c':
+            r = r[:9] + 'a' + r[10:]
+        out.append(r)
+    return out
+
 # ---- torso (rows 8-13) with the near arm in different swing positions -------------
-TORSO_MID = [
+TORSO_MID = with_tail([
     '..cccccccc..',
     '..cccCCccc..',
     '..cccCCccc..',
     '..cccCCccc..',
     '..cccCCccc..',
     '..cccssccc..',   # hand at the hip
-]
-TORSO_FWD = [
+])
+TORSO_FWD = with_tail([
     '..cccccccc..',
     '..cccCCccc..',
     '..ccccCCcc..',
     '..cccccCCc..',
     '..ccccccCss.',   # hand swung forward
     '..cccccccc..',
-]
-TORSO_BACK = [
+])
+TORSO_BACK = with_tail([
     '..cccccccc..',
     '..cccCCccc..',
     '..ccCCcccc..',
     '..cCCccccc..',
     '.ssccccccc..',   # hand swung back
     '..cccccccc..',
-]
+])
 TORSO_REACH = [
     '..cccccccc..',
     '..ccccCCCss.',   # arm stretched out to touch/take
