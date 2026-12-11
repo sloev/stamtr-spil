@@ -1162,7 +1162,8 @@
     // e.g. the ladder Johannes carried off.
     const hide = {};
     for (const k in (game.sc.hide || {})) if (cond(game.sc.hide[k])) hide[k] = true;
-    return { w: WW, h: WH, wl, horizon: Math.max(14, wl - 78), cam: Math.round(game.cam), ww: game.ww, t: T, noise, hide };
+    return { w: WW, h: WH, wl, horizon: Math.max(14, wl - 78), cam: Math.round(game.cam), ww: game.ww, t: T, noise, hide,
+             chapterId: game.ch ? game.ch.id : '', roomId: (game.sc && game.sc.room) || '' };
   }
   function drawPlay() {
     gctx.clearRect(0, 0, LOGW, LOGH);

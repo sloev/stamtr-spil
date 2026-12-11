@@ -928,26 +928,480 @@
     }
   };
 
+  /* ---------- chapter looks: per-chapter scene identity ----------
+     The shared painters (farm, street, coast...) keep their structure but
+     consult LOOKS[V.chapterId] for sky/ground/hill colours and a landmark
+     pass, so St. Croix reads tropical, Kimberley reads like diggings and
+     Copenhagen 1807 reads like a bombarded night city. Entries without a
+     chapter keep the painter's own default (Nybøl, Egernsund, Snogbæk...). */
+  const LOOKS = {
+    ch08: { // Vosnæsgaard 1792: manor fields behind a stone gate avenue
+      day: true, ground: ['#8a7a4e', '#7a6c42', '#5e5232'], path: '#a89870',
+      hillC: '#5e6a48', marks: ['manorFar', 'stoneGate'] },
+    ch10: { // St. Croix 1918: hard Caribbean midday over the cane fields
+      day: true, noHouse: true,
+      sky: ['#2a8ab8', '#55a8c8', '#8ac4dc', '#c4e0e8', '#e8f0ec'],
+      sea: true, seaC: '#1e7a98', seaHi: '#9adce0', foam: '#eaf8f4',
+      ground: ['#c2a262', '#b2924e', '#8f7040'], path: '#d8c488',
+      hillC: '#3e7a52', cloud: '#f8faf8', marks: ['palms', 'sugarMill', 'fieldWall'],
+      office: { walls: { wall: '#d8ceba', wallD: '#c8bca4', beam: '#5e4632', panel: '#4e6a52', panelD: '#3e5a44', floor: '#8a6a48', floorD: '#7a5c40', base: '#3a3028', stripe: 12 },
+        winKind: 'louvred', door: '#3e5a50', board: true, fan: true, palmPot: true, deskTop: '#5e4632', sheet: '#e8e2d0' } },
+    ch11: { // Eldorado 1923: red earth, yerba rows and an araucaria
+      day: true, noHouses: true,
+      sky: ['#4a7aa8', '#6e9abc', '#98bcd0', '#c4d8dc', '#e2e6d4'],
+      ground: ['#a06a3e', '#8e5c36', '#6e4428'], path: '#b88a5a',
+      hillC: '#4e6a42', cloud: '#f4f0e2', marks: ['yerbaRows', 'araucaria', 'missionFar'],
+      office: { walls: { wall: '#c8b090', wallD: '#b8a07e', beam: '#54402c', panel: '#6e5438', panelD: '#5e442c', floor: '#8a6a48', floorD: '#7a5c40', base: '#3a3028', stripe: 14 },
+        winKind: 'louvred', door: '#5e442c', board: true, bales: true } },
+    ch12: { // Kimberley 1934: red dust, iron shacks, a headframe on the rim
+      day: true, noHouses: true, noSnow: true, noStars: true,
+      sky: ['#8a6a4a', '#a8865e', '#c2a478', '#d8c098', '#e8d6b4'],
+      ground: ['#b8845a', '#a4724a', '#825a38'], path: '#c89868',
+      hillC: '#6e5a44', cloud: '#d8c8b0', marks: ['headframe', 'shackRow', 'mullock'] },
+    ch13: { // Copenhagen 1807: the night after the bombardment
+      night: true, sky: ['#0e1424', '#1c2238', '#2e3450', '#4a4a64', '#6a5a6a'],
+      noSnow: true, ground: ['#4a4452', '#3e3a48', '#2e2c38'], path: '#5a5260',
+      hillC: '#262c44', cloud: '#3a3a52', marks: ['burntGables', 'rampartCannon', 'smokeNight'],
+      office: { walls: { wall: '#3e4a44', wallD: '#34403a', beam: '#1e2620', panel: '#2a3430', panelD: '#202824', floor: '#3e3428', floorD: '#342c22', base: '#241e18', stripe: 18 },
+        winKind: 'night', door: '#2a2622', board: true, baize: true, deskTop: '#4e3a28' } },
+    ch15: { // Fredrikstad 1740-1829: fortress town above the river
+      sky: ['#5a7a9a', '#7a98b4', '#a0b8cc', '#c8d8e0', '#e4e4da'],
+      sea: true, seaC: '#3e6a86', seaHi: '#a8cede', foam: '#e8f0f0',
+      ground: ['#8a8a76', '#7a7a68', '#5e5e50'], path: '#a8a088',
+      hillC: '#4e6a52', cloud: '#f2f4f2', marks: ['bastion', 'fortressTower', 'galeas'],
+      office: { walls: { wall: '#8a94a0', wallD: '#7a8490', beam: '#2e343e', panel: '#4e5662', panelD: '#3e4650', floor: '#5e5a4c', floorD: '#524e42', base: '#34302a', stripe: 16 },
+        winKind: 'grey', door: '#3e4450', board: true, mapRack: true, mapSheet: true } },
+    ch16: { // Copenhagen 1886: gas lamps, brick gables, the print shop
+      night: true, noSnow: true, noLamps: true,
+      sky: ['#1a2036', '#28304c', '#3e4460', '#5a5876', '#8a6a76'],
+      ground: ['#5a5462', '#4c4856', '#383440'], path: '#6a6472',
+      hillC: '#2a3048', cloud: '#3e4258', marks: ['brickGables', 'printshop', 'gasLamps', 'nightWindows'],
+      office: { walls: { wall: '#6e5a44', wallD: '#5e4c38', beam: '#2e241a', panel: '#4a3a2a', panelD: '#3a2e20', floor: '#5e4632', floorD: '#523c2a', base: '#2e261e', stripe: 0 },
+        winKind: 'night', door: '#3a2e20', board: true, typeRack: true, deskTop: '#4e3a28' } },
+    ch17: { // Fuglslev 1755-1922: yellow-brick farm by the Djursland coast
+      day: true,
+      sky: ['#6a8aac', '#8aa2ba', '#aac2d0', '#cee0e2', '#eceded'],
+      sea: true, seaC: '#3a6a8a', seaHi: '#a8cede',
+      ground: ['#9a9a54', '#8a8c48', '#6c7038'], path: '#c2b28a',
+      hillC: '#5e7a52', cloud: '#f6f8f6', marks: ['thatchBarn', 'hawthorn', 'churchFar'] },
+    ch18: { // Hoven-Silkeborg 1834-1931: heath, the mill and the paper town
+      day: true,
+      sky: ['#5a809a', '#7a9ab2', '#a2c0ce', '#cadade', '#e6e6dc'],
+      ground: ['#8a7a5a', '#7a6c50', '#5c5238'], path: '#a8986e',
+      hillC: '#6e6a4e', cloud: '#f0f2f0', marks: ['heathMounds', 'peatStack', 'waterMill', 'factoryHall'] },
+    ch20: { // Helsingør 1778-1843: Kronborg above the sound
+      sky: ['#4a6a92', '#6a8aac', '#92b0c4', '#bcd0da', '#e0e6e2'],
+      sea: true, seaC: '#2e6284', seaHi: '#9cc8dc',
+      ground: ['#8a846c', '#7c7662', '#605c4c'], path: '#a89e7e',
+      hillC: '#4c6a56', cloud: '#f4f6f4', marks: ['fortressTowerFar', 'bastion', 'galeas'] },
+    ch22: { // Fredrikstad 1801: census day in the garrison street
+      sky: ['#6a8aaa', '#8aa4bc', '#aebfd0', '#d2dde2', '#e8e8e0'],
+      sea: true, seaC: '#3e6a86', seaHi: '#b0d2e0',
+      ground: ['#90907c', '#82826e', '#666656'], path: '#b0a88e',
+      hillC: '#526e58', cloud: '#f4f6f4', marks: ['bastion', 'fortressTowerFar'] },
+    ch23: { // Herlufmagle 1755-1843: the manor park and its avenues
+      day: true,
+      sky: ['#5e88ac', '#80a2bc', '#a6c2d0', '#cce0e0', '#eceeec'],
+      ground: ['#7a8a48', '#6e7e42', '#566432'], path: '#b2a274',
+      hillC: '#587a4e', cloud: '#f6f8f6', marks: ['manorFar', 'avenue', 'grainField'] }
+  };
+  // Far manor wing for the manor chapters (Vosnæsgaard, Herlufmagle).
+  function manorFar(ctx, V) {
+    if (!inView(V, -80, 240)) return;
+    const x = X(V, 90), y = V.horizon - 26, w = 150;
+    band(ctx, x, y, w, 22, '#e4dcc4');
+    band(ctx, x, y, w, 3, '#f2ecda'); band(ctx, x, y + 19, w, 3, '#c8bca0');
+    for (let i = 0; i < 7; i++) band(ctx, x + 10 + i * 20, y + 6, 5, 9, '#8a8474');
+    band(ctx, x - 3, y - 6, w + 6, 6, '#a8503e'); band(ctx, x - 3, y - 6, w + 6, 2, '#c4604e');
+    band(ctx, x - 3, y - 1, w + 6, 1, '#6e3a2c');
+  }
+  function stoneGate(ctx, V) {
+    const x = X(V, 605);
+    if (x > V.w + 10 || x < -10) return;
+    const y = V.wl - 10;
+    band(ctx, x, y - 12, 5, 12, '#9a9488'); band(ctx, x, y - 12, 5, 2, '#b2aca0');
+    band(ctx, x + 22, y - 12, 5, 12, '#9a9488'); band(ctx, x + 22, y - 12, 5, 2, '#b2aca0');
+    band(ctx, x, y - 13, 5, 2, '#8a8478'); band(ctx, x + 22, y - 13, 5, 2, '#8a8478');
+    for (let i = 0; i < 4; i++) band(ctx, x + 5, y - 11 + i * 2, 17, 1, '#8a7a5a');
+  }
+  // palms with curved trunks and ragged fronds
+  function palm(ctx, V, wx, h, lean, seed) {
+    const x = X(V, wx); if (x < -30 || x > V.w + 30) return;
+    const yb = V.wl - 2;
+    for (let i = 0; i < h; i++) {
+      const t = i / h, xx = Math.round(x + lean * t * t);
+      band(ctx, xx, yb - 1 - i, 2, 1, '#7a6248');
+      if (i % 5 === 2) band(ctx, xx - 1, yb - 1 - i, 1, 1, '#5e4a34');
+    }
+    const tx = Math.round(x + lean), ty = yb - h;
+    for (let a = 0; a < 6; a++) {
+      const dx = a < 3 ? -1 : 1, len = 7 + (a % 3) * 2;
+      for (let i = 0; i < len; i++) {
+        const fx = tx + dx * i * 2, fy = ty + Math.round((i * i) / len) - (i > len - 3 ? 1 : 0);
+        band(ctx, fx, fy - 1, 2, 1, a % 2 ? '#3e6a3e' : '#4e7a46');
+        if (i === len - 2) band(ctx, fx + dx, fy, 2, 1, '#3e5e38');
+      }
+    }
+    band(ctx, tx - 2, ty + 1, 4, 2, '#6a5a3a');  // coconut cluster
+    band(ctx, tx - 1, ty + 2, 1, 1, '#8a744e');
+  }
+  function palms(ctx, V) {
+    palm(ctx, V, 150, 30, 6, 1); palm(ctx, V, 200, 24, -5, 2);
+    palm(ctx, V, 520, 32, 7, 3); palm(ctx, V, 555, 22, -6, 4);
+    palm(ctx, V, V.ww - 40, 26, 5, 5);
+  }
+  // the ruined windmill tower of the sugar estate
+  function sugarMill(ctx, V) {
+    const x = X(V, 640); if (x < -60 || x > V.w + 60) return;
+    const yb = V.horizon + 2;
+    for (let i = 0; i < 34; i++) {
+      const w = 30 - Math.round(i * 0.28);
+      band(ctx, x - w / 2, yb - i, w, 1, i > 24 ? '#b0a488' : '#9a8e72');
+      band(ctx, x - w / 2, yb - i, 1, 1, '#7a7060'); band(ctx, x + w / 2 - 1, yb - i, 1, 1, '#7a7060');
+    }
+    // broken rim
+    for (let k = -12; k <= 12; k += 3) band(ctx, x + k, yb - 34 - (Math.abs(k) % 5), 2, 2, '#8a8068');
+    band(ctx, x - 4, yb - 22, 8, 8, '#2a2418');  // dark opening
+  }
+  function fieldWall(ctx, V) {
+    const y = V.wl - 6, x0 = X(V, 300), x1 = X(V, 690);
+    if (x1 < 0 || x0 > V.w) return;
+    for (let x = Math.max(0, x0); x < Math.min(V.w, x1); x += 1) {
+      band(ctx, x, y, 1, 6, (x % 9 < 5) ? '#a8a094' : '#948c80');
+      if (x % 12 === 0) band(ctx, x, y - 1, 4, 1, '#b4ac9e');
+    }
+    for (let wx = Math.max(x0, 0) + 2; wx < Math.min(V.w, x1) - 2; wx += 7)
+      if (V.noise(wx * 1.3) > 0.72) band(ctx, wx, y - 3, 1, 3, '#4e7a42');  // cane tufts
+  }
+  function yerbaRows(ctx, V) {
+    for (let r = 0; r < 3; r++) {
+      const y = V.wl - 4 - r * 7, y0 = V.horizon + 4 + r * 9;
+      for (let wx = 40 + r * 12; wx < V.ww - 20; wx += 11) {
+        const x = Math.round(wx - V.cam * (0.75 + r * 0.08));
+        if (x < -4 || x > V.w + 4) continue;
+        const h = 4 + (V.noise(wx * 2.1 + r) > 0.5 ? 1 : 0);
+        band(ctx, x, y0 - h, 6, h, r % 2 ? '#3e6a3e' : '#4a7a46');
+        band(ctx, x + 1, y0 - h - 1, 3, 1, '#5e8a54');
+      }
+    }
+  }
+  function araucaria(ctx, V) {
+    const x = X(V, 430); if (x < -20 || x > V.w + 20) return;
+    const yb = V.horizon + 4;
+    band(ctx, x, yb - 26, 2, 26, '#6a5a3e');
+    for (let i = 0; i < 6; i++) {
+      const w = 12 + i * 3, y = yb - 24 + i * 4;
+      band(ctx, x + 1 - w / 2, y, w, 2, '#2e5e38');
+      band(ctx, x + 1 - w / 2, y, w, 1, '#3e7248');
+    }
+    band(ctx, x - 1, yb - 28, 4, 3, '#3e7248');
+  }
+  function missionFar(ctx, V) {
+    if (!inView(V, 700, 60)) return;
+    const x = X(V, 700), y = V.horizon - 14;
+    band(ctx, x, y, 26, 14, '#d8d0bc'); band(ctx, x - 2, y - 4, 30, 4, '#c2b8a0');
+    band(ctx, x + 10, y - 9, 5, 9, '#d8d0bc'); band(ctx, x + 9, y - 11, 7, 2, '#8a8068');
+    band(ctx, x + 12, y - 8, 1, 6, '#2e2a22');
+  }
+  function headframe(ctx, V) {
+    const x = X(V, 560); if (x < -50 || x > V.w + 50) return;
+    const yb = V.wl - 2;
+    // trestle legs
+    for (let i = 0; i < 3; i++) {
+      band(ctx, x - 14 + i * 12, yb - 26 - i * 6, 2, 10 + i * 6, '#5e4a34');
+      band(ctx, x + 13 - i * 12, yb - 26 - i * 6, 2, 10 + i * 6, '#4e3e2c');
+    }
+    band(ctx, x - 16, yb - 26, 32, 2, '#6e5840');
+    // the wheel above the shaft
+    band(ctx, x - 5, yb - 40, 10, 12, '#3a3228');
+    band(ctx, x - 4, yb - 39, 8, 10, '#2a241e');
+    for (let r = 0; r < 10; r += 3) { band(ctx, x - 4 + (r % 2) * 6, yb - 39 + r, 2, 1, '#5a5248'); band(ctx, x - 4, yb - 39 + r, 8, 1, r % 2 ? '#443c34' : '#2a241e'); }
+    band(ctx, x - 6, yb - 42, 12, 2, '#1a1614');
+    // cable down the shaft
+    band(ctx, x, yb - 30, 1, 16, '#26221e');
+    band(ctx, x - 10, yb - 2, 20, 2, '#3a342c');  // shaft mouth
+  }
+  function shackRow(ctx, V) {
+    for (let i = 0; i < 3; i++) {
+      const x = X(V, 120 + i * 150), yb = V.wl - 2;
+      if (x < -70 || x > V.w + 70) continue;
+      const w = 56 + (i % 2) * 10, h = 22 - (i % 2) * 3;
+      band(ctx, x, yb - h, w, h, i % 2 ? '#8a8878' : '#7a7468');
+      for (let c = 0; c < w; c += 5) band(ctx, x + c, yb - h, 1, h, '#6a6458');   // corrugated
+      band(ctx, x - 3, yb - h - 5, w + 6, 5, '#5e584c'); band(ctx, x - 3, yb - h - 5, w + 6, 1, '#767062');
+      band(ctx, x + 8, yb - h + 5, 7, 8, '#2e2824');                              // doorway
+      band(ctx, x + w - 16, yb - h + 6, 6, 6, '#3e3a34'); band(ctx, x + w - 16, yb - h + 6, 6, 1, '#5e584c');
+    }
+  }
+  function mullock(ctx, V) {
+    const x = X(V, 420);
+    if (x < -80 || x > V.w + 80) return;
+    const yb = V.wl - 2;
+    for (let i = 0; i < 3; i++) {
+      const mx = x + (i - 1) * 40, w = 34 + i * 8;
+      for (let r = 0; r < 9; r++) band(ctx, mx - w / 2 + r, yb - 9 + r, w - r * 2, 1, r % 2 ? '#8a8074' : '#7a7268');
+    }
+    // the open pit: a grey bowl cut into red ground
+    const px = x + 8, pw = 46;
+    for (let r = 0; r < 12; r++) {
+      const w = pw - r * 3;
+      band(ctx, px - w / 2, yb - 12 + r, w, 1, r < 4 ? '#9a8e80' : '#6e6458');
+    }
+    band(ctx, px - pw / 2, yb - 13, pw, 1, '#b0a494');
+  }
+  function burntGables(ctx, V) {
+    const x0 = X(V, 250);
+    if (x0 > V.w || x0 < -260) return;
+    for (let i = 0; i < 3; i++) {
+      const x = x0 + i * 78, yb = V.wl - 2, w = 58, h = 44 - (i % 2) * 6;
+      band(ctx, x, yb - h, w, h, i === 1 ? '#26221e' : '#3a332c');
+      // roofless ragged gable
+      for (let c = 0; c <= w / 2; c++) band(ctx, x + c, yb - h - Math.max(0, 10 - c * 2), 1, 2, '#1e1a16');
+      for (let c = 0; c <= w / 2; c++) band(ctx, x + w - 1 - c, yb - h - Math.max(0, 10 - c * 2), 1, 2, '#1e1a16');
+      // soot stains and empty window mouths
+      band(ctx, x + 4, yb - h + 8, 3, 6, '#0e0c0a'); band(ctx, x + w - 12, yb - h + 10, 4, 7, '#0e0c0a');
+      for (let k = 0; k < 6; k++) band(ctx, x + 6 + V.noise(i * 9 + k) * (w - 12), yb - h + 2 + k * 3, 2, 1, '#16120e');
+    }
+    // smoke still rising
+    for (let k = 0; k < 5; k++) {
+      const sx = x0 + 78 + 20 + Math.sin(V.t * 0.6 + k) * 3, sy = V.wl - 54 - k * 9;
+      band(ctx, sx, sy, 3, 3, k % 2 ? '#3e3a44' : '#4a4652');
+    }
+  }
+  function rampartCannon(ctx, V) {
+    const x = X(V, 660); if (x < -60 || x > V.w + 60) return;
+    const yb = V.wl - 4;
+    // earthen bank with stone face
+    for (let r = 0; r < 12; r++) band(ctx, x - 40 + r * 2, yb - r, 80 - r * 4, 1, r < 5 ? '#5e6a3e' : '#6e6252');
+    band(ctx, x - 36, yb, 72, 2, '#8a7c68');
+    // gun on the crest
+    band(ctx, x - 10, yb - 15, 20, 3, '#2e2a28'); band(ctx, x + 6, yb - 17, 8, 3, '#1e1c1a');
+    band(ctx, x - 8, yb - 12, 3, 3, '#3a352e'); band(ctx, x + 5, yb - 12, 3, 3, '#3a352e');
+    band(ctx, x - 12, yb - 14, 4, 2, '#4a443c');
+  }
+  function smokeNight(ctx, V) {
+    for (let k = 0; k < 7; k++) {
+      const sx = Math.round(340 + k * 60 + Math.sin(V.t * 0.4 + k * 2) * 6 - V.cam * 0.85);
+      const sy = Math.round(V.horizon * 0.35 + k * 5);
+      band(ctx, sx, sy, 3, 2, k % 2 ? '#3c3a4a' : '#464454');
+      band(ctx, sx + 2, sy - 2, 2, 2, '#3c3a4a');
+    }
+    // ember glow low over the ruins
+    ctx.save(); ctx.globalAlpha = 0.10 + 0.05 * flicker(V, 3);
+    ctx.fillStyle = '#d86a3a';
+    ctx.fillRect(0, V.horizon - 8, V.w, 8);
+    ctx.restore();
+  }
+  function bastion(ctx, V) {
+    const x = X(V, 480); if (x < -120 || x > V.w + 120) return;
+    const yb = V.wl - 2;
+    band(ctx, x - 70, yb - 20, 140, 20, '#6e6a5c');
+    for (let r = 0; r < 6; r++) band(ctx, x - 70, yb - 18 + r * 3, 140, 1, '#5e5a4e');
+    band(ctx, x - 74, yb - 22, 148, 4, '#7e7a6c');  // turf cap
+    band(ctx, x - 74, yb - 22, 148, 1, '#8ea06a');
+    // gun embrasure + fence
+    band(ctx, x - 8, yb - 14, 14, 8, '#26241f');
+    for (let i = 0; i < 8; i++) band(ctx, x - 60 + i * 15, yb - 24, 1, 4, '#4a4438');
+  }
+  function fortressTowerFar(ctx, V) {
+    const x = X(V, 640); if (x < -70 || x > V.w + 70) return;
+    fortressTowerAt(ctx, V, x);
+  }
+  function fortressTowerAt(ctx, V, x) {
+    const yb = V.wl - 2;
+    // sandstone tower with corner bastion
+    for (let r = 0; r < 52; r++) {
+      const w = 46 - Math.round(r * 0.18);
+      band(ctx, x - w / 2, yb - r, w, 1, '#b0a88e');
+      band(ctx, x - w / 2, yb - r, 2, 1, '#8e8872');
+    }
+    for (let r = 0; r < 52; r += 6) band(ctx, x - 18, yb - r, 36, 1, '#9a927a');
+    // windows
+    for (let r = 8; r < 46; r += 12) { band(ctx, x - 3, yb - r - 6, 5, 7, '#2a2620'); band(ctx, x + 8, yb - r - 6, 5, 7, '#2a2620'); }
+    // copper spire with the weather vane
+    for (let r = 0; r < 14; r++) band(ctx, x - (8 - r / 2), yb - 52 - r, 16 - r, 1, r < 7 ? '#4e6a5e' : '#3e5a50');
+    band(ctx, x, yb - 70, 1, 6, '#1e1c1a'); band(ctx, x - 3, yb - 68, 6, 1, '#1e1c1a');
+    band(ctx, x - 2, yb - 56, 4, 4, '#5a7268');
+  }
+  function fortressTower(ctx, V) {
+    const x = X(V, 130); if (x < -70 || x > V.w + 70) return;
+    fortressTowerAt(ctx, V, x);
+  }
+  function galeas(ctx, V) {
+    const x = Math.round(560 - V.cam * 0.82); if (x < -60 || x > V.w + 60) return;
+    const y = V.horizon + 6;
+    band(ctx, x - 22, y, 44, 4, '#4a3628'); band(ctx, x - 22, y + 4, 44, 2, '#382a20');
+    band(ctx, x + 16, y - 2, 8, 2, '#4a3628');                    // bow
+    band(ctx, x, y - 34, 1, 34, '#38302a'); band(ctx, x - 12, y - 26, 1, 26, '#38302a'); // masts
+    band(ctx, x - 6, y - 30, 6, 12, '#d8d4c4'); band(ctx, x + 1, y - 26, 5, 10, '#c8c4b4');
+    band(ctx, x - 17, y - 22, 5, 8, '#c8c4b4');
+    band(ctx, x - 12, y - 30, 12, 1, '#3a322c');                  // yard
+    for (let i = 0; i < 4; i++) band(ctx, x + 2 + i * 3, y - 32 + i, 1, 3 + i, '#2e2a26');
+  }
+  function brickGables(ctx, V) {
+    const x0 = X(V, 210);
+    if (x0 > V.w || x0 < -300) return;
+    for (let i = 0; i < 4; i++) {
+      const x = x0 + i * 72, yb = V.wl - 2, w = 54, h = 58 - (i % 2) * 10;
+      const wc = i % 2 ? '#8a5a3c' : '#9a6a48';
+      band(ctx, x, yb - h, w, h, wc);
+      for (let r = 0; r < h; r += 3) band(ctx, x, yb - h + r + (r / 3) % 2, w, 1, '#7a4e32');
+      // stepped gable
+      for (let c = 0; c <= w / 2; c += 2) band(ctx, x + c, yb - h - Math.max(0, 14 - c * 1.4), 2, 2, wc);
+      for (let c = 0; c <= w / 2; c += 2) band(ctx, x + w - 2 - c, yb - h - Math.max(0, 14 - c * 1.4), 2, 2, wc);
+      band(ctx, x + 6, yb - h + 10, 8, 10, '#2e2824'); band(ctx, x + w - 14, yb - h + 12, 8, 10, '#2e2824');
+      band(ctx, x + w / 2 - 4, yb - h - 6, 8, 6, '#c8b8a0');   // hoist beam loft
+    }
+  }
+  function printshop(ctx, V) {
+    const x = X(V, 430); if (x < -80 || x > V.w + 80) return;
+    const yb = V.wl - 2;
+    band(ctx, x, yb - 40, 64, 40, '#b8a878'); band(ctx, x, yb - 40, 64, 3, '#d0c290');
+    band(ctx, x + 26, yb - 26, 12, 26, '#3a3228');                // the workshop door
+    band(ctx, x + 26, yb - 26, 12, 1, '#c8b070');
+    band(ctx, x + 8, yb - 30, 10, 12, '#f2d88a'); band(ctx, x + 46, yb - 30, 10, 12, '#f2d88a');
+    band(ctx, x + 8, yb - 30, 10, 1, '#6a5a3a'); band(ctx, x + 46, yb - 30, 10, 1, '#6a5a3a');
+    // the wrought-iron sign bracket with a blank plate
+    band(ctx, x + 32, yb - 44, 1, 6, '#26241e'); band(ctx, x + 32, yb - 44, 14, 1, '#26241e');
+    band(ctx, x + 38, yb - 43, 1, 5, '#26241e');
+    band(ctx, x + 36, yb - 40, 10, 7, '#e8e0cc'); band(ctx, x + 36, yb - 40, 10, 1, '#c8c0a8');
+    // warm light on the pavement
+    ctx.save(); ctx.globalAlpha = 0.14;
+    ctx.fillStyle = '#f2d88a'; ctx.fillRect(x - 4, yb - 2, 74, 4);
+    ctx.restore();
+  }
+  function gasLamps(ctx, V) {
+    lampPost(ctx, V, 140, true); lampPost(ctx, V, 330, true); lampPost(ctx, V, 560, false);
+  }
+  function nightWindows(ctx, V) {
+    // a couple of lit windows high in the dark gables
+    for (let i = 0; i < 4; i++) {
+      const x = Math.round(120 + i * 90 - V.cam);
+      if (x < -10 || x > V.w + 10) continue;
+      band(ctx, x, V.wl - 40 + (i % 2) * 8, 6, 7, '#f2c86a');
+      band(ctx, x, V.wl - 40 + (i % 2) * 8, 6, 1, '#d8a850');
+    }
+  }
+  function thatchBarn(ctx, V) {
+    const x = X(V, 620); if (x < -80 || x > V.w + 80) return;
+    const yb = V.wl - 2;
+    band(ctx, x, yb - 20, 58, 20, '#d8c878');
+    for (let r = 0; r < 20; r += 2) band(ctx, x, yb - 20 + r, 58, 1, '#c2b060');
+    for (let r = 0; r < 12; r++) {
+      const w = 58 + r * 2;
+      band(ctx, x - r, yb - 32 + r, w, 1, r % 2 ? '#c8a85a' : '#b8984e');
+    }
+    band(ctx, x - 2, yb - 33, 62, 1, '#8a7440');
+    band(ctx, x + 10, yb - 12, 9, 12, '#5e4a34');  // barn door
+    band(ctx, x, yb, 58, 3, '#8a8478');            // stone plinth
+  }
+  function hawthorn(ctx, V) {
+    const x = X(V, 380); if (x < -20 || x > V.w + 20) return;
+    const yb = V.wl - 2;
+    band(ctx, x, yb - 10, 2, 10, '#5e4a38');
+    // wind-bent crown
+    for (let i = 0; i < 8; i++) {
+      const cx = x + i * 2 - 2, cy = yb - 12 - Math.round(Math.sin(i * 0.8) * 3) - (i > 4 ? 3 : 0);
+      band(ctx, cx, cy, 3, 2, i % 2 ? '#4e6a3e' : '#5e7a4a');
+    }
+    band(ctx, x + 4, yb - 14, 4, 2, '#6a8a54');
+  }
+  function heathMounds(ctx, V) {
+    for (let i = 0; i < 10; i++) {
+      const wx = 30 + i * 65, x = Math.round(wx - V.cam * 0.9);
+      if (x < -30 || x > V.w + 30) continue;
+      const y = V.horizon + 6 + (i % 3) * 8, w = 30 + (i % 3) * 10;
+      for (let r = 0; r < 5; r++) band(ctx, x + r, y + r, w - r * 2, 1, r % 2 ? '#6e5e6a' : '#7e6e76');
+      band(ctx, x + 2, y, w - 4, 1, '#8e7e86');
+    }
+  }
+  function peatStack(ctx, V) {
+    const x = X(V, 470); if (x < -40 || x > V.w + 40) return;
+    const yb = V.wl - 2;
+    for (let r = 0; r < 3; r++)
+      for (let c = 0; c < 6 - r; c++)
+        band(ctx, x + c * 6, yb - 4 - r * 4, 5, 3, '#3a3028');
+    band(ctx, x - 1, yb - 18, 1, 14, '#6a5e46'); band(ctx, x + 29, yb - 18, 1, 14, '#6a5e46');
+  }
+  function waterMill(ctx, V) {
+    const x = X(V, 250); if (x < -90 || x > V.w + 90) return;
+    const yb = V.wl - 2;
+    band(ctx, x - 34, yb - 34, 68, 34, '#5e4634');
+    for (let c = 0; c < 68; c += 6) band(ctx, x - 34 + c, yb - 34, 1, 34, '#4e3a2a');
+    for (let r = 0; r < 14; r++) {
+      const w = 76 - r * 2;
+      band(ctx, x - w / 2, yb - 48 + r, w, 1, r % 2 ? '#8a4434' : '#7a3828');
+    }
+    band(ctx, x - 12, yb - 20, 9, 20, '#3a2c22');  // mill door
+    band(ctx, x + 18, yb - 26, 8, 9, '#f2d88a'); band(ctx, x + 18, yb - 26, 8, 1, '#4a3a2a');
+    // the undershot wheel in the river band
+    const wy = yb + 4;
+    for (let a = 0; a < 8; a++) {
+      const px = x + 46 + Math.round(Math.cos(a * Math.PI / 4 + V.t * 0.8) * 12);
+      const py = wy - 10 + Math.round(Math.sin(a * Math.PI / 4 + V.t * 0.8) * 10);
+      band(ctx, px, py, 2, 2, '#3a3028');
+    }
+    band(ctx, x + 44, wy - 11, 6, 1, '#2a241e');
+  }
+  function factoryHall(ctx, V) {
+    const x = X(V, 640); if (x < -120 || x > V.w + 120) return;
+    const yb = V.horizon + 3;
+    band(ctx, x - 70, yb - 34, 140, 34, '#a8503e');
+    for (let r = 0; r < 34; r += 3) band(ctx, x - 70, yb - 34 + r + (r / 3) % 2, 140, 1, '#8e4234');
+    for (let c = 0; c < 8; c++) band(ctx, x - 60 + c * 16, yb - 26, 6, 14, '#e8dcbe');
+    band(ctx, x - 72, yb - 36, 144, 2, '#6e3028');
+    // saw-tooth roofline
+    for (let c = 0; c < 140; c += 10) band(ctx, x - 70 + c, yb - 38 - (c % 20 < 10 ? 0 : 2), 10, 2, '#5e3a30');
+    // chimney with faint smoke
+    band(ctx, x + 52, yb - 62, 10, 28, '#8e4a3a'); band(ctx, x + 52, yb - 62, 10, 2, '#6e382c');
+    for (let k = 0; k < 4; k++) band(ctx, x + 55 + Math.sin(V.t * 0.5 + k) * 2, yb - 70 - k * 6, 4, 3, k % 2 ? '#a8a4a0' : '#b8b4b0');
+  }
+  function avenue(ctx, V) {
+    for (let i = 0; i < 5; i++) treeRow(ctx, V, 90 + i * 130, 110 + i * 130, V.horizon + 2, 0.9, '#4e6a3e', '#3e5a34', i * 3);
+  }
+  function grainField(ctx, V) {
+    const y = V.wl - 30;
+    for (let wx = Math.floor(V.cam * 0.88 / 2) * 2; wx < V.cam * 0.88 + V.w; wx += 2) {
+      const x = Math.round(wx - V.cam * 0.88);
+      const sw = Math.round(Math.sin(V.t * 1.2 + wx * 0.09));
+      band(ctx, x + sw, y, 1, 6 + (wx % 3), V.noise(wx * 0.4) > 0.5 ? '#c8a852' : '#b89848');
+    }
+  }
+
+  const LMARK = { manorFar, stoneGate, palms, sugarMill, fieldWall, yerbaRows,
+    araucaria, missionFar, headframe, shackRow, mullock, burntGables,
+    rampartCannon, smokeNight, bastion, fortressTower, fortressTowerFar, galeas, brickGables,
+    printshop, gasLamps, nightWindows, thatchBarn, hawthorn,
+    churchFar: (ctx, V) => churchFar(ctx, V, 540, 0.5),
+    heathMounds, peatStack, waterMill, factoryHall, avenue, grainField };
+
   /* ---------- room painters ---------- */
 
   const ROOMS = {
     farm: function (ctx, V) {
-      sky(ctx, V, ['#241a38', '#3c2350', '#6b2f4a', '#a8453f', '#d87a4a', '#f2b25c']);
-      stars(ctx, V, 40, 11, Math.floor(V.horizon * 0.55), '#e8d8c0', true);
-      clouds(ctx, V, 21, Math.floor(V.horizon * 0.2), Math.floor(V.horizon * 0.75), '#4a2c50', 0.15, 0.55);
-      // low sun
-      const sunX = Math.round(80 - V.cam * 0.2), sunY = V.horizon - 10;
-      ctx.fillStyle = '#ffdf8a';
-      ctx.beginPath(); ctx.arc(sunX, sunY, 12, 0, Math.PI * 2); ctx.fill();
-      ctx.save(); ctx.globalAlpha = 0.25;
-      ctx.beginPath(); ctx.arc(sunX, sunY, 20, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-      hills(ctx, V, '#3a2438', 12, 3, 0.3);
-      hills(ctx, V, '#2e1c30', 6, 8, 0.45);
-      ground(ctx, V, '#7a5c40', '#6b4a34', '#54381f', '#8a6a48', V.wl - 2);
-      grassTufts(ctx, V, 31, '#4a3a28', '#5c4a34', V.horizon + 6, V.wl - 12);
+      const L = LOOKS[V.chapterId] || {};
+      sky(ctx, V, L.sky || ['#241a38', '#3c2350', '#6b2f4a', '#a8453f', '#d87a4a', '#f2b25c']);
+      if (!L.day && !L.night) stars(ctx, V, 40, 11, Math.floor(V.horizon * 0.55), '#e8d8c0', true);
+      clouds(ctx, V, 21, Math.floor(V.horizon * 0.2), Math.floor(V.horizon * 0.75), L.cloud || '#4a2c50', 0.15, L.day ? 0.8 : 0.55);
+      if (!L.day && !L.night) {
+        // low sun
+        const sunX = Math.round(80 - V.cam * 0.2), sunY = V.horizon - 10;
+        ctx.fillStyle = '#ffdf8a';
+        ctx.beginPath(); ctx.arc(sunX, sunY, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.globalAlpha = 0.25;
+        ctx.beginPath(); ctx.arc(sunX, sunY, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      const hc = L.hillC || '#3a2438';
+      hills(ctx, V, hc, 12, 3, 0.3);
+      hills(ctx, V, hexLerp(hc, '#000000', 0.3), 6, 8, 0.45);
+      if (L.sea) { band(ctx, 0, V.horizon - 2, V.w, 4, L.seaC || '#3a6a8a'); band(ctx, 0, V.horizon - 2, V.w, 1, L.seaHi || '#4a7a98'); }
+      const g = L.ground || ['#7a5c40', '#6b4a34', '#54381f'];
+      ground(ctx, V, g[0], g[1], g[2], L.path || '#8a6a48', V.wl - 2);
+      grassTufts(ctx, V, 31, L.day ? '#5e6a3c' : '#4a3a28', L.day ? '#7a8a4c' : '#5c4a34', V.horizon + 6, V.wl - 12);
       house(ctx, V, 470, B.nybolBarn);
       house(ctx, V, 330, B.nybolHouse);
+      (L.marks || []).forEach(k => LMARK[k](ctx, V));
       // crows
       for (let i = 0; i < 3; i++) {
         const cx = Math.round((40 + i * 90 + Math.sin(V.t * 0.7 + i * 2) * 14 - V.cam * 0.5));
@@ -958,41 +1412,48 @@
     },
 
     street: function (ctx, V) {
-      sky(ctx, V, ['#10182e', '#1c2642', '#334066', '#5a5a7e', '#9a6a7e', '#d88a7a']);
-      stars(ctx, V, 34, 17, Math.floor(V.horizon * 0.5), '#c8d0e8', true);
+      const L = LOOKS[V.chapterId] || {};
+      sky(ctx, V, L.sky || ['#10182e', '#1c2642', '#334066', '#5a5a7e', '#9a6a7e', '#d88a7a']);
+      if (!L.noStars) stars(ctx, V, 34, 17, Math.floor(V.horizon * 0.5), '#c8d0e8', true);
       // sea sliver
-      band(ctx, 0, V.horizon - 2, V.w, 4, '#2a3a5a');
-      hills(ctx, V, '#232c48', 8, 5, 0.3);
-      ground(ctx, V, '#b8b6c4', '#9a98ac', '#7e7c92', '#c8c4d0', V.wl - 2);
+      if (L.sea) { band(ctx, 0, V.horizon - 2, V.w, 4, L.seaC || '#2a3a5a'); band(ctx, 0, V.horizon - 2, V.w, 1, L.seaHi || '#4a6a8a'); }
+      else band(ctx, 0, V.horizon - 2, V.w, 4, '#2a3a5a');
+      hills(ctx, V, L.hillC || '#232c48', 8, 5, 0.3);
+      const g = L.ground || ['#b8b6c4', '#9a98ac', '#7e7c92'];
+      ground(ctx, V, g[0], g[1], g[2], L.path || '#c8c4d0', V.wl - 2);
       // snow patches
-      for (let i = 0; i < 26; i++) {
+      if (!L.noSnow) for (let i = 0; i < 26; i++) {
         const n1 = V.noise(i * 3.9 + 21), n2 = V.noise(i * 7.1 + 9);
         ctx.fillStyle = '#d8d8e4';
         ctx.fillRect(Math.floor(n1 * V.w), V.horizon + 4 + Math.floor(n2 * (V.wl - V.horizon - 6)), 3 + Math.floor(n2 * 4), 2);
       }
-      brickworks(ctx, V, 250, 0.3);
-      house(ctx, V, 120, B.egernHome);   // warm window: the birth room
-      house(ctx, V, 400, B.egernOffice);
-      lampPost(ctx, V, 300, true);
-      lampPost(ctx, V, 560, false);
+      if (!L.night && !L.noHouses) {
+        brickworks(ctx, V, 250, 0.3);
+        house(ctx, V, 120, B.egernHome);   // warm window: the birth room
+        house(ctx, V, 400, B.egernOffice);
+        if (!L.noLamps) { lampPost(ctx, V, 300, true); lampPost(ctx, V, 560, false); }
+      }
+      (L.marks || []).forEach(k => LMARK[k](ctx, V));
     },
 
     coast: function (ctx, V) {
-      sky(ctx, V, ['#3a6a9a', '#5585ac', '#7aa3c0', '#9cbcd0', '#c2d8e0']);
-      clouds(ctx, V, 45, Math.floor(V.horizon * 0.2), Math.floor(V.horizon * 0.7), '#e8f0f4', 0.1, 0.8);
+      const L = LOOKS[V.chapterId] || {};
+      sky(ctx, V, L.sky || ['#3a6a9a', '#5585ac', '#7aa3c0', '#9cbcd0', '#c2d8e0']);
+      clouds(ctx, V, 45, Math.floor(V.horizon * 0.2), Math.floor(V.horizon * 0.7), L.cloud || '#e8f0f4', 0.1, 0.8);
       // sea
-      band(ctx, 0, V.horizon - 8, V.w, 10, '#3a6a8a');
-      band(ctx, 0, V.horizon - 4, V.w, 6, '#4a7a98');
+      band(ctx, 0, V.horizon - 8, V.w, 10, L.seaC || '#3a6a8a');
+      band(ctx, 0, V.horizon - 4, V.w, 6, hexLerp(L.seaC || '#3a6a8a', '#ffffff', 0.14));
       for (let i = 0; i < 18; i++) {
         const n1 = V.noise(i * 5.3 + 3);
         const x = Math.floor(n1 * V.w), y = V.horizon - 7 + (i % 3);
-        ctx.fillStyle = Math.sin(V.t * 3 + i * 2) > 0 ? '#d8eef4' : '#7aa3c0';
+        ctx.fillStyle = Math.sin(V.t * 3 + i * 2) > 0 ? (L.foam || '#d8eef4') : (L.seaHi || '#7aa3c0');
         ctx.fillRect(x, y, 3, 1);
       }
-      hills(ctx, V, '#3e5a46', 7, 9, 0.3);
-      ground(ctx, V, '#5e7a4a', '#527044', '#3e5a36', '#8a7c60', V.wl - 2);
-      grassTufts(ctx, V, 61, '#4e6a3e', '#6a8a54', V.horizon + 4, V.wl - 10);
-      house(ctx, V, 420, B.snogbaek);   // the court notice hangs by its door (x 470)
+      hills(ctx, V, L.hillC || '#3e5a46', 7, 9, 0.3);
+      const g = L.ground || ['#5e7a4a', '#527044', '#3e5a36'];
+      ground(ctx, V, g[0], g[1], g[2], L.path || '#8a7c60', V.wl - 2);
+      grassTufts(ctx, V, 61, L.tuftC || '#4e6a3e', L.tuftC2 || '#6a8a54', V.horizon + 4, V.wl - 10);
+      if (!L.noHouse) house(ctx, V, 420, B.snogbaek);   // the court notice hangs by its door (x 470)
       // gulls
       for (let i = 0; i < 2; i++) {
         const cx = Math.round(90 + i * 150 + Math.sin(V.t * 0.9 + i * 3) * 20 - V.cam * 0.4);
@@ -1000,6 +1461,7 @@
         ctx.fillStyle = '#f4f4f0';
         ctx.fillRect(cx, cy, 2, 1); ctx.fillRect(cx - 2, cy - 1, 2, 1); ctx.fillRect(cx + 2, cy - 1, 2, 1);
       }
+      (L.marks || []).forEach(k => LMARK[k](ctx, V));
     },
 
     // Langø in Lindelse Nor: a bright spring day on the island, the 1911
@@ -1099,35 +1561,101 @@
     archive: function (ctx, V) {
       // interior: warm wooden reading room
       band(ctx, 0, 0, V.w, V.wl, '#4a3830');
-      // wall panels
+      // wall panels with a wainscot rail
       for (let x = 0; x < V.w; x += 44) {
-        band(ctx, x + (Math.floor(-V.cam * 0.9) % 44 + 44) % 44 - 44, 8, 40, V.wl - 8, '#563f34');
+        const px = x + (Math.floor(-V.cam * 0.9) % 44 + 44) % 44 - 44;
+        band(ctx, px, 8, 40, V.wl - 8, '#563f34');
+        band(ctx, px + 2, 12, 36, 1, '#5e463a');           // panel top light
+        band(ctx, px + 2, V.wl - 30, 36, 1, '#403028');    // panel shadow
       }
-      // high window with daylight
-      // high window with daylight — placed relative to the floor, below the HUD bar
+      band(ctx, 0, V.wl - 26, V.w, 2, '#3a2c24');          // wainscot rail
+      // high window with daylight and a shaft of light on the floor
       const winX = Math.round(90 - V.cam * 0.8), winY = Math.max(22, V.wl - 136);
       if (winX > -80 && winX < V.w + 80) {
-        band(ctx, winX, winY, 46, 34, '#2a201c');
-        band(ctx, winX + 2, winY + 2, 42, 30, '#c2d8e0');
-        band(ctx, winX + 2, winY + 2, 42, 10, '#d8e8ec');
-        band(ctx, winX + 22, winY + 2, 2, 30, '#2a201c');
-        band(ctx, winX + 2, winY + 16, 42, 2, '#2a201c');
+        band(ctx, winX - 3, winY - 3, 52, 40, '#2a201c');
+        band(ctx, winX, winY, 46, 34, '#c2d8e0');
+        band(ctx, winX, winY, 46, 10, '#d8e8ec');
+        band(ctx, winX + 22, winY, 2, 34, '#2a201c');
+        band(ctx, winX, winY + 16, 46, 2, '#2a201c');
+        // sill and a little plant
+        band(ctx, winX - 5, winY + 34, 56, 3, '#3e2e26');
+        band(ctx, winX + 36, winY + 28, 3, 6, '#6a4a32');
+        band(ctx, winX + 33, winY + 24, 8, 5, '#4e6a42');
+        band(ctx, winX + 35, winY + 22, 4, 3, '#5e7a50');
+        // shaft of light falling to the floor
+        ctx.save(); ctx.globalAlpha = 0.10;
+        ctx.fillStyle = '#e8dcb8';
+        ctx.beginPath();
+        ctx.moveTo(winX + 4, winY + 36); ctx.lineTo(winX + 42, winY + 36);
+        ctx.lineTo(winX + 62, V.wl); ctx.lineTo(winX - 6, V.wl);
+        ctx.closePath(); ctx.fill(); ctx.restore();
       }
-      // shelf rows (binders) on back wall
+      // shelf rows (binders) on back wall — three cases with varied spines
       const shX = Math.round(220 - V.cam);
       if (shX > -180 && shX < V.w + 60) {
-        band(ctx, shX, V.wl - 96, 150, 8, '#3a2c24');
         for (let s = 0; s < 3; s++) {
-          const sy = V.wl - 88 + s * 30;
-          band(ctx, shX, sy, 150, 4, '#3a2c24');
+          const sy = V.wl - 96 + s * 30;
+          band(ctx, shX - 4, sy - 2, 158, 3, '#3a2c24');
           for (let b = 0; b < 30; b++) {
             const n = V.noise(s * 97 + b * 7.3);
             const bh = 16 + Math.floor(V.noise(s * 31 + b * 13.7) * 5);
-            const cols = ['#6a5442', '#5a4a58', '#4a5a50', '#6a5a3e', '#54505e', '#6e4a3c'];
-            band(ctx, shX + 4 + b * 5, sy - bh, 4, bh, cols[Math.floor(n * cols.length) % cols.length]);
+            const cols = ['#6a5442', '#5a4a58', '#4a5a50', '#6a5a3e', '#54505e', '#6e4a3c', '#7e5a44', '#46505e'];
+            const col = cols[Math.floor(n * cols.length) % cols.length];
+            band(ctx, shX + 4 + b * 5, sy - bh, 4, bh, col);
+            band(ctx, shX + 4 + b * 5, sy - bh, 4, 1, '#8a745e');       // spine top glint
+            if (V.noise(b * 5.1 + s) > 0.8) band(ctx, shX + 5 + b * 5, sy - bh + 3, 1, 3, '#c8b48a'); // label
           }
         }
         band(ctx, shX - 3, V.wl - 2, 156, 2, '#2e241e');
+        // tilted ladder against the cases
+        const lx = shX + 168;
+        if (lx < V.w) {
+          for (let i = 0; i < 9; i++) band(ctx, lx - Math.round(i * 0.8), V.wl - 8 - i * 10, 1, 10, '#5e4632');
+          for (let i = 0; i < 9; i++) band(ctx, lx + 6 + Math.round(i * 0.8), V.wl - 8 - i * 10, 1, 10, '#54402c');
+          for (let i = 1; i < 6; i++) band(ctx, lx - Math.round(i * 0.8) + 1, V.wl - 6 - i * 10, 7, 1, '#6a5038');
+        }
+      }
+      // the reading table with a green banker's lamp and papers
+      const tx = Math.round(120 - V.cam * 0.9);
+      if (tx > -80 && tx < V.w + 40) {
+        const ty = V.wl - 24;
+        band(ctx, tx, ty, 74, 4, '#6a4630'); band(ctx, tx, ty, 74, 1, '#7e5a3e');
+        band(ctx, tx + 3, ty + 4, 4, 20, '#4e3624'); band(ctx, tx + 67, ty + 4, 4, 20, '#4e3624');
+        // open register
+        band(ctx, tx + 14, ty - 4, 26, 3, '#f0e8d4'); band(ctx, tx + 14, ty - 4, 13, 3, '#e2d8c0');
+        for (let l = 0; l < 3; l++) band(ctx, tx + 16 + l * 5, ty - 3, 4, 1, '#8a7a5a');
+        // banker's lamp with a warm pool
+        band(ctx, tx + 48, ty - 2, 3, 6, '#3e3e46'); band(ctx, tx + 44, ty - 8, 12, 3, '#2e4a34');
+        band(ctx, tx + 46, ty - 6, 8, 2, '#3e5a40');
+        glow(ctx, tx + 50, ty - 6, 26, '#f2c86a', 0.20);
+        ctx.save(); ctx.globalAlpha = 0.85;
+        band(ctx, tx + 49, ty - 6, 2, 2, '#f8e2a0');
+        ctx.restore();
+        // loose papers
+        band(ctx, tx + 54, ty - 3, 12, 2, '#e8e0cc'); band(ctx, tx + 58, ty - 5, 10, 2, '#d8d0bc');
+      }
+      // the card cabinet with brass knobs
+      const cx2 = Math.round(430 - V.cam * 0.9);
+      if (cx2 > -70 && cx2 < V.w + 40) {
+        const cy = V.wl - 6;
+        band(ctx, cx2, cy - 30, 40, 30, '#5a4436'); band(ctx, cx2, cy - 30, 40, 2, '#6e5644');
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+          band(ctx, cx2 + 3 + c * 12, cy - 27 + r * 7, 10, 6, '#6a5442');
+          band(ctx, cx2 + 7 + c * 12, cy - 25 + r * 7, 2, 2, '#c9a227');
+        }
+      }
+      // wall clock and a framed portrait
+      const wx2 = Math.round(360 - V.cam * 0.9);
+      if (wx2 > -30 && wx2 < V.w + 20) {
+        band(ctx, wx2 - 7, 26, 14, 20, '#3a2c24');
+        band(ctx, wx2 - 5, 28, 10, 14, '#e8e0cc');
+        band(ctx, wx2 - 1, 34, 1, 5, '#2a201c'); band(ctx, wx2, 34, 3, 1, '#2a201c');
+      }
+      // dust motes drifting in the window light
+      for (let i = 0; i < 8; i++) {
+        const mx = Math.round(96 + Math.sin(V.t * 0.35 + i * 2.3) * 26 - V.cam * 0.8);
+        const my = Math.round(winY + 40 + (i * 13 + V.t * 3.5) % (V.wl - winY - 44));
+        if (mx > 0 && mx < V.w) band(ctx, mx, my, 1, 1, '#d8ccb0');
       }
       // floor
       band(ctx, 0, V.wl, V.w, V.h - V.wl, '#3a2c24');
@@ -1231,10 +1759,23 @@
         const fy = Math.floor(mod(V.noise(i * 7.3) * h + V.t * 6, h - 3));
         band(ctx, x + fx, y + fy, 1, 1, '#f0f0f8');
       }
+    } else if (kind === 'night') {
+      band(ctx, x, y + h - 5, w, 5, '#1e2430');
+      // a gas lamp burning outside
+      band(ctx, x + (w >> 1) - 2, y + 3, 4, 4, '#f2c86a');
+      band(ctx, x + (w >> 1) - 1, y + 2, 2, 1, '#f8e2a0');
+      ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = '#f2c86a';
+      ctx.fillRect(x - 8, y + h, w + 16, V.wl - y - h); ctx.restore();
+    } else if (kind === 'louvred') {
+      // tropical louvres: slats over a hard sea view
+      band(ctx, x, y + h - 5, w, 5, '#2a7a98');
+      band(ctx, x + 3, y + h - 3, 5, 1, '#d8eef4');
+      for (let i = 0; i < 5; i++) band(ctx, x, y + 1 + i * Math.floor((h - 4) / 5), w, 2, '#3e3226');
+      for (let i = 0; i < 5; i++) band(ctx, x, y + 2 + i * Math.floor((h - 4) / 5), w, 1, '#5e4e3a');
     }
     band(ctx, x + (w >> 1), y, 1, h, '#2a2018'); band(ctx, x, y + (h >> 1), w, 1, '#2a2018');
     band(ctx, x - 3, y + h + 2, w + 6, 2, '#5a4434');
-    if (kind === 'sea' || kind === 'summer' || kind === 'grey') {   // daylight falling into the room
+    if (kind === 'sea' || kind === 'summer' || kind === 'grey' || kind === 'louvred') {   // daylight falling into the room
       ctx.save(); ctx.globalAlpha = kind === 'grey' ? 0.05 : 0.08; ctx.fillStyle = '#fff4d0';
       ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w + 22, V.wl); ctx.lineTo(x + 14, V.wl); ctx.fill();
       ctx.restore();
@@ -1466,28 +2007,89 @@
       roomEnds(ctx, V);
     },
     office(ctx, V) {
-      walls(ctx, V, { wall: '#8a8a78', wallD: '#7a7a6a', beam: '#3a3a34', panel: '#5a4a3a', panelD: '#45382c', floor: '#6a5a44', floorD: '#584a38', base: '#3a3028', stripe: 16 });
+      const OL = (LOOKS[V.chapterId] || {}).office || {};
+      walls(ctx, V, OL.walls || { wall: '#8a8a78', wallD: '#7a7a6a', beam: '#3a3a34', panel: '#5a4a3a', panelD: '#45382c', floor: '#6a5a44', floorD: '#584a38', base: '#3a3028', stripe: 16 });
       const wl = V.wl;
-      doorway(ctx, V, 30, '#5a5a7e');
+      doorway(ctx, V, 30, OL.door || '#5a5a7e');
       ironStove(ctx, V, 72);
       wallClock(ctx, V, 108, wl - 66);
-      // wall calendar
+      // wall calendar (or a theme wall-piece in its place)
       const kw = pixelTextWidth('JANUAR') + 6, kx = X(V, 140) - (kw >> 1);
       if (inView(V, kx, kw)) {
-        band(ctx, kx, wl - 64, kw, 26, '#e8e0cc'); band(ctx, kx, wl - 64, kw, 8, '#a83a30');
-        pixelText(ctx, 'JANUAR', kx + 3, wl - 63, '#f4ead4');
-        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) band(ctx, kx + 3 + c * 4, wl - 53 + r * 4, 3, 2, r === 1 && c === 3 ? '#a83a30' : '#8a8274');
+        if (OL.board) {   // a cork notice board with pinned papers
+          band(ctx, kx - 2, wl - 66, kw + 4, 30, '#6a4a32');
+          band(ctx, kx, wl - 64, kw, 26, '#a8865e');
+          band(ctx, kx + 2, wl - 60, 10, 8, '#e8e0cc'); band(ctx, kx + 14, wl - 56, 12, 10, '#e2d8c0');
+          band(ctx, kx + 6, wl - 58, 6, 1, '#8a7a5a'); band(ctx, kx + 16, wl - 52, 8, 1, '#8a7a5a');
+        } else {
+          band(ctx, kx, wl - 64, kw, 26, '#e8e0cc'); band(ctx, kx, wl - 64, kw, 8, '#a83a30');
+          pixelText(ctx, 'JANUAR', kx + 3, wl - 63, '#f4ead4');
+          for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) band(ctx, kx + 3 + c * 4, wl - 53 + r * 4, 3, 2, r === 1 && c === 3 ? '#a83a30' : '#8a8274');
+        }
       }
       // standing desk where the register lies open
       const dx = X(V, 178);
       if (inView(V, dx - 12, 26)) {
-        band(ctx, dx - 12, wl - 22, 24, 4, '#6a4630'); band(ctx, dx - 12, wl - 18, 24, 1, '#4a3020');
+        band(ctx, dx - 12, wl - 22, 24, 4, OL.deskTop || '#6a4630'); band(ctx, dx - 12, wl - 18, 24, 1, '#4a3020');
         band(ctx, dx - 10, wl - 18, 3, 18, '#4a3020'); band(ctx, dx + 7, wl - 18, 3, 18, '#4a3020');
-        band(ctx, dx - 9, wl - 24, 18, 2, '#f0e8d4'); band(ctx, dx, wl - 24, 1, 2, '#8a7a5a');
+        band(ctx, dx - 9, wl - 24, 18, 2, OL.sheet || '#f0e8d4'); band(ctx, dx, wl - 24, 1, 2, '#8a7a5a');
         band(ctx, dx + 8, wl - 27, 1, 4, '#1a1410');
+        if (OL.baize) {   // green baize over the desk (the war commission)
+          band(ctx, dx - 13, wl - 25, 26, 3, '#2e5a44'); band(ctx, dx - 13, wl - 25, 26, 1, '#3e6a54');
+          band(ctx, dx - 8, wl - 28, 2, 4, '#e8dcc0'); band(ctx, dx + 4, wl - 29, 2, 5, '#e8dcc0');
+          band(ctx, dx - 8, wl - 31, 1, 3, '#d8b060'); band(ctx, dx + 5, wl - 32, 1, 3, '#d8b060');
+        }
+        if (OL.mapSheet) {   // a fortress map pinned over the sheet
+          band(ctx, dx - 8, wl - 26, 16, 3, '#c8d4dc'); band(ctx, dx - 5, wl - 25, 10, 1, '#4e6a8a');
+        }
       }
       ledgers(ctx, V, 218, wl - 74, 72, 3, 9);
-      windowAt(ctx, V, 300, wl - 64, 20, 22, 'snow');
+      windowAt(ctx, V, 300, wl - 64, 20, 22, OL.winKind || 'snow');
+      // ---- signature props per office theme ----
+      if (OL.fan) {   // a slow ceiling fan, St. Croix
+        const fx = X(V, 200); if (inView(V, fx - 20, 40)) {
+          band(ctx, fx - 1, 6, 2, 6, '#3e3226');
+          const a = V.t * 2.2;
+          for (let k = 0; k < 3; k++) {
+            const ang = a + k * (Math.PI * 2 / 3);
+            band(ctx, fx + Math.round(Math.cos(ang) * 12) - 6, 10 + Math.round(Math.sin(ang) * 4), 12, 2, k % 2 ? '#5e5448' : '#6a6052');
+          }
+        }
+      }
+      if (OL.palmPot) {   // a potted palm by the window
+        const px = X(V, 332); if (inView(V, px - 6, 14)) {
+          band(ctx, px, wl - 10, 8, 8, '#8a4434'); band(ctx, px - 1, wl - 10, 10, 2, '#a05a44');
+          band(ctx, px + 3, wl - 18, 2, 9, '#4e6a3e');
+          band(ctx, px - 3, wl - 22, 10, 4, '#4e6a3e'); band(ctx, px - 1, wl - 24, 7, 3, '#5e7a4a');
+        }
+      }
+      if (OL.bales) {   // paper bales stacked by the door
+        const bx = X(V, 58); if (inView(V, bx - 6, 26)) {
+          band(ctx, bx, wl - 8, 16, 8, '#d8d0bc'); band(ctx, bx + 2, wl - 15, 14, 7, '#e8e0cc');
+          band(ctx, bx + 1, wl - 6, 14, 1, '#8a7a5a'); band(ctx, bx + 3, wl - 13, 12, 1, '#8a7a5a');
+        }
+      }
+      if (OL.typeRack) {   // composing type cases and drying proofs, the print shop
+        const rx = X(V, 258); if (inView(V, rx - 6, 40)) {
+          band(ctx, rx, wl - 40, 30, 3, '#5e4632');
+          for (let i = 0; i < 2; i++) {
+            band(ctx, rx + i * 16, wl - 36, 14, 8, '#7a5e3e');
+            for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++)
+              band(ctx, rx + i * 16 + 1 + c * 2, wl - 35 + r * 2, 1, 1, '#3e3226');
+          }
+          band(ctx, rx + 4, wl - 30, 20, 1, '#6e5438');
+          band(ctx, rx + 6, wl - 28, 8, 6, '#e8e0cc'); band(ctx, rx + 8, wl - 26, 4, 2, '#8a7a5a');
+        }
+      }
+      if (OL.mapRack) {   // a tube rack with rolled maps, the drawing office
+        const mx = X(V, 260); if (inView(V, mx - 6, 40)) {
+          band(ctx, mx, wl - 52, 3, 52, '#4e3e30'); band(ctx, mx + 28, wl - 52, 3, 52, '#443628');
+          for (let i = 0; i < 4; i++) {
+            band(ctx, mx + 3, wl - 46 + i * 9, 25, 2, i % 2 ? '#c8d4dc' : '#b8c0cc');
+            band(ctx, mx + 3, wl - 44 + i * 9, 25, 2, i % 2 ? '#a8b4c0' : '#98a4b0');
+          }
+        }
+      }
       roomEnds(ctx, V);
     },
     // Langø: the farmhouse kitchen and dairy, where Ane Marie kept the books.
