@@ -161,6 +161,51 @@ found and repaired in the process:
 identifiable from art alone; nothing contradicts place and date — now
 including weather.
 
+## P2 — December 2026 pass 3: local buildings for themed chapters [FIXED]
+
+The audit of the themed outdoor scenes found four **wrong-building errors**
+and finished backlog item 3 (building variety):
+
+- **Egernsund 1932 stood in Fredrikstad 1801 and Helsingør 1778-1843
+  [FIXED].** The `street` painter hardcoded the 1932 yellow-brick birth
+  house, the 1932 register office (mansard roof, REGISTER sign), the
+  Egernsund brickworks silhouette and two gas lamps into every street
+  chapter without flags. ch20 and ch22 now get their own buildings:
+  `helsingorStue` (plaster gable-to-street house, fanlight door) +
+  `helsingorPakhus` (tarred harbour warehouse with hoist hatch), and
+  `fredrikstadGaar` (ochre timber gård nr. 18, lit gable window) +
+  `fredrikstadExer` (plaster garrison block with the Dannebrog on its
+  pole), with `noWorks` and `noLamps` (gas lamps post-date both streets).
+- **Snogbæk's fisherman cottage stood in Fredrikstad 1740-1829 [FIXED].**
+  The `coast` painter hardcoded `B.snogbaek` — including its front()
+  court notice, which is ch03's puzzle prop — so ch15's harbour showed it.
+  ch15 now sets `noHouse: true` (the bastion, fortress tower and galeas
+  carry the scene).
+- **The Nybøl farmhouses stood in Eldorado [FIXED].** ch11's look sets
+  `noHouses: true`, but the `farm` painter ignored the flag and drew
+  Nybøl's barn and house in Misiones; the flag is now respected.
+- **grainField stalks grew through the house walls [FIXED].** The mark
+  pass drew after the buildings, so ch23's wheat stripe cut across the
+  façades. `grainField` now draws before the houses, the other marks
+  keep their order.
+
+New per-look building keys ( painters fall back to the originals ):
+`farm` reads `stueB`/`barnB`, `street` reads `homeB`/`officeB`, `coast`
+reads `coastB`. Thirteen new configs in `B`: `vosnaesStue` (half-timbered,
+bread oven, its door kept on the x=387 hotspot), `vosnaesBarn` (brick
+arch threshing gate), `fuglslevHouse` (yellow Djursland brick), 
+`fuglslevSmithy` (tarred timber, glowing forge window, smoking chimney —
+stands under the x=500 «smeden» hotspot), `herlufmagleStue`,
+`herlufmagleLaenge`, `tyrstingStue` (shutters, firewood), `tyrstingBarn`,
+`hovenStue` (peat lean-to), `helsingorStue`, `helsingorPakhus`,
+`fredrikstadGaar`, `fredrikstadExer`; ch18 reuses `vosnaesBarn`. ch01/ch30 keep the Nybøl originals;
+ch02/ch03 keep Egernsund and Snogbæk.
+
+**Acceptance criteria.** No building contradicts its chapter's place and
+date; every themed farm/street/coast scene carries local architecture.
+Verified in-browser (warp + screenshot per chapter) and by a Node painter
+smoke test over all themed chapter ids at two camera positions.
+
 ## Rules this work follows
 
 - Meaningful detail only: shape recognition, material definition, depth,
