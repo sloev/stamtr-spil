@@ -124,6 +124,43 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
    fixed screen x regardless of cam; themed day scenes have no sun disc.
    A per-look sun/moon position would stabilise lighting direction.
 
+## P2 — December 2026 pass 2: chapters 25-30 [FIXED]
+
+Chapters 25-27 were written after the scene-theme pass and chapters 28-30
+are new; all six now have their own look, and one global art error was
+found and repaired in the process:
+
+- **Weather was global, not per-chapter [FIXED].** The `FX.street` layer
+  painted falling snow on *every* street room: Bangkok 1912, spring Møn
+  1657, Magleby 1665-1719, red-dust Kimberley 1934 and the October 1807
+  bombardment night all snowed. `FX.street` now reads the chapter look and
+  only draws snow when a look opts in (`weather: 'snow'`): ch16, ch20 and
+  ch22 (census day 1 February 1801) keep their shipped snow; ch03 (spring/
+  summer 1932) gets a minimal `{ weather: 'none' }` entry; chapters without
+  a look entry (ch02's January 1932) keep the default.
+- **LOOKS for ch25-30 [FIXED].** ch25 Bangkok (tropical sky, dusty road,
+  the Chao Phraya as the horizon band, palms, power lines, a tramway wagon,
+  a rice barge and steam launch, and a Siam Electric office with louvred
+  window, fan, potted palm and pale-green walls); ch26 Møn (spring over the
+  sound, chalk cliff, galeas, brick gables, hawthorn); ch27 Tyrstinggaard
+  (autumn dusk farm); ch29 Magleby (spring green, thatch cottage row,
+  church far, field wall); ch30 Nybøl 1940 (grey November, dry-grass tuft
+  override `tuftC`/`tuftC2`, bare elms, henhouse with wire run).
+- **New landmark painters [FIXED].** `powerLines`, `tramway`, `riverBarge`,
+  `chalkCliff` (solid mass with striations and green cap, anchored to the
+  sea band — first attempt drew segmented blocks that read as pickets),
+  `thatchRow`, `henhouse`, `bareTrees`. `street` learned a `noWorks` flag
+  so the Egernsund brickworks silhouette can be skipped; `farm` learned
+  `tuftC`/`tuftC2` overrides.
+- **Verified in-browser** via headless screenshots of ch25 (street + Siam
+  Electric office), ch26 (cliff composition), ch27, ch28 archive, ch29
+  (thatch row) and ch30 (November farm) — no snow in tropical/spring
+  scenes, landmarks readable at game size.
+
+**Acceptance criteria.** Same as P0: every chapter's main scene
+identifiable from art alone; nothing contradicts place and date — now
+including weather.
+
 ## Rules this work follows
 
 - Meaningful detail only: shape recognition, material definition, depth,

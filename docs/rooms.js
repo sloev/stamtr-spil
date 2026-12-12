@@ -938,6 +938,8 @@
     ch08: { // Vosnæsgaard 1792: manor fields behind a stone gate avenue
       day: true, ground: ['#8a7a4e', '#7a6c42', '#5e5232'], path: '#a89870',
       hillC: '#5e6a48', marks: ['manorFar', 'stoneGate'] },
+    ch03: { // 1932: the three dates fall in spring and summer — no snow
+      weather: 'none' },
     ch10: { // St. Croix 1918: hard Caribbean midday over the cane fields
       day: true, noHouse: true,
       sky: ['#2a8ab8', '#55a8c8', '#8ac4dc', '#c4e0e8', '#e8f0ec'],
@@ -972,7 +974,7 @@
       office: { walls: { wall: '#8a94a0', wallD: '#7a8490', beam: '#2e343e', panel: '#4e5662', panelD: '#3e4650', floor: '#5e5a4c', floorD: '#524e42', base: '#34302a', stripe: 16 },
         winKind: 'grey', door: '#3e4450', board: true, mapRack: true, mapSheet: true } },
     ch16: { // Copenhagen 1886: gas lamps, brick gables, the print shop
-      night: true, noSnow: true, noLamps: true,
+      night: true, noSnow: true, noLamps: true, weather: 'snow',
       sky: ['#1a2036', '#28304c', '#3e4460', '#5a5876', '#8a6a76'],
       ground: ['#5a5462', '#4c4856', '#383440'], path: '#6a6472',
       hillC: '#2a3048', cloud: '#3e4258', marks: ['brickGables', 'printshop', 'gasLamps', 'nightWindows'],
@@ -990,11 +992,13 @@
       ground: ['#8a7a5a', '#7a6c50', '#5c5238'], path: '#a8986e',
       hillC: '#6e6a4e', cloud: '#f0f2f0', marks: ['heathMounds', 'peatStack', 'waterMill', 'factoryHall'] },
     ch20: { // Helsingør 1778-1843: Kronborg above the sound
+      weather: 'snow',
       sky: ['#4a6a92', '#6a8aac', '#92b0c4', '#bcd0da', '#e0e6e2'],
       sea: true, seaC: '#2e6284', seaHi: '#9cc8dc',
       ground: ['#8a846c', '#7c7662', '#605c4c'], path: '#a89e7e',
       hillC: '#4c6a56', cloud: '#f4f6f4', marks: ['fortressTowerFar', 'bastion', 'galeas'] },
-    ch22: { // Fredrikstad 1801: census day in the garrison street
+    ch22: { // Fredrikstad 1801: census day 1 February in the garrison street
+      weather: 'snow',
       sky: ['#6a8aaa', '#8aa4bc', '#aebfd0', '#d2dde2', '#e8e8e0'],
       sea: true, seaC: '#3e6a86', seaHi: '#b0d2e0',
       ground: ['#90907c', '#82826e', '#666656'], path: '#b0a88e',
@@ -1003,7 +1007,37 @@
       day: true,
       sky: ['#5e88ac', '#80a2bc', '#a6c2d0', '#cce0e0', '#eceeec'],
       ground: ['#7a8a48', '#6e7e42', '#566432'], path: '#b2a274',
-      hillC: '#587a4e', cloud: '#f6f8f6', marks: ['manorFar', 'avenue', 'grainField'] }
+      hillC: '#587a4e', cloud: '#f6f8f6', marks: ['manorFar', 'avenue', 'grainField'] },
+    ch25: { // Bangkok 1900-1931: tropical street under power lines, the Chao Phraya at the end
+      day: true, noSnow: true, noStars: true, noHouses: true, noWorks: true,
+      sea: true, seaC: '#3e7282', seaHi: '#7ab0b8', foam: '#e8f0ec',
+      sky: ['#4a8ab0', '#6ea2c0', '#96bcd2', '#c2d8e0', '#e6e8da'],
+      ground: ['#8a7a5e', '#7a6a50', '#5e523e'], path: '#a8987a',
+      hillC: '#4e6a52', cloud: '#f4f6ee',
+      marks: ['palms', 'powerLines', 'tramway', 'riverBarge'],
+      office: { walls: { wall: '#c2c2ac', wallD: '#b2b29c', beam: '#4e4632', panel: '#4a5a50', panelD: '#3c4c42', floor: '#8a7a56', floorD: '#7a6c48', base: '#3a3028', stripe: 12 },
+        winKind: 'louvred', door: '#4a5a50', board: true, fan: true, palmPot: true, deskTop: '#4e4632', sheet: '#f2ecd8' } },
+    ch26: { // Møn 1657: spring over the sound, the chalk cliff and a galeas at anchor
+      day: true, noSnow: true, noStars: true, noHouses: true, noWorks: true,
+      sea: true, seaC: '#3e6a8a', seaHi: '#a8cede', foam: '#e8f0f0',
+      sky: ['#5e86a8', '#7a9abc', '#9cb4cc', '#c6d4da', '#e2e6dc'],
+      ground: ['#8a8272', '#7a7264', '#5e584c'], path: '#a89e8c',
+      hillC: '#4e6a52', cloud: '#f4f6f0', marks: ['brickGables', 'chalkCliff', 'galeas', 'hawthorn'] },
+    ch27: { // Tyrstinggaard 1875: an East Jutland tenant farm in late autumn
+      day: true, noSnow: true,
+      sky: ['#7e7e88', '#92868c', '#a89896', '#c2ae9c', '#d8c4b0'],
+      ground: ['#8a6a4a', '#7a5c40', '#5e4630'], path: '#a88a68',
+      hillC: '#5e6a4a', cloud: '#e4d8c8', marks: ['thatchBarn', 'hawthorn'] },
+    ch29: { // Magleby 1665-1719: thatch cottages along the village street, the church by the fields
+      day: true, noSnow: true, noStars: true, noHouses: true, noWorks: true,
+      sky: ['#6e8ea8', '#8aa2b8', '#a8bcd0', '#c8d6dc', '#e2e6dc'],
+      ground: ['#7e8a5e', '#6e7a50', '#565e3c'], path: '#a89870',
+      hillC: '#4e6a4a', cloud: '#f0f2ea', marks: ['thatchRow', 'churchFar', 'fieldWall'] },
+    ch30: { // Nybøl 5 November 1940: a grey census morning, bare elms and the hen run
+      day: true, noSnow: true, tuftC: '#5e5638', tuftC2: '#6e6a44',
+      sky: ['#6e6e7a', '#7e7e8a', '#92929c', '#a8a8b0', '#c2c2c4'],
+      ground: ['#6e5a44', '#5e4c3a', '#463828'], path: '#8a7c68',
+      hillC: '#5e5a4e', cloud: '#d8d8da', marks: ['henhouse', 'bareTrees', 'thatchBarn'] }
   };
   // Far manor wing for the manor chapters (Vosnæsgaard, Herlufmagle).
   function manorFar(ctx, V) {
@@ -1368,10 +1402,122 @@
     }
   }
 
+  /* ---- landmarks for chapters 25-30: Bangkok, Møn, Magleby, Nybøl 1940 ---- */
+  // Bangkok 1912: creosoted poles with a crossarm; two sagging wires between them
+  function powerLines(ctx, V) {
+    const yb = V.wl - 2;
+    for (let i = 0; i < 3; i++) {
+      const x = X(V, 150 + i * 210);
+      if (x < -40 || x > V.w + 40) continue;
+      const top = yb - 52;
+      band(ctx, x, top, 3, 52, '#4e3e30'); band(ctx, x, top, 3, 2, '#3e3024');
+      band(ctx, x - 9, top + 3, 21, 2, '#4e3e30');        // crossarm
+      band(ctx, x - 8, top + 5, 2, 2, '#3e3024'); band(ctx, x + 6, top + 5, 2, 2, '#3e3024');
+      band(ctx, x + 9, top + 6, 1, 10, '#26221e');        // drop wire toward a roof
+    }
+    for (let i = 0; i < 2; i++) {
+      const x1 = X(V, 150 + i * 210), x2 = X(V, 360 + i * 210);
+      if (x1 < -40 || x2 < 0 || x2 > V.w + 40 || x2 <= x1) continue;
+      for (let t = 0; t <= 24; t++) {
+        const px = Math.round(x1 + (x2 - x1) * t / 24);
+        const sag = Math.round(Math.sin(Math.PI * t / 24) * 5);
+        band(ctx, px, V.wl - 50 + sag + (i ? 1 : 0), 2, 1, '#26221e');
+      }
+    }
+  }
+  // Bangkok: a Siamese Tramway wagon far down the street, trolley pole up
+  function tramway(ctx, V) {
+    const x = X(V, 470); if (x < -80 || x > V.w + 80) return;
+    const y = V.horizon + 2;
+    band(ctx, x - 26, y - 12, 52, 12, '#5a6a5e');
+    band(ctx, x - 26, y - 12, 52, 2, '#6a7a6e');
+    band(ctx, x - 26, y, 52, 1, '#2e2824');
+    for (let i = 0; i < 4; i++) band(ctx, x - 20 + i * 11, y - 8, 6, 5, '#c8d8dc');
+    band(ctx, x - 26, y - 16, 2, 5, '#3a322a'); band(ctx, x - 24, y - 22, 1, 7, '#3a322a');
+  }
+  // Bangkok: a rice barge with mast and a small steam launch on the river band
+  function riverBarge(ctx, V) {
+    const x = X(V, 90);
+    if (x < -70 || x > V.w + 70) return;
+    const y = V.horizon - 1;
+    band(ctx, x - 18, y, 36, 3, '#4a3628');
+    band(ctx, x - 12, y - 3, 22, 3, '#5e4a36');
+    band(ctx, x + 4, y - 14, 1, 14, '#3a322a');
+    band(ctx, x - 2, y - 9, 6, 4, '#d8d0bc');
+    const lx = X(V, 620);
+    if (lx < V.w + 60 && lx > -60) {
+      band(ctx, lx - 8, y, 16, 2, '#3e4440');
+      band(ctx, lx + 2, y - 6, 2, 6, '#26221e');
+      for (let k = 0; k < 3; k++) band(ctx, lx + 3 + Math.round(Math.sin(V.t * 0.6 + k) * 2), y - 9 - k * 3, 3, 2, k % 2 ? '#a8a4a0' : '#b8b4b0');
+    }
+  }
+  // Møn: the white chalk cliff — one solid mass along the horizon with a
+  // green cap, vertical striations and a debris fan meeting the sea band
+  function chalkCliff(ctx, V) {
+    const x0 = X(V, 240);
+    if (x0 > V.w + 320 || x0 < -320) return;
+    const base = V.horizon, W = 300;
+    for (let c = 0; c < W; c++) {
+      const t = c / W;
+      const h = Math.round(10 + 14 * Math.sin(Math.PI * t));
+      const x = x0 + c;
+      band(ctx, x, base - h, 1, h + 2, c % 7 < 5 ? '#ecead8' : '#dcd8c4');
+      band(ctx, x, base - h, 1, 3, '#5e7a4a');
+      if (c % 23 === 0) band(ctx, x, base - h + 4, 1, Math.max(2, h - 8), '#c8c2b2');
+    }
+    band(ctx, x0, base, W, 2, '#c8c2b2');
+  }
+  // Magleby 1665-1719: a row of low thatched cottages along the village street
+  function thatchRow(ctx, V) {
+    const x0 = X(V, 160);
+    if (x0 > V.w || x0 < -280) return;
+    for (let i = 0; i < 3; i++) {
+      const x = x0 + i * 92, yb = V.wl - 2, w = 64, h = 26 + (i % 2) * 4;
+      band(ctx, x, yb - h, w, h, i % 2 ? '#c2b088' : '#d8c898');
+      for (let r = 0; r < 12; r++) {
+        const rw = w + r * 2;
+        band(ctx, x - r, yb - h - 12 + r, rw, 1, r % 2 ? '#c8a85a' : '#b8984e');
+      }
+      band(ctx, x - 2, yb - h - 13, w + 4, 1, '#8a7440');
+      band(ctx, x + 8, yb - 10, 8, 10, '#4e3a28');
+      band(ctx, x + 40, yb - 14, 9, 9, '#f2e2b8'); band(ctx, x + 40, yb - 14, 9, 1, '#5e4a34');
+      band(ctx, x, yb, w, 2, '#8a8478');
+    }
+  }
+  // Nybøl 1940: a board henhouse with nest-box window and a wire run
+  function henhouse(ctx, V) {
+    const x = X(V, 600); if (x < -60 || x > V.w + 60) return;
+    const yb = V.wl - 2;
+    band(ctx, x, yb - 16, 34, 16, '#5e4632');
+    for (let r = 0; r < 10; r++) band(ctx, x - 2 - r, yb - 26 + r, 38 + r * 2, 1, r % 2 ? '#8a7448' : '#7a6440');
+    band(ctx, x - 3, yb - 27, 42, 1, '#4a3e28');
+    band(ctx, x + 4, yb - 10, 8, 10, '#26221e');            // the dark doorway
+    band(ctx, x + 20, yb - 11, 7, 6, '#f2e2b8');            // the nest-box window
+    for (let i = 0; i < 5; i++) band(ctx, x + 40 + i * 12, yb - 9, 1, 9, '#4e4438');
+    for (let i = 0; i < 4; i++) band(ctx, x + 40, yb - 7, 48, 1, '#6e685c');
+    for (let i = 0; i < 4; i++) band(ctx, x + 40, yb - 3, 48, 1, '#6e685c');
+  }
+  // Nybøl in November: dark trunks with a low lattice of bare branches
+  function bareTrees(ctx, V) {
+    for (let i = 0; i < 4; i++) {
+      const x = X(V, 200 + i * 130);
+      if (x < -20 || x > V.w + 20) continue;
+      const yb = V.wl - 2, h = 30 + (i % 2) * 8;
+      band(ctx, x, yb - h, 3, h, '#4e4034');
+      for (let b = 0; b < 5; b++) {
+        const by = yb - h + 4 + b * 5, w = h - b * 6;
+        band(ctx, x - Math.round(w / 4), by, Math.round(w / 2), 1, '#4e4034');
+        band(ctx, x + Math.round(w / 4), by - 2, 1, 3, '#3e3228');
+        band(ctx, x - Math.round(w / 4) - 1, by - 2, 1, 3, '#3e3228');
+      }
+    }
+  }
+
   const LMARK = { manorFar, stoneGate, palms, sugarMill, fieldWall, yerbaRows,
     araucaria, missionFar, headframe, shackRow, mullock, burntGables,
     rampartCannon, smokeNight, bastion, fortressTower, fortressTowerFar, galeas, brickGables,
     printshop, gasLamps, nightWindows, thatchBarn, hawthorn,
+    powerLines, tramway, riverBarge, chalkCliff, thatchRow, henhouse, bareTrees,
     churchFar: (ctx, V) => churchFar(ctx, V, 540, 0.5),
     heathMounds, peatStack, waterMill, factoryHall, avenue, grainField };
 
@@ -1398,7 +1544,7 @@
       if (L.sea) { band(ctx, 0, V.horizon - 2, V.w, 4, L.seaC || '#3a6a8a'); band(ctx, 0, V.horizon - 2, V.w, 1, L.seaHi || '#4a7a98'); }
       const g = L.ground || ['#7a5c40', '#6b4a34', '#54381f'];
       ground(ctx, V, g[0], g[1], g[2], L.path || '#8a6a48', V.wl - 2);
-      grassTufts(ctx, V, 31, L.day ? '#5e6a3c' : '#4a3a28', L.day ? '#7a8a4c' : '#5c4a34', V.horizon + 6, V.wl - 12);
+      grassTufts(ctx, V, 31, L.tuftC || (L.day ? '#5e6a3c' : '#4a3a28'), L.tuftC2 || (L.day ? '#7a8a4c' : '#5c4a34'), V.horizon + 6, V.wl - 12);
       house(ctx, V, 470, B.nybolBarn);
       house(ctx, V, 330, B.nybolHouse);
       (L.marks || []).forEach(k => LMARK[k](ctx, V));
@@ -1428,7 +1574,7 @@
         ctx.fillRect(Math.floor(n1 * V.w), V.horizon + 4 + Math.floor(n2 * (V.wl - V.horizon - 6)), 3 + Math.floor(n2 * 4), 2);
       }
       if (!L.night && !L.noHouses) {
-        brickworks(ctx, V, 250, 0.3);
+        if (!L.noWorks) brickworks(ctx, V, 250, 0.3);
         house(ctx, V, 120, B.egernHome);   // warm window: the birth room
         house(ctx, V, 400, B.egernOffice);
         if (!L.noLamps) { lampPost(ctx, V, 300, true); lampPost(ctx, V, 560, false); }
@@ -2608,7 +2754,9 @@
 
   /* ---------- foreground effects, drawn over the characters ---------- */
   const FX = {
-    street(ctx, V) {  // falling snow, January 1932
+    street(ctx, V) {  // falling snow — chapters with a LOOKS entry opt in via weather:'snow'
+      const L = LOOKS[V.chapterId];
+      if (L && L.weather !== 'snow') return;
       ctx.fillStyle = '#f0f0f8';
       const W = V.w + 40;
       for (let i = 0; i < 48; i++) {
