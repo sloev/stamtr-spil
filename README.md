@@ -16,7 +16,7 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 
 ## Project status
 
-**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Twenty-four chapters ship, gated one story at a time:
+**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Thirty chapters ship, gated one story at a time:
 
 1. **En pige på avlsgården** — Nybøl, 5 November 1930 (the census day)
 2. **Klokken halv seks om morgenen** — Egernsund, 12 January 1932 (the birth and the civil register)
@@ -42,6 +42,12 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 22. **Husstanden i 1801** — Fredrikstad, 1 February 1801 (the census day at gård nr. 18: six baptized children, three names the pedigree never counted, the sister-stepmother; the mother's two dates stay preserved)
 23. **Kaptajnens søn** — Fredensborg–Vordingborg–Herlufmagle, 1808–1864 (the captain's jurist son: cand.jur., tiendekommissær, Viborggaard; «paa Oringe» stays a place, not a patient record)
 24. **Udnævnt efter døden** — the archive, present day (general Salomon Gedde promoted three days after his death; the collateral Fischer branch; the 1849 volunteer's three spellings — the originals stay unread)
+25. **Revisionskontoret i Bangkok** — Bangkok — Kobe, 1900–1931 (the Directory & Chronicle year by year: two brothers in one office entry; the Kobe «O. Gedde» and the two death-date year-sets stay open)
+26. **Brevene fra 1657** — Møn — Kurland, læst i nutiden (three chancery letters, grammar as evidence, the corrected archive reference; both identities stay open)
+27. **To årstalser** — Tyrstinggaard — St. Croix — Eldorado, læst i nutiden (two source families for one name: 1875–1954 against 1876–1951, kept apart without a merge)
+28. **To Frederik Ejler** — København 1683 — 1913, læst i nutiden (H. D. Lind's age arithmetic against the 1683 court protocol's wrong father claim; major Knud's identity stays open)
+29. **Matriklen fra 1665** — Magleby, Langeland, læst i nutiden (the pre-churchbook land register: names as traces to farms, bynames as keys — never as kinship)
+30. **Folketællingen 1940** — Nybøl, læst i nutiden (the 1940 census households as the map for a future DNA check of the family story; the census itself proves no paternity, and no living person is named)
 
 All art is procedural pixel art drawn at native resolution — no vector or smooth-scaled assets. Progress saves locally; the game is installable and playable offline (PWA).
 
