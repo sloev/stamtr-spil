@@ -120,13 +120,13 @@ of it stays uafklaret in the research.
   "id": "ch21",
   "order": 21,
   "title": "Stamtavlen og brevet",
-  "place": "Arkivet — trykte stamtavler og brevfromler",
+  "place": "Arkivet — trykte stamtavler og brevspor",
   "date": "1782–1913 — læst i nutiden",
   "room": "archive",
   "worldWidth": 600,
-  "objective": "Adskil stamtavlernes udsigter, læg den dokumenterede kæde i rækkefølge — og førs brevjagten derhen, hvor brevet endnu ikke er fundet.",
+  "objective": "Adskil stamtavlernes versioner, læg den dokumenterede kæde i rækkefølge — og før brevjagten derhen, hvor brevet endnu ikke er fundet.",
   "intro": [
-    "Læsesalen igen. Berit har fjernbredt tre ting: Hofmans gamle stamtavle, Personalhistorisk Tidsskrifts årgang 1882 — og en registraturudskrift fra Rigsarkivet, der peker på pakkerne «33 Bertouch, E.A. von».",
+    "Læsesalen igen. Berit har bredt tre ting ud: Hofmans gamle stamtavle, Personalhistorisk Tidsskrifts årgang 1882 — og en registraturudskrift fra Rigsarkivet, der peker på pakkerne «33 Bertouch, E.A. von».",
     "Officersslægten Gedde bar et navn, der ligner den uddøde adelsslægt Gjedde — og et våben, der ligner. Navne og våben er ikke beviser. Spørgsmålet er, hvad der faktisk kan dokumenteres: en kæde, et citeret brev — og en familiefortælling om Trankebar."
   ],
   "epilogue": [
@@ -134,15 +134,15 @@ of it stays uafklaret in the research.
     "Brevet af 17. februar 1782 er den stærkeste direkte kilde til generationen før Samuel Christoffer — men det er kun CITERET: originalen er ikke fundet, hverken i Generalia in folio «33 Bertouch» eller i Privatarkiv 5134.",
     "Og admiralen? Danmarks Adels Aarbog 1894 kaldte slægtens egen tro på forbindelsen absolut urigtig. Forskningens egen regel står fast: navnet og våbenet er ikke bevis. Trankebar-forbindelsen forbliver en familiefortælling — og spørgsmålet uafklaret."
   ],
-  "conclusion": "Dokumenteret: PHT 1882 (s. 170–174) trykker stamtavlen over officersfamilien Gedde/Gjedde — Samuel Christoffer Gjedde (1691–1766) fader til Hans Christoffer Gjedde (1738–1817), fader til Ove Samuel Gedde (1778–1843, gift 24.6.1806 med Frederikke Louise Dorthea Kleist); stamtavlen bygger på egne optegnelser, Benzons stamtavler, Lengnicks kirkebogsuddrag, Geheimearkivets samling og Rasmussens Gisselfeld-tavle; brevet af 17.2.1782 (citeret af Thiset 1882, s. 173) siger, at Samuel Christoffers far var oberst Christian Gjedde, kommandant på Møn, død 1707, gift med Charlotte von Geidem fra Kurland, søn af major Knud Gjedde — og IKKE kanselliråd Knud til Vadskærgaard (Hofmans rute er afvist); DAA 1894 kaldte brodersøn-antagelsen om ritmester Christian absolut urigtig; officerfamilien regnes for en anden familie end den uddøde adelsslægt Gjedde, og Trankebar-historien behandles som familiefortælling. Uafklaret: nedstamning fra admiral Ove Gjedde — den påståede rute er afvist, men fælles fjern oprindelse er ikke modbevist; originalbrevet af 1782 er ikke fundet (søgeruten er dokumenteret, søgningen uafsluttet); Christians fødselsår står i konflikt (1648 / ca. 1646 / 1639) indtil Stambog-opslaget er læst; de tre Knuds (major Knud d. 1658; kanselliråd Knud til Vadskærgaard d. 1707; brevbogenes Knud 1657) skal holdes adskilt.",
+  "conclusion": "Dokumenteret: PHT 1882 (s. 170–174) trykker stamtavlen over officersfamilien Gedde/Gjedde — Samuel Christoffer Gjedde (1691–1766) fader til Hans Christoffer Gjedde (1738–1817), fader til Ove Samuel Gedde (1778–1843, gift 24.6.1806 med Frederikke Louise Dorthea Kleist); stamtavlen bygger på egne optegnelser, Benzons stamtavler, Lengnicks kirkebogsuddrag, Geheimearkivets samling og Rasmussens Gisselfeld-tavle; brevet af 17.2.1782 (citeret af Thiset 1882, s. 173) siger, at Samuel Christoffers far var oberst Christian Gjedde, kommandant på Møn, død 1707, gift med Charlotte von Geidem fra Kurland, søn af major Knud Gjedde — og IKKE kancelliråd Knud til Vadskærgaard (Hofmans rute er afvist); DAA 1894 kaldte brodersøn-antagelsen om ritmester Christian absolut urigtig; officersfamilien regnes for en anden familie end den uddøde adelsslægt Gjedde, og Trankebar-historien behandles som familiefortælling. Uafklaret: nedstamning fra admiral Ove Gjedde — den påståede rute er afvist, men fælles fjern oprindelse er ikke modbevist; originalbrevet af 1782 er ikke fundet (søgeruten er dokumenteret, søgningen uafsluttet); Christians fødselsår står i konflikt (1648 / ca. 1646 / 1639) indtil Stambog-opslaget er læst; de tre Knuds (major Knud d. 1658; kancelliråd Knud til Vadskærgaard d. 1707; brevbogenes Knud 1657) skal holdes adskilt.",
   "keepsake": { "id": "stamtavlen-1882", "name": "Minde om stamtavlen i PHT 1882" },
   "notes": [
     "[DOKUMENTERET] PHT 1882 (1. række, 3. bind, s. 170–174): trykt stamtavle — Hans Christoffer Gjedde (1738–1817) søn af Samuel Christoffer Gjedde (1691–1766); Ove Samuel (1778–1843) søn af første ægteskab, viet 24.6.1806 til Frederikke Louise Dorthea Kleist; brødre Nicolai Wilhelm og Frederik Christoffer (claim gedde-officer-family-1882-lineage-correction).",
-    "[DOKUMENTERET] Brevet af 17. februar 1782 (citeret af A. Thiset, PHT 1882, s. 173): Samuel Christoffers far var oberst Christian Gjedde, kommandant på Møn, død 1707, 59 år, gift med Charlotte von Geidem fra Kurland — søn af major Knud Gjedde, der faldt i Ulfeldt-krigen. IKKE kanselliråd Knud Gjedde til Vadskærgaard, som Hofmans stamtavle hævdede.",
+    "[DOKUMENTERET] Brevet af 17. februar 1782 (citeret af A. Thiset, PHT 1882, s. 173): Samuel Christoffers far var oberst Christian Gjedde, kommandant på Møn, død 1707, 59 år, gift med Charlotte von Geidem fra Kurland — søn af major Knud Gjedde, der faldt i Ulfeldt-krigen. IKKE kancelliråd Knud Gjedde til Vadskærgaard, som Hofmans stamtavle hævdede.",
     "[FORTOLKNING] Arbejdskæden major Knud Gjedde → oberst Christian Gjedde (d. 1707) → Samuel Christoffer (1691–1766) → Hans Christoffer (1738–1817) → Ove Samuel (1778–1843): ledet før 1707 hviler på det citerede brev — originalen er ikke fundet. Benzons forbindelse mellem major Knud og Brostrup Gjedde/Dorte Pallesdatter Ulfeld er afvist som utilstrækkeligt underbygget (claim gedde-officer-family-1882-lineage-correction).",
-    "[DOKUMENTERET] Danmarks Adels Aarbog 1894, s. 123: officerfamilien troede, at ritmester Christian Giedde (d. 1705) var brodersøn af rigsadmiral Ove Giedde — påstanden var «absolut urigtig»; ingen anden forbindelse til den adelige slægt var påvist, og en sådan var ikke sandsynlig (claim gedde-early-officer-line-and-ove-giedde-dispute).",
-    "[DOKUMENTERET] Forskningens framing (story navnet-gedde-og-kaptajnen): den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde; Trankebar-forbindelsen (admiral Ove Gjedde, kolonien 1620) behandles som familiefortælling, indtil et bevis dukker op. p216: intet i kilderne om, at Ove Samuel var i Trankebar.",
-    "[FORTOLKNING] De tre Knuds skal holdes adskilt: major Knud Gjedde (d. 1658, faldt i Ulfeldt-krigen — brevets forfader); kanselliråd Knud Gjedde til Vadskærgaard (d. 1707, admiralsønnen — Hofmans afviste rute); Knud Giedde i Kancelliets Brevbøger 1657 (officer 1657, major 1659, senere amtmand — brevene navngiver ingen far; mest sandsynlig Oves søn, som arbejdshypotese). Navnesammenfald har gjort fejlslutninger sandsynlige (claim gedde-early-officer-line-and-ove-giedde-dispute).",
+    "[DOKUMENTERET] Danmarks Adels Aarbog 1894, s. 123: officersfamilien troede, at ritmester Christian Giedde (d. 1705) var brodersøn af rigsadmiral Ove Giedde — påstanden var «absolut urigtig»; ingen anden forbindelse til den adelige slægt var påvist, og en sådan var ikke sandsynlig (claim gedde-early-officer-line-and-ove-giedde-dispute).",
+    "[DOKUMENTERET] Forskningens vinkel (story navnet-gedde-og-kaptajnen): den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde; Trankebar-forbindelsen (admiral Ove Gjedde, kolonien 1620) behandles som familiefortælling, indtil et bevis dukker op. p216: intet i kilderne om, at Ove Samuel var i Trankebar.",
+    "[FORTOLKNING] De tre Knuds skal holdes adskilt: major Knud Gjedde (d. 1658, faldt i Ulfeldt-krigen — brevets forfader); kancelliråd Knud Gjedde til Vadskærgaard (d. 1707, admiralsønnen — Hofmans afviste rute); Knud Giedde i Kancelliets Brevbøger 1657 (officer 1657, major 1659, senere amtmand — brevene navngiver ingen far; mest sandsynlig Oves søn, som arbejdshypotese). Navnesammenfald har gjort fejlslutninger sandsynlige (claim gedde-early-officer-line-and-ove-giedde-dispute).",
     "[DOKUMENTERET] Historisk parallel: H. D. Lind, PHT 1913, s. 59–62 — viceadmiral Frederik Ejler Gedde (1641–1717, Oves søn) blev forvekslet med en yngre Frederik Ejler (Brostrups søn, født ca. 1652); en retsprotokol fra 1683 gentog fejlagtigt den yngre mands faderskab (claim gedde-officer-family-1882-lineage-correction).",
     "[DOKUMENTERET] Brevjagtens søgerute: Rigsarkivets registratur Generalia in folio (1777–1944), delserie «33 Bertouch, E.A. von», pakker 180–199 (180: nr. 1–20; 181: nr. 21–50; op til nr. 77), styret af papirregistratur s. 340–353 og folioregistratur 112; supplerende: Privatarkiv nr. 5134, Familien Bertouch (1636–1975). Brevet er endnu ikke fundet i nogen af samlingerne."
   ],
@@ -154,12 +154,12 @@ of it stays uafklaret in the research.
       "x": 170,
       "look": { "hair": "#5a4a3a", "cloth": "#4a5a6a", "accent": "#c8b898", "boot": "#3a2c22", "skin": "#e8b088" },
       "dialog": [
-        "Arkivar Berit. I dag står der tre udsigter på bordet — Hofmans stamtavle, redegørelsen fra 1882 og et brev, som ingen af os har set i originalen.",
-        "Stamtavler er kilder med kildefortegnelse. Den gode står og viser, hvad den bygger på — og hvad den afviser. PHT 1882 gør begge dele.",
+        "Arkivar Berit. I dag står der tre versioner på bordet — Hofmans stamtavle, redegørelsen fra 1882 og et brev, som ingen af os har set i originalen.",
+        "Stamtavler er kilder med kildefortegnelse. En god stamtavle viser, hvad den bygger på — og hvad den afviser. PHT 1882 gør begge dele.",
         "Og reglen, når et slægtsnavn ligner et adelsnavn? Navnet er ikke beviset. Våbenet er ikke beviset. Kilderne er beviset — eller tavsheden."
       ],
       "after": [
-        "Kæden står nu i rækkefølge, udsigterne er adskilt — og brevjagten har en dokumenteret rute, der ender i et ærligt «endnu ikke fundet».",
+        "Kæden står nu i rækkefølge, versionerne er adskilt — og brevjagten har en dokumenteret rute, der ender i et ærligt «endnu ikke fundet».",
         "Nogle kapitler slutter med et svar. Dette slutter med en bestillingsliste — pakke 180 og 181 ligger klar til en næste arbejdsdag."
       ],
       "routine": [
@@ -189,28 +189,28 @@ of it stays uafklaret in the research.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Hofmans stamtavle fører officersfamilien gennem kanselliråd Knud Gjedde til Vadskærgaard — admiralsønnen.",
-              "Redegørelsen i PHT 1882 afviser ruten: brevet af 1782 kalder Samuel Christoffers far oberst Christian på Møn — ikke kanselliråd Knud.",
+              "Hofmans stamtavle fører officersfamilien gennem kancelliråd Knud Gjedde til Vadskærgaard — admiralsønnen.",
+              "Redegørelsen i PHT 1882 afviser ruten: brevet af 1782 kalder Samuel Christoffers far oberst Christian på Møn — ikke kancelliråd Knud.",
               "Og Benzons forbindelse mellem major Knud og Brostrup Gjedde/Dorte Ulfeld? Afvist som utilstrækkeligt underbygget."
             ]
           }
         },
         {
-          "note": "[DOKUMENTERET] Hofmans rute (kanselliråd Knud til Vadskærgaard) er afvist af redegørelsen i PHT 1882; Benzons forbindelse er afvist som utilstrækkeligt underbygget (claim gedde-officer-family-1882-lineage-correction)."
+          "note": "[DOKUMENTERET] Hofmans rute (kancelliråd Knud til Vadskærgaard) er afvist af redegørelsen i PHT 1882; Benzons forbindelse er afvist som utilstrækkeligt underbygget (claim gedde-officer-family-1882-lineage-correction)."
         }
       ]
     },
     {
       "id": "tre-udsigter",
       "x": 220,
-      "label": "Tre udsigter, tre statusser",
-      "prompt": "Adskil udsigterne",
+      "label": "Tre versioner, tre statusser",
+      "prompt": "Adskil versionerne",
       "actions": [
         {
           "say": {
             "who": "Johannes",
             "lines": [
-              "Hofmans tavle. Brevet af 1782. Trankebar-historien. Tre udsigter om samme slægt — med tre forskellige statusser.",
+              "Hofmans tavle. Brevet af 1782. Trankebar-historien. Tre versioner om samme slægt — med tre forskellige statusser.",
               "En afviset rute. Et citeret brev uden original. Og en familiefortælling. Sæt dem på plads."
             ]
           }
@@ -229,7 +229,7 @@ of it stays uafklaret in the research.
             "who": "Johannes",
             "lines": [
               "Fra obersten på Møn til majoren i Helsingør: fire generationer i rækkefølge.",
-              "Ledene før 1707 hviler på det citerede brev. Ledene fra Samuel Christoffer og frem står i stamtavlen — og i de kilder, kapitlerne 19 og 20 brugte."
+              "Ledene før 1707 hviler på det citerede brev. Ledene fra Samuel Christoffer og frem står i stamtavlen — og i de kilder, kapitel 19 og 20 brugte."
             ]
           }
         },
@@ -264,14 +264,14 @@ of it stays uafklaret in the research.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Tre Knuds: major Knud, faldt 1658 i Ulfeldt-krigen — brevets forfader. Kanselliråd Knud til Vadskærgaard, død 1707 — admiralsønnen, Hofmans afviste rute. Og Knud i brevbøgerne 1657 — officer, senere amtmand; brevene navngiver ingen far.",
+              "Tre Knuds: major Knud, faldt 1658 i Ulfeldt-krigen — brevets forfader. Kancelliråd Knud til Vadskærgaard, død 1707 — admiralsønnen, Hofmans afviste rute. Og Knud i brevbøgerne 1657 — officer, senere amtmand; brevene navngiver ingen far.",
               "Og to Frederik Ejlers: viceadmiralen (1641–1717, Oves søn) og den yngre (Brostrups søn). En retsprotokol fra 1683 gentog den yngres faderskab om viceadmiralen — en fejl, der først blev rettet i tryk 1913.",
               "Navnesammenfald er ikke slægtskab. Det er dokumenteret — i denne slægt, med retslige konsekvenser."
             ]
           }
         },
         {
-          "note": "[FORTOLKNING] De tre Knuds (major Knud d. 1658; kanselliråd Knud d. 1707; brevbogenes Knud 1657) og de to Frederik Ejlers forveksling (retsprotokol 1683, rettet af Lind i PHT 1913) dokumenterer navneforvirringens risiko i slægten (claims gedde-early-officer-line-and-ove-giedde-dispute; gedde-officer-family-1882-lineage-correction)."
+          "note": "[FORTOLKNING] De tre Knuds (major Knud d. 1658; kancelliråd Knud d. 1707; brevbøgernes Knud 1657) og de to Frederik Ejlers forveksling (retsprotokol 1683, rettet af Lind i PHT 1913) dokumenterer navneforvirringens risiko i slægten (claims gedde-early-officer-line-and-ove-giedde-dispute; gedde-officer-family-1882-lineage-correction)."
         }
       ]
     }
@@ -280,7 +280,7 @@ of it stays uafklaret in the research.
     "tre-udsigter": {
       "type": "match",
       "title": "Hvem hævder hvad — og hvad er status?",
-      "brief": "Sæt hvert udsigt ved dets dokumenterede status.",
+      "brief": "Sæt hver version ved dens dokumenterede status.",
       "wrongFeedback": "Ikke helt. Én rute er afvist, ét brev er kun citeret, én historie er familiefortælling.",
       "left": [
         { "id": "l-hofman", "label": "Hofmans stamtavle" },
@@ -288,7 +288,7 @@ of it stays uafklaret in the research.
         { "id": "l-trankebar", "label": "Trankebar-historien" }
       ],
       "right": [
-        { "id": "r-kansellirad", "label": "Kanselliråd Knud til Vadskærgaard — ruten er afvist af 1882-redegørelsen" },
+        { "id": "r-kansellirad", "label": "Kancelliråd Knud til Vadskærgaard — ruten er afvist af 1882-redegørelsen" },
         { "id": "r-christian", "label": "Oberst Christian Gjedde, Møn, død 1707 — citeret; originalen ikke fundet" },
         { "id": "r-admiral", "label": "Admiral Ove Gjedde — familiefortælling; ingen kilde viser forbindelsen" }
       ],
@@ -298,15 +298,15 @@ of it stays uafklaret in the research.
         ["l-trankebar", "r-admiral"]
       ],
       "success": [
-        "Hofmans rute: afvist. Brevet: citeret — men stadig ufinderet i original. Trankebar: familiefortælling.",
+        "Hofmans rute: afvist. Brevet: citeret — men stadig ikke fundet i original. Trankebar: familiefortælling.",
         "Tre statusser, tre forskellige grader af vished — og navnet og våbenet tæller ikke med i nogen af dem."
       ],
-      "note": "[FORTOLKNING] Statusserne efter claimsene: Hofmans rute afvist (PHT 1882); brevet af 1782 citeret af Thiset, original ikke fundet; Trankebar-historien som familiefortælling (story navnet-gedde-og-kaptajnen; DAA 1894: brodersøn-antagelsen «absolut urigtig»).",
+      "note": "[FORTOLKNING] Statusserne ifølge forskningsnoterne: Hofmans rute afvist (PHT 1882); brevet af 1782 citeret af Thiset, original ikke fundet; Trankebar-historien som familiefortælling (story navnet-gedde-og-kaptajnen; DAA 1894: brodersøn-antagelsen «absolut urigtig»).",
       "successWho": "Johannes"
     },
     "kaeden": {
       "type": "order",
-      "title": "Den arbejdede kæde, led for led",
+      "title": "Arbejdskæden, led for led",
       "brief": "Læg kædens fire led i rækkefølge efter brevet og stamtavlen.",
       "wrongFeedback": "Rækkefølgen passer ikke. Følg ledene: Christian, Samuel Christoffer, Hans Christoffer, Ove Samuel.",
       "rounds": [
@@ -394,7 +394,7 @@ of it stays uafklaret in the research.
             {
               "id": "c3",
               "label": "Brevet — komplet, i original",
-              "outcome": "Tiltrækkende — men forkert. At ønske sig brevet er ikke det samme som at have det på læsebordet."
+              "outcome": "Fristende — men forkert. At ønske sig brevet er ikke det samme som at have det på læsebordet."
             }
           ]
         }
@@ -412,10 +412,10 @@ of it stays uafklaret in the research.
     "label": "Udgangen",
     "requires": ["tre-udsigter", "kaeden", "brevjagten"],
     "lockedSay": [
-      "Berit lagde registraturudskriften øverst. «Udsigterne først,' siger hun. 'Kæden så — og bestillingslisten sidst.'"
+      "Berit lægger registraturudskriften øverst. 'Versionerne først,' siger hun. 'Kæden så — og bestillingslisten sidst.'"
     ],
     "say": [
-      "Kæden står i rækkefølge. Udsigterne står adskilt: en afvist rute, et citeret brev, en familiefortælling.",
+      "Kæden står i rækkefølge. Versionerne står adskilt: en afvist rute, et citeret brev, en familiefortælling.",
       "Officersslægtens navn ligner adelsslægtens — men navnet er ikke beviset, og admiralen venter stadig på sin kilde.",
       "Kapitlet slutter, hvor forskningen er: med en dokumenteret bestillingsliste og et spørgsmål, der forbliver uafklaret."
     ]

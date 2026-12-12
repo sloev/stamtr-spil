@@ -103,15 +103,15 @@ has not yet been read.
   "objective": "Aflæs tre kilder kritisk: hvad beviser underskriften, rapporterne og biografien — og hvad beviser de ikke?",
   "intro": [
     "En vej mellem sukkermarker, varm vind. Et skilt siger SLOB EXPERIMENTAL STATION. I april 1918 stod der i den lokale avis en underskrift: EDUARD GEDDE.",
-    "Slægten rejste også ud i verden. En af brødrene fra kapitel syv drog vestpå — først dansk Vestindien, og fra 1917 amerikansk territory. Under ny flag, samme gårde.",
+    "Slægten rejste også ud i verden. En af brødrene fra kapitel syv drog vestpå — først dansk Vestindien, og fra 1917 amerikansk territorium. Under nyt flag, samme gårde.",
     "Men hvem var han dér? Lommebogen siger: læs hver kilde for det, den faktisk viser."
   ],
   "epilogue": [
     "Tre kilder: avisunderskriften fra 1918, de officielle amerikanske rapporter og den danske biografi fra 1944. Sammen siger de: en reel tilknytning til Slob — og ingen bevist ledertitel.",
-    "På vejen mellem Diamond School og Kingshill mistede nogen to sølvgafler i januar 1922. 'MR. GEDDE, Slob Experimental Station,' skrev avisen. En måned senere skrev samme avis CEDDE. OCR aflæsning — en lille bogstavfejl, der skal tjekkes mod selve billedet.",
+    "På vejen mellem Diamond School og Kingshill mistede nogen to sølvgafler i januar 1922. 'MR. GEDDE, Slob Experimental Station,' skrev avisen. En måned senere skrev samme avis CEDDE. OCR-aflæsning — en lille bogstavfejl, der skal tjekkes mod selve billedet.",
     "I København venter en pakke i Rigsarkivet: serie 904, én pakke, 1907–1917. Løn, ansættelse, instrukser — og overdragelsen i 1917. Den dag pakken læses, rykker historien et dokument nærmere."
   ],
-  "conclusion": "Dokumenteret: 'EDUARD GEDDE' underskriver meddelelsen om adgangsforbud til Slob Experimental Stations marker i The Herald (udgave nr. 128, sandsynligvis 10.4.1918) — et samtidigt bevis for tilknytning eller bemyndigelse ved stationen; Danske Landbrugskandidater 1918 nr. 274 og 1944 nr. 563 oplyser forsøgsleder på St. Croix fra 1915 og formand for St. Croix danske Klub og Læseforening 1919–1922 (biografi bygget på spørgeskemaer); amerikanske officielle kilder navngiver Longfield Smith som agronomist in charge i 1918 og 1920 og John B. Thompson i 1923, med entomolog C. E. Wilson ved siden af; The Herald 12.1.1922 læser 'MR. GEDDE, Slob Experimental Station' (6.2.1922 læser OCR'en 'CEDDE'). Fortolkning: titlen 'forsøgsleder 1915–1922' kan ikke uden videre læses som stationens øverste agronom. Spørgsmålet om Eduard Geddes præcise rolle forbliver uafklaret, 'Mr. Gedde' fra 1922's identitet forbliver uafklaret, og forskellen mellem de trykte datoer (f. 1875, d. 1954) og familierapportens (f. 1876, d. 1951) forbliver uafklaret, indtil kirkebogen og arkivpakken 904 er læst.",
+  "conclusion": "Dokumenteret: 'EDUARD GEDDE' underskriver meddelelsen om adgangsforbud til Slob Experimental Stations marker i The Herald (udgave nr. 128, sandsynligvis 10.4.1918) — et samtidigt bevis for tilknytning eller bemyndigelse ved stationen; Danske Landbrugskandidater 1918 nr. 274 og 1944 nr. 563 oplyser forsøgsleder på St. Croix fra 1915 og formand for St. Croix danske Klub og Læseforening 1919–1922 (biografi bygget på spørgeskemaer); amerikanske officielle kilder navngiver Longfield Smith som agronomist in charge i 1918 og 1920 og John B. Thompson i 1923, med entomolog C. E. Wilson ved siden af; The Herald 12.1.1922 læser 'MR. GEDDE, Slob Experimental Station' (6.2.1922 læser OCR'en 'CEDDE'). Fortolkning: titlen 'forsøgsleder 1915–1922' kan ikke uden videre læses som stationens øverste agronom. Spørgsmålet om Eduard Geddes præcise rolle forbliver uafklaret, identiteten af 'Mr. Gedde' fra 1922 forbliver uafklaret, og forskellen mellem de trykte datoer (f. 1875, d. 1954) og familierapportens (f. 1876, d. 1951) forbliver uafklaret, indtil kirkebogen og arkivpakken 904 er læst.",
   "keepsake": {
     "id": "herald-1918-signatur",
     "name": "Minde om avisunderskriften fra The Herald, april 1918"
@@ -285,7 +285,7 @@ has not yet been read.
             "who": "Johannes",
             "lines": [
               "Januar 1922: to sølvgafler tabt herude. Finderen bedes kontakte 'MR. GEDDE, Slob Experimental Station'.",
-              "Femogtyve dage senere læser avisens tekstlag 'MR. CEDDE'. Samme notits-genre, et bogstav forskelligt — det er OCR, ikke to mænd. Selve sidebilledet skal afgøre det."
+              "Femogtyve dage senere læser avisens tekstlag 'MR. CEDDE'. Samme slags notits, et bogstav forskelligt — det er OCR, ikke to mænd. Selve sidebilledet skal afgøre det."
             ]
           }
         },
@@ -391,7 +391,7 @@ has not yet been read.
       "Avisen, rapporterne og biografien venter. Match dem først — hver med det, den beviser."
     ],
     "say": [
-      "En underskrift, to officerer af anden slags, en biografi med spørgeskemaer. Slægten i Vestindien står nu i lommebogen — med grænserne tegnet op omkring det, der kan bevises.",
+      "En underskrift, to officielle rapporter, en biografi med spørgeskemaer. Slægten i Vestindien står nu i lommebogen — med grænserne tegnet op omkring det, der kan bevises.",
       "Pakken i Rigsarkivet, serie 904, venter på nogen med tid og tålmodighed. Historier skrives færdige af arkiver, ikke af ønsker."
     ]
   },
@@ -481,7 +481,7 @@ has not yet been read.
                 "who": "Johannes",
                 "lines": [
                   "Estate-registret skelner mellem Body Slob i King's Quarter (K 19 og K 11) og en anden Slob ved Chastian Hall mod øst. Kortet peger mod King's Quarter — men jordbogskontrol mangler.",
-                  "Selv adressen på en forsøgsstation er et forskningsspørgsmål. Det er, hvad jeg elsker ved det her."
+                  "Selv adressen på en forsøgsstation er et forskningsspørgsmål. Det er det, jeg elsker ved det her."
                 ]
               }
             }

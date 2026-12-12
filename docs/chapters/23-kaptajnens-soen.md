@@ -121,21 +121,21 @@ uafklaret in the research.
   ],
   "epilogue": [
     "Karrieren står nu i orden: student (privat) 1827 — cand.jur. 30. oktober 1833 — tiendekommissær 1845 — formand 1854 — Viborggaard, bestyrer og siden ejer. Hver linje med årstal, fra én trykt side.",
-    "Fødselsdatoen er krysskontrolleret: PHT 1882 siger 27. juni 1808; Fredensborg kirkebogens hjemmedåb er indført 24. juli 1808 — den giver måneden, ikke dagen. Personpostens gamle «1808-07» var indførselens måned og er rettet.",
+    "Fødselsdatoen er krydskontrolleret: PHT 1882 siger 27. juni 1808; Fredensborg kirkebogs hjemmedåb er indført 24. juli 1808 — den giver måneden, ikke dagen. Personpostens gamle «1808-07» var indførslens måned og er rettet.",
     "Og Oringe? Begravelsesindførslen i Vordingborg Landsogn, oktober 1864, er den første kilde — først derefter, og kun hvis den peger på anstalten, venter indlæggelsesprotokollen i Rigsarkivet. Stedet er dokumenteret. Mere siger kilderne ikke — endnu."
   ],
-  "conclusion": "Dokumenteret: Ove Frederik Christopher Gedde født 27.6.1808 i Fredensborg, død 13.10.1864 «paa Oringe» i Vordingborg Landsogn (Danske Jurister 1736–1936, bind II, s. 13; PHT 1882 giver samme fødselsdato; Fredensborg kirkebogens hjemmedåb indført 24.7.1808 med forældrene «Ove Samuel Giedde» og «Frederikke Lovise Birthe født Kleist» — måned, ikke dag; personpostens gamle «1808-07» rettet til 27.6). Forældrene: kaptajn, senere oberst Ove Samuel Gedde og Frederikke Louise Dorothea Kleist (vielsen 24.6.1806 — kapitlerne 09, 20 og 21). Karrieren: student (privat) 1827, cand.jur. 30.10.1833, tiendekommissær i Vordingborg distrikt 19.2.1845, formand for Vordingborgs nordre tiendekommission 19.4.1854, «Bestyrer, senere Ejer af Viborggaard, Herlufmagle Sogn». Hustruen Charlotte Frederikke Christine Møller: født 12.3.1815 i København (Garnisons), død 9.1.1893 i Herlufmagle; hendes forældre Magnus Cornelius Møller og Emilie Charlotte Bertelsen står kun i dette ene trykte opslag og er markeret probable. Oringe var stedet for Østifternes Sindssygeanstalt (åbnet 1858) — men kilden siger kun «paa Oringe» og siger ikke, at han var patient; det skrives ikke som faktum, før en begravelsesindførsel eller patientprotokol er læst. Uafklaret: begravelsen i Vordingborg Landsogn oktober 1864; Charlottes dåb (Garnisons marts 1815) og begravelse (Herlufmagle januar 1893); Magnus Cornelius Møllers levetid og stilling i Hof- og Stats-Calenderen; overgangen bestyrer→ejer på Viborggaard er udateret (personposten: bestyrer for mosteren 1840–50).",
+  "conclusion": "Dokumenteret: Ove Frederik Christopher Gedde født 27.6.1808 i Fredensborg, død 13.10.1864 «paa Oringe» i Vordingborg Landsogn (Danske Jurister 1736–1936, bind II, s. 13; PHT 1882 giver samme fødselsdato; Fredensborg kirkebogs hjemmedåb indført 24.7.1808 med forældrene «Ove Samuel Giedde» og «Frederikke Lovise Birthe født Kleist» — måned, ikke dag; personpostens gamle «1808-07» rettet til 27.6). Forældrene: kaptajn, senere oberst Ove Samuel Gedde og Frederikke Louise Dorothea Kleist (vielsen 24.6.1806 — kapitlerne 09, 20 og 21). Karrieren: student (privat) 1827, cand.jur. 30.10.1833, tiendekommissær i Vordingborg distrikt 19.2.1845, formand for Vordingborgs nordre tiendekommission 19.4.1854, «Bestyrer, senere Ejer af Viborggaard, Herlufmagle Sogn». Hustruen Charlotte Frederikke Christine Møller: født 12.3.1815 i København (Garnisons), død 9.1.1893 i Herlufmagle; hendes forældre Magnus Cornelius Møller og Emilie Charlotte Bertelsen står kun i dette ene trykte opslag og er markeret som sandsynlige. Oringe var stedet for Østifternes Sindssygeanstalt (åbnet 1858) — men kilden siger kun «paa Oringe» og siger ikke, at han var patient; det skrives ikke som faktum, før en begravelsesindførsel eller patientprotokol er læst. Uafklaret: begravelsen i Vordingborg Landsogn oktober 1864; Charlottes dåb (Garnisons marts 1815) og begravelse (Herlufmagle januar 1893); Magnus Cornelius Møllers levetid og stilling i Hof- og Stats-Calenderen; overgangen bestyrer→ejer på Viborggaard er udateret (personposten: bestyrer for mosteren 1840–50).",
   "keepsake": { "id": "danske-jurister-opslaget", "name": "Minde om opslaget i Danske Jurister 1736–1936" },
   "notes": [
     "[DOKUMENTERET] Danske Jurister 1736–1936, bind II, trykt s. 13 (PDF-tekstlag, læst 10.12.2026): «Gedde, Ove Frederik Christopher, f. 27. Juni 1808 i Fredensborg, d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)»; forældre «Kaptajn, senere Oberst Ove Samuel G. og Frederikke Louise Dorothea Kleist».",
     "[DOKUMENTERET] Karrieren i samme opslag: student (privat) 1827; cand.jur. 30.10.1833; tiendekommissær i Vordingborg distrikt 19.2.1845; formand for Vordingborgs nordre tiendekommission 19.4.1854; «Bestyrer, senere Ejer af Viborggaard, Herlufmagle Sogn».",
-    "[DOKUMENTERET] Fødselsdatoens uafhængige kontrol: PHT 1882 (Thiset) giver også 27.6.1808; Fredensborg kirkebogen har hjemmedåben indført 24.7.1808 med forældrene «Ove Samuel Giedde» og «Frederikke Lovise Birthe født Kleist» — den giver ikke selv fødselsdagen. Personpostens gamle «1808-07» var indførselens måned; rettet til 27.6 (claim ove-frederik-christopher-gedde-1864-oringe).",
+    "[DOKUMENTERET] Fødselsdatoens uafhængige kontrol: PHT 1882 (Thiset) giver også 27.6.1808; Fredensborg kirkebog har hjemmedåben indført 24.7.1808 med forældrene «Ove Samuel Giedde» og «Frederikke Lovise Birthe født Kleist» — den giver ikke selv fødselsdagen. Personpostens gamle «1808-07» var indførslens måned; rettet til 27.6 (claim ove-frederik-christopher-gedde-1864-oringe).",
     "[FORTOLKNING] Kirkebogens stavninger («Giedde», «Birthe») afviger fra trykkene («Gedde», «Dorothea/Louise») og bevares som kildeafhængige læsninger — de normaliseres ikke væk, før flere linjer er læst.",
-    "[DOKUMENTERET] Hustruen: Charlotte Frederikke Christine Møller, født 12.3.1815 i København (Garnisons sogn), død 9.1.1893 i Herlufmagle. Opslaget gør hende til datter af overkrigskommissær, senere generalkrigskommissær Magnus Cornelius Møller og Emilie Charlotte Bertelsen — begge oprettet som personer med confidence «probable», fordi de kun hviler på dette ene trykte opslag.",
+    "[DOKUMENTERET] Hustruen: Charlotte Frederikke Christine Møller, født 12.3.1815 i København (Garnisons sogn), død 9.1.1893 i Herlufmagle. Opslaget gør hende til datter af overkrigskommissær, senere generalkrigskommissær Magnus Cornelius Møller og Emilie Charlotte Bertelsen — begge oprettet som personer med status «sandsynlig» (probable), fordi de kun hviler på dette ene trykte opslag.",
     "[FORTOLKNING] Oringe-forbeholdet: Oringe var stedet for Østifternes Sindssygeanstalt, som åbnede i 1858 (Psykiatrihistorisk Museum Oringe). Kilden siger kun «paa Oringe». Den siger ikke, at han var patient — og det skal ikke skrives som et faktum, før en begravelsesindførsel eller en patientprotokol er set (claim ove-frederik-christopher-gedde-1864-oringe).",
     "[DOKUMENTERET] Overgangen fra «Bestyrer» til «Ejer» af Viborggaard er ikke dateret. Personposten siger fortsat, at han bestyrede gården for mosteren 1840–50.",
     "[DOKUMENTERET] Manglende kilder: begravelsen i Vordingborg Landsogns kirkebog, oktober 1864, og en eventuel dødsattest; Charlottes dåb i Garnisons Kirke, marts 1815; Charlottes begravelse i Herlufmagle, januar 1893; Magnus Cornelius Møllers levetid og stilling i Hof- og Statscalenderen. Det tidligere hint på myerichsen.net (dødsdatoen) er nu afløst af håndbogsopslaget selv.",
-    "[DOKUMENTERET] Næste trin (claimets egen liste): 1) Vordingborg Landsogn, ministerialbog, døde mænd 1864 (Arkivalieronline); 2) Garnisons sogn, fødte/døbte 1815 omkring 12. marts; 3) Herlufmagle, døde kvinder 1893; 4) Østifternes Sindssygeanstalts indlæggelsesprotokol (Rigsarkivet) — kun hvis begravelsen peger på anstalten."
+    "[DOKUMENTERET] Næste trin (forskningsnotens egen liste): 1) Vordingborg Landsogn, ministerialbog, døde mænd 1864 (Arkivalieronline); 2) Garnisons sogn, fødte/døbte 1815 omkring 12. marts; 3) Herlufmagle, døde kvinder 1893; 4) Østifternes Sindssygeanstalts indlæggelsesprotokol (Rigsarkivet) — kun hvis begravelsen peger på anstalten."
   ],
   "npcs": [
     {
@@ -151,7 +151,7 @@ uafklaret in the research.
       ],
       "after": [
         "Håndbogen slutter 13. oktober 1864, «paa Oringe». Den skriver stedet — ikke mere.",
-        "Og stedet er kendt: der åbnede en sindssygeanstalt i 1858. Men en stedsats er ikke en diagnose. Begravelsesindførslen afgør, hvad Oringe betyder — eller den gør ikke."
+        "Og stedet er kendt: der åbnede en sindssygeanstalt i 1858. Men en stedsangivelse er ikke en diagnose. Begravelsesindførslen afgør, hvad Oringe betyder — eller også gør den ikke."
       ],
       "routine": [
         { "wait": 4 },
@@ -169,11 +169,11 @@ uafklaret in the research.
       "look": { "hair": "#4a3a2a", "cloth": "#6a4a5a", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e8b088" },
       "dialog": [
         "Charlotte Frederikke Christine Møller — viet til gården og dens jurist. Født 12. marts 1815 i Garnisons sogn, København.",
-        "Opslaget gør mine forældre til Magnus Cornelius Møller — overkrigskommissær, senere generalkrigskommissær — og Emilie Charlotte Bertelsen. Men de hviler på dét ene trykte opslag; forskningen kalder dem probable.",
+        "Opslaget gør mine forældre til Magnus Cornelius Møller — overkrigskommissær, senere generalkrigskommissær — og Emilie Charlotte Bertelsen. Men de hviler på dét ene trykte opslag; forskningen kalder dem «sandsynlige».",
         "Jeg døde 9. januar 1893 her i Herlufmagle. Min dåb i Garnisons og min begravelse her venter stadig i sognenes bøger."
       ],
       "after": [
-        "Probable er ikke et svar — det er en ventestilling. Én dåbslinje i Garnisons sogn vil gøre mere end tre trykte sider.",
+        "«Sandsynlig» er ikke et svar — det er en ventestilling. Én dåbslinje i Garnisons sogn vil gøre mere end tre trykte sider.",
         "Gården? Bestyrer først, ejer siden — men overgangen står uden årstal. Skøderne venter."
       ],
       "routine": [
@@ -192,8 +192,8 @@ uafklaret in the research.
       "look": { "hair": "#2e2a26", "cloth": "#4a4438", "accent": "#6a6a5a", "boot": "#2a2622", "skin": "#dcab8a" },
       "dialog": [
         "Tiendekommissionens skriver. Tiende er kornets tiende del på papir — sager, indberetninger, kommissionsmøder. Kommissæren fra 1845, formanden fra 1854 — vi fører protokollerne.",
-        "Men pas på, hvad protokollen kan: en tiendekommission beviser embede og årstal. Den beviser ikke, hvor en mand boede i sit sidste år — det står i sognets bog.",
-        "Håndbogens linjer er gode arbejdsspor. Min regel her er den samme som på gården: først den primære linje, siden printet."
+        "Men pas på, hvad protokollen kan bevise: en tiendekommission beviser embede og årstal. Den beviser ikke, hvor en mand boede i sit sidste år — det står i sognets bog.",
+        "Håndbogens linjer er gode arbejdsspor. Min regel her er den samme som på gården: først den primære linje, siden trykket."
       ],
       "after": [
         "Én side, et helt liv — Danske Jurister er et fint kort. Men kortet skal tolkes på jorden: kirkebøgerne er jorden her."
@@ -228,7 +228,7 @@ uafklaret in the research.
             "lines": [
               "Fredensborg kirkebog: hjemmedåben indført 24. juli 1808 — forældrene «Ove Samuel Giedde» og «Frederikke Lovise Birthe født Kleist».",
               "Indførslen giver måneden, ikke dagen. Dagen — 27. juni — står i PHT 1882 og i Danske Jurister: to trykte kilder, samme dato.",
-              "Personposten stod længe med «1808-07» — indførselens måned, fejllæst som præcision. Rettelsen er lærerig: måneden fra kirkebogen, dagen fra trykkene, hver del mærket."
+              "Personposten stod længe med «1808-07» — indførslens måned, fejllæst som præcision. Rettelsen er lærerig: måneden fra kirkebogen, dagen fra trykkene, hver del mærket."
             ]
           }
         },
@@ -291,7 +291,7 @@ uafklaret in the research.
             "who": "Johannes",
             "lines": [
               "Håndbogen, tidsskriftet og kirkebogen — tre kilder om én fødselsdato. Hver beviser noget forskelligt.",
-              "Danske Jurister bærer forløbet. PHT 1882 bekræfter dagen. Fredensborg kirkebogen giver måneden og forældrenes navne i deres egen stavning.",
+              "Danske Jurister bærer forløbet. PHT 1882 bekræfter dagen. Fredensborg kirkebog giver måneden og forældrenes navne i deres egen stavning.",
               "Sæt dem ved det, de faktisk etablerer — og lad ingen af dem bevise mere, end den gør."
             ]
           }
@@ -367,7 +367,7 @@ uafklaret in the research.
       "left": [
         { "id": "l-jurister", "label": "Danske Jurister 1736–1936, bind II, s. 13" },
         { "id": "l-pht", "label": "Personalhistorisk Tidsskrift 1882 (Thiset)" },
-        { "id": "l-kirkebog", "label": "Fredensborg kirkebogens hjemmedåb" }
+        { "id": "l-kirkebog", "label": "Fredensborg kirkebogs hjemmedåb" }
       ],
       "right": [
         { "id": "r-forloeb", "label": "Hele det civile forløb med årstal — og dødsangivelsen «paa Oringe»" },
@@ -381,9 +381,9 @@ uafklaret in the research.
       ],
       "success": [
         "Håndbogen bærer forløbet. Tidsskriftet bekræfter dagen. Kirkebogen giver måneden — og stavningen «Giedde» og «Birthe».",
-        "Tre kilder, tre udsigter. Fødselsdatoen 27.6.1808 står nu med to tryk og en indførsel — hver del med sit eget omfang."
+        "Tre kilder, tre synsvinkler. Fødselsdatoen 27.6.1808 står nu med to tryk og en indførsel — hver del med sit eget omfang."
       ],
-      "note": "[DOKUMENTERET] Kildeforholdet efter claim ove-frederik-christopher-gedde-1864-oringe: Danske Jurister (forløb + død); PHT 1882 (27.6.1808); Fredensborg kirkebogens hjemmedåb 24.7.1808 (måned + forældrenavne).",
+      "note": "[DOKUMENTERET] Kildeforholdet efter claim ove-frederik-christopher-gedde-1864-oringe: Danske Jurister (forløb + død); PHT 1882 (27.6.1808); Fredensborg kirkebogs hjemmedåb 24.7.1808 (måned + forældrenavne).",
       "successWho": "Johannes"
     },
     "oringe-ruten": {
@@ -393,7 +393,7 @@ uafklaret in the research.
       "wrongFeedback": "Ikke denne rute. Først sognets bog — derefter, og kun hvis den peger derhen, anstaltens protokol.",
       "steps": [
         {
-          "prompt": "Hvor leder du først efter følget af 13. oktober 1864?",
+          "prompt": "Hvor leder du først efter dødsfaldet 13. oktober 1864?",
           "options": [
             {
               "id": "a1",
@@ -420,7 +420,7 @@ uafklaret in the research.
               "id": "b1",
               "label": "Hvor han blev begravet — og dermed, hvad Oringe betyder i dødsangivelsen",
               "correct": true,
-              "outcome": "Rigtigt. Står begravelsen i Vordingborg Landsogn, er Oringe et stedsats. Peger den på anstalten, åbnes næste trin."
+              "outcome": "Rigtigt. Står begravelsen i Vordingborg Landsogn, er Oringe en stedsangivelse. Peger den på anstalten, åbnes næste trin."
             },
             {
               "id": "b2",
@@ -441,11 +441,11 @@ uafklaret in the research.
               "id": "c1",
               "label": "Østifternes Sindssygeanstalts indlæggelsesprotokol (Rigsarkivet)",
               "correct": true,
-              "outcome": "Rigtigt — som betinget trin. Og indtil da forbliver patient-spørgsmålet uafklaret, ikke afgjort."
+              "outcome": "Rigtigt — som betinget trin. Og indtil da forbliver spørgsmålet om indlæggelse uafklaret, ikke afgjort."
             },
             {
               "id": "c2",
-              "label": "Charlotte's dåb i Garnisons sogn",
+              "label": "Charlottes dåb i Garnisons sogn",
               "outcome": "En reel næste opgave — men den hører til 1815, ikke til 1864. Ét spor ad gangen."
             },
             {
@@ -469,11 +469,11 @@ uafklaret in the research.
     "label": "Tilbage til nutiden",
     "requires": ["karrieren", "kilderne", "oringe-ruten"],
     "lockedSay": [
-      "Skriveren samler protokollerne. «Embedet først,' siger han. 'Så kilderne — og stedet sidst, med sit forbehold.'"
+      "Skriveren samler protokollerne. 'Embedet først,' siger han. 'Så kilderne — og stedet sidst, med sit forbehold.'"
     ],
     "say": [
       "Kaptajnens søn tog den civile vej: jura og tiende og en gård i Sydsjælland — hver milepæl med årstal i én trykt side.",
-      "Fødselsdatoen er nu krysskontrolleret af tre kilder med hver sit omfang — dag, måned og stavninger bevaret som læsninger.",
+      "Fødselsdatoen er nu krydskontrolleret af tre kilder med hver sit omfang — dag, måned og stavninger bevaret som læsninger.",
       "Og Oringe forbliver det, kilderne gør det: et sted i en dødsangivelse — ikke en diagnose. Begravelsesindførslen venter på at blive læst."
     ]
   },

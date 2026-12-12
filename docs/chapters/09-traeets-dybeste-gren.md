@@ -119,21 +119,21 @@ remains open in this chapter.
   "intro": [
     "Tilbage i læsesalen. Samme grønne lampevarme, samme duft af gammelt papir. Denne gang hedder sagen: von Kleist — træets dybeste gren.",
     "Frederikke Louise Dorthea von Kleist giftede sig med kaptajnen fra kapitel syv. Hendes slægt går gennem danske officerer til godserne Gross Tychow og Muttrin i Pommern.",
-    "Men hvor dybt går dokumenterne egentlig? Det er i dagens opgave: adskille det, der er bevist, fra det, der bare er fortalt."
+    "Men hvor dybt går dokumenterne egentlig? Det er dagens opgave: at adskille det, der er bevist, fra det, der bare er fortalt."
   ],
   "epilogue": [
-    "Huset von Kleist er omtalt i 1289. Officerbroen over Christian Adam, kammerherren Christian Frederik og Cartz Ulrik ved Drenow er trykt og navngiven. Mellem dem: et loft — omkring 1500-tallet.",
+    "Huset von Kleist er omtalt i 1289. Officersbroen over Christian Adam, kammerherren Christian Frederik og Cartz Ulrik ved Drenow er trykt og navngiven. Mellem dem: et loft — omkring 1500-tallet.",
     "Conradus og Bertoldus Clest, 1249. Prissebur, 1289 og 1364. Lensbrevet 1477 med Pribbeslaw — eller Hans af Tychow, siger den senere tradition. Begge traditioner får lov at stå. Den samtidige tekst vejer tungest.",
     "Og i kanten af stakken: et plejeforhold på Herlufmagle, der gav et barn et efternavn at bære — Hammer. Navne fortæller om husstande, ikke kun om slægtskab."
   ],
-  "conclusion": "Dokumenteret: Frederikke Louise Dorthea von Kleist (f. 5.1.1786, kirkebogen 1808 kalder hende 'Frederikke Lovise Birthe født Kleist') gift 24.6.1806 med Ove Samuel Gedde; søsteren Juliane gift 25.2.1811 med Nicolai Wilhelm Gedde — en dobbelt, navngiven vielsesbro ifølge Harbou 1897 (sekundær genealogi, ikke afskrevne kirkebøger). Christian Frederik von Kleist: kammerherre 1779, godsejer ved Bredsted; Cartz Ulrik: dansk tjeneste fra 1701, Herre til Drenow i Pommern, såret ved Helsingborg 1710 og Gadebusch 1712, død i Rendsborg 1722. Huset von Kleist første omtale 1289 — det er slægtshuset, ikke et bevist fædreneled fra Frederikke: forbundet til Muttrin-linjen er Conradus/Bertoldus 1249 ikke påvist, og Harbous praktiske loft for den danske linje ligger ved 1500-tallet (Köslin 1546, Gross Dubberow 1577). Lensbrevet 1477 (Pribbeslaw) og den senere tradition (Hans af Tychow) står begge — den samtidige tekst vejer tungest. Familieoplysning: plejeforholdet på Herlufmagle præstegård (Christine Sophie von Kleist og dr.theol. Edvard Snedorph Hammer) er husstand, ikke biologisk forældreskab. Slægtens dybeste gren — den ubrudte fædreneled tilbage til 1289 — forbliver uafklaret, og Ove Samuels fødselsdag (28.2. mod 28.5.1778) forbliver uafklaret i original kirkebog.",
+  "conclusion": "Dokumenteret: Frederikke Louise Dorthea von Kleist (f. 5.1.1786, kirkebogen 1808 kalder hende 'Frederikke Lovise Birthe født Kleist') gift 24.6.1806 med Ove Samuel Gedde; søsteren Juliane gift 25.2.1811 med Nicolai Wilhelm Gedde — en dobbelt, navngiven vielsesbro ifølge Harbou 1897 (sekundær genealogi, ikke afskrevne kirkebøger). Christian Frederik von Kleist: kammerherre 1779, godsejer ved Bredsted; Cartz Ulrik: dansk tjeneste fra 1701, Herre til Drenow i Pommern, såret ved Helsingborg 1710 og Gadebusch 1712, død i Rendsborg 1722. Huset von Kleist første omtale 1289 — det er slægtshuset, ikke et bevist fædreneled fra Frederikke: Conradus og Bertoldus (1249) er ikke påvist forbundet med Muttrin-linjen, og Harbous praktiske loft for den danske linje ligger ved 1500-tallet (Köslin 1546, Gross Dubberow 1577). Lensbrevet 1477 (Pribbeslaw) og den senere tradition (Hans af Tychow) står begge — den samtidige tekst vejer tungest. Familieoplysning: plejeforholdet på Herlufmagle præstegård (Christine Sophie von Kleist og dr.theol. Edvard Snedorph Hammer) er husstand, ikke biologisk forældreskab. Slægtens dybeste gren — den ubrudte fædrenelinje tilbage til 1289 — forbliver uafklaret, og Ove Samuels fødselsdag (28.2. mod 28.5.1778) forbliver uafklaret i original kirkebog.",
   "keepsake": {
     "id": "kleist-lensbrev-1477",
     "name": "Minde om lensbrevet af 13. april 1477"
   },
   "notes": [
     "[DOKUMENTERET] Vielsesbroen (Harbou 1897, Personalhistorisk Tidsskrift): Frederikke Louise Dorthea von Kleist (f. 5.1.1786) gift 24.6.1806 med Ove Samuel Gedde; søsteren Juliane Frederikke Margrethe (f. 2.12.1781) gift 25.2.1811 med Nicolai Wilhelm Gedde (norsk generalmajor, sandsynligvis Ove Samuels bror). Kirkebogen 1808 (Fredensborg Slotssogn, BSID 594366, billede 65): 'Frederikke Lovise Birthe født Kleist'.",
-    "[DOKUMENTERET] Officerlinjen: Christian Adam von Kleist f. 1.10.1705, døbt i Vor Frelsers Kirke, Christianshavn (original indførsel ikke læst); sønnen Christian Frederik (1743–1799) kornet 1758, eskadronchef 1774, kammerherre 1779, godsejer ved Bredsted. Cartz Ulrik von Kleist (d. 1722), Muttrin-linjen: premierløjtnant 1701, kaptajn 1707, oberstløjtnant, Herre til Drenow i Pommern; såret og taget til fange ved Helsingborg 1710 og Gadebusch 1712; begravet i Rendsborg 17.11.1722.",
+    "[DOKUMENTERET] Officerslinjen: Christian Adam von Kleist f. 1.10.1705, døbt i Vor Frelsers Kirke, Christianshavn (original indførsel ikke læst); sønnen Christian Frederik (1743–1799) kornet 1758, eskadronchef 1774, kammerherre 1779, godsejer ved Bredsted. Cartz Ulrik von Kleist (d. 1722), Muttrin-linjen: premierløjtnant 1701, kaptajn 1707, oberstløjtnant, Herre til Drenow i Pommern; såret og taget til fange ved Helsingborg 1710 og Gadebusch 1712; begravet i Rendsborg 17.11.1722.",
     "[DOKUMENTERET] Huset von Kleist første omtale 1289 (Klest de Densin og broderen Prissebur) — i en omstridt formulering. Conradus og Bertoldus Clest nævnes som brødre 1249, igen 1254 og 1269; deres forbindelse til Muttrin-linjen er ikke påvist. 1364: Prissebur kaldet Klest von Muttrin (teksten bygger på senere afskrifter). Lensbrev 13.4.1477: Pribbeslaw af Muttrin som far til Reimer og Bartes; senere slægtsgenealogi siger Hans af Tychow. Begge traditioner gengives; den samtidige 1477-tekst vejer tungest. Familieoptegnelse ca. 1555–1560, udvidet 1576; de mellemliggende led er ikke alle uafhængigt dokumenteret.",
     "[FORTOLKNING] Middelalderloftet: Harbous linje for den danske Muttrin-gren stopper i praksis ved 1500-tallet (Veit/Joachim i Köslin, Christian III's tjeneste 1546, Gross Dubberow 1577). Ingen original indførsel i sporet er endnu afskrevet — Vor Frelsers 1705-dåb, Rendsburg 1743, vielsen 1770 og Ove Samuels dåb mangler alle i original.",
     "[FAMILIEOPLYSNING] Plejeforholdet på Herlufmagle: Paula Mathilde Christle Gedde voksede op hos mosteren Christine Sophie von Kleist og præsten dr.theol. Edvard Snedorph Hammer. Sønnens mellemnavn — Edvard Hammer Gedde — ærer plejefaderen. Registreret som husstands-/plejeforhold, ikke biologisk forældreskab.",
@@ -156,7 +156,7 @@ remains open in this chapter.
         "Tilbage. Godt — dybe rødder kræver tålmodige hænder. Hvad er dagens sag?",
         "Von Kleist. En pommersk uradelsslægt, første omtale 1289 — og en bro ind i officersfamilien Gedde via to vielser: 1806 og 1811. Broen er trykt i 1897, ikke afskrevet fra kirkebøgerne.",
         "Reglen for i dag: hvert dokument beviser noget bestemt — og netop dét. En omtale fra 1289 beviser huset. Et lensbrev beviser én formulering. En stamtavle fra 1897 beviser en tradition. Ikke mere.",
-        "Og pas på navneligheden: den adelige slægt Gjedde og den borgerlige slægt Gedde er to familier. Adelsbogen fra 1894 kaldte en forbunds-antagelse 'absolut urigtig'."
+        "Og pas på navneligheden: den adelige slægt Gjedde og den borgerlige slægt Gedde er to familier. Adelsbogen fra 1894 kaldte en antagelse om slægtskab 'absolut urigtig'."
       ],
       "after": [
         "Du matchede dokumenterne og lod loftet stå. Det er arkivets vigtigste disciplin — og den sværeste at lære."
@@ -219,7 +219,7 @@ remains open in this chapter.
             "lines": [
               "1249: Conradus og Bertoldus Clest nævnes som brødre — igen i 1254 og 1269. Men forbindelsen til den senere Muttrin-linje er ikke påvist.",
               "1289: 'Klest de Densin og broderen Prissebur' — huset von Kleists første omtale, i en omstridt formulering. 1364: Prissebur kaldet Klest von Muttrin — men teksten bygger på senere afskrifter.",
-              "Det er huset. Ikke nødvendigvis min fædreneled. Forskellen er hele forskellen."
+              "Det er huset. Ikke nødvendigvis min fædrenelinje. Forskellen er hele forskellen."
             ]
           }
         }
@@ -257,7 +257,7 @@ remains open in this chapter.
             "who": "Johannes",
             "lines": [
               "24. juni 1806: Frederikke Louise Dorthea von Kleist gift med Ove Samuel Gedde. 25. februar 1811: hendes søster Juliane gift med Nicolai Wilhelm Gedde.",
-              "En dobbelt, navngiven bro fra én Kleist-søskendeflok ind i samme Gedde-officergren — trykt i Harbou 1897. Sekundær genealogi, ikke afskrevne kirkebøger. Kirkebogen 1808 kalder hende 'Frederikke Lovise Birthe født Kleist'.",
+              "En dobbelt, navngiven bro fra én Kleist-søskendeflok ind i samme Gedde-officersgren — trykt i Harbou 1897. Sekundær genealogi, ikke afskrevne kirkebøger. Kirkebogen 1808 kalder hende 'Frederikke Lovise Birthe født Kleist'.",
               "I samme aflevering: kammerherren Christian Frederik (1779), officeren Cartz Ulrik ved Drenow — såret ved Helsingborg 1710 og Gadebusch 1712. Broen er trykt. Loftet ligger ca. ved 1500-tallet."
             ]
           }
@@ -376,9 +376,9 @@ remains open in this chapter.
       ],
       "success": [
         "Huset i 1289. Én fadersformulering i 1477. En trykt vielsesbro i 1897. Tre dokumenter, tre niveauer af bevis.",
-        "Og over dem alle: loftet. Den ubrudte fædreneled fra Frederikke tilbage til middelalderen er ikke bevist — vi lader spørgsmålet stå, hvor dokumenterne slutter."
+        "Og over dem alle: loftet. Den ubrudte fædrenelinje fra Frederikke tilbage til middelalderen er ikke bevist — vi lader spørgsmålet stå, hvor dokumenterne slutter."
       ],
-      "note": "[DOKUMENTERET] 1289-omtalen beviser huset von Kleist (ikke en fædreneled til Frederikke); lensbrevet 13.4.1477 beviser formuleringen Pribbeslaw af Muttrin som far til Reimer og Bartes (senere tradition: Hans af Tychow); Harbou 1897 beviser den trykte dobbelte vielsesbro 1806/1811. Muttrin-linjens praktiske loft: 1500-tallet (Köslin 1546, Gross Dubberow 1577).",
+      "note": "[DOKUMENTERET] 1289-omtalen beviser huset von Kleist (ikke en fædrenelinje til Frederikke); lensbrevet 13.4.1477 beviser formuleringen Pribbeslaw af Muttrin som far til Reimer og Bartes (senere tradition: Hans af Tychow); Harbou 1897 beviser den trykte dobbelte vielsesbro 1806/1811. Muttrin-linjens praktiske loft: 1500-tallet (Köslin 1546, Gross Dubberow 1577).",
       "successWho": "Johannes"
     }
   },
@@ -392,7 +392,7 @@ remains open in this chapter.
       "Berit ryster på hovedet. 'Hvert dokument beviser netop dét, det siger. Match dem først.'"
     ],
     "say": [
-      "Tre dokumenter, tre niveauer, ét loft. Slægtens dybeste gren rækker — med beviser — tilbage til ca. 1500-tallet. Længere venter den på originalerne.",
+      "Tre dokumenter, tre niveauer, ét loft. Slægtens dybeste gren rækker — med beviser — tilbage til ca. 1500-tallet. Længere tilbage venter den på originalerne.",
       "Plejeforholdet på Herlufmagle har fået sit rigtige mærke. Navnet Hammer står nu i lommebogen som det, det er: en husstand, der gav et barn et navn at bære."
     ]
   },

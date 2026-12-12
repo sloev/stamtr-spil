@@ -84,7 +84,7 @@ proof. Kresten's death year and place are also unfound.
   "worldWidth": 640,
   "objective": "Ret dødsdatoen ud fra registret — og lær, hvorfor Krestens mor ikke kan vælges endnu.",
   "intro": [
-    "Sydlangeland, østkysten, 1870'erne: små huse, store vejr. En husmandsplads i Fredmose, kort vej fra kirken i Magleby.",
+    "Sydlangeland, østkysten, 1870'erne: små huse og hårdt vejr. En husmandsplads i Fredmose, kort vej fra kirken i Magleby.",
     "Det her er ikke en historie om gårde. Det er en historie om dem, der efterlod få dokumenter — og om det spørgsmål, dokumenterne lader stå åbent."
   ],
   "button": [
@@ -93,10 +93,10 @@ proof. Kresten's death year and place are also unfound.
   ],
   "epilogue": [
     "Dødsregistret siger 24. april 1907. Slægtswebstedet siger 1904. Registret vinder — hver gang.",
-    "Dåbsindførslen fra 1877 nævner kun én mor: 'Marthe Jørgensen'. To Marther er mulige. Fosterfamilien peger på den ene — men en peger er ikke et bevis.",
+    "Dåbsindførslen fra 1877 nævner kun én mor: 'Marthe Jørgensen'. To Marther er mulige. Fosterfamilien peger på den ene — men et fingerpeg er ikke et bevis.",
     "Spørgsmålet om Krestens mor forbliver uafklaret. Og det er ikke en fejl i historien. Det er historien, som den faktisk ser ud."
   ],
-  "conclusion": "Dokumenteret: Kresten født 3. november 1877 i Søndenbro, Magleby, i dåbsindførslen med Lars Thomsen Larsen (18 år) som far og kun 'Marthe Jørgensen' som mor, ingen ægtemand nævnt; plejebarn hos Jørgen Christensen og Karen Andersen (FT 1880, 1890); konfirmation 1893 og vielse 26. juli 1907 nævner begge Lars Thomsen Larsen som far. Dødsregistret: Lars Larsen, husfæster i Framose, død 24. april 1907 — ikke 1904, som et slægtswebsted skriver. Hvilken af de to Marthe Jørgensens, der var Krestens mor, forbliver uafklaret; slægtslinjen forblev på Sydlangeland ifølge tællingerne, og Bornholm-sporet er korrigeret.",
+  "conclusion": "Dokumenteret: Kresten født 3. november 1877 i Søndenbro, Magleby, i dåbsindførslen med Lars Thomsen Larsen (18 år) som far og kun 'Marthe Jørgensen' som mor, ingen ægtemand nævnt; plejebarn hos Jørgen Christensen og Karen Andersen (FT 1880, 1890); konfirmation 1893 og vielse 26. juli 1907 nævner begge Lars Thomsen Larsen som far. Dødsregistret: Lars Larsen, husfæster i Framose, død 24. april 1907 — ikke 1904, som et slægtswebsted skriver. Hvem af de to Marthe Jørgensen der var Krestens mor, forbliver uafklaret; slægtslinjen forblev på Sydlangeland ifølge tællingerne, og Bornholm-sporet er korrigeret.",
   "keepsake": {
     "id": "baptism-copy",
     "name": "Afskrift af dåbsindførslen, Magleby 1877"
@@ -105,7 +105,7 @@ proof. Kresten's death year and place are also unfound.
     "[DOKUMENTERET] Dåb Magleby 1877: Christen Henriksen Jørgensen født 3.11.1877 i Søndenbro; far: Lars Thomsen Larsen (18 år); mor: 'Marthe Jørgensen' — ingen ægtemand i indførslen (Link-Lives).",
     "[DOKUMENTERET] FT 1880 og 1890: Kresten som plejebarn ('andet') hos Jørgen Christensen og Karen Andersen; konfirmation 1893 og vielse 26.7.1907 nævner begge Lars Thomsen Larsen som far.",
     "[DOKUMENTERET] Magleby dødsregister: Lars Larsen, husfæster i Framose, død 24. april 1907 (Link-Lives; Dødsliste Sydlangeland 1900–1970). Korrigerer slægtswebstedets 1904. Tællingerne viser, at familien forblev på Sydlangeland — Bornholm-sporet i et kommercielt træ er forkert.",
-    "[FORTOLKNING] To kandidater til Krestens mor: (A) Marthe Christine Jørgensen, f. 1837 Tryggelev, gift 1861 med Thomas Rasmussen Jespersen, lev til 1921; (B) Marthe Jørgensen, f. 1852, datter af Jørgen Christensen og Karen Andersen, død 27.8.1878. Fosterfamilien peger mod B — ikke bevis. Kresten står ikke på anetavlen; felterne er delvist dækket af en blækplet."
+    "[FORTOLKNING] To kandidater til Krestens mor: (A) Marthe Christine Jørgensen, f. 1837 Tryggelev, gift 1861 med Thomas Rasmussen Jespersen, levede til 1921; (B) Marthe Jørgensen, f. 1852, datter af Jørgen Christensen og Karen Andersen, død 27.8.1878. Fosterfamilien peger mod B — ikke bevis. Kresten står ikke på anetavlen; felterne er delvist dækket af en blækplet."
   ],
   "npcs": [
     {
@@ -162,9 +162,9 @@ proof. Kresten's death year and place are also unfound.
         "skin": "#e8b088"
       },
       "dialog": [
-        "Jeg giftede mig med Lars i 1881, her i Magleby. Senere boede vi som husmand i Fredmose, Nordenbro.",
-        "Slægtswebsteder siger, at familien rejste til Bornholm. Tællingerne siger noget andet: vi forblev her på Sydlangeland, år efter år. Tællingerne vinder.",
-        "Vi mistede fem børn. Olga som lille — og Otto, Axel og Hans Sigurd i 1910 og 1911, 27, 23 og 17 år. Anetavlen bruger kun tre ord om det: 'De mistede 5 børn.'"
+        "Jeg giftede mig med Lars i 1881, her i Magleby. Senere boede vi som husmandsfolk i Fredmose, Nordenbro.",
+        "Slægtswebsteder siger, at familien rejste til Bornholm. Tællingerne siger noget andet: vi blev boende her på Sydlangeland, år efter år. Tællingerne vinder.",
+        "Vi mistede fem børn. Olga som lille — og Otto, Axel og Hans Sigurd i 1910 og 1911, 27, 23 og 17 år gamle. Anetavlen bruger kun tre ord om det: 'De mistede 5 børn.'"
       ],
       "after": [
         "Lars døde i 1915, 56 år gammel. Jeg var enke i 1921. Kirkebøgerne husker os alle — dag for dag."
@@ -331,7 +331,7 @@ proof. Kresten's death year and place are also unfound.
       "wrongFeedback": "Registret bestemmer — ikke slægtswebstedet. Tjek dag, måned og år igen.",
       "success": [
         "24. april 1907. Tre år skiller registret fra slægtswebstedet — og registret er den originale kilde.",
-        "Én korrektion ned. To Marther tilbage. Og ingen af dem kan vælges endnu."
+        "Én rettelse klaret. To Marther tilbage. Og ingen af dem kan vælges endnu."
       ],
       "note": "[DOKUMENTERET] Magleby dødsregister: Lars Larsen, husfæster, Framose, død 24. april 1907 (Link-Lives; Dødsliste Sydlangeland 1900–1970). Korrigerer slægtswebstedets angivelse 1904.",
       "successWho": "Johannes"
@@ -347,8 +347,8 @@ proof. Kresten's death year and place are also unfound.
       "Dødslisten er åben, men datoerne er ikke rettet endnu."
     ],
     "say": [
-      "To Marther. Én dåbslinje. Et spørgsmål, der står med vilje åbent.",
-      "Fra Langeland går sporet nu op over landet: til familien Gedde, tolv børn og et billedet fra 1895."
+      "To Marther. Én dåbslinje. Et spørgsmål, der med vilje står åbent.",
+      "Fra Langeland går sporet nu op over landet: til familien Gedde, tolv børn og et billede fra 1895."
     ]
   },
   "critters": [

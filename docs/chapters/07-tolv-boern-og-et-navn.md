@@ -104,7 +104,7 @@ and an Argentine death record.
   ],
   "epilogue": [
     "Tre brødre, tre verdensdele: premierløjtnanten. Plantageejeren i Argentina efter St. Croix. Olaf, der drog til Shanghai.",
-    "Ove er med på sin egen måde: fotografiet viser alle tolv børn i 1895 — året efter hans tab. Familien tæller ham med. Det gør vi også.",
+    "Ove er med på sin egen måde: fotografiet viser alle tolv børn i 1895 — året efter, at han blev skyllet over bord. Familien tæller ham med. Det gør vi også.",
     "Og Trankebar? En admiral med næsten samme navn, mere end to hundrede år tidligere. En familiefortælling, intet bevis. Navnelighed er ikke slægtskab — det er lommebogens vigtigste regel."
   ],
   "conclusion": "Dokumenteret: familiebilledet fra 1895 viser alle tolv børn af Edvard Hammer Gedde og Mathilde Ludvigsen (gift 8. juli 1870, Næstved) — formentlig en gave til sølvbryllupet; Ove Gedde (f. 31.3.1877) skyllet over bord som jungmand fra skoleskibet Georg Stage i 1894; Emil Ludvig Eduard Gedde knyttet til Slob Experimental Station på St. Croix (underskriften 'Eduard Gedde' i The Herald, april 1918; forsøg 1915–22 ifølge biografien — men Longfield Smith var agronomist in charge i 1918/1920), plantageejer i Eldorado, Misiones, fra 1923, Ridder af Dannebrog 2.5.1953. Familieoplysning: Trankebar-forbindelsen til admiral Ove Gjedde (1620) er en familiefortælling — ingen kilde forbinder ham med den borgerlige officersslægt Gedde; kaptajn Ove Samuel Gedde (1778–1843, Kronens Regiment, Helsingør) er den nærmeste dokumenterede 'kaptajn'. Spørgsmålet om navnets slægtskab forbliver uafklaret, og Emils præcise rolle ved forsøgsstationen forbliver uafklaret.",
@@ -138,7 +138,7 @@ and an Argentine death record.
         "Ove Frederik skal op i militæret. Emil ud i verden — St. Croix og siden Argentina. Olaf til Shanghai. Kan du holde skæbnerne fra hinanden?"
       ],
       "after": [
-        "Tolv år senere stod jeg selv som brud — og siden som gårdkone på Dalsgård, med familien voksende videre i flere retninger på én gang."
+        "Tolv år senere stod jeg selv som brud — og siden som gårdkone på Dalsgård, mens familien voksede i flere retninger på én gang."
       ],
       "routine": [
         {
@@ -261,7 +261,7 @@ and an Argentine death record.
             "who": "Johannes",
             "lines": [
               "Edvard Hammer Gedde. Kaptajn Ove Samuel Gedde, 1778–1843, Helsingør. Det er dokumenterede navne på den dokumenterede linje.",
-              "Og så admiral Ove Gjedde, Trankebar 1620. Næsten ens navn. Ingen kilde, der forbinder ham. Familieoplysning på den ene side — ingen kilde på den anden."
+              "Og så admiral Ove Gjedde, Trankebar 1620. Næsten ens navn. Ingen kilde forbinder ham med os. Familieoplysning på den ene side — ingen kilde på den anden."
             ]
           }
         },

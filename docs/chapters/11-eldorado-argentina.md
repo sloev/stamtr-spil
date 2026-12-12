@@ -112,7 +112,7 @@ him remains uafklaret until the municipal naming decision is found.
   "date": "1923–1954",
   "room": "farm",
   "worldWidth": 640,
-  "objective": "Orden pionerens dokumenterede milepæle — og adskil kontorssuccesion fra slægtskab.",
+  "objective": "Sæt pionerens dokumenterede milepæle i orden — og hold overtagelsen af et hverv adskilt fra slægtskab.",
   "intro": [
     "Rød jord, høj himmel, brusen fra junglekanten. I 1923 købte en dansk landbrugskandidat jord herude og kaldte sig plantageejer. Byen hedder Eldorado.",
     "Han var ikke alene: sygekassen i 1926, den lutherske menighed i 1931, skolens grundsten i 1932, den danske kirkegård. Én mand, mange tillidsposter — og hver post har sin egen kilde.",
@@ -123,7 +123,7 @@ him remains uafklaret until the municipal naming decision is found.
     "Eduardo førte tilsyn med den danske kirkegård. Ejler overtog opgaven. Det er en overdragelse af et hverv — sagen om, hvem der var far til hvem, venter stadig på sit dokument.",
     "En gade i Eldorado hedder Ejler Gedde i dag. Barrio Gedde, skiltet på en vej. Byen husker sine slægter med vejskilte — forskeren husker dem med skøder. Begge dele er sande. Kun ét af dem er et bevis."
   ],
-  "conclusion": "Dokumenteret: Emil Ludvig Eduard Gedde var plantageejer i Argentina fra 1923, formand for Sygekassen i Eldorado 1926–1931 og vicepræsident for den lutherske menighed i 1931 (Danske Landbrugskandidater 1944, s. 75, nr. 563, spørgeskemabiografi); lokalhistorien (med angiven kilde, 1974-historien s. 10) placerer Eduardo Gedde ved grundstensnedlæggelsen af Martín Lutero-skolen i 1932; en kopi af CEEL's medlemsregister viser 'GEDDE EDUARDO' (distrikt A — distriktkode, ikke mellemnavn) som medlem nr. 64, registreret 26.9.1951, 52 dage efter stiftelsen; Club Argentino Danés' historie fortæller, at Eduardo fik Dannebrogordenen og havde ansvaret for den danske kirkegård, indtil Ejler Gedde overtog opgaven; Ridder af Dannebrog 2.5.1953 (Ridderordener og Medailler III, 1954); død 19.7.1954 (1955-fortegnelsen og Niels Friis' dødsfortegnelse 1956 — dødssted og begravelsessted mangler stadig). De argentinske retsakter (Boletín Oficial 2005 og 2023) dokumenterer Ejler Gedde og Andresa Rotela som ægtefæller og to ejendomme i Eldorado tidligere tilhørende Ejler — ikke et faderskab. Samtidig: Eduardo som Ejlers far forbliver uafklaret, identitetskonflikten (trykt: f. 1875, d. 1954; familie: f. 1876, d. 1951) forbliver uafklaret, og gadens oprindelige navngivningsbeslutning er ikke fundet — spørgsmålet forbliver uafklaret.",
+  "conclusion": "Dokumenteret: Emil Ludvig Eduard Gedde var plantageejer i Argentina fra 1923, formand for Sygekassen i Eldorado 1926–1931 og vicepræsident for den lutherske menighed i 1931 (Danske Landbrugskandidater 1944, s. 75, nr. 563, spørgeskemabiografi); lokalhistorien (med angiven kilde, 1974-historien s. 10) placerer Eduardo Gedde ved grundstensnedlæggelsen af Martín Lutero-skolen i 1932; en kopi af CEEL's medlemsregister viser 'GEDDE EDUARDO' (distrikt A — distriktskode, ikke mellemnavn) som medlem nr. 64, registreret 26.9.1951, 52 dage efter stiftelsen; Club Argentino Danés' historie fortæller, at Eduardo fik Dannebrogordenen og havde ansvaret for den danske kirkegård, indtil Ejler Gedde overtog opgaven; Ridder af Dannebrog 2.5.1953 (Ridderordener og Medailler III, 1954); død 19.7.1954 (1955-fortegnelsen og Niels Friis' dødsfortegnelse 1956 — dødssted og begravelsessted mangler stadig). De argentinske retsakter (Boletín Oficial 2005 og 2023) dokumenterer Ejler Gedde og Andresa Rotela som ægtefæller og to ejendomme i Eldorado tidligere tilhørende Ejler — ikke et faderskab. Samtidig: Eduardo som Ejlers far forbliver uafklaret, identitetskonflikten (trykt: f. 1875, d. 1954; familie: f. 1876, d. 1951) forbliver uafklaret, og gadens oprindelige navngivningsbeslutning er ikke fundet — spørgsmålet forbliver uafklaret.",
   "keepsake": {
     "id": "eldorado-grundsten-1932",
     "name": "Minde om grundstenen ved Martín Lutero-skolen, 1932"
@@ -132,7 +132,7 @@ him remains uafklaret until the municipal naming decision is found.
     "[DOKUMENTERET] Danske Landbrugskandidater 1944 (s. 75, nr. 563): plantageejer i Argentina fra 1923; formand for Sygekassen i Eldorado 1926–1931; vicepræsident for den lutherske menighed i Eldorado 1931. Forordet: stillinger indsamlet via spørgeskemaer til kandidaterne.",
     "[DOKUMENTERET] Grundstensceremonien 1932: Eduardo Gedde talte på vegne af Eldorados evangeliske menighed ved grundstensnedlæggelsen af den lutherske Martín Lutero-skole (lokalhistorie med angiven kilde: menighedens 1974-historik, s. 10; menighedsprotokollen er endnu ikke kontrolleret).",
     "[DOKUMENTERET] CEEL: stiftet 5.8.1951, 179 medlemmer efter første regnskabsår. Kopi af medlemsregisteret (2012): 'GEDDE EDUARDO', distrikt A, medlem nr. 64, registreret 26.9.1951 — 52 dage efter stiftelsen. 'A' er distriktskode, ikke et mellemnavn. Originalt medlemskort mangler — foreløbigt spor.",
-    "[DOKUMENTERET] Kirkegårdssucesionen: Club Argentino Danés' centenariehistorie — Eduardo Gedde fik Dannebrogordenen og havde ansvaret for den danske kirkegård, indtil Ejler Gedde overtog opgaven. Overdragelse af hverv, ikke bevis for far-søn-relation.",
+    "[DOKUMENTERET] Kirkegårdshvervet: Club Argentino Danés' centenariehistorie — Eduardo Gedde fik Dannebrogordenen og havde ansvaret for den danske kirkegård, indtil Ejler Gedde overtog opgaven. Overdragelse af hverv, ikke bevis for far-søn-relation.",
     "[DOKUMENTERET] Ridder af Dannebrog 2.5.1953: 'Gedde, Eduard (R. 2/5 1953), plantageejer. Adr. Eldorado, Misiones, Argentina' (De Kongelige Danske Ridderordener og Medailler, bind III, 1954). Død 19.7.1954: Danske Landbrugskandidater 1955 (s. 90, nr. 711) og Niels Friis' 'Dødsfald i Danmark i Aaret 1954' (1956, s. 14): 'Gedde, Eduard, Plantageejer, Eldorado, Missiones, 19.7.' Dødssted og begravelsessted: ikke dokumenteret.",
     "[DOKUMENTERET] Ejler Gedde i arkiverne: Boletín Oficial nr. 11635 (28.10.2005) — indkaldelse i retssag; Boletín Oficial nr. 15988 (3.11.2023) gengiver Expte. 41717/2021: Ejler Gedde og Andresa Rotela som ægtefæller (første ægteskab), to ejendomme i Eldorado tidligere tilhørende Ejler, successors indkaldes. Indkaldelsen af 'successors' beviser ikke børn.",
     "[FORTOLKNING] Jordregistrene: Gallero (2018) dokumenterer Compañía Colonización y Explotación de Bosques Eldorado's salgsprotokol og lotkartoteker — 1.710 solgte lodder 1919–1969; kommunen beskriver 1925-kortet med 413 lodder og ejerens efternavn. Direkte vej til at teste, om Eduard/Edouard Gedde købte jord — og om Ejlers ejendomme kan føres tilbage til samme lod.",
@@ -154,7 +154,7 @@ him remains uafklaret until the municipal naming decision is found.
       "dialog": [
         "Eduard Gedde. Plantageejer siden 1923. Før det: forsøgsstationen på St. Croix — spørg lommebogen, den kender historien.",
         "Her har vi sygekassen, menigheden, kirkegården og skolen. Jeg var formand, vicepræsident, ansvarlig. Hver titel har sin egen kilde — og titlernes kilde er som regel spørgeskemaer.",
-        "Dannebrog i 1953. Efterordenen fra Kongehuset oplyser, at protokollerne fra 1808 og frem er bevaret. Selv en udmærkelse har et arkiv."
+        "Dannebrog i 1953. Ordenskapitlet oplyser, at protokollerne fra 1808 og frem er bevaret. Selv en udmærkelse har et arkiv."
       ],
       "after": [
         "Milepælerne står i orden nu. Resten venter på skøder og kirkebøger — det er god orden for en mand med to fødselsdatoer i papirerne."
@@ -195,11 +195,11 @@ him remains uafklaret until the municipal naming decision is found.
       },
       "dialog": [
         "Ejler Gedde. Kirkegården overtog jeg efter Eduardo — stenen rejses ikke af sig selv, og de danske grave skal passes.",
-        "Vi to samme slægt? Klubhistorien siger: Eduardo før, Ejler efter. Ingen kilde siger far og søn. Sådan lader vi det stå, indtil en akt siger mere.",
+        "Er vi to af samme slægt? Klubhistorien siger: Eduardo før, Ejler efter. Ingen kilde siger far og søn. Sådan lader vi det stå, indtil en akt siger mere.",
         "Min gade findes — 'Ejler Gedde 145'. Om den er opkaldt efter mig eller nogen anden af navnet, står i kommunens beslutninger. Find dem, hvis du kan."
       ],
       "after": [
-        "Retsakterne kalder mig og Andresa ægtefæller og nævner mine ejendomme. De kalder også 'successors'. Det betyder: dem, der kommer efter. Ikke: børn."
+        "Retsakterne kalder mig og Andresa ægtefæller og nævner mine ejendomme. De indkalder også 'successors'. Det betyder: dem, der kommer efter. Ikke: børn."
       ],
       "routine": [
         {
@@ -416,7 +416,7 @@ him remains uafklaret until the municipal naming decision is found.
       "type": "match",
       "title": "Tre spor til samme mand?",
       "brief": "Sæt hvert spor ved dets evidensstatus — og lad hypoteserne forblive hypoteser.",
-      "wrongFeedback": "Passer ikke. Et spørgeskemabiografi, en foreningshistorie og en tredjepartskopi er tre forskellige niveauer af bevis.",
+      "wrongFeedback": "Passer ikke. En spørgeskemabiografi, en foreningshistorie og en tredjepartskopi er tre forskellige niveauer af bevis.",
       "left": [
         {
           "id": "l-1944",
@@ -442,7 +442,7 @@ him remains uafklaret until the municipal naming decision is found.
         },
         {
           "id": "r-ceel",
-          "label": "Tredjepartskopi — foreløbigt spor; 'A' er distriktkode, ikke mellemnavn"
+          "label": "Tredjepartskopi — foreløbigt spor; 'A' er distriktskode, ikke mellemnavn"
         }
       ],
       "solution": [
@@ -478,7 +478,7 @@ him remains uafklaret until the municipal naming decision is found.
       "Milepælerne og sporene skal først i orden — ellers står junglejorden stadig ukortlagt."
     ],
     "say": [
-      "Plantageejer, sygekasseformand, menighedsvicepræsident, kirkegårdsvogter, Dannebrogmand. Fem roller, tre evidensgrader, to navne på byens skilte.",
+      "Plantageejer, sygekasseformand, menighedsvicepræsident, kirkegårdsvogter, Dannebrogsmand. Fem roller, tre evidensgrader, to navne på byens skilte.",
       "Og ét spørgsmål, der ikke er lukket: Eduardo og Ejler — slægt gennem skøder, eller gennem blod? Lommebogen lader det stå åbent. Sådan skal det være."
     ]
   },
@@ -530,7 +530,7 @@ him remains uafklaret until the municipal naming decision is found.
                 "who": "Johannes",
                 "lines": [
                   "Lotkartotekets felter: køberens fulde navn, lotnummer, areal, pris, overdragelser. 1.710 lodder fra 1919 til 1969.",
-                  "Hvis Eduards køb og Ejlers ejendomme findes her, kan man forbinde dem med papir — eller konstatere, at de ikke kan forbindes. Begge resultater er research."
+                  "Hvis Eduards køb og Ejlers ejendomme findes her, kan man forbinde dem med papir — eller konstatere, at de ikke kan forbindes. Begge resultater er forskning."
                 ]
               }
             }

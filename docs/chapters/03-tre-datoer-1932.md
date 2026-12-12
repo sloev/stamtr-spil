@@ -54,9 +54,9 @@ missing from the public research summary. Chapter 4 takes the search to the arch
   "date": "april–juli 1932",
   "room": "coast",
   "worldWidth": 660,
-  "objective": "Sortér datoerne og lær de tre roller at adskille.",
+  "objective": "Sortér datoerne og lær at holde de tre roller adskilt.",
   "intro": [
-    "Forår ved kysten. Havet hvirbler bag digen, og en kystvej fører fra Snogbæk ind mod Egernsund.",
+    "Forår ved kysten. Havet hvirbler bag diget, og en kystvej fører fra Snogbæk ind mod Egernsund.",
     "I min lomme ligger bedstemors maskinskrevne beretning. I margenen på en anden bog — fødselsregistret — venter tre datoer."
   ],
   "button": [
@@ -64,14 +64,14 @@ missing from the public research summary. Chapter 4 takes the search to the arch
     "Tre datoer at finde. Knappen har ingen dato. Den ligger bare i lommen og venter."
   ],
   "epilogue": [
-    "Tre datoer i orden: erklæringen 5. april, dommen 10. juni, marginnoten 11. juli.",
+    "Tre datoer i orden: erklæringen 5. april, dommen 10. juni, marginalnoten 11. juli.",
     "Tre roller, adskilt: den registrerede far, den familie-tillagte far — og den sociale far, den der vokser op med drengen.",
     "Og et spørgsmål, som ingen kilde kan svare på: hvem var den biologiske far? Det spørgsmål bor i arkivet."
   ],
-  "conclusion": "Biologisk faderskab forbliver uafklaret. Dokumenteret: Wilhelm Krogh ført som (registreret/juridisk) far via erklæring 5.4.1932, dom 10.6.1932 og marginnote 11.7.1932. Familieoplysning: familien tillægger Sophus Petersen det biologiske faderskab — en hypotese, ikke bevis. De tre roller holdes adskilt, og spillet udpeger aldrig en 'rigtig' far.",
+  "conclusion": "Biologisk faderskab forbliver uafklaret. Dokumenteret: Wilhelm Krogh ført som (registreret/juridisk) far via erklæring 5.4.1932, dom 10.6.1932 og marginalnote 11.7.1932. Familieoplysning: familien tillægger Sophus Petersen det biologiske faderskab — en hypotese, ikke bevis. De tre roller holdes adskilt, og spillet udpeger aldrig en 'rigtig' far.",
   "keepsake": {
     "id": "margin-note",
-    "name": "Afskrift af marginnoten, 11. juli 1932"
+    "name": "Afskrift af marginalnoten, 11. juli 1932"
   },
   "notes": [
     "[DOKUMENTERET] Erklæring dateret 5. april 1932; rettens afgørelse dateret 10. juni 1932; marginalnote i fødselsregistret dateret 11. juli 1932 føres Wilhelm Krogh som far.",
@@ -131,7 +131,7 @@ missing from the public research summary. Chapter 4 takes the search to the arch
       },
       "dialog": [
         "Dommen kom den 10. juni. Afgørelsen sendes til registerkontoret — og margenen skal opdateres inden den 11. juli.",
-        "Datoerne spiller sammen. Erklæring, dom, marginnote. Hvis du kan sortere dem, kan du læse hele sagen."
+        "Datoerne spiller sammen. Erklæring, dom, marginalnote. Hvis du kan sortere dem, kan du læse hele sagen."
       ],
       "after": [
         "Godt sorteret. Nu kan du forklare nogen hele forløbet — på under et minut."
@@ -162,7 +162,7 @@ missing from the public research summary. Chapter 4 takes the search to the arch
       "id": "court-notice",
       "x": 440,
       "label": "Opslaget ved døren",
-      "prompt": "Læs døren",
+      "prompt": "Læs opslaget",
       "actions": [
         {
           "say": {
@@ -189,8 +189,8 @@ missing from the public research summary. Chapter 4 takes the search to the arch
           "say": {
             "who": "Johannes",
             "lines": [
-              "Bedstemors maskinskrift er stærk: 'Familien ved, at det var Sophus. Wilhelm tog ansvaret og accepterede faderskabet.'",
-              "Det er familiens egen beretning. Den skal i lommebogen med sin egen mærke: familieoplysning — ikke bevis."
+              "Bedstemors maskinskrevne ord er tydelige: 'Familien ved, at det var Sophus. Wilhelm tog ansvaret og accepterede faderskabet.'",
+              "Det er familiens egen beretning. Den skal i lommebogen med sit eget mærke: familieoplysning — ikke bevis."
             ]
           }
         },
@@ -202,14 +202,14 @@ missing from the public research summary. Chapter 4 takes the search to the arch
     {
       "id": "net-spot",
       "x": 275,
-      "label": "Tørrensen",
-      "prompt": "Undersøg rensen",
+      "label": "Garnstativet",
+      "prompt": "Undersøg garnstativet",
       "actions": [
         {
           "say": {
             "who": "Johannes",
             "lines": [
-              "Renensen tørrer i forårsvinden. Knuderne er slået af nogen, der gør det hundrede gange om dagen."
+              "Garnet tørrer i forårsvinden. Knuderne er slået af nogen, der gør det hundrede gange om dagen."
             ]
           }
         }
@@ -269,7 +269,7 @@ missing from the public research summary. Chapter 4 takes the search to the arch
             },
             {
               "id": "e-note",
-              "label": "Marginnoten (11. juli 1932)"
+              "label": "Marginalnoten (11. juli 1932)"
             }
           ],
           "solution": [
@@ -297,7 +297,7 @@ missing from the public research summary. Chapter 4 takes the search to the arch
             },
             {
               "id": "d-note",
-              "label": "Marginnoten (skrevet 11. juli)"
+              "label": "Marginalnoten (skrevet 11. juli)"
             }
           ],
           "solution": [
@@ -310,11 +310,11 @@ missing from the public research summary. Chapter 4 takes the search to the arch
         }
       ],
       "success": [
-        "Marginnoten er SKREVET den 11. juli — men den BEKRÆFTER erklæringen fra 5. april og dommen fra 10. juni.",
-        "En kilde kan være yngre end den hændelse, den fortæller om. Det er arkivernes udholdenhed.",
+        "Marginalnoten er SKREVET den 11. juli — men den BEKRÆFTER erklæringen fra 5. april og dommen fra 10. juni.",
+        "En kilde kan være yngre end den hændelse, den fortæller om. Sådan arbejder arkiverne.",
         "Og tre roller adskilles nu: Wilhelm er den registrerede far. Sophus er den familie-tillagte far. Den sociale far er den, der vokser op med Lorenz."
       ],
-      "note": "[DOKUMENTERET] 5.4.1932 erklæring; 10.6.1932 dom; 11.7.1932 marginalnote (Wilhelm Krogh ført som far). Marginnoten er yngre end de hændelser, den bekræfter.",
+      "note": "[DOKUMENTERET] 5.4.1932 erklæring; 10.6.1932 dom; 11.7.1932 marginalnote (Wilhelm Krogh ført som far). Marginalnoten er yngre end de hændelser, den bekræfter.",
       "successWho": "Johannes"
     }
   },

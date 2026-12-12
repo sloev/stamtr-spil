@@ -105,18 +105,18 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
   "date": "1792 — og navnet frem til nutiden",
   "room": "farm",
   "worldWidth": 640,
-  "objective": "Før navnet Gaardsted gennem dokumenterne — forpagt, køb, bekræftelse, auktion — og lær, hvad et skøde kan afgøre.",
+  "objective": "Før navnet Gaardsted gennem dokumenterne — forpagtning, køb, bekræftelse, auktion — og lær, hvad et skøde kan afgøre.",
   "intro": [
     "Efteråret 1792. Skødstrup sogn på Djursland. En gård med et langt og pænt navn: Vosnæsgaard. Den drives af en mand, der slet ikke ejer den — forpagteren.",
     "Fra denne mand bærer jeg selv et stykke navn: Gaardsted. I kirkebogen står han som 'Hr. Forpagter Gaardsted paa Vosnæsgaard'. Statusen er skrevet ind i selve titlen.",
-    "Men i min lommebog står navnets stationer allerede opstrevet: Gaardsted — til Bogensholm, til Tirstrup, til Kolind, og i sidste ende som Gaardsted-Jørgensen."
+    "Men i min lommebog står navnets stationer allerede opskrevet: Gaardsted — til Bogensholm, til Tirstrup, til Kolind, og i sidste ende som Gaardsted-Jørgensen."
   ],
   "epilogue": [
     "Fra forpagter til ejer af en sædegård — og videre ned ad statusens stige: gårdmand og sognefoged i Tirstrup, husmand i Kolind, tjenestepige i København. Navnet fulgte med hele vejen.",
     "Bogensholm-købet: to Trap-udgaver siger 1796, en tredje siger 1797. Et samtidigt promemoria fra 1803 siger: ejer og beboer. Skødet siger ingenting — endnu. Det er ikke læst.",
     "Og sidst i familien fik navnet selv et nyt stykke: Gaardsted-Jørgensen, via et navnebevis. Leje, køb, gård, husmand, navn — fem stationer, ét efternavn."
   ],
-  "conclusion": "Dokumenteret: Claus Gaardsted (ca. 1750–1811) var forpagter af Vosnæsgaard (kom der efter 1784; skifteuddrag 14.5.1787 fra Rolsøgård gods nævner ham som lavværge for søsteren Karen Christensdatter) og senere ejer af sædegården Bogensholm i Vistoft sogn. Trap 4 og 5 angiver købet i 1796 for 10.000 rigsdaler fra Frederik Christian Rosenkrantz; Trap 3 angiver 1797; en samtidig kancellipromemoria 6.8.1803 bekræfter ham som ejer og beboer. Sønnen Jochum (f. 23.9.1792 på Vosnæsgaard, døbt 2.10.1792 i Skødstrup Kirke med faddere bl.a. majorinde Weinegel, generalinde Trampe, major Folsch og Sehested) blev gårdmand og sognefoged i Tirstrup; linjen fortsatte som husmand i Kolind (Hans Peter, 1852–1913) og som Jensine (f. 1894), gift 29.10.1921 i Kolind Kirke med Aage Jørgensen; sønnen Evald tog navnet Gaardsted-Jørgensen ved navnebevis 1983/1985. Fortolkning: købsåret — 1796 eller 1797 — forbliver uafklaret, indtil skødet er læst (Viborg Landsting er den dokumenterede første arkivvej), og Claus' fødested og forældre forbliver uafklaret.",
+  "conclusion": "Dokumenteret: Claus Gaardsted (ca. 1750–1811) var forpagter af Vosnæsgaard (kom der efter 1784; skifteuddrag 14.5.1787 fra Rolsøgård gods nævner ham som lavværge for søsteren Karen Christensdatter) og senere ejer af sædegården Bogensholm i Vistoft sogn. Trap 4 og 5 angiver købet i 1796 for 10.000 rigsdaler fra Frederik Christian Rosenkrantz; Trap 3 angiver 1797; en samtidig kancellipromemoria 6.8.1803 bekræfter ham som ejer og beboer. Sønnen Jochum (f. 23.9.1792 på Vosnæsgaard, døbt 2.10.1792 i Skødstrup Kirke med faddere bl.a. majorinde Weinegel, generalinde Trampe, major Folsch og Sehested) blev gårdmand og sognefoged i Tirstrup; linjen fortsatte som husmand i Kolind (Hans Peter, 1852–1913) og som Jensine (f. 1894), gift 29.10.1921 i Kolind Kirke med Aage Jørgensen; sønnen Evald tog navnet Gaardsted-Jørgensen ved navnebevis 1983/1985. Fortolkning: købsåret — 1796 eller 1797 — forbliver uafklaret, indtil skødet er læst (Viborg Landsting er den dokumenterede første arkivvej), og Claus' fødested og forældre forbliver uafklarede.",
   "keepsake": {
     "id": "gaardsted-baptism-1792",
     "name": "Minde om dåbsindførslen fra Skødstrup, 1792"
@@ -183,9 +183,9 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
         "skin": "#e8b088"
       },
       "dialog": [
-        "Kirsten Marie Jørgensdatter. Min mand fører gården, jeg fører regnskaberne — min del af forpagtet.",
+        "Kirsten Marie Jørgensdatter. Min mand fører gården, jeg fører regnskaberne — min del af forpagtningen.",
         "Jochum blev døbt i Skødstrup Kirke den 2. oktober — født 23. september her på gården. Præsten skriver min mand som forpagter, ikke som ejer.",
-        "Faddere? Majorinde Weinegel. Generalinde Trampe. Major Folsch fra Aarhus — og Sehested fra Fredericia. Et forpagterpar med sådanne faddere ses tydeligt i husstanden."
+        "Faddere? Majorinde Weinegel. Generalinde Trampe. Major Folsch fra Aarhus — og Sehested fra Fredericia. Et forpagterpar med sådanne faddere bliver lagt mærke til."
       ],
       "after": [
         "Præsten skrev, hvad huset var: forpagter. Ingen af os gættede på, at manden senere skulle skrive sig ind i en sædegård."
@@ -244,7 +244,7 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
       "id": "forpagt",
       "x": 150,
       "label": "Forpagtskontrakten",
-      "prompt": "Lær om forpagt og ejer",
+      "prompt": "Lær om forpagter og ejer",
       "actions": [
         {
           "say": {
@@ -351,10 +351,10 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
         }
       ],
       "success": [
-        "Forpagt, køb, bekræftelse, auktion — fire dokumenter, fire roller, samme mand og hans enke.",
+        "Forpagtning, køb, bekræftelse, auktion — fire dokumenter, fire roller, samme mand og hans enke.",
         "Og midt i rækken står en uenighed: 1796 i to Trap-udgaver, 1797 i en tredje. Skødet er ikke læst. Vi beholder begge år — og arkivvejen til Viborg Landsting."
       ],
-      "note": "[DOKUMENTERET] Rækkefølgen dokumenteret: forpagt efter 1784 (skifte 1787), Bogensholm-købet 1796 (Trap 4/5) eller 1797 (Trap 3), ejerskab bekræftet 6.8.1803, enken solgte på auktion 1811 for 31.000 rigsdaler. Købsåret er uafklaret indtil skødet er læst.",
+      "note": "[DOKUMENTERET] Rækkefølgen dokumenteret: forpagtning efter 1784 (skifte 1787), Bogensholm-købet 1796 (Trap 4/5) eller 1797 (Trap 3), ejerskab bekræftet 6.8.1803, enken solgte på auktion 1811 for 31.000 rigsdaler. Købsåret er uafklaret indtil skødet er læst.",
       "successWho": "Johannes"
     }
   },

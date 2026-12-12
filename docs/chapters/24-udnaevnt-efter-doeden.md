@@ -136,7 +136,7 @@ stays uafklaret in the research.
   "worldWidth": 600,
   "objective": "Følg sidegrenens papirspor: udnævnelsen tre dage efter døden, Carolines ægteskab — og den unge frivilliges navn i krigens registre.",
   "intro": [
-    "Læsesalen igen. Berit har lagt Liebe og Borgstrøms officerbiografier frem — opslaget «Gedde, Salomon» — og Otto Fr. Arends' trykte stamtavle fra 1934: Slægten Fischer fra Bryrup.",
+    "Læsesalen igen. Berit har lagt Liebe og Borgstrøms officersbiografier frem — opslaget «Gedde, Salomon» — og Otto Fr. Arends' trykte stamtavle fra 1934: Slægten Fischer fra Bryrup.",
     "Salomon Gedde, født 10. februar 1748 i København, yngre søn af Samuel Christoph Gedde — broder til generalmajoren fra kapitlerne tretten og toogtyve. Kommandant i Fredrikstad fæstning fra 1805. Og den mærkelige ordre: udnævnt til generalmajor 28. januar 1809 — tre dage efter sin død, «idet man ikke var vidende om Geddes død».",
     "Grenen fortsætter gennem datteren Caroline — gift Fischer 1796 — elleve børn og et oldebarn, der døde på Augustenborg Lazaret i 1849 med Gedde som mellemnavn. Det er en sidegren, ikke en forfaderlinje. Kapitlet holder den adskilt."
   ],
@@ -145,7 +145,7 @@ stays uafklaret in the research.
     "Caroline Frideriche Wilhelmine Gedde, født på Fødselsstiftelsen 13. august 1775, hjemmevielsesbevilling 13. marts 1796, viet 19. marts 1796 til Jens Henrich Fischer: seks sønner og fem døtre i Arends' tavle — med livsforløb i militæradministration, handel, præsteembede og landbrug.",
     "Og krigergraven: Edvard Gedde Victor Fischer, frivillig menig, død af tyfus 19. juni 1849 — med tre stavninger og to fadersnavne i tre kilder. Lemmings indscannede register venter først; lazaretprotokollerne skal bestilles til læsesalen. Intet af det er lagt sammen endnu — det er kapitlets ærlige resultat."
   ],
-  "conclusion": "Dokumenteret: Salomon Gedde født 10.2.1748 i København, død 25.1.1809 (Liebe/Borgstrøm, opslag «Gedde, Salomon», trykt s. 309; OCR «Salonion»), yngste søn af generalmajor Samuel Christoph Gedde og Marie Elisabeth Puychernault de la Ramière (Anker 1885, s. 96–97: egen erklæring 4.1.1764 — yngste søn, 16 år); gift 1784 med Catharina Elisabeth Quist; kommandant i Fredriksstad fæstning fra 15.5.1805 til sin død; udnævnt til generalmajor 28.1.1809 — tre dage efter dødsfaldet, «idet man på dette tidspunkt ikke var vidende om Geddes død». Datteren Caroline Frideriche Wilhelmine Gedde (født 13.8.1775, Fødselsstiftelsen) gift 19.3.1796 (hjemmevielsesbevilling 13.3.1796) med Jens Henrich Fischer; Arends 1934 (s. 18–20): seks sønner og fem døtre — Salomine (1796–1870, gift Tønne Bloch Glahn, generalkrigskommissær 1856), Tycho Johan (1800–1858, urtekræmmer), Leonhard Christian (1803–1882), Hans Christoffer (1804–1861, gårdejer ved Næstved/Fjenneslevmagle), Ernst Christian (1806–1878, præst). Oldebarnet Edvard Gedde Victor Fischer (6.8.1827 Vor Frue sogn — 19.6.1849 tyfus, Augustenborg Lazaret, begravet 24.6; frivillig menig, 1. lette Infanteribataljon, 2. kompagni, nr. 83; Cohen 1849/103) — med tre kildeafhængige stavninger (Edvard/Eduard/Wictor Eduart) og to fadersnavne (Tycho Johan/Johan Tycho). Arkivrute: Lemmings indscannede register over døde i krigen 1848–1850 (Søg i Samlingerne) først; lazaretprotokollerne «Lazaretter Treårs-krigen og 1864» er ikke skannet og bestilles til læsesalen. Uafklaret: originale dåbs- og vielsesindførsler (Fødselsstiftelsen 1775; København 1796); Salomons gravplade i Østre Fredrikstad kirkegård; alle elleve børns fulde dokumentation; den rigtige stavning af Edvards navn og faderens navneorden; eventuel emigration i grenen (Arends' egen admission er ikke bevis). Sidegrenen dokumenterer ingen ny direkte forfaderlinje.",
+  "conclusion": "Dokumenteret: Salomon Gedde født 10.2.1748 i København, død 25.1.1809 (Liebe/Borgstrøm, opslag «Gedde, Salomon», trykt s. 309; OCR «Salonion»), yngste søn af generalmajor Samuel Christoph Gedde og Marie Elisabeth Puychernault de la Ramière (Anker 1885, s. 96–97: egen erklæring 4.1.1764 — yngste søn, 16 år); gift 1784 med Catharina Elisabeth Quist; kommandant i Fredriksstad fæstning fra 15.5.1805 til sin død; udnævnt til generalmajor 28.1.1809 — tre dage efter dødsfaldet, «idet man på dette tidspunkt ikke var vidende om Geddes død». Datteren Caroline Frideriche Wilhelmine Gedde (født 13.8.1775, Fødselsstiftelsen) gift 19.3.1796 (hjemmevielsesbevilling 13.3.1796) med Jens Henrich Fischer; Arends 1934 (s. 18–20): seks sønner og fem døtre — Salomine (1796–1870, gift Tønne Bloch Glahn, generalkrigskommissær 1856), Tycho Johan (1800–1858, urtekræmmer), Leonhard Christian (1803–1882), Hans Christoffer (1804–1861, gårdejer ved Næstved/Fjenneslevmagle), Ernst Christian (1806–1878, præst). Oldebarnet Edvard Gedde Victor Fischer (6.8.1827 Vor Frue sogn — 19.6.1849 tyfus, Augustenborg Lazaret, begravet 24.6; frivillig menig, 1. lette Infanteribataljon, 2. kompagni, nr. 83; Cohen 1849/103) — med tre kildeafhængige stavninger (Edvard/Eduard/Wictor Eduart) og to fadersnavne (Tycho Johan/Johan Tycho). Arkivrute: Lemmings indscannede register over døde i krigen 1848–1850 (Søg i Samlingerne) først; lazaretprotokollerne «Lazaretter Treårs-krigen og 1864» er ikke skannet og bestilles til læsesalen. Uafklaret: originale dåbs- og vielsesindførsler (Fødselsstiftelsen 1775; København 1796); Salomons gravplade i Østre Fredrikstad kirkegård; alle elleve børns fulde dokumentation; den rigtige stavning af Edvards navn og faderens navneorden; eventuel emigration i grenen (Arends' egen indrømmelse er ikke bevis). Sidegrenen dokumenterer ingen ny direkte forfaderlinje.",
   "keepsake": { "id": "udnaevnelsen-1809", "name": "Minde om udnævnelsen af 28. januar 1809" },
   "notes": [
     "[DOKUMENTERET] Salomon Gedde: født 10.2.1748 i København, død 25.1.1809; søn af generalmajor Samuel Christoph Gedde og Marie Elisabeth Puychernault de la Ramière; gift 1784 med Catharina Elisabeth Quist; kommandant i Fredriksstad fæstning fra 15.5.1805 til sin død (Liebe/Borgstrøm, opslag «Gedde, Salomon», trykt s. 309; OCR «Salonion» — claim salomon-gedde-caroline-fischer-descendants).",
@@ -231,7 +231,7 @@ stays uafklaret in the research.
           }
         },
         {
-          "note": "[DOKUMENTERET] Salomon som Hans Christophers yngre broder; Anker 1885, s. 96–97: Samuel Christoph Geddes egen erklæring 4.1.1764 (yngste søn, 16 år). Siden er en collateral gren — ingen ny direkte forfaderlinje (claim salomon-gedde-caroline-fischer-descendants)."
+          "note": "[DOKUMENTERET] Salomon som Hans Christophers yngre broder; Anker 1885, s. 96–97: Samuel Christoph Geddes egen erklæring 4.1.1764 (yngste søn, 16 år). Siden er en sidegren — ingen ny direkte forfaderlinje (claim salomon-gedde-caroline-fischer-descendants)."
         }
       ]
     },
@@ -267,8 +267,8 @@ stays uafklaret in the research.
             "who": "Johannes",
             "lines": [
               "Fem af de elleve er nævnt med forløb: Salomine (1796–1870) gift med Tønne Bloch Glahn — generalkrigskommissær 1856. Tycho Johan (1800–1858), urtekræmmer. Leonhard Christian (1803–1882). Hans Christoffer (1804–1861), gårdejer ved Næstved. Ernst Christian (1806–1878), præst.",
-              "Arends kunne indhente den del af slægten, der boede i udlandet, næppe — hans forord siger det selv. Det er en grund til at søge udvandringskilder; ikke et bevis for, at nogen emigrerede.",
-              "Udtømmende dokumentation af alle elleve børn står stadig tilbage — døtrene, der giftede sig ud af Fischer-navnet, er næste prioritet i claimets plan."
+              "Arends kunne næppe indhente oplysninger om den del af slægten, der boede i udlandet — hans forord siger det selv. Det er en grund til at søge udvandringskilder; ikke et bevis for, at nogen emigrerede.",
+              "Udtømmende dokumentation af alle elleve børn står stadig tilbage — døtrene, der giftede sig ud af Fischer-navnet, er næste prioritet i forskningsnotens plan."
             ]
           }
         },
@@ -332,12 +332,12 @@ stays uafklaret in the research.
             { "id": "s4", "label": "Udnævnt til generalmajor — 28.1.1809, tre dage efter døden" }
           ],
           "solution": ["s1", "s2", "s3", "s4"],
-          "wrongFeedback": "1748, 1805, 25.1.1809, 28.1.1809 — og ordren først, når nyheden om døden var på vej."
+          "wrongFeedback": "1748, 1805, 25.1.1809, 28.1.1809 — ordren kom, mens nyheden om døden var på vej."
         }
       ],
       "success": [
         "1748 — 1805 — 25.1.1809 — 28.1.1809: en general uden at vide det selv.",
-        "Ordren blev udstedt, «idet man ikke var vidende om Geddes død» — kalenderen mellem København og Fredrikstad blev historiens mellemled."
+        "Ordren blev udstedt, «idet man ikke var vidende om Geddes død» — postvejen mellem København og Fredrikstad blev historiens mellemled."
       ],
       "note": "[DOKUMENTERET] Forløbet efter Liebe/Borgstrøm (s. 309): født 10.2.1748; kommandant fra 15.5.1805; død 25.1.1809; udnævnt generalmajor 28.1.1809, tre dage efter dødsfaldet (claim salomon-gedde-caroline-fischer-descendants).",
       "successWho": "Johannes"
@@ -403,12 +403,12 @@ stays uafklaret in the research.
               "id": "b1",
               "label": "En henvisning at kontrollere 1849-sporet med — enhed, rang, dødsdato",
               "correct": true,
-              "outcome": "Rigtigt. Registeret er indgangsporten: den udskriver, hvad protokollerne og militærrullen derefter skal stadfæste."
+              "outcome": "Rigtigt. Registeret er indgangsporten: det udpeger, hvad protokollerne og militærrullen derefter skal stadfæste."
             },
             {
               "id": "b2",
               "label": "Den endelige bekræftelse af stavningen i dåben",
-              "outcome": "Nej: stavningen står i kirkebogens linje — registeret kan pega på den, ikke erstatte den."
+              "outcome": "Nej: stavningen står i kirkebogens linje — registeret kan pege på den, ikke erstatte den."
             },
             {
               "id": "b3",
@@ -434,14 +434,14 @@ stays uafklaret in the research.
             {
               "id": "c3",
               "label": "Dropper dem — registeret er nok",
-              "outcome": "Registeret peger videre; protokollerne er de primære akter. At stoppe ved udskriften ville gøre sekundært til sidste instans."
+              "outcome": "Registeret peger videre; protokollerne er de primære akter. At stoppe ved udskriften ville gøre en sekundær kilde til sidste instans."
             }
           ]
         }
       ],
       "success": [
         "Krigergravsoversigt → Cohen 1849/103 → Lemmings indscannede register → bestilling af «Lazaretter Treårs-krigen og 1864».",
-        "Ruten er dokumenteret. Stavningen og akterne venter på deres læsning — resultatet foreløbigt er et ærligt «endnu ikke kontrolleret»."
+        "Ruten er dokumenteret. Stavningen og akterne venter på deres læsning — det foreløbige resultat er et ærligt «endnu ikke kontrolleret»."
       ],
       "note": "[DOKUMENTERET] Arkivruten efter claim salomon-gedde-caroline-fischer-descendants: Lemmings register over døde i krigen 1848–1850 (indscannet, «Søg i Samlingerne»); lazaretprotokollerne under Forsvarets Lægekorps, serien «Lazaretter Treårs-krigen og 1864» (1848–1895) — ikke skannet, bestilles til læsesalen.",
       "successWho": "Johannes"
@@ -452,10 +452,10 @@ stays uafklaret in the research.
     "label": "Udgangen",
     "requires": ["salomons-forloeb", "navnevarianterne", "krigersporet"],
     "lockedSay": [
-      "Berit lagde bestillingslisten øverst. «Registeret først,' siger hun. 'Protokollerne bagefter — og stavningerne i fred, indtil originalerne taler.'"
+      "Berit lægger bestillingslisten øverst. 'Registeret først,' siger hun. 'Protokollerne bagefter — og stavningerne i fred, indtil originalerne taler.'"
     ],
     "say": [
-      "En general tre dage efter sin død; en datter, der bar navnet ind i en Fischer-stamtavle; et oldebarn, hvis mellemnavn Gedde døde med ham på en lazaret i 1849.",
+      "En general tre dage efter sin død; en datter, der bar navnet ind i en Fischer-stamtavle; et oldebarn, hvis mellemnavn Gedde døde med ham på et lazaret i 1849.",
       "Sidegrenen er udfoldet — og adskilt: ingen ny direkte forfaderlinje er dokumenteret.",
       "Tre stavninger venter på tre originaler. Kapitlet slutter, hvor forskningen er: med en indscannet registerindgang og en bestillingsliste."
     ]

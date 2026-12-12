@@ -94,7 +94,7 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
   ],
   "epilogue": [
     "Fire årbilleder i orden: 1894, 1911, 1930, 1933. Købet, dæmningen, ejerskiftet, hæderen.",
-    "Dæmningen står her endnu — 334 meter bar i hånden af en mand, tre sønner og en svigersøn.",
+    "Dæmningen står her endnu — 334 meter, båret frem med hænderne af en mand, tre sønner og en svigersøn.",
     "Og to spørgsmål forbliver åbne: hvor er skødet fra 1894? Hvor er den ministerielle resolution? Familien husker det. Arkivet skal stadig finde det."
   ],
   "conclusion": "Dokumenteret (sekundære kilder): Langø i Lindelse Nor købtes 1894 for 4.000 kr. (1.600 kr. udbetaling) af Marius og Ane Marie Christensen; dæmningen på 334 m til Kædeby Haver blev bygget i 1911 med tre sønner og en svigersøn (Erling Mortensen, De viste vejen, 1969, s. 91; Langeland Byarkiv, Øboer 2011). Ejerskifte 1930 til Agnes og Valdemar ifølge mindestenene; sølvbæger 1933; Marius død 21. marts 1934 efter Rudkøbing Byhistoriske Arkivs dødsindeks. Familieoplysning: startdatoen 11. januar 1911 og beløbsdetaljerne stammer fra barnebarnets erindringer. Skødet i Lindelse tingbog og den ministerielle resolution (dato, myndighed, journalnummer) er stadig uafklaret — spørgsmålet forbliver åbent, indtil originalakterne er fundet.",
@@ -123,11 +123,11 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       },
       "dialog": [
         "Velkommen til Langø — eller 'Kongens' ø, som de kaldte den herude i fjorden. Et øgenavn til en mand, der købte en ø og gravede en vej i vandet.",
-        "Fiskerne protesterede, da vi begyndte. Striden gik helt op — og en ministeriel resolution afgjorde den til min fordel. Men selve akten har jeg aldrig set. Den bor et sted i et journalnummer, ingen kender endnu.",
-        "Hjælp mig med at sætte årene i orden. Et menneske kan glemme en sommer — men ikke 5.000 kubikmeter jord, bar i hånden."
+        "Fiskerne protesterede, da vi begyndte. Striden gik hele vejen op — og en ministeriel resolution afgjorde den til min fordel. Men selve akten har jeg aldrig set. Den bor et sted i et journalnummer, ingen kender endnu.",
+        "Hjælp mig med at sætte årene i orden. Et menneske kan glemme en sommer — men ikke 5.000 kubikmeter jord, båret i hånden."
       ],
       "after": [
-        "Sølvbægeret kom i 1933. Det var tungere end dæmningen — men sværere at forklare en fjord, at øen nu var landfast."
+        "Sølvbægeret kom i 1933. Det var lettere at bære end dæmningen. Sværere var det at forklare fjorden, at øen nu var landfast."
       ],
       "routine": [
         {
@@ -231,7 +231,7 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
           "say": {
             "who": "Johannes",
             "lines": [
-              "En dæmning af jord og vilje: ca. 530 alen vand, hvoraf ca. 300 alen var blød bund. Anslået 5.000–10.000 kubikmeter jord — hele vejen bar i håndkraft.",
+              "En dæmning af jord og vilje: ca. 530 alen vand, hvoraf ca. 300 alen var blød bund. Anslået 5.000–10.000 kubikmeter jord — hele vejen båret med håndkraft.",
               "Længden er dokumenteret: 334 meter. Startdatoen — 11. januar 1911 — er familieerindring. Købet, dæmningen, ejerskiftet og bægeret: fire årbilleder, der skal i orden."
             ]
           }
@@ -252,7 +252,7 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
             "who": "Johannes",
             "lines": [
               "To sten herude gengiver årene: Marius og Ane Marie 1894–1930. Agnes og Valdemar 1930–1993.",
-              "Hvem Agnes var i forhold til Valdemar — det siger stenene ikke. Selv mindestenene har huller i dem."
+              "Hvem Agnes var i forhold til Valdemar — det siger stenene ikke. Selv mindestenene har deres huller."
             ]
           }
         }
@@ -269,7 +269,7 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
             "who": "Johannes",
             "lines": [
               "Lavt vand og åbent mod havet. Herinde var Langø bare en græsningsø, indtil en familie besluttede, at den skulle være noget mere.",
-              "Kongen af Langø, sagde naboerne. Øgenavne opstår sådan: som en historie, som har brug for et navn."
+              "Kongen af Langø, sagde naboerne. Øgenavne opstår sådan: som en historie, der har brug for et navn."
             ]
           }
         }
@@ -327,7 +327,7 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       "success": [
         "1894: Langø købes for 4.000 kroner. 1911: dæmningen — 334 meter, bygget af Marius, tre sønner og en svigersøn.",
         "1930: mindestenene fortæller om ejerskifte til Agnes og Valdemar. 1933: Landhusholdningsselskabets største sølvbæger.",
-        "Alle fire årbilleder har kilder. Kun ét datum i hele historien er rent familieerindring: 11. januar 1911."
+        "Alle fire årbilleder har kilder. Kun én dato i hele historien er rent familieerindring: 11. januar 1911."
       ],
       "note": "[DOKUMENTERET] Køb 1894 og dæmning 1911 (334 m): Mortensen, De viste vejen (1969), s. 91; Langeland Byarkiv, Øboer 2011. Ejerskifte 1930: mindesten. Sølvbæger 1933: Landhusholdningsselskabet. [FAMILIEOPLYSNING] Startdato 11.1.1911 og 1.600 kr. udbetaling: familiens erindringer.",
       "successWho": "Johannes"

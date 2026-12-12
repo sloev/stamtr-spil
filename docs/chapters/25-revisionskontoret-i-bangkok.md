@@ -107,24 +107,24 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
   "date": "1900–1931",
   "room": "street",
   "worldWidth": 720,
-  "objective": "Dokumentér brødrenes Bangkok-karriere i opslagsværkerne — og lad Kobes «O. Gedde» og dødsdatoens to årstalser stå åbne.",
+  "objective": "Dokumentér brødrenes Bangkok-karriere i opslagsværkerne — og lad Kobes «O. Gedde» og dødsdatoens to datoer stå åbne.",
   "intro": [
-   "Bangkok, 1912. Elledningerne strækker sig over gaden, Siamese Tramway's vogne dulter forbi, og floden Chao Phraya bærer rispramme og dampskib forbi byens kajer.",
+   "Bangkok, 1912. Elledningerne strækker sig over gaden, Siamese Tramway's vogne dulter forbi, og floden Chao Phraya bærer rispramme og dampskibe forbi byens kajer.",
    "I Siam Electricity Co.'s regnskabskontor står to navne i årets Directory & Chronicle: «Accountant — V. Gedde; Do. — O. C. K. Gedde». To brødre fra Provstlund ved Brædstrup — og tusindvis af kilometer fra kirkebogen, der døbte dem."
   ],
   "epilogue": [
    "Vilhelms karriere står nu år for år: ankomst 21. juli 1900 — bogholder i Siam Electric — chief accountant for vandværket 1917–18 — direktør i Nai Sok Tin Mining Co. til 1930 — auditor 1924. Og titlen: Luang Amnuay Sarabhan.",
    "Olufs spor er slankere: bogholder 1908–14 sammen med broderen, plantage på Java, elektricitetsselskab i Japan til ca. 1930, grosserer i København. I Kobe står et handelshus med navnet Winkel & Gedde — og «O. Gedde, manager». Forbogstavet alene er ikke en identifikation.",
-   "Dødsdatoen har to årstalser: 22. maj (bogen og nekrologen) og 22. november (familien). Konflikten opbevares — som i kapitel 22, indtil originalen er læst."
+   "Dødsdatoen har to datoer: 22. maj (bogen og nekrologen) og 22. november (familien). Konflikten bevares — som i kapitel 22, indtil originalen er læst."
   ],
-  "conclusion": "Dokumenteret: Vilhelm Gedde (f. 28.11.1878 på Provstlund, ankom til Siam 21.7.1900) og Oluf Christian Kleist Gedde (f. 20.12.1879 på Provstlund), sønner af Edvard Hammer Gedde og Vitta Ludvigsen (Danske i Siam 1986, s. 135 og 175); i 1912 opfører Directory & Chronicle begge i Siam Electricity Co.'s regnskabskontor («Accountant — V. Gedde; Do. — O. C. K. Gedde»), Vilhelm også ved Siamese Tramway Co.; chief accountant for Water Works 1917–18, auditor 1924; direktør i Nai Sok Tin Mining Co. 1922–30; siamesisk titel Luang Amnuay Sarabhan; gift 4.9.1926 i Bangkok med Boon Jankit (f. 12.11.1892); død i Bangkok og begravet på den protestantiske kirkegård ifølge bogen. Uafklaret: dødsdatoen (22.5.1931 i bogen og Danmarksposten august 1931 mod 22.11.1931 i familiematerialet — konflikten opbevares), Kobes «O. Gedde, manager» i Winkel & Gedde 1918–22 (arbejdshypotese, ikke identifikation), og Shanghais rolle i 1904 (kun udvandrerkontrakten, ingen samtidig indførsel).",
+  "conclusion": "Dokumenteret: Vilhelm Gedde (f. 28.11.1878 på Provstlund, ankom til Siam 21.7.1900) og Oluf Christian Kleist Gedde (f. 20.12.1879 på Provstlund), sønner af Edvard Hammer Gedde og Vitta Ludvigsen (Danske i Siam 1986, s. 135 og 175); i 1912 opfører Directory & Chronicle begge i Siam Electricity Co.'s regnskabskontor («Accountant — V. Gedde; Do. — O. C. K. Gedde»), Vilhelm også ved Siamese Tramway Co.; chief accountant for Water Works 1917–18, auditor 1924; direktør i Nai Sok Tin Mining Co. 1922–30; siamesisk titel Luang Amnuay Sarabhan; gift 4.9.1926 i Bangkok med Boon Jankit (f. 12.11.1892); død i Bangkok og begravet på den protestantiske kirkegård ifølge bogen. Uafklaret: dødsdatoen (22.5.1931 i bogen og Danmarksposten august 1931 mod 22.11.1931 i familiematerialet — konflikten bevares), Kobes «O. Gedde, manager» i Winkel & Gedde 1918–22 (arbejdshypotese, ikke identifikation), og Shanghais rolle i 1904 (kun udvandrerkontrakten, ingen samtidig indførsel).",
   "keepsake": { "id": "directory-opslaget-1912", "name": "Minde om opslaget i Directory & Chronicle 1912" },
   "notes": [
    "[DOKUMENTERET] Directory & Chronicle 1912, Siam Electricity Co., Accountant's Office: «Accountant — V. Gedde; Do. — O. C. K. Gedde». Personregistret: «Gedde, O. C. K., accountant, Siam Electricity Co., Bangkok». De fulde forbogstaver er et samtidigt belæg for, at Oluf arbejdede sammen med broderen.",
    "[DOKUMENTERET] Directory & Chronicle 1912, Siamese Tramway Co.: «V. Gedde, accountant». Water Works Section 1917–18: «Chief Accountant — V. Gedde»; 1924: «Auditor — V. Gedde».",
    "[DOKUMENTERET] Nai Sok Tin Mining Co., Ltd., Hongkong Bank Lane, Bangkok: «Directors — Vilh Gedde (chairman) …» (1917–18) og «Directors — … V. Gedde …» (1922–30). Bangkok United Club, komité: «V. Gedde» (1918, 1922).",
    "[DOKUMENTERET] A. Kann Rasmussen, Danske i Siam 1858–1942 (1986), s. 135: Vilhelm — ankomst 21.7.1900, titel Luang Amnuay Sarabhan, gift 4.9.1926 i Bangkok med Boon Jankit (f. 12.11.1892), død 22.5.1931, begravet på den protestantiske kirkegård; bogens kilder: Danmarksposten august 1931 og Danske i Udlandet (1935), s. 342. S. 175: Oluf — Siam Electric 1908–14, Java, Japan til ca. 1930, grosserer i København, død 5.7.1961.",
-   "[DOKUMENTERET] Kobe 1918–1922, samme opslagværk: «WINKEL & GEDDE, LTD., Importers and Exporters — 84B (1922: 94) Yedo-machi … Tel. Ad: Gedde. Head Office: Copenhagen … O. Gedde, manager». Bogen nævner et elektricitetsselskab, ikke et handelshus — forbogstavet O. identificerer ikke manden.",
+   "[DOKUMENTERET] Kobe 1918–1922, samme opslagsværk: «WINKEL & GEDDE, LTD., Importers and Exporters — 84B (1922: 94) Yedo-machi … Tel. Ad: Gedde. Head Office: Copenhagen … O. Gedde, manager». Bogen nævner et elektricitetsselskab, ikke et handelshus — forbogstavet O. identificerer ikke manden.",
    "[DOKUMENTERET] Modstridende dødsdatoer: familiematerialet og træets personpost siger 22.11.1931; bogen og nekrologen i Danmarksposten august 1931 passer kun med 22.5.1931. Oluf: træet 4.7.1961, bogen 5.7.1961. Datoerne er ikke ændret i træet.",
    "[FORTOLKNING] Shanghai 1904: udvandrerkontrakten angiver Shanghai som rejsemål, men ingen samtidig Shanghai-indførsel er fundet. Det første samtidige spor i Asien er Bangkok 1908/1912. Shanghai kan have været en mellemstation — hypotese, ikke dokumenteret."
   ],
@@ -136,13 +136,13 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "x": 300,
     "look": { "hair": "#4a3828", "cloth": "#e8e2d0", "accent": "#2a4a38", "boot": "#2a2622", "skin": "#e8b088" },
     "dialog": [
-     "Vilhelm Gedde, revisor. Ankom med damperen i juli 1900 — Bogholder i Siam Electric, nu hovedrevisor for vandværket.",
+     "Vilhelm Gedde, revisor. Ankom med damperen i juli 1900 — bogholder i Siam Electric, nu hovedrevisor for vandværket.",
      "I opslagsværket står jeg som «V. Gedde». Min bror står som «O. C. K. Gedde» — med fulde forbogstaver, samme kontor.",
      "Kongen har givet mig et navn: Luang Amnuay Sarabhan. Her betyder regnskabernes orden mere end i en kirkebog."
     ],
     "after": [
      "Tinminen? Direktørkollegiet mødes i Hongkong Bank Lane. Det står i værket år for år — det er mere, end en nekrolog kan.",
-     "Min dødsdag? I 1931. Bogen siger maj, familien november. Trykken og kirkegården må afgøre det — ikke vi."
+     "Min dødsdag? I 1931. Bogen siger maj, familien november. Nekrologen og kirkegården må afgøre det — ikke vi."
     ],
     "routine": [
      { "wait": 3 }, { "walk": 340 }, { "face": 1, "t": 3 },
@@ -156,12 +156,12 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "x": 500,
     "look": { "hair": "#2a2018", "cloth": "#4a5a6a", "accent": "#c8b060", "boot": "#2a2622", "skin": "#e2a882" },
     "dialog": [
-     "Oluf Christian Kleist Gedde — bogholder 1908 til 1914. Efter os to kom Java: en plantage, så et elektricitetsselskab i Japan.",
+     "Oluf Christian Kleist Gedde — bogholder 1908 til 1914. Bagefter kom Java: en plantage, så et elektricitetsselskab i Japan.",
      "I Kobe står der et firma: Winkel & Gedde, import and export, Yedo-machi 84B — hovedkontor i København. Der står «O. Gedde, manager».",
-     "Men værkets O. er bare et forbogstav. Elektricitet og handel er ikke samme firma. Spørg Krak og Handelsregistret — før du skriver mig i Kobe."
+     "Men værkets O. er bare et forbogstav. Elektricitet og handel er ikke samme firma. Spørg Krak og Handelsregistret — før du skriver mig ind i Kobe."
     ],
     "after": [
-     "Hvis det er mig, skal hovedkontorets ejere vise det. Hvis det ikke er mig, skal et andet O. Gedde have sit eget spor.",
+     "Hvis det er mig, skal hovedkontorets ejere vise det. Hvis det ikke er mig, skal en anden O. Gedde have sit eget spor.",
      "Shanghai 1904? Kontrakten siger Shanghai. Værkerne siger intet. Mellemstationen forbliver tegnet med stiplet linje."
     ],
     "routine": [
@@ -182,7 +182,7 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     ],
     "after": [
      "Kirkegården her er protestantisk og lille. De bøger, der skriver om os, er tykkere end den.",
-     "Familien i Danmark husker en november-dag. Bogen og avisen siger maj. Kildene stritter — og begge taler."
+     "Familien i Danmark husker en dag i november. Bogen og avisen siger maj. Kilderne stritter imod hinanden — og begge taler."
     ],
     "routine": [
      { "wait": 5 }, { "walk": 190 }, { "face": 1, "t": 4 }, { "walk": 150 }
@@ -237,12 +237,12 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
    {
     "id": "doedsdatoen",
     "x": 620,
-    "label": "De to årstalser",
+    "label": "De to datoer",
     "prompt": "Sammenhold dødsdatoens kilder",
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "Familien skrev 22. november 1931. Bogen og nekrologen i Danmarksposten august 1931 passer kun med 22. maj.",
-      "Ingen af dem kan smøres sammen. Konflikten skal opbevares — som alle de andre." ] } },
+      "Ingen af dem kan smøres sammen. Konflikten skal bevares — som alle de andre." ] } },
      { "puzzle": "dato-routing" }
     ]
    },
@@ -272,7 +272,7 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
       "look": { "hair": "#3a3a3a", "cloth": "#e8e2d0", "accent": "#2a4a38", "boot": "#2a2622", "skin": "#e0b090" },
       "dialog": [
        "Kontoret deler opgaverne som værket deler navnene: «Accountant — V. Gedde; Do. — O. C. K. Gedde».",
-       "Do. betyder: samme stilling, næste mand. Det er opslagets grammatik — og beviset om søskendene.",
+       "Do. betyder: samme stilling, næste mand. Det er opslagets grammatik — og beviset for søskendene.",
        "Fanen over skrivebordet vender sig ikke for bogføringsformer. Den vender sig for penge."
       ],
       "after": [
@@ -293,7 +293,7 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
      {
       "id": "klientlisterne",
       "x": 150,
-      "label": "Klientlistene",
+      "label": "Klientlisterne",
       "prompt": "Undersøg bogføringsformerne",
       "actions": [
        { "say": { "who": "Johannes", "lines": [
@@ -381,18 +381,18 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "type": "route",
     "title": "Dødsdatoens konflikt",
     "brief": "Vælg den kildevej, der kan afgøre konflikten — uden at slette den.",
-    "wrongFeedback": "En konflikt afgøres ikke ved at vælge den pænest lydende årstal.",
+    "wrongFeedback": "En konflikt afgøres ikke ved at vælge den pænest lydende dato.",
     "steps": [
      {
       "prompt": "Nekrologen nævnes som bogens kilde. Hvor skal du læse den?",
       "options": [
        { "id": "o1", "label": "Danmarksposten, august 1931", "correct": true, "outcome": "Nekrologen i Danmarksposten august 1931 — bogens kilde for maj-datoen." },
-       { "id": "o2", "label": "Danske i Udlandet 1935", "outcome": "Også en bogens kilde (s. 342), men ikke nekrologen fra 1931." },
-       { "id": "o3", "label": "BACSA's begravelsesindeks", "outcome": "Indekset gav ingen træf på Gedde 19.11.2026 — det kan være ufuldstændigt." }
+       { "id": "o2", "label": "Danske i Udlandet 1935", "outcome": "Også en af bogens kilder (s. 342), men ikke nekrologen fra 1931." },
+       { "id": "o3", "label": "BACSA's begravelsesindeks", "outcome": "Indekset gav ingen resultater for Gedde 19.11.2026 — det kan være ufuldstændigt." }
       ]
      },
      {
-      "prompt": "Konsulatregistret skal også inddrages. Hvor opbevares det?",
+      "prompt": "Konsulatregistret skal også inddrages. Hvor bevares det?",
       "options": [
        { "id": "p1", "label": "Rigsarkivet, Udenrigsministeriets arkiv", "correct": true, "outcome": "Det danske konsulats registre i Bangkok ligger i Udenrigsministeriets arkiv i Rigsarkivet." },
        { "id": "p2", "label": "Landbohøjskolens kontor", "outcome": "Landbohøjskolen leverede agronomdata — ikke konsulatsregistre." },
@@ -402,16 +402,16 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
      {
       "prompt": "Hvad gør du med familiens 22. november, mens konflikten står?",
       "options": [
-       { "id": "q1", "label": "Opbevar begge årstalser som konflikt", "correct": true, "outcome": "Træet beholder sine datoer uændret; konflikten registreres — som kapitel 22 lærte." },
-       { "id": "q2", "label": "Ret til maj nu", "outcome": "For tidligt: nekrologen er læst som citation i bogen, ikke i original." },
+       { "id": "q1", "label": "Bevar begge datoer som konflikt", "correct": true, "outcome": "Træet beholder sine datoer uændret; konflikten registreres — som kapitel 22 lærte." },
+       { "id": "q2", "label": "Ret til maj nu", "outcome": "For tidligt: nekrologen er læst som citat i bogen, ikke i original." },
        { "id": "q3", "label": "Slet november-datoen", "outcome": "At slette en kilde er værre end at bevare en konflikt." }
       ]
      }
     ],
     "success": [
-     "Kildenævnet står nu i orden: nekrolog i original, konsulatregister, og begge årstalser opbevaret som konflikt."
+     "Kildevejen står nu i orden: nekrolog i original, konsulatregister, og begge datoer bevaret som konflikt."
     ],
-    "note": "[DOKUMENTERET] Dato-konflikten: 22.5.1931 (bog, Danmarksposten) mod 22.11.1931 (familie). Ingen af dem er valgt i træet.",
+    "note": "[DOKUMENTERET] Datokonflikten: 22.5.1931 (bog, Danmarksposten) mod 22.11.1931 (familie). Ingen af dem er valgt i træet.",
     "successWho": "Johannes"
    }
   },

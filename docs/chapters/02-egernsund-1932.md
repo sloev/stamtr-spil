@@ -49,7 +49,7 @@ itself is handled honestly in chapters 3 and 4.
   "worldWidth": 620,
   "objective": "Få Lorenz indført i fødselsregistret — skriv det, bogen siger.",
   "intro": [
-    "Mørket er stadigt blåt. En lampe brænder i vinduet til venstre, og et nyfødt skrig skærer igennem stilheden.",
+    "Mørket er stadig blåt. En lampe brænder i vinduet til venstre, og et nyfødt skrig skærer igennem stilheden.",
     "Klokken er halv seks om morgenen, den 12. januar 1932. Verden har lige fået en ny indbygger — og registret venter på ham."
   ],
   "button": [
@@ -66,7 +66,7 @@ itself is handled honestly in chapters 3 and 4.
     "name": "Afskrift af fødselsindførslen, Egernsund 1932 nr. 4"
   },
   "notes": [
-    "[DOKUMENTERET] Egernsund civile fødselsregister 1932 nr. 4 (Rigsarkivet, Arkivalieronline, BSID 37658, billede 125): Lorenz Heinrich Frederiksen født 12. januar 1932 kl. 05:30. Marginalnoten af 11. juli 1932 føres Wilhelm Krogh som far — se kapitel 3."
+    "[DOKUMENTERET] Egernsund civile fødselsregister 1932 nr. 4 (Rigsarkivet, Arkivalieronline, BSID 37658, billede 125): Lorenz Heinrich Frederiksen født 12. januar 1932 kl. 05:30. I marginalnoten af 11. juli 1932 føres Wilhelm Krogh som far — se kapitel 3."
   ],
   "npcs": [],
   "props": [
@@ -91,7 +91,7 @@ itself is handled honestly in chapters 3 and 4.
             "who": "Johannes",
             "lines": [
               "Gennem det oplyste vindue: en lampe, et vasket barn og en vældig stille lykke.",
-              "Jeg hører min egen families historie trække vejret. Den er lige så ny som klokken halv seks."
+              "Jeg hører min egen families historie trække vejret. Den er lige så ny som morgenen."
             ]
           }
         }
@@ -107,7 +107,7 @@ itself is handled honestly in chapters 3 and 4.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Lyset flakker i vintermorgenen. Snøen knirker under mine støvler, når jeg venter med Else."
+              "Lyset flakker i vintermorgenen. Sneen knirker under mine støvler, mens jeg venter."
             ]
           }
         }
@@ -192,7 +192,7 @@ itself is handled honestly in chapters 3 and 4.
       "Kontoret har bogen endnu. Indførslen skal skrives af først."
     ],
     "say": [
-      "Navnet står nu med blæk. Klokken er halv syv, og snøen falder tættere.",
+      "Navnet står nu med blæk. Klokken er halv syv, og sneen falder tættere.",
       "Forår 1932 venter med tre datoer — erklæring, dom og en marginalnote. Jeg skal se dem alle tre."
     ]
   },
@@ -455,7 +455,7 @@ itself is handled honestly in chapters 3 and 4.
                 "who": "Johannes",
                 "lines": [
                   "Indførsel nummer fire, årgang 1932. Facsimilekortet ligger ved siden af: navn, dato, klokkeslæt.",
-                  "Kontoristen kigger over skuldrene. 'Skriv det, som bogen siger,' mumler han."
+                  "Kontoristen kigger mig over skulderen. 'Skriv det, som bogen siger,' mumler han."
                 ]
               }
             },

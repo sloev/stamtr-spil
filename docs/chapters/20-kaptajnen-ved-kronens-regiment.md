@@ -108,7 +108,7 @@ remains a working hypothesis. Both stay uafklaret in the research.
   "objective": "Læg nekrologens dokumenterede karriere i rækkefølge — og hold de tre brødres roller adskilt.",
   "intro": [
     "Helsingør, 1829. Kronborg ligger i horisonten, og Kronens Regiment til Fods har hovedkvarter i byen. Hof- og Stats-Calenderen ligger åben på skrivebordet i regimentets kontor.",
-    "I kalenderen står et navn: major Ove Samuel v. Gedde. Nekrologen fra 1843 fortæller, hvordan en norsk født kadet blev dansk major — og Kartverkets katalog forsøger stadig at gøre ham til korttegner. Tre brødre, to våbenarter, ét åbent spørgsmål."
+    "I kalenderen står et navn: major Ove Samuel v. Gedde. Nekrologen fra 1843 fortæller, hvordan en norskfødt kadet blev dansk major — og Kartverkets katalog forsøger stadig at gøre ham til korttegner. Tre brødre, to våbenarter, ét åbent spørgsmål."
   ],
   "epilogue": [
     "Fra kadet 1788 til major 1818: hver grad står i nekrologen med årstal og regiment. Overførslen 1803 — fra den norske til den danske armé — er vejen fra Fredrikstad til Helsingør.",
@@ -140,8 +140,8 @@ remains a working hypothesis. Both stay uafklaret in the research.
         "Stabskaptajn 1805. Kompagnichef 1811. Major 1818. I 1829 står jeg her i kalenderen — Kronens Regiment, hovedkvarter Helsingør."
       ],
       "after": [
-        "Byens råd? Det også: borgerrepræsentant fra 1823. En officerspapirspor er langt — men hver grad har sit dokument.",
-        "Kortene, du spørger om? Kartverket skriver mit navn. Min nekrolog gør ikke. Ingen af os har set en signatur. Lad sporet stå åbent — det er mere ærligt."
+        "Byens råd? Det også: borgerrepræsentant fra 1823. En officers papirspor er langt — men hver grad har sit dokument.",
+        "Kortene, du spørger om? Kartverket skriver mit navn. Min nekrolog gør det ikke. Ingen af os har set en signatur. Lad sporet stå åbent — det er mere ærligt."
       ],
       "routine": [
         { "wait": 4 },
@@ -163,7 +163,7 @@ remains a working hypothesis. Both stay uafklaret in the research.
         "I 1834 skriver folketællingen familien som «von Gedde» — med datteren Henriette, født 1819. Navnet følger dokumenterne, ikke omvendt."
       ],
       "after": [
-        "Majorens grad står i nekrologen; vores hjem står i folketaellingerne. To kilder, to slags hverdage."
+        "Majorens grad står i nekrologen; vores hjem står i folketællingerne. To kilder, to slags hverdage."
       ],
       "routine": [
         { "wait": 5 },
@@ -176,11 +176,11 @@ remains a working hypothesis. Both stay uafklaret in the research.
     {
       "id": "krivaren",
       "base": "man",
-      "name": "Regimentskrivaren",
+      "name": "Regimentsskriveren",
       "x": 130,
       "look": { "hair": "#2e2a26", "cloth": "#4a4438", "accent": "#6a6a5a", "boot": "#2a2622", "skin": "#dcab8a" },
       "dialog": [
-        "Regimentskrivaren — papirerne er mine soldater. Kongelig Dansk Hof- og Stats-Calender: den registrerer hver major, hver bataljonskommandør, hver hovedkvarter.",
+        "Regimentsskriveren — papirerne er mine soldater. Kongelig Dansk Hof- og Stats-Calender: den registrerer hver major, hver bataljonskommandør, hvert hovedkvarter.",
         "Fra 1. august 1829 står majoren her: Kronens Regiment til Fods. Kalenderen er trykt — men den er også en kilde, hvis man husker, hvad den kan: rang og sted. Ikke mere.",
         "Spørger du efter underskrifter på kort eller tjenesteordrer? Det ligger i arkiverne — ikke i min kalender. Jeg fører kun, hvad kalenderen fører."
       ],
@@ -215,7 +215,7 @@ remains a working hypothesis. Both stay uafklaret in the research.
             "who": "Johannes",
             "lines": [
               "Kongelig Dansk Hof- og Stats-Calender for Aar 1829, «Land-Militair-Etaten»: Ove Samuel v. Gedde, major ved Kronens Regiment til Fods — hovedkvarter Helsingør.",
-              "Kalenderen registrerer også udnævnelsen: major og bataljonskommandør fra 1. august 1829. Rang og sted — det er, hvad en kalender kan beviser."
+              "Kalenderen registrerer også udnævnelsen: major og bataljonskommandør fra 1. august 1829. Rang og sted — det er det, en kalender kan bevise."
             ]
           }
         },
@@ -362,7 +362,7 @@ remains a working hypothesis. Both stay uafklaret in the research.
       ],
       "success": [
         "Majoren i infanteriet. Ingeniøren i Trondheim. Tegneren ved kanalerne og havnene.",
-        "Tre brødre, tre forløb — hver med sit dokument. Rollerne holder adskilt, indtil kilderne siger noget andet."
+        "Tre brødre, tre forløb — hver med sit dokument. Rollerne holdes adskilt, indtil kilderne siger noget andet."
       ],
       "note": "[DOKUMENTERET] Brødrenes roller: Ove Samuel — infanteri (nekrolog 1843; kalender 1829); Nicolai Wilhelm — ingeniørpremierløjtnant 1804, Trondheim 1808 (Norsk kunstnerleksikon; PHT 1882); Frederik Christopher — dessinateur 1794, kanal- og havneinspektør 1813 (PHT 1882 s. 170–171; NVE-rapport 32, 2014).",
       "successWho": "Johannes"
@@ -373,10 +373,10 @@ remains a working hypothesis. Both stay uafklaret in the research.
     "label": "Tilbage til nutiden",
     "requires": ["karrieren", "broedrenes-roller"],
     "lockedSay": [
-      "Krivaren holder kalenderen fast. «Graderne først,' siger han. 'Så rolle-for-rolle. Papirerne går i den rækkefølge.'"
+      "Skriveren holder kalenderen fast. 'Graderne først,' siger han. 'Så rollerne. Papirerne går i den rækkefølge.'"
     ],
     "say": [
-      "En norsk født kadet, der blev dansk major — hver grad læsbar i nekrologen, kalenderen og folketaellingerne.",
+      "En norskfødt kadet, der blev dansk major — hver grad læsbar i nekrologen, kalenderen og folketællingerne.",
       "Kortsporet er stadig åbent, og brødrenes roller er dokumenteret. Slægtens navnespil venter i næste kapitel."
     ]
   },

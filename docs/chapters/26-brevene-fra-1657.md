@@ -113,22 +113,22 @@ læst.
   "worldWidth": 680,
   "objective": "Læg de tre kancellibreve i rækkefølge med de rette folioer — og hold både Knuds og Charlottes identitet åben.",
   "intro": [
-   "Møn, foråret 1657 og — 325 år senere — et læsesal i nutiden. Kancelliets brevbøger for 1657 ligger åbne: Skånske Tegnelser, bind 9, og Sjællandske Tegnelser, bind 34.",
+   "Møn, foråret 1657 og — mere end 350 år senere — en læsesal i nutiden. Kancelliets brevbøger for 1657 ligger åbne: Skånske Tegnelser, bind 9, og Sjællandske Tegnelser, bind 34.",
    "Tre steder i kalenderen står et navn: Knud Giedde. 50 mand i Lund. Præste- og fogedheste i et lens bogholderi. Og en orlov til en søsters begravelse i Norge. Kalenderen siger ikke, hvem han var — den siger blot, hvad der blev skrevet."
   ],
   "epilogue": [
-   "Ordlyden står nu i orden: 31. januar — 50 mand i Lund, som Knud Giedde hverver. 16. februar — heste til Knuds EGET kompagni, brevet stilet til Ove Giedde. 26. marts — orlov i 6–8 uger til søsters begravelsen i Norge.",
+   "Ordlyden står nu i orden: 31. januar — 50 mand i Lund, som Knud Giedde hverver. 16. februar — heste til Knuds EGET kompagni, brevet stilet til Ove Giedde. 26. marts — orlov i 6–8 uger til søsterens begravelse i Norge.",
    "Grammatikken er bevismaterialet: «sit kompagni» hører til Knud, «hans len» til Ove. Og Christoffer Giedde er en anden mand i et andet brev samme dag.",
-   "Arkivvejen er rettet: orloven ligger i SjT 34, fol. 30 — ikke SkT 9, fol. 30. De ældre bestillingslister pegede på det forkerte bind. Og Kurland-sporet venter i Thisets 1882-citation af et brev fra 1782: Charlotte von Geidem, kommandantens hustru — hendes forældre og fødested er ikke fundet."
+   "Arkivvejen er rettet: orloven ligger i SjT 34, fol. 30 — ikke SkT 9, fol. 30. De ældre bestillingslister pegede på det forkerte bind. Og Kurland-sporet venter i Thisets citat (1882) af et brev fra 1782: Charlotte von Geidem, kommandantens hustru — hendes forældre og fødested er ikke fundet."
   ],
-  "conclusion": "Dokumenteret (trykt kalender, læst i Wikisources ukorrekturlæste tekstlag 5.12.2026): 31.1.1657 «Item om 50 mand i Lund, som Knud Giedde hverver» (SkT 9, 11; trykt s. 45) og til kommandanten i Malmø «Item om 50 mand af Knud Gieddes i Lund» (SkT 9, 12); 16.2.1657 til Ove Giedde «at Knud Giedde under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len» (SkT 9, 22; trykt s. 73), samme folio Christoffer Gieddes 50 mand i Helsingborg len; 26.3.1657 i Flensborg forlov i 6–8 uger til søsters begravelsen i Norge (SjT 34, 30; trykt s. 103). Charlotte von Geidem fra Kurland som Christian Geddes (kommandant på Møn, død 1707) hustru er oplyst i Hans Christopher Geddes brev til Bertouch 17.2.1782, citeret af Thiset 1882. Uafklaret: hvilken Knud Giedde kalenderen nævner (Ove Gieddes søn død 1707 er arbejdshypotese; major Knud Giedde død 1658 er en anden kandidat), hvem søsteren var (Regitze er hypotese), Charlottes fødested, forældre og slægtsnavn — og Trémoille-identifikationen er spekulation. Ingen kurlandsk adelslinje tilføjes.",
+  "conclusion": "Dokumenteret (trykt kalender, læst i Wikisources ukorrekturlæste tekstlag 5.12.2026): 31.1.1657 «Item om 50 mand i Lund, som Knud Giedde hverver» (SkT 9, 11; trykt s. 45) og til kommandanten i Malmø «Item om 50 mand af Knud Gieddes i Lund» (SkT 9, 12); 16.2.1657 til Ove Giedde «at Knud Giedde under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len» (SkT 9, 22; trykt s. 73), samme folio Christoffer Gieddes 50 mand i Helsingborg len; 26.3.1657 i Flensborg forlov i 6–8 uger til søsterens begravelse i Norge (SjT 34, 30; trykt s. 103). Charlotte von Geidem fra Kurland som Christian Geddes (kommandant på Møn, død 1707) hustru er oplyst i Hans Christopher Geddes brev til Bertouch 17.2.1782, citeret af Thiset 1882. Uafklaret: hvilken Knud Giedde kalenderen nævner (Ove Gieddes søn død 1707 er arbejdshypotese; major Knud Giedde død 1658 er en anden kandidat), hvem søsteren var (Regitze er hypotese), Charlottes fødested, forældre og slægtsnavn — og Trémoille-identifikationen er spekulation. Ingen kurlandsk adelslinje tilføjes.",
   "keepsake": { "id": "brevbogen-1657", "name": "Minde om Kancelliets Brevbøger 1657" },
   "notes": [
    "[DOKUMENTERET] 31.1.1657, trykt s. 45: «Item om 50 mand i Lund, som Knud Giedde hverver» (SkT 9, 11); til Wulf Hieronymus von Kratz, kommandant i Malmø: «Item om 50 mand af Knud Gieddes i Lund» (SkT 9, 12). Brevene er til kommissarierne og kommandanten — ikke til Knud selv.",
    "[DOKUMENTERET] 16.2.1657, trykt s. 73: «at Knud Giedde under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len» (SkT 9, 22). «Sit kompagni» = Knuds; «hans len» = Oves len. Samme dag og folio: Christoffer Giedde skal have 50 mand til sit eget kompagni i Helsingborg len — to forskellige mænd.",
    "[DOKUMENTERET] 26.3.1657, Flensborg, trykt s. 103: «Knud Giedde fik forlov i 6–8 uger til at rejse op til Norge til sin søsters begravelse» (SjT 34, 30). Rettet arkivvej: Sjællandske Tegnelser bind 34, folio 30 — ikke SkT 9, folio 30. SkT 9, fol. 26 er et andet brev samme dag (Niels Lykke og gønger).",
    "[DOKUMENTERET] Kildestatus: den trykte kalender (Rigsarkivet 2002, red. Ole Degn) læst i Wikisources tekstlag 5.12.2026; siderne er endnu ikke korrekturlæst (pagequality 1); kopibøgerne (SkT 9, fol. 11, 12, 22; SjT 34, fol. 30) er ikke set.",
-   "[DOKUMENTERET] Charlotte von Geidem fra Kurland: oplyst i generalmajor Hans Christopher Geddes brev til Bertouch 17.2.1782, citeret af A. Thiset 1882 fra Geheimearkivets genealogisk-heraldiske arkiv. Søgename: von Geidem, von Geidern, von Geldern, von Geijder/Geider/Geidern.",
+   "[DOKUMENTERET] Charlotte von Geidem fra Kurland: oplyst i generalmajor Hans Christopher Geddes brev til Bertouch 17.2.1782, citeret af A. Thiset 1882 fra Geheimearkivets genealogisk-heraldiske arkiv. Søgenavne: von Geidem, von Geidern, von Geldern, von Geijder/Geider/Geidern.",
    "[FORTOLKNING] At 1657-Knud er Ove Gieddes søn (død 1707) bygger på navn, år og officerstjenesten i 1657 — ikke kalenderen alene. At søsteren var Regitze Ovesdatter Giedde (død i Bergen 1.3.1657) er arbejdshypotese: datoen passer, men kalenderen beviser det ikke.",
    "[FORTOLKNING] Trémoille-hypotesen (Charlotte Amalie de la Trémoille, 1652–1732, gift Aldenburg 1680) er en ubekræftet navnelighed fra en 2012-diskussion — ikke dokumentation."
   ],
@@ -142,7 +142,7 @@ læst.
     "dialog": [
      "Knud Giedde. Kalenderen fra 1657 kender mig ved tre opslag — hverver i Lund, heste til kompagniet, orlov til en begravelse.",
      "50 mand i Lund står i brevene til kommissarierne — ikke til mig. Kalenderen siger ikke min rang, min fars navn eller mit kompagni.",
-     "Før I kaller mig Oves søn, skal kopibøgerne tales. Kalenderen er en vejviser — ikke et vidnesbyrd."
+     "Før I kalder mig Oves søn, skal kopibøgerne læses. Kalenderen er en vejviser — ikke et vidnesbyrd."
     ],
     "after": [
      "Søsteren i Norge? Brevet navngiver hende ikke. Regitzes dødsdato passer — men en dato er ikke et navn.",
@@ -159,13 +159,13 @@ læst.
     "x": 430,
     "look": { "hair": "#8a8a8a", "cloth": "#3a4048", "accent": "#b03030", "boot": "#2a2622", "skin": "#e0b090" },
     "dialog": [
-     "Christian Gedde — kommandant på Møn. Kalenderens Knud kaldte mig i 1657; jeg døde i 1707. Linjen mellem os står ikke skrevet endnu.",
-     "Min hustru hedder Charlotte von Geidem — fra Kurland. Det står i et brev, min søn skrev i 1782 — halvtreds år efter min død.",
+     "Christian Gedde — kommandant på Møn. Kalenderens Knud fra 1657 kan være min far; jeg døde i 1707. Linjen mellem os står ikke skrevet endnu.",
+     "Min hustru hedder Charlotte von Geidem — fra Kurland. Det står i et brev, min sønnesøn skrev i 1782 — 75 år efter min død.",
      "Bogen fra 1882 gengiver brevet. Men Kurland er et helt hertugdømme — brevet siger ikke, hvor i landet hun var fra."
     ],
     "after": [
      "Vielsen? Møn, København — eller en garnison. Ingen af dem er læst endnu.",
-     "Søg adelsmatriklerne med alle stavemålene: Geidem, Geidern, Geldern, Geijder. Navne skifter hurtigere end kilder."
+     "Søg adelsmatriklerne med alle stavemåderne: Geidem, Geidern, Geldern, Geijder. Navne skifter hurtigere end kilder."
     ],
     "routine": [
      { "wait": 4 }, { "walk": 470 }, { "face": 1, "t": 3 }, { "walk": 430 }
@@ -180,7 +180,7 @@ læst.
     "dialog": [
      "Charlotte von Geidem — det er alt, brevet fra 1782 siger om mig, plus ét ord: Kurland.",
      "Mine forældre, mit fødested, mit slægtsnavn — de står i hertugdømmets egne arkiver, hvis de står nogen steder.",
-     "Undlad at udfylde mig med en anden Charlottes liv. Det er ikke dokumentation — det er gerningens magi."
+     "Undlad at udfylde mig med en anden Charlottes liv. Det er ikke dokumentation — det er ønsketænkning."
     ],
     "after": [
      "Adelsmatrikler, Ritterbank, tyske kirkebøger — det er mine hylder. Søg dem alle, før I skriver mig i træet.",
@@ -274,11 +274,11 @@ læst.
       "dialog": [
        "Generalmajor Hans Christopher Gedde — i 1782 skrev jeg til Bertouch om slægten: min bedstefader Christian og hans Charlotte von Geidem fra Kurland.",
        "Det er en familieoplysning fra en sønnesøn. Thiset gengav den i 1882 fra Geheimearkivets genealogiske arkiv.",
-       "En oplysning er en start — ikke en afslutning. Hertugdømmet skal tale før træet skriver navnet."
+       "En oplysning er en start — ikke en afslutning. Hertugdømmet skal tale, før træet skriver navnet."
       ],
       "after": [
        "Bestillingslisterne fra gamle dage fejlførte orloven til SkT 9, fol. 30. Ret altid vejviseren, før I bestiller.",
-       "Kopibøgerne er endnu ikke set. Kalenderen kan have sætningsfejl, indtil siderne er korrekturlæst."
+       "Kopibøgerne er endnu ikke set. Kalenderen kan have sætterfejl, indtil siderne er korrekturlæst."
       ],
       "routine": [
        { "anim": "write", "t": 5, "face": -1 }, { "wait": 3 }, { "walk": 170 }, { "face": 1, "t": 3 }
@@ -326,7 +326,7 @@ læst.
       "cards": [
        { "id": "c1", "label": "50 mand i Lund, som Knud Giedde hverver (31.1.)" },
        { "id": "c2", "label": "Præste- og fogedheste til Knuds kompagni (16.2.)" },
-       { "id": "c3", "label": "Forlov 6–8 uger til søsters begravelsen i Norge (26.3.)" }
+       { "id": "c3", "label": "Forlov 6–8 uger til søsterens begravelse i Norge (26.3.)" }
       ],
       "solution": ["c1", "c2", "c3"],
       "wrongFeedback": "Kalenderens rækkefølge følger datoerne: 31. januar — 16. februar — 26. marts."
@@ -346,7 +346,7 @@ læst.
     "left": [
      { "id": "l1", "label": "50 mand i Lund (31.1.1657)" },
      { "id": "l2", "label": "Heste til Knuds kompagni (16.2.1657)" },
-     { "id": "l3", "label": "Orlov til søsters begravelsen (26.3.1657)" }
+     { "id": "l3", "label": "Orlov til søsterens begravelse (26.3.1657)" }
     ],
     "right": [
      { "id": "r1", "label": "SkT, 9, 11 (trykt s. 45)" },
@@ -373,7 +373,7 @@ læst.
     ],
     "wrongFeedback": "Læs sætningen igen: «sit» og «hans» peger på to forskellige mænd.",
     "success": [
-     "En ældre note læste stedet som «Knud under Oves kompagni» — det var for stramt. Grammatikken skelner mændene."
+     "En ældre note læste stedet som «Knud under Oves kompagni» — det var for snævert. Grammatikken skelner mændene."
     ],
     "note": "[DOKUMENTERET] SkT 9, 22: «sit kompagni» = Knuds; «hans len» = Oves len; Christoffer er en anden mand.",
     "successWho": "Johannes"
@@ -381,13 +381,13 @@ læst.
    "kurland-routing": {
     "type": "route",
     "title": "Fra brev til hertugdømme",
-    "brief": "Vælg den researchvej, der kan bekræfte eller afvise Charlotte — uden at udfylde hul med gæt.",
-    "wrongFeedback": "En 2012-diskussion er ikke en kilde — og et navnelighed er ikke en identitet.",
+    "brief": "Vælg den kildevej, der kan bekræfte eller afvise Charlotte — uden at fylde huller ud med gæt.",
+    "wrongFeedback": "En 2012-diskussion er ikke en kilde — og en navnelighed er ikke en identitet.",
     "steps": [
      {
       "prompt": "Først: hvor skal brevet fra 17.2.1782 læses?",
       "options": [
-       { "id": "o1", "label": "Originalbrevet i Rigsarkivet (Geheimearkivets genealogisk-heraldiske arkiv)", "correct": true, "outcome": "Originalen viser stavemåden og eventuelle bilag — Thisets 1882-citation er en gengivelse." },
+       { "id": "o1", "label": "Originalbrevet i Rigsarkivet (Geheimearkivets genealogisk-heraldiske arkiv)", "correct": true, "outcome": "Originalen viser stavemåden og eventuelle bilag — Thisets citat fra 1882 er en gengivelse." },
        { "id": "o2", "label": "Trémoille-diskussionen fra 2012", "outcome": "Kun en ubekræftet hypotese — ingen dokumentation forbinder hende med Charlotte von Geidem." },
        { "id": "o3", "label": "1693-mønstringsrullen", "outcome": "Møn-kompilationen bruger den om Christian — men læs originalen før personidentifikation." }
       ]
@@ -403,14 +403,14 @@ læst.
      {
       "prompt": "Til sidst: hvad må træet indeholde nu?",
       "options": [
-       { "id": "q1", "label": "Charlotte som «oplyst i brev af 1782» — ingen kurlandsk linje", "correct": true, "outcome": "Familieoplysningen opbevares med proveniens; ingen adelslinje tilføjes før en originalkilde taler." },
+       { "id": "q1", "label": "Charlotte som «oplyst i brev af 1782» — ingen kurlandsk linje", "correct": true, "outcome": "Familieoplysningen bevares med kildeangivelse; ingen adelslinje tilføjes før en originalkilde taler." },
        { "id": "q2", "label": "Charlotte som de la Trémoille", "outcome": "Spekulation — ikke dokumenteret." },
        { "id": "q3", "label": "En kurlandsk adelsmatrikellinje", "outcome": "Ingen konkret kurlandsk adelslinje må tilføjes, før en vielses-, dåbs-, skifte- eller adelsregisterkilde identificerer hende." }
       ]
      }
     ],
     "success": [
-     "Vejstanden står nu: originalbrev → vielsesakt → kurlandske matrikler med alle navnevarianter — og træet lader sporet stå åbent."
+     "Søgevejen står nu: originalbrev → vielsesakt → kurlandske matrikler med alle navnevarianter — og træet lader sporet stå åbent."
     ],
     "note": "[DOKUMENTERET] Charlotte von Geidem: fødested, forældre og slægtsnavn uafklaret; søg Geidem/Geidern/Geldern/Geijder i kurlandske adels- og kirkebøger.",
     "successWho": "Johannes"
@@ -422,7 +422,7 @@ læst.
    "requires": ["brev-raekkefoelge", "folio-match", "grammatik-slot", "kurland-routing"],
    "lockedSay": [ "Kalenderens tre opslag, grammatikken og Kurland-sporet venter." ],
    "say": [
-    "Kalenderen fra 1657 er nu læst som den er: tre opslag, to mænd ved navn Giedde, en orlov og en begravelse uden navn.",
+    "Kalenderen fra 1657 er nu læst, som den er: tre opslag, to mænd ved navn Giedde, en orlov og en begravelse uden navn.",
     "Kurland-sporet følger med — åbent, som det skal være, indtil originalbrevet, vielsen og hertugdømmets matrikler er læst."
    ]
   }

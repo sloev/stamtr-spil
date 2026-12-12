@@ -113,21 +113,21 @@ Offenberg) remains uafklaret — no edge is inserted for her.
   "date": "nutiden — kilder ca. 1500–1897",
   "room": "archive",
   "worldWidth": 600,
-  "objective": "Før linjen fra admiral Niels Juel ned til Sophie Rosenkrantz — og adskil de dokumenterede kanter fra slutningerne.",
+  "objective": "Før linjen fra admiral Niels Juel ned til Sophie Rosenkrantz — og adskil de dokumenterede led fra slutningerne.",
   "intro": [
     "Læsesalen igen. Berit har lagt en ny stak frem: Dansk Biografisk Leksikon, Harbou 1897, Holbek — og en pjece om Krag og Rosenkrantz.",
-    "Kapitel ni fulgte von Kleist-linjen fadersiden i Pommern. Denne gang er det Sophie Rosenkrantz selv — gift 1741 med Christian Adam von Kleist og oldemor til Frederikke Louise Dorthea von Kleist, der blev bruden i kapitel ni.",
+    "Kapitel ni fulgte von Kleist-linjen på fædrene side i Pommern. Denne gang er det Sophie Rosenkrantz selv — gift 1741 med Christian Adam von Kleist og oldemor til Frederikke Louise Dorthea von Kleist, der blev bruden i kapitel ni.",
     "Hendes mor hed Krag. Hendes mormor hed Juel. Og hendes oldefar, siger leksikonet, var admiral Niels Juel — sejrherren fra Køge Bugt 1677. Hvert led skal nu have sit mærke: kilde eller slutning."
   ],
   "epilogue": [
     "Linjen står: Niels Juel giftede sig 1661 med Margrethe Ulfeldt; admiralens 'ældste Datter' Sophie Juel gift 1682 med Niels Krag; deres datter Frederikke Louise Krag gift 1719 med Christian Rosenkrantz til Skovsbo; deres datter Sophie Rosenkrantz gift 1741 med Christian Adam von Kleist.",
-    "Men bemærk kantene i linjen: at Sophie Juel var Margrethe Ulfeldts datter er en mærket slutning — citatet siger kun 'ældste Datter' af Niels Juel. Og Sophies fødselsår-spørgsmål: Harbou siger 1714, men forældrene blev først gift 1719; Holbek siger 1724, og dødsalderen passer. Dåben mangler stadig.",
+    "Men bemærk leddene i linjen: at Sophie Juel var Margrethe Ulfeldts datter er en mærket slutning — citatet siger kun 'ældste Datter' af Niels Juel. Og spørgsmålet om Sophies fødselsår: Harbou siger 1714, men forældrene blev først gift 1719; Holbek siger 1724, og dødsalderen passer. Dåben mangler stadig.",
     "I hylden til højre står de store: Beate Bille, hofmesterinde hos dronning Sophie; Sophie Brahe, gift 1598 med Holger den lærde — Tycho Brahe var hendes farbror. Adel, hof og stjernekundskab i samme træ. Slægten er ikke kronen — men den kender hoffet."
   ],
-  "conclusion": "Dokumenteret: Sophie Rosenkrantz (ca. 1724–1770, dødsalder 46 år; Harbou 1897 siger 1714 — umuligt, da forældrene blev gift 28.4.1719; Holbek og Axel Scheel siger ca. 1724; dåben ikke set) gift 9.11.1741 med Christian Adam von Kleist (f. 1.10.1705, døbt i Vor Frelsers Kirke, Christianshavn; DBL IX s. 220). Fader: gehejmeråd Christian Rosenkrantz til Skovsbo (1672–1736), søn af Jens Rosenkrantz; moder (2. ægteskab 28.4.1719): Frederikke Louise Krag (1696–1766), datter af gehejmeråd Niels Krag (DBL XIV s. 196). Niels Krag gift 8.2.1682 med Sophie, 'ældste Datter' af admiral Niels Juel (DBL IX s. 439). Admiral Niels Juel (1629–1697), sejrherren fra Køge Bugt 1677, gift 1661 med Margrethe Ulfeldt (1641–1703), datter af Knud Ulfeldt til Svendstrup og Vibeke Podebusk (DBL VIII s. 594); Knud Ulfeldt faldt 28.9.1657 ved Sibbarp i Skåne (DBL XVIII s. 43–44). Fadersiden: Jens Rosenkrantz → Jørgen Rosenkrantz til Kjeldgaard → Holger Rosenkrantz 'den lærde' (1574–1642), rigsråd og teolog, gift 1598 med Sophie Brahe (DBL XIV s. 250, 256); Jørgen (1523–96) blev forældreløs i Lübeck 1525, studerede i Wittenberg, stille vielse 1559, fordi Christian III var død; Otte Holgersen lånte Christian II penge, skiftede til Frederik I i 1523 og døde i Lübeck 1525 i kamp mod Søren Norby. Sophie Brahe var datter af Axel Brahe, søn af Otte Brahe — Tycho Brahe var hendes farbror; Beate Bille var mor til Tyge (Tycho), Steen og Axel, hofmesterinde hos dronning Sophie og støttede visesamleren Anders Sørensen Vedel (DBL II s. 211, 597). Familieoplysning/markede slutninger: fem moderkanter er slutninger (moderen er farens eneste kendte hustru i fødselsåret); Holger til Glimminge som Annes far er markeret 'sandsynlig'; Dorthe Friis' moder er ukendt. Sophies dåb, Holbeks 1664 for Sophie Juel og de udledte moderkanter forbliver uafklaret, indtil Rynkeby kirkebog 1720–25 og Danmarks Adels Aarbog er kontrolleret.",
+  "conclusion": "Dokumenteret: Sophie Rosenkrantz (ca. 1724–1770, dødsalder 46 år; Harbou 1897 siger 1714 — umuligt, da forældrene blev gift 28.4.1719; Holbek og Axel Scheel siger ca. 1724; dåben ikke set) gift 9.11.1741 med Christian Adam von Kleist (f. 1.10.1705, døbt i Vor Frelsers Kirke, Christianshavn; DBL IX s. 220). Fader: gehejmeråd Christian Rosenkrantz til Skovsbo (1672–1736), søn af Jens Rosenkrantz; moder (2. ægteskab 28.4.1719): Frederikke Louise Krag (1696–1766), datter af gehejmeråd Niels Krag (DBL XIV s. 196). Niels Krag gift 8.2.1682 med Sophie, 'ældste Datter' af admiral Niels Juel (DBL IX s. 439). Admiral Niels Juel (1629–1697), sejrherren fra Køge Bugt 1677, gift 1661 med Margrethe Ulfeldt (1641–1703), datter af Knud Ulfeldt til Svendstrup og Vibeke Podebusk (DBL VIII s. 594); Knud Ulfeldt faldt 28.9.1657 ved Sibbarp i Skåne (DBL XVIII s. 43–44). Fadersiden: Jens Rosenkrantz → Jørgen Rosenkrantz til Kjeldgaard → Holger Rosenkrantz 'den lærde' (1574–1642), rigsråd og teolog, gift 1598 med Sophie Brahe (DBL XIV s. 250, 256); Jørgen (1523–96) blev forældreløs i Lübeck 1525, studerede i Wittenberg, stille vielse 1559, fordi Christian III var død; Otte Holgersen lånte Christian II penge, skiftede til Frederik I i 1523 og døde i Lübeck 1525 i kamp mod Søren Norby. Sophie Brahe var datter af Axel Brahe, søn af Otte Brahe — Tycho Brahe var hendes farbror; Beate Bille var mor til Tyge (Tycho), Steen og Axel, hofmesterinde hos dronning Sophie og støttede visesamleren Anders Sørensen Vedel (DBL II s. 211, 597). Familieoplysning/mærkede slutninger: fem moderled er slutninger (moderen er farens eneste kendte hustru i fødselsåret); Holger til Glimminge som Annes far er markeret 'sandsynlig'; Dorthe Friis' moder er ukendt. Sophies dåb, Holbeks 1664 for Sophie Juel og de udledte moderled — alt dette forbliver uafklaret, indtil Rynkeby kirkebog 1720–25 og Danmarks Adels Aarbog er kontrolleret.",
   "keepsake": {
     "id": "koebgebugts-admiralen",
-    "name": "Minde om køgebugts-admiralen i slægtsbogen"
+    "name": "Minde om admiralen fra Køge Bugt i slægtsbogen"
   },
   "notes": [
     "[DOKUMENTERET] Vielsen: Christian Adam von Kleist gift 9.11.1741 med Sophie Rosenkrantz, 'en Datter af Gehejmeraad Christian R. til Skovsbo' (DBL IX, s. 220). Harbou 1897 tilføjer moderen Frederikke Louise Krag.",
@@ -135,7 +135,7 @@ Offenberg) remains uafklaret — no edge is inserted for her.
     "[DOKUMENTERET] Admiralledet: Niels Krag gift 8.2.1682 med Sophie, 'ældste Datter' af Niels Juel (DBL IX, s. 439; Niels Krags far Otte Krag, morbror Oluf Rosenkrantz). Niels Juel (1629–1697) gift 1661 med Margrethe Ulfeldt (1641–1703), datter af Knud Ulfeldt til Svendstrup og Vibeke Podebusk (DBL VIII, s. 594). Knud Ulfeldt faldt 28.9.1657 ved Sibbarp i Skåne (DBL XVIII, s. 43–44).",
     "[DOKUMENTERET] Fadersiden: Jens Rosenkrantz var søn af Jørgen Rosenkrantz til Kjeldgaard, som var søn af Holger Rosenkrantz (1574–1642), 'den lærde', rigsråd og teolog — gift 1598 med Sophie Brahe (DBL XIV, s. 250 og 256). Jørgen Rosenkrantz (1523–96): forældreløs i Lübeck 1525, studerede i Wittenberg, stille vielse 1559 (Christian III netop død). Otte Holgersen Rosenkrantz: Christian II's långiver, Frederik I's mand fra 1523, død i Lübeck 1525 sammen med hustruen efter kamp mod Søren Norby.",
     "[DOKUMENTERET] Stjernefamilien: Sophie Brahe (gift 1598 med Holger den lærde) var datter af Axel Brahe, søn af Otte Brahe til Knudstrup — astronomen Tycho Brahe var hendes farbror. Beate Bille er udtrykkeligt Axel Brahes moder: DBL nævner Tyge, Steen og Axel som hendes sønner; hun var hofmesterinde hos dronning Sophie og støttede visesamleren Anders Sørensen Vedel (DBL II, s. 211 og 597). Mette Gjøes far er den ældre Falk Gjøe (d. 1554) — rettelse ifølge forskningen.",
-    "[FORTOLKNING] Markerede slutninger (moderen er farens eneste kendte hustru i fødselsåret): Christian Rosenkrantz → Dorthe Friis (Holbek siger det direkte); Jens → Christence Juel; Niels Krag → Anne Rosenkrantz (understøttet af morbroderen Oluf); Sophie Juel → Margrethe Ulfeldt; Jørgen → Sophie Brahe. Holger til Glimminge som Annes far: markeret 'sandsynlig'. Dorthe Friis' moder (Anne Sehested eller Anna Maria von Offenberg): ukendt — ingen kant indsat.",
+    "[FORTOLKNING] Markerede slutninger (moderen er farens eneste kendte hustru i fødselsåret): Christian Rosenkrantz → Dorthe Friis (Holbek siger det direkte); Jens → Christence Juel; Niels Krag → Anne Rosenkrantz (understøttet af morbroderen Oluf); Sophie Juel → Margrethe Ulfeldt; Jørgen → Sophie Brahe. Holger til Glimminge som Annes far: markeret 'sandsynlig'. Dorthe Friis' moder (Anne Sehested eller Anna Maria von Offenberg): ukendt — intet led indsat.",
     "[FORTOLKNING] Fødselsårskonflikten: Harbou 1897 giver Sophie Rosenkrantz 1714, men forældrene blev først gift 1719; Holbek giver 1724, hvilket passer med dødsalderen 46 år i 1770; Axel Scheels artikel giver også 1724–70. Personposten står på 'ca. 1724', indtil dåben er set."
   ],
   "npcs": [
@@ -153,11 +153,11 @@ Offenberg) remains uafklaret — no edge is inserted for her.
       },
       "dialog": [
         "Tilbage i læsesalen. Kapitel ni var fadersiden — Pommern. I dag: Sophies egne aner. Admiral, hof og stjerner.",
-        "Reglen er den samme som sidst: hvert led skal have sit mærke. DBL-artiklerne er kilder. 'Moderen er farens eneste kendte hustru' er en slutning. 'Sandsynlig' er en hypotese med skrivetræk.",
+        "Reglen er den samme som sidst: hvert led skal have sit mærke. DBL-artiklerne er kilder. 'Moderen er farens eneste kendte hustru' er en slutning. 'Sandsynlig' er en hypotese med forbehold.",
         "Og fødselsårskonflikten? Harbou siger 1714. Forældrene blev gift 1719. Holbek siger 1724, og dødsalderen passer. Regn selv — og lad dåben afgøre resten."
       ],
       "after": [
-        "Du førte linjen gennem fire generationer og mærkede hver kant. Sådan læses en adelslinje — med ro og med blyant."
+        "Du førte linjen gennem fire generationer og mærkede hvert led. Sådan læses en adelslinje — med ro og med blyant."
       ],
       "routine": [
         {
@@ -216,7 +216,7 @@ Offenberg) remains uafklaret — no edge is inserted for her.
             "who": "Johannes",
             "lines": [
               "Niels Juel, 1629–1697, sejrherren fra Køge Bugt 1677. Gift 1661 med Margrethe Ulfeldt — datter af Knud Ulfeldt til Svendstrup og Vibeke Podebusk.",
-              "Knud Ulfeldt faldt 28. september 1657 ved Sibbarp i Skåne. Og Sophie Juel, admiralen 'ældste Datter', gift 1682 med Niels Krag. Sophies moderlinde begynder her — med et leksikon som kilde."
+              "Knud Ulfeldt faldt 28. september 1657 ved Sibbarp i Skåne. Og Sophie Juel, admiralens 'ældste Datter', gift 1682 med Niels Krag. Sophies moderlinje begynder her — med et leksikon som kilde."
             ]
           }
         },
@@ -236,7 +236,7 @@ Offenberg) remains uafklaret — no edge is inserted for her.
             "who": "Johannes",
             "lines": [
               "Sophie Brahe, gift 1598 med Holger Rosenkrantz 'den lærde'. Hun var datter af Axel Brahe — og Tycho Brahe var hendes farbror.",
-              "Beate Bille, mor til Tyge (Tycho), Steen og Axel: hofmesterinde hos dronning Sophie, og den, der støttede visesamleren Anders Sørensen Vedel. Hof, astronomi og folkeviser — i samme familie-træ."
+              "Beate Bille, mor til Tyge (Tycho), Steen og Axel: hofmesterinde hos dronning Sophie, og den, der støttede visesamleren Anders Sørensen Vedel. Hof, astronomi og folkeviser — i samme stamtræ."
             ]
           }
         },
@@ -255,8 +255,8 @@ Offenberg) remains uafklaret — no edge is inserted for her.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Fem moderkanter er slutninger: Dorthe Friis, Christence Juel, Anne Rosenkrantz, Margrethe Ulfeldt som Sophie Juels moder, Sophie Brahe som Jørgens hustru. I alle tilfælde: moderen er farens eneste kendte hustru i fødselsåret.",
-              "Holger til Glimminge som Annes far er markeret 'sandsynlig'. Dorthe Friis' moder er ukendt — ingen kant er indsat. Sådan ser ærlig slægtsforskning ud: med blyant, ikke med pen."
+              "Fem moderled er slutninger: Dorthe Friis, Christence Juel, Anne Rosenkrantz, Margrethe Ulfeldt som Sophie Juels moder, Sophie Brahe som Jørgens hustru. I alle tilfælde: moderen er farens eneste kendte hustru i fødselsåret.",
+              "Holger til Glimminge som Annes far er markeret 'sandsynlig'. Dorthe Friis' moder er ukendt — intet led er indsat. Sådan ser ærlig slægtsforskning ud: med blyant, ikke med pen."
             ]
           }
         },
@@ -337,12 +337,12 @@ Offenberg) remains uafklaret — no edge is inserted for her.
             "a-krag",
             "a-sophie-r"
           ],
-          "wrongFeedback": "Generationsordenen passer ikke: admiralen er ældst; Sophie Rosenkrantz er oldebarnet, gift 1741."
+          "wrongFeedback": "Generationernes rækkefølge passer ikke: admiralen er ældst; Sophie Rosenkrantz er oldebarnet, gift 1741."
         }
       ],
       "success": [
         "Niels Juel → Sophie Juel → Frederikke Louise Krag → Sophie Rosenkrantz. Fire generationer — fra Køge Bugt til vielsen i 1741.",
-        "Men kig på kantene: Sophie Juel som Margrethe Ulfeldts datter er en slutning. Leksikonet siger 'ældste Datter' — moderens navn står ikke i citatet."
+        "Men kig på leddene: Sophie Juel som Margrethe Ulfeldts datter er en slutning. Leksikonet siger 'ældste Datter' — moderens navn står ikke i citatet."
       ],
       "note": "[DOKUMENTERET] Linjen: Niels Juel (1629–1697) → Sophie Juel (gift 1682 med Niels Krag) → Frederikke Louise Krag (1696–1766, gift 1719 med Christian Rosenkrantz til Skovsbo) → Sophie Rosenkrantz (ca. 1724–1770, gift 1741 med Christian Adam von Kleist). DBL IX s. 220, s. 439; DBL XIV s. 196; DBL VIII s. 594.",
       "successWho": "Johannes"
@@ -398,7 +398,7 @@ Offenberg) remains uafklaret — no edge is inserted for her.
         "Ét citat, én slutning, én hypotese. Adelslinjer består af alle tre — forskellen er, at forskningen mærker dem.",
         "Kirkebøgerne og Adelsårbogen kan omdanne slutningerne til kilder. Indtil da står de mærket — i bogen og i lommebogen."
       ],
-      "note": "[FORTOLKNING] Statusliste: DBL-citater = kilde; fem moderkanter = slutninger ('farens eneste kendte hustru i fødselsåret'); Holger til Glimminge = 'sandsynlig'; Dorthe Friis' moder = ukendt, ingen kant indsat.",
+      "note": "[FORTOLKNING] Statusliste: DBL-citater = kilde; fem moderled = slutninger ('farens eneste kendte hustru i fødselsåret'); Holger til Glimminge = 'sandsynlig'; Dorthe Friis' moder = ukendt, intet led indsat.",
       "successWho": "Johannes"
     }
   },

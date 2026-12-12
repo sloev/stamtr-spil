@@ -96,22 +96,22 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
   "id": "ch12",
   "order": 12,
   "title": "Forfatteren og diamantminen",
-  "place": "Kimberley, Kaplandet (schematisk) — kilden er en bog fra 1934",
+  "place": "Kimberley, Kaplandet (skematisk) — kilden er en bog fra 1934",
   "date": "1846–1934",
   "room": "street",
   "worldWidth": 640,
   "objective": "Følg en slægtsgren gennem en forfatters bog — og giv den præcis den beviskraft, bogen selv tillader.",
   "intro": [
-    "Et minebillede, støvet sol, en gade af træ og galvaniseret blik. Ingen af min familien er her på skærmen — og det er meningen. Det hele står i en bog fra 1934.",
+    "Et minebillede, støvet sol, en gade af træ og galvaniseret blik. Ingen fra min familie er her på skærmen — og det er meningen. Det hele står i en bog fra 1934.",
     "Otto Fr. Arends, forfatter og selv efterkommer, skrev Stamtavle over Slægten Fischer fra Bryrup. På side 23 beretter han om en ung mand, der opgav latinskolen og drog til Kaplandet for at grave diamanter ved Kimberley.",
     "Han skriver 'antagelig død dér' og 'formentlig ugift'. To ord med omtanke. I dag lærer jeg at læse dem, som han mente dem."
   ],
   "epilogue": [
     "Kæden holder: general Salomon Geddes datter Caroline, præsten Ernst Christian, Ingertha — og forfatteren selv, Otto Arends, født 1864, som giftede sig med endnu en efterkommer i 1886.",
-    "Frederik Ernst Fristedt Fischer: født 1846, døbt på Fuur 24. november. Uden latinskole, med Kaplandet og diamantminerne ved Kimberley — ifølge én sekundær kilde, der selv advarer om, at de udlandske grene var ufuldstændigt undersøgt.",
+    "Frederik Ernst Fristedt Fischer: født 1846, døbt på Fuur 24. november. Han forlod latinskolen og drog til Kaplandet og diamantminerne ved Kimberley — ifølge én sekundær kilde, der selv advarer om, at de udenlandske grene var ufuldstændigt undersøgt.",
     "Ruten videre er skrevet ned i lommebogen: udvandringsprotokoller, passagerlister, Kap-kolonien, minens egne registre. Ruter er ikke skibe. Men en rute er et sted at begynde."
   ],
-  "conclusion": "Dokumenteret (i sekundærkilden Arends 1934): Frederik Ernst Fristedt Fischer, f. 20.10.1846, døbt 24.11.1846 på Fuur, søn af præsten Ernst Christian Fischer (1806–1878) og Frederikke Regine Schmidt; opgav studierne ved Odense Latinskole og drog som ung til Kaplandet, hvor han arbejdede i diamantminerne ved Kimberley; Arends skriver 'antagelig død dér' og 'formentlig ugift' — eksplicit usikre konklusioner. Nedstamningen: Caroline Frideriche Wilhelmine Gedde (1775–1818), datter af generalmajor Salomon Gedde (1748–1809), gift 1796 med præsten Jens Henrich Fischer (1758–1828); deres søn Ernst Christian; hans datter Ingertha (1842–1922) gift 7.10.1863 med Carl Vilhelm Ferdinand Arends; deres søn Otto Frederik Arends (f. 12.6.1864), forfatteren — selv efterkommer, gift 1886 med Lucie Fischer. Carolines moder hviler på Arends, da hendes fødsel 1775 på Fødselsstiftelsen ligger før forældrenes ægteskab 1784. Fischer er kollateral, ikke direkte linje. Ingen afrejse, skib, ankomst, død eller begravelse i Kap-kilderne er fundet; Frankrig-sporet (Maria Wilhelmine Mathilde Fischer) er en anden, ukontrolleret oplysning. Alt det vedrørende Kaplandet forbliver uafklaret — rejsen, minen, døden og om Caroline dokumenteret var Salomons datter.",
+  "conclusion": "Dokumenteret (i sekundærkilden Arends 1934): Frederik Ernst Fristedt Fischer, f. 20.10.1846, døbt 24.11.1846 på Fuur, søn af præsten Ernst Christian Fischer (1806–1878) og Frederikke Regine Schmidt; opgav studierne ved Odense Latinskole og drog som ung til Kaplandet, hvor han arbejdede i diamantminerne ved Kimberley; Arends skriver 'antagelig død dér' og 'formentlig ugift' — eksplicit usikre konklusioner. Nedstamningen: Caroline Frideriche Wilhelmine Gedde (1775–1818), datter af generalmajor Salomon Gedde (1748–1809), gift 1796 med præsten Jens Henrich Fischer (1758–1828); deres søn Ernst Christian; hans datter Ingertha (1842–1922) gift 7.10.1863 med Carl Vilhelm Ferdinand Arends; deres søn Otto Frederik Arends (f. 12.6.1864), forfatteren — selv efterkommer, gift 1886 med Lucie Fischer. Spørgsmålet om Carolines mor hviler på Arends, da hendes fødsel 1775 på Fødselsstiftelsen ligger før forældrenes ægteskab 1784. Fischer er kollateral, ikke direkte linje. Ingen afrejse, skib, ankomst, død eller begravelse i Kap-kilderne er fundet; Frankrig-sporet (Maria Wilhelmine Mathilde Fischer) er en anden, ukontrolleret oplysning. Alt det vedrørende Kaplandet forbliver uafklaret — rejsen, minen, døden og om Caroline dokumenteret var Salomons datter.",
   "keepsake": {
     "id": "arends-stamtavle-1934",
     "name": "Minde om Arends' stamtavle fra 1934"
@@ -120,10 +120,10 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
     "[DOKUMENTERET] Arends 1934 (trykt s. 23): Frederik Ernst Fristedt Fischer, f. 20.10.1846, døbt 24.11.1846 på Fuur; opgav Odense Latinskole; drog som ung til Kaplandet og arbejdede i diamantminerne ved Kimberley; 'antagelig død dér', 'formentlig ugift'. Bemærk bogens egen formulering — usikkerhed er indbygget i kilden.",
     "[DOKUMENTERET] Forfatterens egen linje (Arends, trykt s. 22–23 og 26–27): Caroline Frideriche Wilhelmine Gedde (1775–1818), datter af generalmajor Salomon Gedde, gift 1796 med Jens Henrich Fischer; sønnen Ernst Christian Fischer (1806–1878), præst; hans datter Ingertha Cathrine Jensine Fischer (1842–1922) gift 7.10.1863 med Carl Vilhelm Ferdinand Arends; sønnen Otto Frederik Arends (f. 12.6.1864) skrev stamtavlen.",
     "[DOKUMENTERET] Bogens fodnoter peger på navngivne kirkebøger: Vinding, Vindblæs, Veggerslev, Stenmagle, Garnisons, Vor Frue, Vor Frelsers, Trinitatis, Frederiksberg, Viðareiði, Glumsø, Fjenneslev, Fur, Viby, Frederikshavn m.fl. Otto Arends giftede sig 1886 med Lucie Fischer — to grene af samme efterslægt.",
-    "[FORTOLKNING] Moderkanten: Caroline født 1775 på Fødselsstiftelsen; Liebe/Borgstrøm daterer Salomons ægteskab med Catharina Elisabeth Qvist til 1784; Arends kalder Catharina hans 'senere hustru'. Moderkabet hviler på Arends — dåbsindførslen er ikke set.",
+    "[FORTOLKNING] Carolines mor: Caroline født 1775 på Fødselsstiftelsen; Liebe/Borgstrøm daterer Salomons ægteskab med Catharina Elisabeth Qvist til 1784; Arends kalder Catharina hans 'senere hustru'. Moderskabet hviler på Arends — dåbsindførslen er ikke set.",
     "[DOKUMENTERET] Krigens sidegren: Edvard Gedde Victor Fischer (1827–1849) — krigergravsoversigten for Augustenborg bekræfter fødselsdato, moder og død 19.6.1849 (uafhængigt af Arends' tekst, men selv sekundær sammenstilling).",
     "[FORTOLKNING] Frankrig-sporet: Maria Wilhelmine Mathilde Fischer (f. 16.4.1831), datter af Leonhard Christian Fischer, opholdt sig mange år i Frankrig og 'rimeligvis døde dér' (Arends, trykt s. 24) — uden by, dato eller originalkilde. Ikke en dokumenteret migrationsrute.",
-    "[FORTOLKNING] Bogens egen advarsel (indledningen, trykt s. 3): Otto Arends fik ikke udtømmende oplysninger om de Fischer-efterslægt, der boede i udlandet. Sekundær genealogi af en efterkommer — både en styrke og en grund til kontrol."
+    "[FORTOLKNING] Bogens egen advarsel (indledningen, trykt s. 3): Otto Arends fik ikke udtømmende oplysninger om den Fischer-efterslægt, der boede i udlandet. Sekundær genealogi af en efterkommer — både en styrke og en grund til kontrol."
   ],
   "npcs": [
     {
@@ -141,10 +141,10 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
       "dialog": [
         "Otto Frederik Arends, født 1864. Min mormors mor hed Ingertha Fischer — og på den linje nedstammer jeg fra Caroline Gedde, general Salomon Geddes datter.",
         "Min stamtavle fra 1934 har fodnoter til kirkebøger — Vinding, Garnisons, Trinitatis, Fuur og flere. En slægtstavle uden fodnoter er en tale; en med fodnoter er et dokument.",
-        "På side 23 står emigranten til Kaplandet. På side 24 en anden, der 'rimeligvis døde i Frankrig'. Og i indledningen, side 3, min advarsel: de udlandske grene var ufuldstændigt undersøgt. Læs mig med de ord."
+        "På side 23 står emigranten til Kaplandet. På side 24 en anden, der 'rimeligvis døde i Frankrig'. Og i indledningen, side 3, min advarsel: de udenlandske grene var ufuldstændigt undersøgt. Læs mig med de ord i baghovedet."
       ],
       "after": [
-        "Du satte kæden i orden og ruten på plads. 'Antagelig' og 'formentlig' — to ord jeg valgte omhyggeligt. Tak fordi du læste dem, som de er skrevet."
+        "Du satte kæden i orden og ruten på plads. 'Antagelig' og 'formentlig' — to ord, jeg valgte omhyggeligt. Tak, fordi du læste dem, som de er skrevet."
       ],
       "routine": [
         {
@@ -212,7 +212,7 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
             "who": "Johannes",
             "lines": [
               "Her arbejdede Frederik Ernst Fristedt Fischer — ifølge Arends' bog fra 1934. 'Arbejdede i diamantminerne ved Kimberley' — ikke én linje mere om det.",
-              "Ingen afrejse dato, intet skib, ingen ankomst, ingen dødsattest. Gadebilledet her er bogens forestilling, ikke et bevis. Minen er et rapporteret arbejdssted — mærket som netop det."
+              "Ingen afrejsedato, intet skib, ingen ankomst, ingen dødsattest. Gadebilledet her er bogens forestilling, ikke et bevis. Minen er et rapporteret arbejdssted — mærket som netop det."
             ]
           }
         },
@@ -289,7 +289,7 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
             "who": "Johannes",
             "lines": [
               "Frederik Ernst Fristedt gik i Odense Latinskole — og opgav studierne, skriver Arends. Derefter Kaplandet.",
-              "Skolen er dokumenteret i bogens s. 23. Alt derefter er bogen. Forskellen på de to udsagn er, at det første kan kontrolleres — vi ved, hvor skolen lå."
+              "Skolen står på bogens s. 23. Alt derefter er bogen. Forskellen på de to udsagn er, at det første kan kontrolleres — vi ved, hvor skolen lå."
             ]
           }
         }
@@ -301,7 +301,7 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
       "type": "order",
       "title": "Fra generalen til forfatteren",
       "brief": "Sortér nedstamningen fra Salomon Gedde og frem til bogens forfatter. (Salomon selv er startpunktet i opgaven.)",
-      "wrongFeedback": "Kæden knækker. Caroline 1775, Ernst Christian 1806, Ingertha 1842, Otto 1864 — fire generationer i den forkerte orden er stadig forkert.",
+      "wrongFeedback": "Kæden knækker. Caroline 1775, Ernst Christian 1806, Ingertha 1842, Otto 1864 — fire generationer i den forkerte rækkefølge er stadig forkert.",
       "rounds": [
         {
           "prompt": "Fra generalens datter til bogens forfatter.",
@@ -329,21 +329,21 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
             "c-ingertha",
             "c-otto"
           ],
-          "wrongFeedback": "Generationsordenen passer ikke. Caroline er ældst, Otto den yngste — og Ingertha er Ottos moder."
+          "wrongFeedback": "Generationernes rækkefølge passer ikke. Caroline er ældst, Otto den yngste — og Ingertha er Ottos moder."
         }
       ],
       "success": [
         "Caroline, Ernst Christian, Ingertha, Otto. Generalens datter til slægtstavlen — fire generationer, én forfatter.",
-        "Og en regel med på vejen: Carolines moderkant hviler på Arends, da hun blev født 1775, ni år før forældrenes ægteskab i 1784. Kæden er trykt — ikke døbt."
+        "Og en regel med på vejen: Hvem Carolines mor var, hviler på Arends, da hun blev født 1775, ni år før forældrenes ægteskab i 1784. Kæden er trykt — ikke døbt."
       ],
-      "note": "[DOKUMENTERET] Nedstamningen efter Arends 1934 (trykt s. 18–27): Caroline (1775–1818) → Ernst Christian (1806–1878) → Ingertha (1842–1922) → Otto Frederik Arends (f. 1864). Carolines moderkab hviler på Arends; dåbsindførslen er ikke set.",
+      "note": "[DOKUMENTERET] Nedstamningen efter Arends 1934 (trykt s. 18–27): Caroline (1775–1818) → Ernst Christian (1806–1878) → Ingertha (1842–1922) → Otto Frederik Arends (f. 1864). Spørgsmålet om Carolines mor hviler på Arends; dåbsindførslen er ikke set.",
       "successWho": "Johannes"
     },
     "ruten-til-kimberley": {
       "type": "route",
       "title": "Ruten til beviset",
       "brief": "Bogen er et spor, ikke et bevis. Vælg de arkiver, der kan omdanne 'antagelig død dér' til dokumentation.",
-      "wrongFeedback": "Det arkiv kan ikke aflaste bogen. Vælg der, hvor udrejsen, passagerlisterne eller Kap-kilderne kan findes.",
+      "wrongFeedback": "Det arkiv kan ikke efterprøve bogen. Vælg et arkiv, hvor udrejsen, passagerlisterne eller Kap-kilderne kan findes.",
       "steps": [
         {
           "prompt": "Første stop: hvor startede rejsen? Hvor finder man Frederik Ernst Fristedts udrejse?",
@@ -392,14 +392,14 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
           "options": [
             {
               "id": "o3-kap",
-              "label": "Kimberleys mine-, kirke-, civile- og gravregistre",
+              "label": "Kimberleys mine-, kirke-, civil- og gravregistre",
               "correct": true,
               "outcome": "Mine-, kirke- og gravregistre kan vise ansættelse, liv og død — og afgøre om 'antagelig død dér' nogensinde kan afsluttes."
             },
             {
               "id": "o3-frankrig",
               "label": "Franske civilregistre",
-              "outcome": "Frankrig er et andet spor — Maria Wilhelmine Mathildes, ikke Frederiks. God research, forkert land."
+              "outcome": "Frankrig er et andet spor — Maria Wilhelmine Mathildes, ikke Frederiks. Godt arbejde, forkert land."
             },
             {
               "id": "o3-bog",
@@ -428,8 +428,8 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
       "Forfatteren lukker bogen en anelse. 'Kæden og ruten først,' siger han. 'Så taler vi om minerne.'"
     ],
     "say": [
-      "En slægtstavle med fodnoter, en mine med et spørgsmålstegn og en rute der venter på at blive gået. Kaplandet er nu en del af slægtens landkort — mærket som det, det er: et rapporteret sted.",
-      "Otto Arends advarer selv om sine udlandske grene. En forfatter, der skriver sine egne grænser ind i bogen, er den bedste slags kilde. Og den der kræver mest arbejde."
+      "En slægtstavle med fodnoter, en mine med et spørgsmålstegn og en rute, der venter på at blive gået. Kaplandet er nu en del af slægtens landkort — mærket som det, det er: et rapporteret sted.",
+      "Otto Arends advarer selv om sine udenlandske grene. En forfatter, der skriver sine egne grænser ind i bogen, er den bedste slags kilde. Og den, der kræver mest arbejde."
     ]
   },
   "critters": [

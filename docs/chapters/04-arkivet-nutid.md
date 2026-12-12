@@ -71,16 +71,16 @@ that uncertainty rather than inventing a resolution.
   ],
   "epilogue": [
     "Landsarkivet → alimentationsjournalen → sagen. Sporet er rigtigt. Men sagsmappen er endnu ikke registreret — den mangler.",
-    "Nogle historier slutter ikke med et svar. De slutter med en næste generation, der søger. Det er nu, den generation er mig.",
+    "Nogle historier slutter ikke med et svar. De slutter med en næste generation, der søger. Nu er den generation mig.",
     "Biologisk faderskab forbliver uafklaret i de offentlige kilder. Og det er den mest ærlige slutning, historien har."
   ],
-  "conclusion": "Biologisk faderskab forbliver uafklaret i de offentlige kilder. Søgeplanen (dokumenteret): landsarkiv → alimentationsjournal → alimentationssager; Sønderborg Amt 1920–1932 OG Aabenraa-Sønderborg Amt 1920–1971 begge skal tjekkes; reservedel: Gråsten politis faderskabsprotokoller 1920–1976; brug 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk vejledningen 'Faderskabssager — kom godt i gang'.",
+  "conclusion": "Biologisk faderskab forbliver uafklaret i de offentlige kilder. Søgeplanen (dokumenteret): landsarkiv → alimentationsjournal → alimentationssager; Sønderborg Amt 1920–1932 OG Aabenraa-Sønderborg Amt 1920–1971 begge skal tjekkes; reservedel: Gråsten politis faderskabsprotokoller 1920–1976; brug 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk, vejledningen 'Faderskabssager — kom godt i gang'.",
   "keepsake": {
     "id": "search-plan",
     "name": "Søgeplanen — næste spor i arkiverne"
   },
   "notes": [
-    "[SØGEPLAN — DOKUMENTERET] 1919–1970: start i landsarkivet → register til alimentationsjournalen → journalen → alimentationssager/journalsager. Amtsdeling: Sønderborg Amt 1920–1932 / Aabenraa-Sønderborg Amt 1920–1971 (fusion 1.4.1932) — tjek BEGGE. Reservedel: Gråsten politis faderskabsprotokoller 1920–1976. For dommen: 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk/vejledning/faderskab-og-adoption/faderskabssager-kom-godt-i-gang/"
+    "[SØGEPLAN — DOKUMENTERET] 1919–1970: start i landsarkivet → register til alimentationsjournalen → journalen → alimentationssager/journalsager. Amtsdeling: Sønderborg Amt 1920–1932 / Aabenraa-Sønderborg Amt 1920–1971 (fusion 1.4.1932) — tjek BEGGE. Reservespor: Gråsten politis faderskabsprotokoller 1920–1976. For dommen: 1932s civile sagsliste og domsbog — IKKE den navngivne serie fra 1962. Kilde: rigsarkivet.dk/vejledning/faderskab-og-adoption/faderskabssager-kom-godt-i-gang/"
   ],
   "npcs": [
     {
@@ -98,8 +98,8 @@ that uncertainty rather than inventing a resolution.
       "dialog": [
         "En ny generation. Godt — arkiver lever af dem. Hvad søger vi i dag?",
         "Sager fra 1919 til 1970 begynder altid i landsarkivet. Derefter: registeret til alimentationsjournalen, journalen selv — og til sidst selve sagen.",
-        "En ting til: Amtet blev delt 1. april 1932. Fødslen er i januar, sagen er i april og juni. Dine Holdings skal derfor ind i begge arkiver — Sønderborg Amt og Aabenraa-Sønderborg Amt.",
-        "Og hvis en skuffe er tom? Så er den tom. Arkiver fejler stille. En tom skuffe er IKKE et svar — det er en grund til at lede videre."
+        "En ting til: Amtet blev delt 1. april 1932. Fødslen er i januar, sagen er i april og juni. Du skal derfor søge i begge arkiver — Sønderborg Amt og Aabenraa-Sønderborg Amt.",
+        "Og hvis en skuffe er tom? Så er den tom. Arkiver tier, når de intet har. En tom skuffe er IKKE et svar — det er en grund til at lede videre."
       ],
       "after": [
         "Du fandt sporet og lod spørgsmålet stå åbent. Det er det sværeste — og det mest rigtige."
@@ -197,7 +197,7 @@ that uncertainty rather than inventing a resolution.
             "who": "Johannes",
             "lines": [
               "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
-              "Jeg vil gerne have et svar så meget. Berit ser det. 'Ønske er ikke en kilde,' siger hun mildt."
+              "Jeg vil så gerne have et svar. Berit ser det. 'Ønske er ikke en kilde,' siger hun mildt."
             ]
           }
         }
@@ -239,7 +239,7 @@ that uncertainty rather than inventing a resolution.
             {
               "id": "a2",
               "label": "Rigsarkivet i København",
-              "outcome": "Ingen sag her — den bor på landsdelsarkivet. 1919–1970 begynder lokalt. Toget var spildt."
+              "outcome": "Ingen sag her — den bor på landsdelsarkivet. 1919–1970 begynder lokalt. Togturen var spildt."
             },
             {
               "id": "a3",
@@ -260,7 +260,7 @@ that uncertainty rather than inventing a resolution.
             {
               "id": "b2",
               "label": "Gråsten politi: faderskabsprotokoller 1920–1976",
-              "outcome": "En reel serie — men sagen er ikke ført dér. Notér den alligevel: godt spor, hvis amt-sporet tørrer ud."
+              "outcome": "En reel serie — men sagen er ikke ført dér. Notér den alligevel: et godt spor, hvis amtssporet løber ud i sandet."
             },
             {
               "id": "b3",
@@ -276,12 +276,12 @@ that uncertainty rather than inventing a resolution.
               "id": "c1",
               "label": "Sagsmappen er ikke registreret — endnu",
               "correct": true,
-              "outcome": "Sandheden: sagen er ikke fundet endnu. Dommen er uinspiceret. Spørgsmålet forbliver åbent — ærligt."
+              "outcome": "Sandheden: sagen er ikke fundet endnu. Ingen har set dommen endnu. Spørgsmålet forbliver åbent — ærligt."
             },
             {
               "id": "c2",
               "label": "Dommen — komplet med bevis",
-              "outcome": "Tiltrækkende — men forkert. At ønske sig et svar er ikke det samme som at have det i hånden."
+              "outcome": "Fristende — men forkert. At ønske sig et svar er ikke det samme som at have det i hånden."
             },
             {
               "id": "c3",
@@ -292,11 +292,11 @@ that uncertainty rather than inventing a resolution.
         }
       ],
       "success": [
-        "Landsarkivet → alimentationsjournalen → sagen. Ruten er dokumenteret rigtig.",
-        "Men sagsmappen er endnu ikke registreret. Dommen er uinspiceret. Sagen er IKKE fundet — endnu.",
+        "Landsarkivet → alimentationsjournalen → sagen. Ruten er rigtig, og den er dokumenteret.",
+        "Men sagsmappen er endnu ikke registreret. Ingen har set dommen endnu. Sagen er IKKE fundet — endnu.",
         "Nogle historier slutter med et svar. Denne slutter med en søgeplan — og en næste generation."
       ],
-      "note": "[SØGEPLAN — DOKUMENTERET] Landsarkiv → alimentationsjournal → sagen. Sønderborg Amt 1920–1932 OG Aabenraa-Sønderborg Amt 1920–1971 begge tjekkes. Reservedel: Gråsten politis protokoller 1920–1976. Dommen: 1932s civile sagsliste og domsbog — ikke 1962-serien. Kilde: rigsarkivet.dk.",
+      "note": "[SØGEPLAN — DOKUMENTERET] Landsarkiv → alimentationsjournal → sagen. Sønderborg Amt 1920–1932 OG Aabenraa-Sønderborg Amt 1920–1971 skal begge tjekkes. Reservespor: Gråsten politis protokoller 1920–1976. Dommen: 1932s civile sagsliste og domsbog — ikke 1962-serien. Kilde: rigsarkivet.dk.",
       "successWho": "Johannes"
     }
   },

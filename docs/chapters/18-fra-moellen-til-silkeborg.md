@@ -112,7 +112,7 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
   "worldWidth": 640,
   "objective": "Følg hedelægten fra møllen i Hoven til dåben i Silkeborg — og bevar hver kildekonflikt, som forskningen har bevaret den.",
   "intro": [
-    "Sønder Felding, heden i vest. Et husmandssted med lyng på marken og en vejkant, der går fra møllen i Hoven til fabrikken i Silkeborg.",
+    "Sønder Felding, heden i vest. Et husmandssted med lyng på marken og en vej, der går fra møllen i Hoven til fabrikken i Silkeborg.",
     "Min lommebog har fire generationer og én dato, som kilderne ikke kan enes om. Kapitlets regel er forskningens regel: den stærkeste kilde vinder — afvigelsen bevares."
   ],
   "epilogue": [
@@ -120,15 +120,15 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
     "Én dato (29. august) bærer dåb og vielse; én folketælling (29. juli) afviger. Forskningen beholder den stærkeste kilde og skriver afvigelsen ind — en konflikt er ikke en fejl, den er en hændelse.",
     "Og møllen? Den er ejendomsmæssigt dokumenteret og slægtskabsmæssigt uafklaret, indtil skødet og Hovens kirkebøger er fundet. Sådan lyder det i forskningen — og sådan lyder det i lommebogen."
   ],
-  "conclusion": "Dokumenteret: Ane Kirstine Eskesdatter er i folketællingen 1834 enke og ejer af Hoven mølle, og hendes søn Christen Andersen er døbt i Hoven 1819; Mads Christensen (f. 18.1.1852 i Hoven sogn, søn af Christen Andersen og Kirsten Christensdatter) var husmand i Sønder Felding (FT 1901) og giftede sig 1875 i Grindsted med Karen Jensen (f. Skarrild, datter af Jens Peder Larsen og Kjersten Frederiksdatter); Hulda Christensen (f. 25.9.1895 i Sønder Felding) giftede sig 11.6.1916 i Ringkøbing med maskinarbejder Jens Nielsen Pedersen (f. 14.4.1891 i Vester Starup), og familien boede 1925 i Silkeborg med døtrene Karen Margrethe, Anna Elvira og Nelly; Liss blev født 18.4.1931 på Drewsensvej 14 i Silkeborg og døbt 24.5.1931 i Silkeborg Kirke med farfaren, gårdejer Niels Pedersen, som gudfar. Konflikt bevaret: Karen Jensens fødselsdato er 29. august 1852 i dåb og vielse, men 29. juli 1852 i folketællingen 1901 — dåbs- og vielsesdatoen vinder, afvigelsen bevares. Uafklaret: møllens slægtskabskæde kan ikke bevises af ejendomssporet alene (skøde, matrikel/brandforsikring og Hoven kirkebøger ca. 1770–1800 mangler); Kjersten Frederiksdatters identitet (1812-sporet fra Pårup Melgaard er hypotese); Vester Starup-linjen før 1860-ægteskabet behøver kirkebogsbelæg; MyHeritage-dødsårerne 1925/1938 er søgeord, ikke verificerede tilføjelser.",
+  "conclusion": "Dokumenteret: Ane Kirstine Eskesdatter er i folketællingen 1834 enke og ejer af Hoven mølle, og hendes søn Christen Andersen er døbt i Hoven 1819; Mads Christensen (f. 18.1.1852 i Hoven sogn, søn af Christen Andersen og Kirsten Christensdatter) var husmand i Sønder Felding (FT 1901) og giftede sig 1875 i Grindsted med Karen Jensen (f. Skarrild, datter af Jens Peder Larsen og Kjersten Frederiksdatter); Hulda Christensen (f. 25.9.1895 i Sønder Felding) giftede sig 11.6.1916 i Ringkøbing med maskinarbejder Jens Nielsen Pedersen (f. 14.4.1891 i Vester Starup), og familien boede 1925 i Silkeborg med døtrene Karen Margrethe, Anna Elvira og Nelly; Liss blev født 18.4.1931 på Drewsensvej 14 i Silkeborg og døbt 24.5.1931 i Silkeborg Kirke med farfaren, gårdejer Niels Pedersen, som gudfar. Konflikt bevaret: Karen Jensens fødselsdato er 29. august 1852 i dåb og vielse, men 29. juli 1852 i folketællingen 1901 — dåbs- og vielsesdatoen vinder, afvigelsen bevares. Uafklaret: møllens slægtskabskæde kan ikke bevises af ejendomssporet alene (skøde, matrikel/brandforsikring og Hoven kirkebøger ca. 1770–1800 mangler); Kjersten Frederiksdatters identitet (1812-sporet fra Pårup Melgaard er hypotese); Vester Starup-linjen før 1860-ægteskabet behøver kirkebogsbelæg; MyHeritage-dødsårene 1925/1938 er søgeord, ikke verificerede tilføjelser.",
   "keepsake": { "id": "silkeborg-doeb-1931", "name": "Minde om dåben i Silkeborg, 1931" },
   "notes": [
     "[DOKUMENTERET] Ane Kirstine Eskesdatter: folketællingen 1834 beskriver hende som enke og ejer af Hoven mølle; sønnen Christen Andersen er døbt i Hoven 1819 (claim liss-hoven-mill). Mads Christensen (f. 18.1.1852 i Hoven sogn) er søn af Christen Andersen og Kirsten Christensdatter (p22).",
-    "[FORTOLKNING] Møllen er et fast ejendomsmæssigt holdepunkt for hedelægten — men claimen siger udtrykkeligt, at ejendomssporet ikke kan stå alene som bevis for slægtskab: skøde, matrikel-/brandforsikringsmateriale og Hoven kirkebøger ca. 1770–1800 mangler.",
+    "[FORTOLKNING] Møllen er et fast ejendomsmæssigt holdepunkt for hedelægten — men forskningsnoten siger udtrykkeligt, at ejendomssporet ikke kan stå alene som bevis for slægtskab: skøde, matrikel-/brandforsikringsmateriale og Hoven kirkebøger ca. 1770–1800 mangler.",
     "[DOKUMENTERET] Vielsen Mads Christensen × Karen Jensen, Grindsted 1875, er forskningens kontrolkilde (fædres navne, alder, bopæl) — den originale indførsel er ikke transskriberet endnu (claim liss-mads-karen-marriage).",
     "[DOKUMENTERET] Karen Jensen (p23): født 29. august 1852 i Skarrild efter dåb og vielse 1875; folketællingen 1901 skriver 29. juli. Dåb og vielse vinder; afvigelsen bevares som kildekonflikt (claim liss-karen-jensen-date).",
     "[FORTOLKNING] MyHeritage-matchforslagene («Paabøl»; dødsårene 1925 og 1938) kommer fra et brugeropbygget træ og er kun søgeord — ingen dato ændres i stamtræet på det grundlag (claim liss-mads-karen-marriage).",
-    "[FORTOLKNING] Plejebørn i hedesognenes husstande registreres som husstandsforhold, ikke biologisk slægtskab — husstanden alene kan ikke konverteres til en forældre-kant (claim liss-foster-households).",
+    "[FORTOLKNING] Plejebørn i hedesognenes husstande registreres som husstandsforhold, ikke biologisk slægtskab — husstanden alene kan ikke gøres til et forældreled (claim liss-foster-households).",
     "[DOKUMENTERET] Jens Nielsen Pedersen (f. 14.4.1891 i Vester Starup) gift 11.6.1916 i Ringkøbing med Hulda Christensen (f. 25.9.1895 i Sønder Felding); FT 1925: Silkeborg med Karen Margrethe, Anna Elvira og Nelly; Liss født 18.4.1931, døbt 24.5.1931 i Silkeborg Kirke (AO Silkeborg kirkebog 1931 nr. 25) med gårdejer Niels Pedersen som gudfar (p5, p10, p11, p20)."
   ],
   "npcs": [
@@ -219,7 +219,7 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
             "who": "Johannes",
             "lines": [
               "Folketællingen 1834: Ane Kirstine Eskesdatter, enke og ejer af Hoven mølle. Hendes søn Christen Andersen er døbt i Hoven 1819 — og Mads Christensen er Christens søn.",
-              "Kæden lyder klar — men claimen siger udtrykkeligt, at ejendomssporet ikke kan stå alene som bevis: skødet, matriklen og Hovens kirkebøger ca. 1770–1800 mangler."
+              "Kæden lyder klar — men forskningsnoten siger udtrykkeligt, at ejendomssporet ikke kan stå alene som bevis: skødet, matriklen og Hovens kirkebøger ca. 1770–1800 mangler."
             ]
           }
         },
@@ -274,7 +274,7 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Et brugeropbygget slætstræ foreslår «Paabøl» og dødsårene 1925 og 1938 for Mads og Karen.",
+              "Et brugeropbygget slægtstræ foreslår «Paabøl» og dødsårene 1925 og 1938 for Mads og Karen.",
               "Forskningens vurdering: søgeord, ikke verificerede tilføjelser. Ingen dato ændres på det grundlag — først kirkebøger og dødsregistre kan verificere dem."
             ]
           }
@@ -295,12 +295,12 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
             "who": "Johannes",
             "lines": [
               "Hedesognenes folketællinger nævner plejebørn og husstandsmedlemmer — børn, der bor der, uden at være født der.",
-              "Forskningens regel: en husstand er et socialt forhold, ikke automatisk slægtskab. Husstanden alene bliver aldrig en forældre-kant."
+              "Forskningens regel: en husstand er et socialt forhold, ikke automatisk slægtskab. Husstanden alene bliver aldrig et forældreled."
             ]
           }
         },
         {
-          "note": "[FORTOLKNING] Plejebørn registreres som husstandsforhold; biologiske forældrekanter oprettes ikke på husstandsoplysninger alene (claim liss-foster-households)."
+          "note": "[FORTOLKNING] Plejebørn registreres som husstandsforhold; biologiske forældreled oprettes ikke på husstandsoplysninger alene (claim liss-foster-households)."
         }
       ]
     },
@@ -407,7 +407,7 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
               "say": {
                 "who": "Johannes",
                 "lines": [
-                  "Bordet med kaffe og en folketællingsliste af en husstand. Stemningen er digtet — husstandsoplysningerne står i lommebogen, med kilde."
+                  "Bordet med kaffe og en folketællingsliste over en husstand. Stemningen er digtet — husstandsoplysningerne står i lommebogen, med kilde."
                 ]
               }
             }

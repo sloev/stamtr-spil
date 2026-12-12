@@ -167,21 +167,21 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
   "epilogue": [
     "Huset er optalt: husbonden — «General major, commanderende ingenieur major og interim commandant» — hans kone, sønnen, premierløjtnant ved det søndenfjeldske regiment, og datteren, 18 år.",
     "Af de seks døbte står to i huset. Frederik Christopher er konfirmeret og sekondløjtnant — hans fravær er ventet. «Ove Gedde», 24, premierløjtnant, står i Fredrikstens-tællingen samme år — koblingen er en arbejdshypotese. Og Benedicte på 15 burde stå ved sin søster: hendes fravær er det skarpe spor.",
-    "Moderen har to datoer: 28. februar og 9. marts 1787. Vielsen har to måneder: februar og december 1789. Ingen af dem er lagt sammen — konflikterne opbevares, indtil originalens linjer er læst."
+    "Moderen har to datoer: 28. februar og 9. marts 1787. Vielsen har to måneder: februar og december 1789. Ingen af dem er lagt sammen — konflikterne bevares, indtil originalens linjer er læst."
   ],
-  "conclusion": "Dokumenteret: Folketællingen 1.2.1801, Fredrikstad, tellingskrets 002, 3. kvartal, gård nr. 18 (Digitalarkivet pf01058191000137 og pf01058191000140): Hans Christopher Gedde 63 år «Huusbonde. General major, commanderende ingenieur major og interim commandant», gift anden gang; Øllegaard Sophie Fischer 49 «Hans kone», gift første gang; Nicolay Wilhelm 22 «Hans søn. Premierlieutenant ved det søndenfjeldske nationale regiment», ugift; Øllegaard Sophie Elisabeth 18 «Hans datter», ugift; fire tjenestefolk (Lars Jacobsen 40, Kari Ingsdatter 41, Kisti Svendsdatter 33, Kisti Jacobsdatter 21) som ikke hører til slægten. Seks døbte børn i Fredrikstad 1778–1786: Ove Samuel (juni 1778, s. 440, læst i original — kapitel 19), Necolai Wilhelm (4.1.1780, født 27.12.1779), Friderich Christopher (1781, dag ikke læst — SNL's 2.2.1781 er leksikondato), Christian Carl (29.7.1782), Ølegaard Sophia Elisabet (23.1.1784), Benedicte Christiana (3.2.1786). De tre sidste navne står ikke i den gængse tresønnetavle; kun Øllegaard Sophie Elisabet følges forbi dåben (i huset 1801). DBL bind 5 siger fire børn — fire personer har voksent spor, hvilket passer, hvis Christian Carl og Benedicte døde som børn: en optælling, ikke et dødsbevis. Moderen: 9.3.1787 «afdød Fridericha Christiane, født Fischer» i samme bog (registrets fødselsår 1746) mod DBL's 28.2.1787 og Toten-dåben 4.11.1745 — 9.3 kan være begravelsen; datoerne skrives ikke sammen. Anden vielse 15.12.1789 (udtrækket afgør december mod Harbous februar, indtil linjen læses); Øllegaard Sophie Fischer: DBL 5.8.1752 Ullensaker, død 9.12.1821 København, mod officersbiografiens 5.8.1753 og tællingens alder 49 (≈1752). To Fischer-søstre var de to hustruer; Ove Samuel (nekrologen 1843) og Frederik Christopher (NVE-rapport 32) er børn af Frederikke Christiane — ikke af Øllegaard. Uafklaret: Christian Carls og Benedictes skæbne (ingen begravelse læst, Fredrikstad eller Glemmen 1782–1801); moderens to datoer; vielsesmåneden; Øllegaards fødselsår (1752/1753, Ullensaker-dåben ikke læst); «Ove Gedde» på Fredriksten som arbejdshypotese; Øllegaard Sophie Elisabeths skæbne efter 1801.",
-  "keepsake": { "id": "folketaellingen-1801", "name": "Minde om folketaellingen 1801, gården nr. 18 i Fredrikstad" },
+  "conclusion": "Dokumenteret: Folketællingen 1.2.1801, Fredrikstad, tellingskrets 002, 3. kvartal, gård nr. 18 (Digitalarkivet pf01058191000137 og pf01058191000140): Hans Christopher Gedde 63 år «Huusbonde. General major, commanderende ingenieur major og interim commandant», gift anden gang; Øllegaard Sophie Fischer 49 «Hans kone», gift første gang; Nicolay Wilhelm 22 «Hans søn. Premierlieutenant ved det søndenfjeldske nationale regiment», ugift; Øllegaard Sophie Elisabeth 18 «Hans datter», ugift; fire tjenestefolk (Lars Jacobsen 40, Kari Ingsdatter 41, Kisti Svendsdatter 33, Kisti Jacobsdatter 21) som ikke hører til slægten. Seks døbte børn i Fredrikstad 1778–1786: Ove Samuel (juni 1778, s. 440, læst i original — kapitel 19), Necolai Wilhelm (4.1.1780, født 27.12.1779), Friderich Christopher (1781, dag ikke læst — SNL's 2.2.1781 er leksikondato), Christian Carl (29.7.1782), Ølegaard Sophia Elisabet (23.1.1784), Benedicte Christiana (3.2.1786). De tre sidste navne står ikke i den gængse tresønnetavle; kun Øllegaard Sophie Elisabet følges forbi dåben (i huset 1801). DBL bind 5 siger fire børn — fire personer kan følges som voksne, hvilket passer, hvis Christian Carl og Benedicte døde som børn: en optælling, ikke et dødsbevis. Moderen: 9.3.1787 «afdød Fridericha Christiane, født Fischer» i samme bog (registrets fødselsår 1746) mod DBL's 28.2.1787 og Toten-dåben 4.11.1745 — 9.3 kan være begravelsen; datoerne skrives ikke sammen. Anden vielse 15.12.1789 (udtrækket afgør december mod Harbous februar, indtil linjen læses); Øllegaard Sophie Fischer: DBL 5.8.1752 Ullensaker, død 9.12.1821 København, mod officersbiografiens 5.8.1753 og tællingens alder 49 (≈1752). To Fischer-søstre var de to hustruer; Ove Samuel (nekrologen 1843) og Frederik Christopher (NVE-rapport 32) er børn af Frederikke Christiane — ikke af Øllegaard. Uafklaret: Christian Carls og Benedictes skæbne (ingen begravelse læst, Fredrikstad eller Glemmen 1782–1801); moderens to datoer; vielsesmåneden; Øllegaards fødselsår (1752/1753, Ullensaker-dåben ikke læst); «Ove Gedde» på Fredriksten som arbejdshypotese; Øllegaard Sophie Elisabeths skæbne efter 1801.",
+  "keepsake": { "id": "folketaellingen-1801", "name": "Minde om folketællingen 1801, gården nr. 18 i Fredrikstad" },
   "notes": [
     "[DOKUMENTERET] Folketællingen 1.2.1801, Fredrikstad prestegjeld, tellingskrets 002, 3. kvartal, bosted 0001, gård nr. 18 (pf01058191000137, pf01058191000140): Hans Christopher Gedde 63, huusbonde, «General major, commanderende ingenieur major og interim commandant», gift anden gang; Øllegaard Sophie Fischer 49, «Hans kone», gift første gang; Nicolay Wilhelm 22, «Hans søn. Premierlieutenant ved det søndenfjeldske nationale regiment», ugift; Øllegaard Sophie Elisabeth 18, «Hans datter», ugift.",
     "[DOKUMENTERET] Fire tjenestefolk i samme hus — Lars Jacobsen 40, Kari Ingsdatter 41, Kisti Svendsdatter 33, Kisti Jacobsdatter 21 — hører ikke til slægten.",
     "[DOKUMENTERET] Seks døbte børn af Hans Christopher Gedde og Friderica Christiana Fischer i Fredrikstad 1778–1786 (Histreg pd00000013950793 + originalen s. 440 for Ove Samuel): Ove Samuel (juni 1778, d. 4 [?14]), Necolai Wilhelm (4.1.1780; født 27.12.1779), Friderich Christopher (1781 — dagens felt står «1781-!!»; SNL's 2.2.1781 er ikke læst i kirkebogen), Christian Carl (29.7.1782), Ølegaard Sophia Elisabet (23.1.1784), Benedicte Christiana (3.2.1786). «Fisker» og «%sen%» i udtrækket er afskriverstøj.",
     "[FORTOLKNING] Christian Carl, Ølegaard Sophia Elisabet og Benedicte Christiana står ikke i den gængse tresønnetavle. Kun Øllegaard Sophie Elisabet kan følges forbi dåben — hun står i huset 1801 (alder 18 giver 1783; dåben 23.1.1784 ligger ét år ved siden af, som folketællingsaldre ofte gør). Christian Carl og Benedicte har ingen senere række ud over dåben: arbejdshypotese — døde som børn. Det er en optælling, ikke et dødsbevis (claim fredrikstad-1801-gedde-hushold).",
-    "[DOKUMENTERET] Dansk biografisk Lexikon bind 5 (runeberg.org/dbl/5/0587.html): Hans Christopher havde fire børn, hvoraf det ene var Nicolai Wilhelm. Fire personer har voksent spor — Ove Samuel, Nicolai Wilhelm, Frederik Christopher, Øllegaard Sophie Elisabeth — det passer med leksikonets fire, hvis Christian Carl og Benedicte døde som børn.",
-    "[FORTOLKNING] Fraværene i huset 1801: Frederik Christopher (konfirmeret i Fredrikstad 12.4.1795, sekondløjtnant 1796, planlagde arbejder ved Fredriksvern 1801) — fravær ventet. Ove Samuel — «Ove Gedde», 24 år, premierløjtnant, i Fredrikstens-tællingen samme år er en arbejdshypotese (p216; kapitel 20 holder den adskilt). Christian Carl kan være kadet — et svagere spor. Benedicte (14–15) er det skarpe spor: en datter på 15 burde stå i huset, når søsteren på 17–18 gør det — arbejdshypotese: død før 1801, ikke begravet (endnu) i læst kilde.",
+    "[DOKUMENTERET] Dansk biografisk Lexikon bind 5 (runeberg.org/dbl/5/0587.html): Hans Christopher havde fire børn, hvoraf det ene var Nicolai Wilhelm. Fire personer kan følges som voksne — Ove Samuel, Nicolai Wilhelm, Frederik Christopher, Øllegaard Sophie Elisabeth — det passer med leksikonets fire, hvis Christian Carl og Benedicte døde som børn.",
+    "[FORTOLKNING] Fraværene i huset 1801: Frederik Christopher (konfirmeret i Fredrikstad 12.4.1795, sekondløjtnant 1796, planlagde arbejder ved Fredriksvern 1801) — fravær ventet. Ove Samuel — «Ove Gedde», 24 år, premierløjtnant, i Fredrikstens-tællingen samme år er en arbejdshypotese (p216; kapitel 20 holder den adskilt). Christian Carl kan være kadet — et svagere spor. Benedicte (14–15) er det skarpe spor: en datter på 15 burde stå i huset, når søsteren på 17–18 gør det — arbejdshypotese: død før 1801, endnu ingen begravelse i en læst kilde.",
     "[DOKUMENTERET] Moderen i samme ministerialbog, 9.3.1787: «afdød Fridericha Christiane, født Fischer, frue», registrets fødselsår 1746 (Histreg pd00000013949958). DBL: død 28.2.1787, døbt 4.11.1745 på Toten. 9. marts kan være begravelsen. De to datoer må ikke skrives sammen, før linjen er læst (claim fredrikstad-1780-1786-gedde-fischer-boern).",
-    "[DOKUMENTERET] Anden vielse 15.12.1789 i Fredrikstad (Histreg pv00000002801218): brud frøken Øllegaard Fischer, partner Hans Christopher von Gedde. Harbou trykker februar, Anker/DBL december — udtrækket afgør decemberens fordel, indtil selve vielseslinjen er læst. DBL: Øllegaard Sophie Fischer født 5.8.1752 i Ullensaker, død 9.12.1821 i København (Garnisons); en norsk officersbiografi skriver 5.8.1753; tællingens alder 49 passer med ca. 1752. Ullensaker-dåben er ikke læst (claim fredrikstad-1789-gedde-fischer-vielse).",
+    "[DOKUMENTERET] Anden vielse 15.12.1789 i Fredrikstad (Histreg pv00000002801218): brud frøken Øllegaard Fischer, partner Hans Christopher von Gedde. Harbou trykker februar, Anker/DBL december — udtrækket afgør det til fordel for december, indtil selve vielseslinjen er læst. DBL: Øllegaard Sophie Fischer født 5.8.1752 i Ullensaker, død 9.12.1821 i København (Garnisons); en norsk officersbiografi skriver 5.8.1753; tællingens alder 49 passer med ca. 1752. Ullensaker-dåben er ikke læst (claim fredrikstad-1789-gedde-fischer-vielse).",
     "[DOKUMENTERET] To Fischer-søstre var de to hustruer — ikke samme person: Frederikke Christiane Fischer (døbt Toten 4.11.1745, død 28.2.1787) var første hustru (gift 1776 ifølge DBL); Øllegaard Sophie Fischer var anden hustru 1789. Nekrologen 1843 nævner Frederikke som Ove Samuels moder, og NVE-rapport 32 (2014) siger det samme om Frederik Christopher — Øllegaard er ikke deres moder (claim gedde-fischer-two-wives-parentage).",
-    "[FORTOLKNING] DBL gør første hustruen til datter af Nicolai Daniel Fischer og Øllegaard Sophie Gedde (død 1793); Tønsberg-skiftet 1790 (transkription; protokol 4b s. 528b ikke læst som billede — kapitel 19's åbne punkt) gør bedstemoderen til født Gedde/Giedde. Skifteindeks 1790/1793 (SKRG 0702/0705) nævner Øllegaard Sophie Fischer som arving i Fredrikstad; forældrene navngives ikke i det udtræk. «Kusine»-koblingen indsættes ikke, før Toten-dåben og bedstemoderens egne forældre er læst.",
+    "[FORTOLKNING] DBL gør den første hustru til datter af Nicolai Daniel Fischer og Øllegaard Sophie Gedde (død 1793); Tønsberg-skiftet 1790 (transkription; protokol 4b s. 528b ikke læst som billede — kapitel 19's åbne punkt) gør bedstemoderen til født Gedde/Giedde. Skifteindeks 1790/1793 (SKRG 0702/0705) nævner Øllegaard Sophie Fischer som arving i Fredrikstad; forældrene navngives ikke i det udtræk. «Kusine»-koblingen indsættes ikke, før Toten-dåben og bedstemoderens egne forældre er læst.",
     "[DOKUMENTERET] Manglende kilder: linjeafskrifter af de fem søskendedåb og af begravelsen 1787; Glemmen sogns bog 1771–1803 er ikke gennemsøgt; begravelse af Benedicte Christiana og Christian Carl i Fredrikstad eller Glemmen 1782–1801 er ikke fundet; Øllegaard Sophie Elisabeths skæbne efter 1801 er ukendt."
   ],
   "npcs": [
@@ -197,7 +197,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
         "Fire tjenestefolk tælles med i husstanden — men de hører ikke til slægten. Protokollen tæller folk. Slægten er en anden opgave."
       ],
       "after": [
-        "Aldrene? Som folketællingsaldre ofte er: afrundede. Datteren skriver 18 — hendes dåb siger januar 1784. Ét år ved siden af. Det er protokol, ikke fejl.",
+        "Aldrene? Som folketællingsaldre ofte er: afrundede. Datteren står som 18 — hendes dåb siger januar 1784. Ét år ved siden af. Det er protokol, ikke fejl.",
         "Og de fraværende? En tælling kan kun sige, hvem der stod her. Hvorfor nogen mangler, skal kilderne udenfor huset fortælle."
       ],
       "routine": [
@@ -216,7 +216,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
       "look": { "hair": "#8a8a8a", "cloth": "#3a4048", "accent": "#b03030", "boot": "#2a2622", "skin": "#e0b090" },
       "dialog": [
         "Generalmajor Hans Christopher Gedde — «General major, commanderende ingenieur major og interim commandant», som protokollen skriver. 63 år, født 1738.",
-        "Gift anden gang. Min første hustru, Frederikke Christiane Fischer, døde i 1787. Året efter brylluppet i 1789 var hendes søster, der stod bruden — Øllegaard Fischer.",
+        "Gift anden gang. Min første hustru, Frederikke Christiane Fischer, døde i 1787. I 1789 giftede jeg mig med hendes søster, Øllegaard Fischer.",
         "Seks børn blev døbt i denne by 1778–1786: Ove Samuel, Necolai Wilhelm, Friderich Christopher — og tre navne, stamtavlerne ikke regnede med: Christian Carl, Øllegaard Sophia Elisabet og Benedicte Christiana."
       ],
       "after": [
@@ -239,11 +239,11 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
       "look": { "hair": "#4a3a2a", "cloth": "#5a4a5a", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e8b088" },
       "dialog": [
         "Øllegaard Sophie Fischer — «Hans kone», gift første gang. Vielsen var 15. december 1789, her i Fredrikstad.",
-        "Trykkene er uenige om måneden: Harbou skriver februar, Anker og leksikonet december. Udtrækket siger december — men linjen i ministerialbogen er endnu ikke læst.",
+        "De trykte kilder er uenige om måneden: Harbou skriver februar, Anker og leksikonet december. Udtrækket siger december — men linjen i ministerialbogen er endnu ikke læst.",
         "Min fødsel: leksikonet skriver 5. august 1752, Ullensaker. En norsk officersbiografi skriver 5. august 1753. Tællingen skriver 49. Indtil Ullensaker-dåben er læst, står tre læsninger ved siden af hinanden."
       ],
       "after": [
-        "Min søster var hans første hustru. To søstre, to ægteskaber — det står i kilderne. Det gør det ikke til én person.",
+        "Min søster var hans første hustru. To søstre, to ægteskaber — det står i kilderne. Det gør os ikke til én person.",
         "Skifteindeksene fra 1790 og 1793 nævner mig som arving her i Fredrikstad. Mine forældre står ikke i det udtræk. Det venter på et læst skifte."
       ],
       "routine": [
@@ -262,11 +262,11 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
       "look": { "hair": "#6a4a2a", "cloth": "#4a5a6a", "accent": "#c8b898", "boot": "#3a2c22", "skin": "#e8b088" },
       "dialog": [
         "Øllegaard Sophie Elisabeth Gedde — «Hans datter», ugift, 18 år i tællingen.",
-        "Min dåb var 23. januar 1784. Alderen 18 regner et fødselsår 1783 — ét år ved siden af. Det sker ofte i tællinger; navnet er det samme, og det er mig.",
+        "Min dåb var 23. januar 1784. Alderen 18 giver fødselsåret 1783 — ét år ved siden af. Det sker ofte i tællinger; navnet er det samme, og det er mig.",
         "Af de tre dåbsnavne, stamtavlen ikke regnede med — Christian Carl, mig og Benedicte — er det kun mig, der kan følges forbi dåben. Jeg står her i huset, 1. februar 1801."
       ],
       "after": [
-        "Efter denne dag venter ingen kilde mig endnu. Min skæbne efter tællingen er et tomt felt — ikke en fejl, et felt.",
+        "Efter denne dag kender ingen kilde mig endnu. Min skæbne efter tællingen er et tomt felt — ikke en fejl, et felt.",
         "Benedicte? Hun skulle have stået her ved min side. Det er det skarpeste spor, huset har givet forskningen."
       ],
       "routine": [
@@ -331,7 +331,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
       "id": "fravaerendene",
       "x": 340,
       "label": "De fraværende",
-      "prompt": "Match fraværenes spor",
+      "prompt": "Match de fraværendes spor",
       "actions": [
         {
           "say": {
@@ -358,12 +358,12 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
             "lines": [
               "Samme ministerialbog, 9. marts 1787: «afdød Fridericha Christiane, født Fischer, frue». Registret regner hendes fødselsår til 1746.",
               "DBL skriver død 28. februar 1787 — og døbt 4. november 1745 på Toten. 9. marts kan være begravelsen.",
-              "Regel: når én kilde siger dødsdag og en anden siger samme dato anderledes, skrives de ikke sammen, før linjen er læst. To datoer står ved siden af hinanden."
+              "Regel: når to kilder giver hver sin dato, skrives de ikke sammen, før linjen er læst. To datoer står ved siden af hinanden."
             ]
           }
         },
         {
-          "note": "[DOKUMENTERET] Moderen: 9.3.1787 «afdød Fridericha Christiane, født Fischer» (sammen bog, Histreg pd00000013949958, fødselsår 1746 i registret) mod DBL's 28.2.1787 og Toten-dåben 4.11.1745 — 9.3 kan være begravelsen; konflikten bevares (claim fredrikstad-1780-1786-gedde-fischer-boern)."
+          "note": "[DOKUMENTERET] Moderen: 9.3.1787 «afdød Fridericha Christiane, født Fischer» (samme bog, Histreg pd00000013949958, fødselsår 1746 i registret) mod DBL's 28.2.1787 og Toten-dåben 4.11.1745 — 9.3 kan være begravelsen; konflikten bevares (claim fredrikstad-1780-1786-gedde-fischer-boern)."
         }
       ]
     },
@@ -384,7 +384,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
           }
         },
         {
-          "note": "[DOKUMENTERET] Anden vielse 15.12.1789 (Histreg pv00000002801218); månedskonflikten februar/december afgjort til decemberens fordel af udtrækket — indtil linjen læses. Øllegaards fødselsår: 1752 (DBL) mod 1753 (officersbiografi) mod tællingens alder 49; Ullensaker-dåben ikke læst (claim fredrikstad-1789-gedde-fischer-vielse)."
+          "note": "[DOKUMENTERET] Anden vielse 15.12.1789 (Histreg pv00000002801218); månedskonflikten februar/december afgjort til fordel for december af udtrækket — indtil linjen læses. Øllegaards fødselsår: 1752 (DBL) mod 1753 (officersbiografi) mod tællingens alder 49; Ullensaker-dåben ikke læst (claim fredrikstad-1789-gedde-fischer-vielse)."
         }
       ]
     },
@@ -400,7 +400,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
             "lines": [
               "Den gængse tresønnetavle regner med Ove Samuel, Nicolai Wilhelm og Frederik Christopher. Kirkebogen regner med seks.",
               "Christian Carl (29.7.1782), Øllegaard Sophia Elisabet (23.1.1784) og Benedicte Christiana (3.2.1786) er nye navne i grenen — indtil linjerne er læst.",
-              "DBL skriver «fire børn, hvoraf det ene Nicolai Wilhelm». Fire personer har voksent spor. Det passer med seks dåb, hvis de to sidste døde som børn — men det er en optælling, ikke et dødsbevis."
+              "DBL skriver «fire børn, hvoraf det ene Nicolai Wilhelm». Fire personer kan følges som voksne. Det passer med seks dåb, hvis de to sidste døde som børn — men det er en optælling, ikke et dødsbevis."
             ]
           }
         },
@@ -414,7 +414,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
     "baptismerne": {
       "type": "order",
       "title": "Seks døbte, år for år",
-      "brief": "Læg børnene og de to ældste begivenheder i rækkefølge.",
+      "brief": "Læg børnene og de to efterfølgende begivenheder i rækkefølge.",
       "wrongFeedback": "Rækkefølgen passer ikke. Følg ministerialbogens årstal.",
       "rounds": [
         {
@@ -429,7 +429,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
           "wrongFeedback": "1778, 1780, 1781, 1782 — ministerialbogens rækkefølge."
         },
         {
-          "prompt": "De sidste to børn — og de to ældste dage.",
+          "prompt": "De sidste to børn — og de to begivenheder bagefter.",
           "cards": [
             { "id": "c1", "label": "Ølegaard Sophia Elisabet — døbt 23.1.1784" },
             { "id": "c2", "label": "Benedicte Christiana — døbt 3.2.1786" },
@@ -445,7 +445,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
         "1787: moderen afdød (9.3 i bogen, 28.2 i DBL — to datoer, bevaret). 1789: vielsen med søsteren (15.12 — december, indtil linjen læses).",
         "Familiekronologien står nu i primærkildens orden."
       ],
-      "note": "[DOKUMENTERET] Baptismekronologien efter claimsene fredrikstad-1778-ove-samuel-gedde-daab og fredrikstad-1780-1786-gedde-fischer-boern: seks døbte 1778–1786; moderen 9.3.1787 i samme bog (28.2.1787 i DBL); anden vielse 15.12.1789 (claim fredrikstad-1789-gedde-fischer-vielse).",
+      "note": "[DOKUMENTERET] Dåbskronologien ifølge forskningsnoterne fredrikstad-1778-ove-samuel-gedde-daab og fredrikstad-1780-1786-gedde-fischer-boern: seks døbte 1778–1786; moderen 9.3.1787 i samme bog (28.2.1787 i DBL); anden vielse 15.12.1789 (claim fredrikstad-1789-gedde-fischer-vielse).",
       "successWho": "Johannes"
     },
     "fravaerendene": {
@@ -470,16 +470,16 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
       ],
       "success": [
         "Benedicte vejer tungest — hendes alder gjorde, at hun burde have stået i huset.",
-        "Frederik Christopher er ventet væk på tjenestens papirer; Ove Samuel peger mod Fredriksten — som arbejdshypotese.",
+        "Frederik Christophers fravær er ventet ifølge tjenestens papirer; Ove Samuel peger mod Fredriksten — som arbejdshypotese.",
         "Christian Carl på 18 kan være kadet — et svagere spor, der står i noterne, ikke i rækkerne."
       ],
-      "note": "[FORTOLKNING] Fraværsvurderingerne efter claim fredrikstad-1801-gedde-hushold: Benedicte — skarpe spor, hypotese død før 1801; Frederik Christopher — ventet (konfirmation 1795, sekondløjtnant 1796, Fredriksvern 1801); Ove Samuel — Fredrikstens-tællingens «Ove Gedde» som arbejdshypotese (p216); Christian Carl — kadet, svagere spor.",
+      "note": "[FORTOLKNING] Fraværsvurderingerne efter claim fredrikstad-1801-gedde-hushold: Benedicte — det skarpe spor, hypotese død før 1801; Frederik Christopher — ventet (konfirmation 1795, sekondløjtnant 1796, Fredriksvern 1801); Ove Samuel — Fredrikstens-tællingens «Ove Gedde» som arbejdshypotese (p216); Christian Carl — kadet, svagere spor.",
       "successWho": "Johannes"
     },
     "taellemandens-rute": {
       "type": "route",
       "title": "Ruten til gården nr. 18",
-      "brief": "Vælg ruten trin for trin — og bemærk, hvad protokollen kan.",
+      "brief": "Vælg ruten trin for trin — og bemærk, hvad protokollen kan vise.",
       "wrongFeedback": "Ikke denne rute. Følg tællingens opbygning: arkiv, krets, gård.",
       "steps": [
         {
@@ -487,7 +487,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
           "options": [
             {
               "id": "a1",
-              "label": "Digitalarkivets folketaellinger — Fredrikstad prestegjeld 1801",
+              "label": "Digitalarkivets folketællinger — Fredrikstad prestegjeld 1801",
               "correct": true,
               "outcome": "Rigtigt. Tællingen ligger der, krets for krets."
             },
@@ -515,7 +515,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
             {
               "id": "b2",
               "label": "Første kvartal, gård nr. 8",
-              "outcome": "En anden gård i en anden kvartal — ingen Gedde her."
+              "outcome": "En anden gård i et andet kvartal — ingen Gedde her."
             },
             {
               "id": "b3",
@@ -525,7 +525,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
           ]
         },
         {
-          "prompt": "Hvad passer du på, når du aflæser husstanden?",
+          "prompt": "Hvad skal du passe på, når du aflæser husstanden?",
           "options": [
             {
               "id": "c1",
@@ -541,14 +541,14 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
             {
               "id": "c3",
               "label": "Aldrene beviser fødselsdatoer",
-              "outcome": "De gør ikke: en tællingsalder er et bud — dåben er kilden til dagen. Alder 18 mod dåbsår 1784 er netop ét år ved siden af."
+              "outcome": "Det gør de ikke: en tællingsalder er et bud — dåben er kilden til dagen. Alder 18 mod dåbsår 1784 er netop ét år ved siden af."
             }
           ]
         }
       ],
       "success": [
         "Digitalarkivet → Fredrikstad prestegjeld 1801 → krets 002, 3. kvartal, gård nr. 18.",
-        "Huset er læst i sammenhæng: fire familieposter, fire tjenestefolk, aldre der aflæses — ikke bevises."
+        "Huset er læst i sammenhæng: fire familieposter, fire tjenestefolk, aldre, der aflæses — ikke bevises."
       ],
       "note": "[DOKUMENTERET] Søgeruten: Folketelling 1801, Fredrikstad prestegjeld, tellingskrets 002, 3de Qvartal, bosted 0001, gård nr. 18 (pf01058191000137 og pf01058191000140) — claim fredrikstad-1801-gedde-hushold.",
       "successWho": "Johannes"
@@ -559,7 +559,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
     "label": "Udgangen",
     "requires": ["baptismerne", "fravaerendene", "taellemandens-rute"],
     "lockedSay": [
-      "Tællemanden lukker protokollen. «Huset først,' siger han. 'Så sporene udenfor huset — i den rækkefølge.'"
+      "Tællemanden lukker protokollen. 'Huset først,' siger han. 'Så sporene udenfor huset — i den rækkefølge.'"
     ],
     "say": [
       "Husstanden er optalt: generalmajoren, hans kone — og de to børn, der stod her 1. februar 1801, af seks døbte.",

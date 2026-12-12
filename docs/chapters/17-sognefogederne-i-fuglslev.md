@@ -97,7 +97,7 @@ sognefoged appointment and military rolls are missing; the 1784 versus
   "worldWidth": 640,
   "objective": "Følg fire generationer i Fuglslev — og hold deres beviser og hypoteser adskilt.",
   "intro": [
-    "Fuglslev på Djursland. En selvejergård med tækkemandens dybe tag, en gade af landbrugsjord og en sognefoged, der både ejer og passer sin by.",
+    "Fuglslev på Djursland. En selvejergård med tækkemandens dybe tag, en landsby omgivet af landbrugsjord og en sognefoged, der både ejer og passer sin by.",
     "Min lommebog har fire generationer med dokumenterede liv — og en række forbindelser mellem dem, der kun er sandsynlige. At holde de to fra hinanden er hele kapitlets gåde."
   ],
   "epilogue": [
@@ -151,7 +151,7 @@ sognefoged appointment and military rolls are missing; the 1784 versus
         "Og navnet Rousing kan være et soldaternavn eller en tysk form. Udnævnelsen og militærrullerne kan måske svare — indtil da er det et spor."
       ],
       "after": [
-        "En husstand er ikke et slægtskab, sagde forskningen. Men den er et belæg — og et belæg med ordet «sandsynlig» foran, er ikke det samme som et bevis."
+        "En husstand er ikke et slægtskab, sagde forskningen. Men den er et belæg — og et belæg med ordet «sandsynlig» foran er ikke det samme som et bevis."
       ],
       "routine": [
         { "wait": 2 },
@@ -173,7 +173,7 @@ sognefoged appointment and military rolls are missing; the 1784 versus
         "Min datter Rasmine giftede sig ud af sognet — til husmanden Hans Peter Gaardsted i Kolind. Selvejergården blev til aftægt, og slægten spredte sig."
       ],
       "after": [
-        "Tre yrkestitler, tre folketællinger. Det eneste livet krævede af mig, var at stå at læse i dem."
+        "Tre erhvervstitler, tre folketællinger. Mere er der ikke tilbage af mit liv — men det kan læses i dem."
       ],
       "routine": [
         { "wait": 3 },
@@ -265,7 +265,7 @@ sognefoged appointment and military rolls are missing; the 1784 versus
             "who": "Johannes",
             "lines": [
               "Rasmus Jensen Smed: viet 8. juli 1744 til Anne Cathrine Sørensdatter (et sekundært register); 66 år i folketællingen 1787; fæste afstået «af alderdom» i 1784.",
-              "Stærk kandidat til slægtsaneren ca. 1718 — men alle tre kilder er sekundære eller delvise, og gårdens kronologi (1784 mod 1788/1799) er uafklaret. Hypotese — ikke bevis."
+              "Stærk kandidat til slægtens ane ca. 1718 — men alle tre kilder er sekundære eller delvise, og gårdens kronologi (1784 mod 1788/1799) er uafklaret. Hypotese — ikke bevis."
             ]
           }
         },
@@ -306,7 +306,7 @@ sognefoged appointment and military rolls are missing; the 1784 versus
       ],
       "success": [
         "Gårdbeboeren ca. 1755. Selvejeren og sognefogeden ca. 1780. Anders 1818. Rasmine 1855.",
-        "Fire generationer, fire registreringer — og mellem dem: én forbindelse der er sandsynlig, og andre der er hypoteser."
+        "Fire generationer, fire registreringer — og mellem dem: én forbindelse, der er sandsynlig, og andre, der er hypoteser."
       ],
       "note": "[DOKUMENTERET] Generationernes livslinjer efter Link-Lives: Jens Rasmussen (ca. 1755); Rasmus Jensen Rousing (ca. 1780–25.5.1858); Anders Rasmussen Rousing (1818–1886); Rasmine Christine Andersen (f. 16.9.1855). Faderskabene mellem dem er for størstedelens vedkommende sandsynlige, ikke beviste — se claim evald-rousing-parentage.",
       "successWho": "Johannes"
@@ -321,10 +321,10 @@ sognefoged appointment and military rolls are missing; the 1784 versus
         { "options": ["sandsynlig", "dokumenteret", "afvist"], "correct": "sandsynlig" },
         { "options": ["adskilt", "som samme mand", "uændret"], "correct": "adskilt" }
       ],
-      "wrongFeedback": "Én eller flere felter passer ikke. Vend lommebogens noter om husstanden, hypotesen og Visbeholm.",
+      "wrongFeedback": "Et eller flere felter passer ikke. Se lommebogens noter igen om husstanden, hypotesen og Visbeholm.",
       "success": [
         "Sandsynligvis tilbage til ca. 1718. Faderskabet: sandsynligt. Visbeholm-manden: adskilt.",
-        "Tre ord der gør en slægtslinje læsbar — uden at love mere, end kilderne kan bære."
+        "Tre ord, der gør en slægtslinje læsbar — uden at love mere, end kilderne kan bære."
       ],
       "note": "[FORTOLKNING] Slægtslinjen før 1801 er identifikationshypotese på sekundære kilder; den originale sognefogedudnævnelse og militærrullerne mangler (claim evald-rousing-office, evald-rousing-parentage).",
       "successWho": "Johannes"
@@ -339,7 +339,7 @@ sognefoged appointment and military rolls are missing; the 1784 versus
     ],
     "say": [
       "En sognefoged, en gård, fire generationer — og en forskning, der holder hypoteser og beviser adskilt i hver eneste linje.",
-      "Rasmine giftede sig ud af sognet i Kolind-retning. Der møder denne historie typografens linje — men det er en anden dag."
+      "Rasmine giftede sig ud af sognet, til Kolind. Der møder denne historie typografens linje — men det er en anden dag."
     ]
   },
   "critters": [
@@ -413,7 +413,7 @@ sognefoged appointment and military rolls are missing; the 1784 versus
               "say": {
                 "who": "Johannes",
                 "lines": [
-                  "Uden for: gårdens jorder og byens veje. En sognefoged kendte dem alle — og en husstandsopmåler kendte dem endnu bedre."
+                  "Uden for: gårdens jorder og byens veje. En sognefoged kendte dem alle — og landmåleren kendte dem endnu bedre."
                 ]
               }
             }

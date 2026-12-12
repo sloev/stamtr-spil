@@ -89,16 +89,16 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
   ],
   "epilogue": [
     "Fra typografen ved Sorø Amts Bogtrykkeri til natvægteren i København, gårdbestyreren i Kolind og bestyreren af Gjellerup fattiggård: fire erhverv, fire årstal, fire registreringer.",
-    "I Kolind Kirke i 1921 mødes to dokumenterede slægtslinjer i et vielse: Gaardsted og Jørgensen. Sønnen Evald tog senere navnet Gaardsted-Jørgensen — to linjer i ét navn.",
-    "Og Niels Jørgensens fødested? Hove, Høje eller Høve — amtet passer ikke til nogen af dem. Indtil vielsesindførslen fra 1854 er læst, forbliver fødesteden uafklaret."
+    "I Kolind Kirke i 1921 mødes to dokumenterede slægtslinjer i en vielse: Gaardsted og Jørgensen. Sønnen Evald tog senere navnet Gaardsted-Jørgensen — to linjer i ét navn.",
+    "Og Niels Jørgensens fødested? Hove, Høje eller Høve — amtet passer ikke til nogen af dem. Indtil vielsesindførslen fra 1854 er læst, forbliver fødestedet uafklaret."
   ],
   "conclusion": "Dokumenteret: Jørgen Anton Jørgensen (f. 6.10.1857 i København, død 4.8.1914 i Slagelse) var typograf i København og ved Sorø Amts Bogtrykkeri; Lovisa (Louise) Larsson (f. 28.6.1862 i Malmö, død 12.10.1910 i Slagelse) var tjenestepige i København 1885 og giftede sig med ham 31.1.1886 i Sankt Johannes Kirke, København; Aage Evald Oskar Jørgensen (f. 17.10.1890 i Slagelse) var natvægter i København 1918, gårdbestyrer i Kolind 1921–22 og bestyrer af Gjellerup fattiggård 1925, viet til Jensine Mariane Magdalene Gaardsted i Kolind Kirke 29.10.1921; familien slog sig ned i Hadsten i 1932, og sønnen Evald tog navnet Gaardsted-Jørgensen. Uafklaret: Niels Jørgensens fødested — læst som «Hove/Høje sogn, Svendborg amt», hvor sogn og amt ikke passer sammen (Hove i Ringkøbing, Høje i Holbæk, Høve i Sorø) — forbliver uafklaret, indtil vielsesindførslen i Vor Frue Kirke 1854 er læst; Lovisas mor er ikke registreret (dødsindførslen nævner kun faderen Niels Larsen), og Niels Jørgensens dødsår er kun afgrænset til 1885–1892.",
-  "keepsake": { "id": "sankt-johannes-1886", "name": "Minde om vietelsen i Sankt Johannes Kirke, 1886" },
+  "keepsake": { "id": "sankt-johannes-1886", "name": "Minde om vielsen i Sankt Johannes Kirke, 1886" },
   "notes": [
     "[DOKUMENTERET] Jørgen Anton Jørgensen (f. 6.10.1857 i København, død 4.8.1914 i Slagelse): typograf i København og ved Sorø Amts Bogtrykkeri i Slagelse (Link-Lives).",
     "[DOKUMENTERET] Vielsen 31.1.1886 i Sankt Johannes Kirke, København: Jørgen Anton Jørgensen og Lovisa (Louise) Larsson (f. 28.6.1862 i Malmö, tjenestepige i København 1885, død 12.10.1910 i Slagelse) (Link-Lives).",
     "[DOKUMENTERET] Aage Evald Oskar Jørgensen (f. 17.10.1890 i Slagelse): natvægter i København (1918), gårdbestyrer i Kolind (1921–22), bestyrer af Gjellerup fattiggård (1925); gift 29.10.1921 i Kolind Kirke med Jensine Mariane Magdalene Gaardsted (f. 6.6.1894 i Kolind) (Link-Lives; AO:27841253). Familien slog sig ned i Hadsten i 1932 (story typografen-fra-koebenhavn).",
-    "[FORTOLKNING] Niels Jørgensens fødested er læst som «Hove/Høje sogn, Svendborg amt», men sogn og amt passer ikke sammen: kandidaterne er Hove (Ringkøbing), Høje (Holbæk) og Høve (Sorø). Registeret til Vor Frue Kirkes vielser 1814–1891 er et findemiddel — selve indførslen er ikke læst, og fødesteden må ikke normaliseres (claim evald-niels-birthplace).",
+    "[FORTOLKNING] Niels Jørgensens fødested er læst som «Hove/Høje sogn, Svendborg amt», men sogn og amt passer ikke sammen: kandidaterne er Hove (Ringkøbing), Høje (Holbæk) og Høve (Sorø). Registeret til Vor Frue Kirkes vielser 1814–1891 er et findemiddel — selve indførslen er ikke læst, og fødestedet må ikke normaliseres (claim evald-niels-birthplace).",
     "[FORTOLKNING] Lovisas dødsindførsel (Slagelse, 12.10.1910) nævner faderen Niels Larsen som svensk far; ingen mor er registreret i stamtræet — en Malmö-fødselsindførsel skal findes og bekræftes, før en mor tilføjes (claim evald-lovisa-mother-malmo).",
     "[DOKUMENTERET] Sønnen Evald tog navnet Gaardsted-Jørgensen — en sammensætning af de to slægtslinjers navne (story forpagteren-paa-vosnaesgaard)."
   ],
@@ -189,7 +189,7 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
             "lines": [
               "Niels Jørgensen: høker i 1860, siden arbejdsmand i København. Gift 7. juli 1854 i Vor Frue Kirke med Johanne Sophie Hansdatter.",
               "Hans fødested er læst som «Hove/Høje sogn, Svendborg amt» — men sognet og amtet passer ikke sammen. Kandidaterne: Hove i Ringkøbing, Høje i Holbæk, Høve i Sorø.",
-              "Et register er et findemiddel. Først når vielsesindførslen fra 1854 er læst, kan fødesteden afgøres — indtil da: uafklaret."
+              "Et register er et findemiddel. Først når vielsesindførslen fra 1854 er læst, kan fødestedet afgøres — indtil da: uafklaret."
             ]
           }
         },
@@ -289,7 +289,7 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
       "type": "match",
       "title": "Tre erhverv, tre navne",
       "brief": "Sæt hvert navn ved det dokumenterede erhverv fra registrene.",
-      "wrongFeedback": "Ikke helt. Vend lommebogens noter — erhvervene står i registrerne, ikke i familienarrativet.",
+      "wrongFeedback": "Ikke helt. Se lommebogens noter igen — erhvervene står i registrene, ikke i familiefortællingen.",
       "left": [
         { "id": "l-joergen", "label": "Jørgen Anton Jørgensen" },
         { "id": "l-lovisa", "label": "Lovisa (Louise) Larsson" },
@@ -343,7 +343,7 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
     "label": "Tilbage til nutiden",
     "requires": ["rolerne", "aages-vej"],
     "lockedSay": [
-      "Gaden er endnu ikke aflæst færdig: erhvervene og stationerne skal på plads først."
+      "Gaden er ikke læst færdig endnu: erhvervene og stationerne skal på plads først."
     ],
     "say": [
       "En bylinje fra bogstaver til natrunde til fattiggård — alt sammen læsbart i dokumenter, hvis man ved, hvor man skal lede.",
@@ -383,7 +383,7 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
               "say": {
                 "who": "Johannes",
                 "lines": [
-                  "Trykpressen står i gang. Sorø Amts Bogtrykkeri trykker, hvad amtet behøver — og hver opgave efterlader et aftryk i regnskaberne.",
+                  "Trykpressen er i gang. Sorø Amts Bogtrykkeri trykker, hvad amtet behøver — og hver opgave efterlader et aftryk i regnskaberne.",
                   "Værkstedet er spillets illustration. Erhvervet er det, der er registreret."
                 ]
               }
@@ -401,7 +401,7 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
               "say": {
                 "who": "Johannes",
                 "lines": [
-                  "Sætningskassen med små blybogstaver. En typograf sætter ord, bogstav for bogstav — meget lig en slægtsforsker, der sætter kilder, én ad gangen."
+                  "Sætningskassen med små blybogstaver. En typograf sætter ord, bogstav for bogstav — ikke ulig en slægtsforsker, der sætter kilder, én ad gangen."
                 ]
               }
             }
@@ -419,7 +419,7 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
                 "who": "Johannes",
                 "lines": [
                   "Korrekturstrøg i margen: en fejl rettes, før hele oplaget bliver forkert.",
-                  "Præcis sådan virker forskningens kontrol: en afvigelse, der findes i tide, rettes — en afvigelse, der bare udlignes, gemmes."
+                  "Præcis sådan virker forskningens kontrol: en afvigelse, der findes i tide, rettes — en afvigelse, der bare glattes ud, skjules."
                 ]
               }
             }

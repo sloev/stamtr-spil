@@ -1,4 +1,4 @@
-# Kapitel 27 — To årstalser (Tyrstinggaard — St. Croix — Eldorado, læst i nutiden)
+# Kapitel 27 — To sæt årstal (Tyrstinggaard — St. Croix — Eldorado, læst i nutiden)
 
 ## Research basis
 
@@ -60,7 +60,7 @@ Documented facts used in this chapter:
 
 1. To kildefamilier — en familiekopieret slægtsopgørelse og trykte
    biografiske fortegnelser — kan beskrive samme mand med forskellige
-   årstalser. Konflikten skal afvikles kilde for kilde, ikke glattes.
+   årstal. Konflikten skal afvikles kilde for kilde, ikke glattes.
 2. Trykte fortegnelser dokumenterer deres egen proveniens: hvor dataene
    kom fra (Landbohøjskolens kontor, spørgeskemaer), og hvad forkortelserne
    betyder («S. a.», «Forp.»).
@@ -101,30 +101,30 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
 {
   "id": "ch27",
   "order": 27,
-  "title": "To årstalser",
+  "title": "To sæt årstal",
   "place": "Tyrstinggaard — St. Croix — Eldorado (læst i nutiden)",
   "date": "1875–1954 — læst i nutiden",
   "room": "farm",
   "worldWidth": 680,
-  "objective": "Stil de to kilderfamiljer side om side — og hold dispositionen: ingen sammenlægning, ingen rettede datoer, fødselsdagskandidat med proveniens.",
+  "objective": "Stil de to kildefamilier side om side — og hold fast i reglerne: ingen sammenlægning, ingen rettede datoer og faderkandidaten med kildeangivelse.",
   "intro": [
    "Tyrstinggaard ved Brædstrup, efteråret 1875. Trap skriver, at Provstlund netop er solgt til «Forp. E. H. Gedde paa Tyrstinggd.» — og to år senere fødes Vilhelm på Provstlund, som det står i bogen om danskerne i Siam.",
    "I nutiden ligger to fortegnelser side om side: slægtsopgørelsen skriver 15. november 1876 og dødsåret 1951. Landbohøjskolens fortegnelse fra 1944 skriver 15. november 1875 på Tyrstinggaard — og dødsfaldet 19. juli 1954, bekræftet to gange. Samme dag og måned, forskellige år. Én mand — eller to?"
   ],
   "epilogue": [
-   "Den trykte karriere står nu i orden: landbrugskandidat 1896 — forsøgsleder på St. Croix 1915–22 (kapitel ti's eksperimentstation!) — plantageejer i Argentina fra 1923 — formand for sygekassen i Eldorado 1926–31 — vicepræsident for menigheden 1931.",
-   "Familien skriver: udvandret 1922 med Olivia og to børn, død 1951. Fortegnelsen skriver: plantageejer fra 1923, død 19.7.1954, bekræftet af Personhistorisk Tidsskrift 1956.",
-   "Fadersporet er en arbejdshypotese med proveniens: Trap dokumenterer forpagteren «E. H. Gedde paa Tyrstinggd.» i 1875, og Danske i Siam identificerer Edvard Hammer Gedde som forpagter og far til Vilhelm og Oluf — men ingen trykt kilde siger, at Emil er hans søn. Kirkebogens dåbsindførsel er den afgørende kilde. Indtil da: datoerne bevares, ingen relationer ændres."
+   "Den trykte karriere står nu i orden: landbrugskandidat 1896 — forsøgsleder på St. Croix 1915–22 (forsøgsstationen fra kapitel ti!) — plantageejer i Argentina fra 1923 — formand for sygekassen i Eldorado 1926–31 — vicepræsident for menigheden 1931.",
+   "Familien skriver: udvandret 1922 med Olivia og to børn, død 1951. Fortegnelsen skriver: plantageejer fra 1923, død 19.7.1954, bekræftet af Personalhistorisk Tidsskrift 1956.",
+   "Fadersporet er en arbejdshypotese med kildeangivelse: Trap dokumenterer forpagteren «E. H. Gedde paa Tyrstinggd.» i 1875, og Danske i Siam identificerer Edvard Hammer Gedde som forpagter og far til Vilhelm og Oluf — men ingen trykt kilde siger, at Emil er hans søn. Kirkebogens dåbsindførsel er den afgørende kilde. Indtil da: datoerne bevares, ingen relationer ændres."
   ],
-  "conclusion": "Dokumenteret: to kildefamiljer for Emil Ludvig Edvard/Eduard Gedde. Familien (slægtsopgørelse, Link-Lives 23-1448261 / 12-2288945 / 7-1280759, billedhenvisninger B9886 og B9790): født 15.11.1876, død 1951, udvandret 1922 med Olivia (f. Eddelsen) og to børn. Trykt (Danske Landbrugskandidater 1944 s. 75 nr. 563; 1955 s. 90 nr. 711; PHT 1956 s. 14): født 15.11.1875 på Tyrstinggaard ved Brædstrup, «S. a. Forp. E.G.», landbrugskandidat 1896, forsøgsleder St. Croix 1915–22, klubformand 1919–22, plantageejer Argentina fra 1923, sygekasseformand Eldorado 1926–31, menighedens vicepræsident 1931, død 19.7.1954. Trap 1926 VII s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884; Danske i Siam 1986 s. 135/175: Edvard Hammer Gedde (1845–1925) og Vitta Ludvigsen (1847–1927) som forældre til Vilhelm (f. 1878) og Oluf (f. 1879) på Provstlund. Uafklaret: om 1875–1954 og 1876–1951 er samme mand (arbejdshypotese: meget sandsynligt, men to personer er ikke udelukket), og hvem forpagteren E.G. var — Edvard Hammer er en stærk faderkandidat, men ingen trykt kilde siger faderskabet direkte. Datoerne bevares uændret; ingen sammenlægning.",
+  "conclusion": "Dokumenteret: to kildefamilier for Emil Ludvig Edvard/Eduard Gedde. Familien (slægtsopgørelse, Link-Lives 23-1448261 / 12-2288945 / 7-1280759, billedhenvisninger B9886 og B9790): født 15.11.1876, død 1951, udvandret 1922 med Olivia (f. Eddelsen) og to børn. Trykt (Danske Landbrugskandidater 1944 s. 75 nr. 563; 1955 s. 90 nr. 711; PHT 1956 s. 14): født 15.11.1875 på Tyrstinggaard ved Brædstrup, «S. a. Forp. E.G.», landbrugskandidat 1896, forsøgsleder St. Croix 1915–22, klubformand 1919–22, plantageejer Argentina fra 1923, sygekasseformand Eldorado 1926–31, menighedens vicepræsident 1931, død 19.7.1954. Trap 1926 VII s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884; Danske i Siam 1986 s. 135/175: Edvard Hammer Gedde (1845–1925) og Vitta Ludvigsen (1847–1927) som forældre til Vilhelm (f. 1878) og Oluf (f. 1879) på Provstlund. Uafklaret: om 1875–1954 og 1876–1951 er samme mand (arbejdshypotese: meget sandsynligt, men to personer er ikke udelukket), og hvem forpagteren E.G. var — Edvard Hammer er en stærk faderkandidat, men ingen trykt kilde siger faderskabet direkte. Datoerne bevares uændret; ingen sammenlægning.",
   "keepsake": { "id": "landbrugskandidaterne-1944", "name": "Minde om opslaget i Danske Landbrugskandidater 1944" },
   "notes": [
-   "[DOKUMENTERET] Familiekilder: maskinskrevne slægtsopgørelse — født 15.11.1876, død 1951, udvandret 1922 med Olivia og to børn; Link-Lives-registreringerne 23-1448261, 12-2288945, 7-1280759; Udvandrerarkivets billedhenvisninger B9886 (PH-1983-1307) og B9790 (PH-1983-1334).",
+   "[DOKUMENTERET] Familiekilder: den maskinskrevne slægtsopgørelse — født 15.11.1876, død 1951, udvandret 1922 med Olivia og to børn; Link-Lives-registreringerne 23-1448261, 12-2288945, 7-1280759; Udvandrerarkivets billedhenvisninger B9886 (PH-1983-1307) og B9790 (PH-1983-1334).",
    "[DOKUMENTERET] Danske Landbrugskandidater (1944), s. 75, nr. 563: Emil Ludvig Eduard Gedde, født 15.11.1875 på Tyrstinggaard ved Brædstrup, «S. a. Forp. E.G.», landbrugskandidat 1896, forsøgsleder St. Croix 1915–22, formand St. Croix danske Klub og Læseforening 1919–22, plantageejer Argentina fra 1923, formand Sygekassen i Eldorado 1926–31, vicepræsident luthersk menighed 1931, Puerto Eldorado, Misiones. Forordet: fødselsdata og dimissionsår fra Landbohøjskolens kontor; poster via spørgeskemaer.",
    "[DOKUMENTERET] Dødsdatoen 19.7.1954 bekræftes uafhængigt: Danske Landbrugskandidater (1955), s. 90, nr. 711; Niels Friis, Dødsfald i Danmark i Aaret 1954, PHT 76. årgang (1956), trykt s. 14: «Gedde, Eduard, Plantageejer, Eldorado, Missiones, 19.7.»",
    "[DOKUMENTERET] Trap, Kongeriget Danmark, 4. udgave, VII (1926), trykt s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884. Danske i Siam (1986), s. 135/175: Edvard Hammer Gedde (1845–1925) og Vitta Ludvigsen (1847–1927) som forældre til Vilhelm (f. 28.11.1878 på Provstlund) og Oluf (f. 20.12.1879 på Provstlund).",
    "[FORTOLKNING] Fadersporet: initialerne E.G./E.H., efternavnet, forpagterrollen, Tyrstinggaard i 1875 og børnenes fødsler på Provstlund gør Edvard Hammer til en stærk faderkandidat — men ingen trykt kilde siger, at Emil er hans søn. Den afgørende kilde er Tyrsting kirkebogs fødselsindførsel for 15.11.1875.",
-   "[FORTOLKNING] Disposition: personposten bevares med 15.11.1876 / 1951; identiteten med den trykte 1875–1954-person markeres som uafklaret; arbejdshypotese: meget sandsynligt samme person, familieårstalene sandsynligvis fejlbehæftede; to personer er en sekundær forklaring; ingen relationer ændres.",
+   "[FORTOLKNING] Disposition: personposten bevares med 15.11.1876 / 1951; identiteten med den trykte 1875–1954-person markeres som uafklaret; arbejdshypotese: meget sandsynligt samme person, familiens årstal sandsynligvis fejlbehæftede; to personer er en sekundær forklaring; ingen relationer ændres.",
    "[DOKUMENTERET] Eldorado i PHT 1956 er stedlig tilknytning — ikke sikkert dokumenteret dødssted."
   ],
   "npcs": [
@@ -135,7 +135,7 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
     "x": 260,
     "look": { "hair": "#2a2018", "cloth": "#4a5a44", "accent": "#c8b060", "boot": "#2a2622", "skin": "#e8b088" },
     "dialog": [
-     "Ét navn, to stavninger og to sæt årstalser. Familien skriver Edvard — 1876 til 1951. Fortegnelsen skriver Eduard — født 1875 på Tyrstinggaard, død 19. juli 1954.",
+     "Ét navn, to stavninger og to sæt årstal. Familien skriver Edvard — 1876 til 1951. Fortegnelsen skriver Eduard — født 1875 på Tyrstinggaard, død 19. juli 1954.",
      "Fortegnelsen kender min karriere: landbrugskandidat 1896. Forsøgsleder på St. Croix 1915–22. Plantageejer i Eldorado fra 1923.",
      "Men hvem der var min far, siger den trykte linje ikke — bare «S. a. Forp. E.G.» Initialerne skal kirkebogen svare på."
     ],
@@ -156,11 +156,11 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
     "dialog": [
      "Olivia — født Eddelsen. Familien opgør: udvandret til Argentina i 1922 med manden og to børn.",
      "I billedregistret står der henvisninger: B9886 og B9790. Fotografiet skal frem — og billedteksten med det.",
-     "To årstalser for én rejsedag? Derfor skal udvandringskontrakten læses i original."
+     "To årstal for én rejse? Derfor skal udvandringskontrakten læses i original."
     ],
     "after": [
-     "Familiekopien husker 1951. Fortegnelsen og PHT husker 19. juli 1954. Kirkebogen og den argentinske dødsakt må vise hvem der husker rigtigt.",
-     "Børnene nævnes uden navne i kilderne — det er, hvor privatlivet begynder."
+     "Familiekopien husker 1951. Fortegnelsen og PHT husker 19. juli 1954. Kirkebogen og den argentinske dødsakt må vise, hvem der husker rigtigt.",
+     "Børnene nævnes uden navne i kilderne — det er der, privatlivet begynder."
     ],
     "routine": [
      { "wait": 4 }, { "walk": 520 }, { "face": -1, "t": 3 }, { "walk": 480 }
@@ -196,12 +196,12 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
    {
     "id": "to-kilder",
     "x": 230,
-    "label": "To kildefamiljer",
+    "label": "To kildefamilier",
     "prompt": "Stil slægtsopgørelsen og fortegnelsen side om side",
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "Familien: Edvard, 1876–1951, udvandret 1922 med Olivia og to børn. Fortegnelsen: Eduard, født 15.11.1875 på Tyrstinggaard, død 19.7.1954.",
-      "Samme dag og måned i fødslen. Forskellige år. Konflikten skal opbevares — ikke glattes." ] } },
+      "Samme dag og måned i fødslen. Forskellige år. Konflikten skal bevares — ikke glattes." ] } },
      { "puzzle": "kilder-match" }
     ]
    },
@@ -213,7 +213,7 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "Fortegnelsen fra 1944 lister årstallene: 1896, 1915–22, 1919–22, 1923, 1926–31, 1931.",
-      "St. Croix-årene er kapitel ti's eksperimentstation — og Eldorado-årene er kapitel elleves by." ] } },
+      "St. Croix-årene er forsøgsstationen fra kapitel ti — og Eldorado-årene er byen fra kapitel elleve." ] } },
      { "puzzle": "karriere-raekkefoelge" }
     ]
    },
@@ -221,11 +221,11 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
     "id": "traps-spor",
     "x": 430,
     "label": "Traps topografi",
-    "prompt": "Læs Traps citation korrekt",
+    "prompt": "Læs Trap ordret",
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "Trap 1926, VII, s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884.",
-      "Danske i Siam placerer Vilhelm og Olufs fødsler på Provstlund i 1878 og 1879 — inde i købetiden. Mønsteret er stærkt, men det er ikke et vidnesbyrd." ] } },
+      "Danske i Siam placerer Vilhelm og Olufs fødsler på Provstlund i 1878 og 1879 — inden for ejertiden. Mønsteret er stærkt, men det er ikke et vidnesbyrd." ] } },
      { "puzzle": "trap-slot" },
      { "note": "[DOKUMENTERET] Trap 1926 VII s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884." }
     ]
@@ -238,7 +238,7 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "Kirkebog i Tyrsting. Udvandrerarkivets original. Argentinsk dødsakt. Originalbillederne B9886 og B9790.",
-      "Hver af dem kan tale for én af årstals-sætningerne — og ingen af dem er læst endnu." ] } },
+      "Hver af dem kan tale for et af de to sæt årstal — og ingen af dem er læst endnu." ] } },
      { "puzzle": "afgoerelse-routing" }
     ]
    },
@@ -249,7 +249,7 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
     "prompt": "Gå ind i storstuen",
     "kind": "door",
     "actions": [
-     { "say": { "who": "Johannes", "lines": [ "I 1875 satte en forpagterfamilieregnskaber her: kvæg, korn, kontrakter — og en plads i Traps amtstabel." ] } },
+     { "say": { "who": "Johannes", "lines": [ "I 1875 førte en forpagterfamilie regnskab her: kvæg, korn, kontrakter — og en plads i Traps amtstabel." ] } },
      { "goto": "storstuen", "x": 40 }
     ]
    }
@@ -267,7 +267,7 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
       "x": 200,
       "look": { "hair": "#3a3a3a", "cloth": "#5a5a62", "accent": "#d8c8a8", "boot": "#2a2622", "skin": "#e8b088" },
       "dialog": [
-       "Fortegnelsens forord forklarer proveniensen: fødselsdata og dimissionsår kom fra Landbohøjskolens kontor.",
+       "Fortegnelsens forord forklarer, hvor oplysningerne kommer fra: fødselsdata og dimissionsår kom fra Landbohøjskolens kontor.",
        "Stillinger og tillidsposter kom via spørgeskemaer — sendt ud til de opgivne adresser, som Puerto Eldorado, Misiones.",
        "Forkortelseslisten er vigtig: «S. a.» betyder «Søn af», «Forp.» betyder «Forpagter». Vi trykker kun, hvad spørgeskemaerne returnerede."
       ],
@@ -313,8 +313,8 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
    "kilder-match": {
     "type": "match",
     "title": "Hvem skriver hvad?",
-    "brief": "Match hver oplysning til dens kilderfamilje.",
-    "wrongFeedback": "Hold proveniensen adskilt — slægtsopgørelsen og fortegnelsen er to forskellige kilderfamiljer.",
+    "brief": "Match hver oplysning til dens kildefamilie.",
+    "wrongFeedback": "Hold kilderne adskilt — slægtsopgørelsen og fortegnelsen er to forskellige kildefamilier.",
     "left": [
      { "id": "l1", "label": "Født 15.11.1876, død 1951" },
      { "id": "l2", "label": "Født 15.11.1875 på Tyrstinggaard" },
@@ -327,7 +327,7 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
     ],
     "solution": [["l1", "r1"], ["l2", "r2"], ["l3", "r3"]],
     "success": [
-     "To kildefamiljer, samme dag og måned i fødslen — og to forskellige årstals-sætninger."
+     "To kildefamilier, samme dag og måned i fødslen — og to forskellige sæt årstal."
     ],
     "note": "[DOKUMENTERET] Familien: 15.11.1876 / 1951. Fortegnelsen: 15.11.1875 / 19.7.1954. Ingen af dem er ændret.",
     "successWho": "Johannes"
@@ -347,18 +347,18 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
        { "id": "c4", "label": "Formand for Sygekassen i Eldorado (1926–31)" }
       ],
       "solution": ["c1", "c2", "c3", "c4"],
-      "wrongFeedback": "Plantageejerne starter i 1923 — St. Croix-årene slutter 1922."
+      "wrongFeedback": "Plantageårene starter i 1923 — St. Croix-årene slutter 1922."
      }
     ],
     "success": [
-     "Karrieren fortæller kapitel ti og elleves historie igen — fra eksperimentstationens felter til Misiones' plantage."
+     "Karrieren genfortæller kapitel ti og elleve — fra forsøgsstationens marker til plantagen i Misiones."
     ],
     "note": "[DOKUMENTERET] Danske Landbrugskandidater 1944 s. 75 nr. 563: 1896; St. Croix 1915–22; klub 1919–22; plantage fra 1923; sygekasse 1926–31; menighed 1931.",
     "successWho": "Johannes"
    },
    "trap-slot": {
     "type": "slot",
-    "title": "Traps citation, ord for ord",
+    "title": "Trap, ord for ord",
     "brief": "Udfyld Traps oplysning om Provstlund.",
     "wrongFeedback": "Trap skriver om et køb i 1875 — og et salg i 1884.",
     "template": "Trap (1926, VII, s. 414): Provstlund blev i {0} solgt til «Forp. {1} paa Tyrstinggd.», som solgte gården videre i {2}.",
@@ -369,7 +369,7 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
     ],
     "wrongFeedback": "Trap skriver om et køb i 1875 — og et salg i 1884.",
     "success": [
-     "Købtiden 1875–1884 dækker Vilhelms og Olufs fødsler på Provstlund — mønsteret møder fortegnelsens initialer, men beviser ingenting."
+     "Ejertiden 1875–1884 dækker Vilhelms og Olufs fødsler på Provstlund — mønsteret møder fortegnelsens initialer, men beviser ingenting."
     ],
     "note": "[DOKUMENTERET] Trap 1926 VII s. 414 + Danske i Siam 1986 s. 135/175: forpagtersporet og børnenes fødsler tæt på hinanden i tid og sted.",
     "successWho": "Johannes"
@@ -378,7 +378,7 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
     "type": "route",
     "title": "Konfliktens kildevej",
     "brief": "Vælg den korrekte rækkefølge af afgørende kilder — uden at rette noget endnu.",
-    "wrongFeedback": "En identitet afgøres af originalakt, ikke af den pænest lydende årstal.",
+    "wrongFeedback": "En identitet afgøres af originalakt, ikke af det pænest lydende årstal.",
     "steps": [
      {
       "prompt": "Den afgørende kilde for fødselsåret?",
@@ -426,8 +426,8 @@ Tyrsting kirkebog, argentinsk dødsakt og udvandreraktens original er læst.
    "requires": ["kilder-match", "karriere-raekkefoelge", "trap-slot", "afgoerelse-routing"],
    "lockedSay": [ "De to fortegnelser venter på at blive stilt side om side." ],
    "say": [
-    "To årstals-sætninger, samme dag og måned, én karriere gennem St. Croix og Eldorado — og en forpagter ved navn E. H. Gedde i Traps topografi.",
-    "Dispositionen følger med: datoerne bevares, fadersporet er en arbejdshypotese med proveniens, og kirkebogen i Tyrsting forbliver den afgørende kilde."
+    "To sæt årstal, samme dag og måned, én karriere gennem St. Croix og Eldorado — og en forpagter ved navn E. H. Gedde i Traps topografi.",
+    "Dispositionen følger med: datoerne bevares, fadersporet er en arbejdshypotese med kildeangivelse, og kirkebogen i Tyrsting forbliver den afgørende kilde."
    ]
   }
 }
