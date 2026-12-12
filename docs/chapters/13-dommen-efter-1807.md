@@ -248,7 +248,7 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
           "say": {
             "who": "Johannes",
             "lines": [
-              "September 1807, andet møde. Chefen for Ingeniørkorpset fastholder: fæstningen kan ikke holdes. Briternes betingelser bliver accepteret.",
+              "September 1807, andet møde. Chefen for Ingeniørkorpset fastholder: fæstningen kan ikke holdes. Briternes betingelser accepteres.",
               "1807.dk skriver det op som begrundelsen. Dansk Biografisk Leksikon gør senere samme mening til 'kritik af fæstningsværkernes mangelfulde tilstand'. Én mening, to beskrivelser, to konsekvenser."
             ]
           }

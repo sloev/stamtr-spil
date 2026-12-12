@@ -5001,7 +5001,7 @@ window.SPOR_CHAPTERS = [
    "Frederik Ernst Fristedt Fischer: født 1846, døbt på Fuur 24. november. Han forlod latinskolen og drog til Kaplandet og diamantminerne ved Kimberley — ifølge én sekundær kilde, der selv advarer om, at de udenlandske grene var ufuldstændigt undersøgt.",
    "Ruten videre er skrevet ned i lommebogen: udvandringsprotokoller, passagerlister, Kap-kolonien, minens egne registre. Ruter er ikke skibe. Men en rute er et sted at begynde."
   ],
-  "conclusion": "Dokumenteret (i sekundærkilden Arends 1934): Frederik Ernst Fristedt Fischer, f. 20.10.1846, døbt 24.11.1846 på Fuur, søn af præsten Ernst Christian Fischer (1806–1878) og Frederikke Regine Schmidt; opgav studierne ved Odense Latinskole og drog som ung til Kaplandet, hvor han arbejdede i diamantminerne ved Kimberley; Arends skriver 'antagelig død dér' og 'formentlig ugift' — eksplicit usikre konklusioner. Nedstamningen: Caroline Frideriche Wilhelmine Gedde (1775–1818), datter af generalmajor Salomon Gedde (1748–1809), gift 1796 med præsten Jens Henrich Fischer (1758–1828); deres søn Ernst Christian; hans datter Ingertha (1842–1922) gift 7.10.1863 med Carl Vilhelm Ferdinand Arends; deres søn Otto Frederik Arends (f. 12.6.1864), forfatteren — selv efterkommer, gift 1886 med Lucie Fischer. Spørgsmålet om Carolines mor hviler på Arends, da hendes fødsel 1775 på Fødselsstiftelsen ligger før forældrenes ægteskab 1784. Fischer er kollateral, ikke direkte linje. Ingen afrejse, skib, ankomst, død eller begravelse i Kap-kilderne er fundet; Frankrig-sporet (Maria Wilhelmine Mathilde Fischer) er en anden, ukontrolleret oplysning. Alt det vedrørende Kaplandet forbliver uafklaret — rejsen, minen, døden og om Caroline dokumenteret var Salomons datter.",
+  "conclusion": "Dokumenteret (i sekundærkilden Arends 1934): Frederik Ernst Fristedt Fischer, f. 20.10.1846, døbt 24.11.1846 på Fuur, søn af præsten Ernst Christian Fischer (1806–1878) og Frederikke Regine Schmidt; opgav studierne ved Odense Latinskole og drog som ung til Kaplandet, hvor han arbejdede i diamantminerne ved Kimberley; Arends skriver 'antagelig død dér' og 'formentlig ugift' — eksplicit usikre konklusioner. Nedstamningen: Caroline Frideriche Wilhelmine Gedde (1775–1818), datter af generalmajor Salomon Gedde (1748–1809), gift 1796 med præsten Jens Henrich Fischer (1758–1828); deres søn Ernst Christian; hans datter Ingertha (1842–1922) gift 7.10.1863 med Carl Vilhelm Ferdinand Arends; deres søn Otto Frederik Arends (f. 12.6.1864), forfatteren — selv efterkommer, gift 1886 med Lucie Fischer. Spørgsmålet om Carolines mor bygger på Arends, da hendes fødsel 1775 på Fødselsstiftelsen ligger før forældrenes ægteskab 1784. Fischer er kollateral, ikke direkte linje. Ingen afrejse, skib, ankomst, død eller begravelse i Kap-kilderne er fundet; Frankrig-sporet (Maria Wilhelmine Mathilde Fischer) er en anden, ukontrolleret oplysning. Alt det vedrørende Kaplandet forbliver uafklaret — rejsen, minen, døden og om Caroline dokumenteret var Salomons datter.",
   "keepsake": {
    "id": "arends-stamtavle-1934",
    "name": "Minde om Arends' stamtavle fra 1934"
@@ -5010,7 +5010,7 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Arends 1934 (trykt s. 23): Frederik Ernst Fristedt Fischer, f. 20.10.1846, døbt 24.11.1846 på Fuur; opgav Odense Latinskole; drog som ung til Kaplandet og arbejdede i diamantminerne ved Kimberley; 'antagelig død dér', 'formentlig ugift'. Bemærk bogens egen formulering — usikkerhed er indbygget i kilden.",
    "[DOKUMENTERET] Forfatterens egen linje (Arends, trykt s. 22–23 og 26–27): Caroline Frideriche Wilhelmine Gedde (1775–1818), datter af generalmajor Salomon Gedde, gift 1796 med Jens Henrich Fischer; sønnen Ernst Christian Fischer (1806–1878), præst; hans datter Ingertha Cathrine Jensine Fischer (1842–1922) gift 7.10.1863 med Carl Vilhelm Ferdinand Arends; sønnen Otto Frederik Arends (f. 12.6.1864) skrev stamtavlen.",
    "[DOKUMENTERET] Bogens fodnoter peger på navngivne kirkebøger: Vinding, Vindblæs, Veggerslev, Stenmagle, Garnisons, Vor Frue, Vor Frelsers, Trinitatis, Frederiksberg, Viðareiði, Glumsø, Fjenneslev, Fur, Viby, Frederikshavn m.fl. Otto Arends giftede sig 1886 med Lucie Fischer — to grene af samme efterslægt.",
-   "[FORTOLKNING] Carolines mor: Caroline født 1775 på Fødselsstiftelsen; Liebe/Borgstrøm daterer Salomons ægteskab med Catharina Elisabeth Qvist til 1784; Arends kalder Catharina hans 'senere hustru'. Moderskabet hviler på Arends — dåbsindførslen er ikke set.",
+   "[FORTOLKNING] Carolines mor: Caroline født 1775 på Fødselsstiftelsen; Liebe/Borgstrøm daterer Salomons ægteskab med Catharina Elisabeth Qvist til 1784; Arends kalder Catharina hans 'senere hustru'. Moderskabet bygger på Arends — dåbsindførslen er ikke set.",
    "[DOKUMENTERET] Krigens sidegren: Edvard Gedde Victor Fischer (1827–1849) — krigergravsoversigten for Augustenborg bekræfter fødselsdato, moder og død 19.6.1849 (uafhængigt af Arends' tekst, men selv sekundær sammenstilling).",
    "[FORTOLKNING] Frankrig-sporet: Maria Wilhelmine Mathilde Fischer (f. 16.4.1831), datter af Leonhard Christian Fischer, opholdt sig mange år i Frankrig og 'rimeligvis døde dér' (Arends, trykt s. 24) — uden by, dato eller originalkilde. Ikke en dokumenteret migrationsrute.",
    "[FORTOLKNING] Bogens egen advarsel (indledningen, trykt s. 3): Otto Arends fik ikke udtømmende oplysninger om den Fischer-efterslægt, der boede i udlandet. Sekundær genealogi af en efterkommer — både en styrke og en grund til kontrol."
@@ -5224,9 +5224,9 @@ window.SPOR_CHAPTERS = [
     ],
     "success": [
      "Caroline, Ernst Christian, Ingertha, Otto. Generalens datter til slægtstavlen — fire generationer, én forfatter.",
-     "Og en regel med på vejen: Hvem Carolines mor var, hviler på Arends, da hun blev født 1775, ni år før forældrenes ægteskab i 1784. Kæden er trykt — ikke døbt."
+     "Og en regel med på vejen: Hvem Carolines mor var, bygger på Arends, da hun blev født 1775, ni år før forældrenes ægteskab i 1784. Kæden er trykt — ikke døbt."
     ],
-    "note": "[DOKUMENTERET] Nedstamningen efter Arends 1934 (trykt s. 18–27): Caroline (1775–1818) → Ernst Christian (1806–1878) → Ingertha (1842–1922) → Otto Frederik Arends (f. 1864). Spørgsmålet om Carolines mor hviler på Arends; dåbsindførslen er ikke set.",
+    "note": "[DOKUMENTERET] Nedstamningen efter Arends 1934 (trykt s. 18–27): Caroline (1775–1818) → Ernst Christian (1806–1878) → Ingertha (1842–1922) → Otto Frederik Arends (f. 1864). Spørgsmålet om Carolines mor bygger på Arends; dåbsindførslen er ikke set.",
     "successWho": "Johannes"
    },
    "ruten-til-kimberley": {
@@ -5487,7 +5487,7 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "September 1807, andet møde. Chefen for Ingeniørkorpset fastholder: fæstningen kan ikke holdes. Briternes betingelser bliver accepteret.",
+        "September 1807, andet møde. Chefen for Ingeniørkorpset fastholder: fæstningen kan ikke holdes. Briternes betingelser accepteres.",
         "1807.dk skriver det op som begrundelsen. Dansk Biografisk Leksikon gør senere samme mening til 'kritik af fæstningsværkernes mangelfulde tilstand'. Én mening, to beskrivelser, to konsekvenser."
        ]
       }
