@@ -79,6 +79,26 @@ Write a new chapter from source material in four steps:
 
 CI-style check only: `python3 tools/build_chapters.py --check`.
 
+Interface text (menus, buttons, toasts, puzzle hints) lives in `docs/chapters/ui.json`;
+`engine.js` reads it through `tr('key')`, and the build fails if a key it uses is missing.
+
+## Proofreading and fact-checking
+
+All player-facing text (every chapter plus `ui.json`) round-trips through a spreadsheet:
+
+1. `python3 tools/proofread.py export` → `proofreading/SPOR-tekster.xlsx` (one tab per
+   chapter, one row per text, with a «Rettelse» and «Kommentar» column) plus reading
+   copies `SPOR-tekster.md` / `.docx` that include each chapter's research basis and mark
+   fact-bearing lines (◆). The folder is git-ignored: it is a snapshot to hand over.
+2. The proofreader fills in «Rettelse» with the corrected full text.
+3. `python3 tools/proofread.py apply returned.xlsx` (add `--dry-run` first to preview)
+   writes each correction back into the chapter `.md` / `ui.json` in place. A row is only
+   applied if the source still holds the exported text; renamed NPCs also update the
+   speaker names, and slot-puzzle answers stay in step with their options. Rows that no
+   longer match are listed for manual fixing. Then run `python3 tools/build_chapters.py`.
+
+Needs `openpyxl` (and optionally `python-docx` for the Word copy).
+
 ## Architecture
 
 ```

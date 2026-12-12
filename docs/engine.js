@@ -5,6 +5,8 @@
 (function () {
   'use strict';
   const UI = window.SPOR_UI || {};
+  // All interface text lives in docs/chapters/ui.json (-> SPOR_UI); {name} placeholders are filled in here.
+  const tr = (k, v) => String(k in UI ? UI[k] : k).replace(/\{(\w+)\}/g, (m, n) => (v && n in v ? v[n] : m));
   const CHAPTERS = (window.SPOR_CHAPTERS || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
   const SPR = window.SPOR_SPRITES, RM = window.SPOR_ROOMS;
 
@@ -281,7 +283,7 @@
     enterScene('main', 48);
     mode = 'play'; menuOpen = false; journalOpen = false;
     game.goal = objectiveText();
-    showToast('MÅL · ' + (ch.objective || game.goal || 'Undersøg stedet og tal med folk'), 3400);
+    showToast(tr('goalToast', { goal: ch.objective || game.goal || tr('defaultObjective') }), 3400);
   }
 
   function completeChapter() {
@@ -296,10 +298,10 @@
     const isLast = CHAPTERS[CHAPTERS.length - 1].id === ch.id;
     mode = 'epilogue'; toast = '';
     card = {
-      title: 'KAPITEL ' + pad(ch.order) + ' · GENNEMFØRT',
+      title: tr('chapterDone', { n: pad(ch.order) }),
       sub: ch.title,
-      lines: (ch.epilogue || []).concat(isLast ? ['——', UI.finalText || 'Familiens historier fortsætter. Nye kapitler skrives fra kilderne — se docs/chapters.'] : []),
-      btn: UI.toStories || 'TIL HISTORIERNE',
+      lines: (ch.epilogue || []).concat(isLast ? ['——', tr('finalText')] : []),
+      btn: tr('toStories'),
       onBtn: () => { mode = 'select'; card = null; game = null; }
     };
   }
@@ -328,13 +330,13 @@
   /* ================= carried objects & story state ================= */
   // The brass button is always in Johannes' pocket, in every chapter; other
   // objects are picked up and used within a chapter (ch.items describes them).
-  const KNAP = { name: 'Messingknappen', desc: ['Messingknappen fra bundtet derhjemme. Et lille stjernemærke i midten.'] };
+  const KNAP = { name: tr('buttonName'), desc: [tr('buttonDesc')] };
   function itemDef(id) { return id === 'knap' ? KNAP : ((game.ch.items || {})[id] || { name: id, desc: [id] }); }
   function has(id) { return id === 'knap' || game.inv.includes(id); }
   function give(id) {
     if (game.inv.includes(id)) return;
     game.inv.push(id);
-    showToast('I LOMMEN · ' + itemDef(id).name.toUpperCase(), 2200);
+    showToast(tr('pocketToast', { item: itemDef(id).name.toUpperCase() }), 2200);
   }
   // A condition: every key given must hold. has/lacks (objects), flag/noflag,
   // solved/unsolved (puzzles), met (an NPC whose first talk is heard).
@@ -436,7 +438,7 @@
   function openPuzzle(id, then) {
     const conf = (game.ch.puzzles || {})[id];
     if (!conf) { if (then) then(); return; }
-    if (game.puzzleDone[id]) { say('Johannes', ['Det har jeg allerede fået set på.'], () => { if (then) then(); }); return; }
+    if (game.puzzleDone[id]) { say('Johannes', [tr('alreadySeen')], () => { if (then) then(); }); return; }
     pz = { id, conf, then: then || null };
     if (conf.type === 'match') {
       pz.sel = null; pz.matched = {}; pz.feedback = conf.brief || '';
@@ -455,10 +457,10 @@
     pz = null;
     const finish = () => {
       if (conf.note && !save.notes.includes(conf.note)) { save.notes.push(conf.note); persist(); }
-      showToast('NOTERET I LOMMEBOGEN', 2200);
+      showToast(tr('notedToast'), 2200);
       if (then) then(); else game.acting = false;
     };
-    say(conf.successWho || 'Johannes', conf.success || ['Det giver mening nu.'], finish);
+    say(conf.successWho || 'Johannes', conf.success || [tr('defaultSuccess')], finish);
   }
 
   /* ================= input ================= */
@@ -618,8 +620,8 @@
       say(npc.name, lines, done);
     } else if (s.type === 'final') {
       const need = (ch.final.requires || []).filter(k => !game.puzzleDone[k] && !game.seen[k] && !game.heard[k]);
-      if (need.length) { say('Johannes', ch.final.lockedSay || ['Ikke endnu. Der er mere at finde her.'], () => { game.acting = false; }); return; }
-      say(ch.final.sayWho || 'Johannes', ch.final.say || ['Så går rejsen videre.'], () => { game.acting = false; completeChapter(); });
+      if (need.length) { say('Johannes', ch.final.lockedSay || [tr('defaultLocked')], () => { game.acting = false; }); return; }
+      say(ch.final.sayWho || 'Johannes', ch.final.say || [tr('defaultFinal')], () => { game.acting = false; completeChapter(); });
     } else {
       const S = spotState(s);
       game.seen[s.id + ':' + S.i] = true;
@@ -643,7 +645,7 @@
     p.moving = false; p.walkDist = 0; p.y = 0; p.lvl = 'ground';
     game.spots = []; game.critters = []; game.fx = []; game.climb = null;
     for (const n of (sc.npcs || [])) {
-      game.spots.push({ type: 'npc', id: n.id, npc: n, actor: mkActor(n), x: n.x, label: n.name, prompt: 'Tal med ' + n.name.split(' ')[0] });
+      game.spots.push({ type: 'npc', id: n.id, npc: n, actor: mkActor(n), x: n.x, label: n.name, prompt: tr('talkTo', { name: n.name.split(' ')[0] }) });
     }
     for (const h of (sc.hotspots || [])) {
       const door = (h.actions || []).some(a => a.goto);
@@ -812,23 +814,23 @@
     menuOpen = !menuOpen;
     if (!menuOpen) { card = null; return; }
     const mb = [
-      { label: UI.resume || 'FORTSÆT', fn: () => { menuOpen = false; card = null; } }
+      { label: tr('resume'), fn: () => { menuOpen = false; card = null; } }
     ];
     if (TOUCH) {
       const toP = settings.orient !== 'portrait';
-      mb.push({ label: toP ? (UI.toPortrait || 'SKIFT TIL STÅENDE') : (UI.toLandscape || 'SKIFT TIL LIGGENDE'), fn: () => {
+      mb.push({ label: toP ? tr('toPortrait') : tr('toLandscape'), fn: () => {
         settings.orient = toP ? 'portrait' : 'landscape'; saveSettings();
         resize(); lockOrientation(); menuOpen = false; card = null;
       } });
     }
-    mb.push({ label: UI.toStories || 'TIL HISTORIERNE', fn: () => { menuOpen = false; card = null; mode = 'select'; game = null; toast = ''; } });
-    mb.push({ label: resetArmed ? (UI.resetConfirm || 'SIKKER? TRYK IGEN') : (UI.reset || 'NULSTIL SPIL'), fn: () => {
+    mb.push({ label: tr('toStories'), fn: () => { menuOpen = false; card = null; mode = 'select'; game = null; toast = ''; } });
+    mb.push({ label: resetArmed ? tr('resetConfirm') : tr('reset'), fn: () => {
         if (!resetArmed) { resetArmed = true; return; }
         localStorage.removeItem(SAVE_KEY); save = loadSave(); menuOpen = false; card = null; mode = 'select'; game = null; resetArmed = false;
       } });
     card = {
       title: 'SPOR', sub: game ? game.ch.title : '',
-      lines: ['MÅL · ' + (game ? (objectiveText() || '…') : '')],
+      lines: [tr('goalToast', { goal: game ? (objectiveText() || '…') : '' })],
       buttons: mb
     };
   }
@@ -846,14 +848,14 @@
     if (!game) return '';
     const ch = game.ch;
     const ids = Object.keys(ch.puzzles || {});
-    if (ids.length && ids.every(k => game.puzzleDone[k])) return 'Følg vejen videre' + (ch.final ? ' — ' + ch.final.label.toLowerCase() : '');
+    if (ids.length && ids.every(k => game.puzzleDone[k])) return ch.final ? tr('followOnTo', { label: ch.final.label.toLowerCase() }) : tr('followOn');
     for (const g of (ch.goals || [])) if (cond(g.if)) return g.text;
     const remaining = ids.filter(k => !game.puzzleDone[k]);
     if (remaining.length) {
       const c = ch.puzzles[remaining[0]];
-      return c.objective || c.title || 'Undersøg stedet';
+      return c.objective || c.title || tr('defaultPuzzleObjective');
     }
-    return ch.objective || 'Undersøg stedet og tal med folk';
+    return ch.objective || tr('defaultObjective');
   }
 
   /* ================= layout helpers ================= */
@@ -883,7 +885,7 @@
     if (mode !== 'play' || !game) return;
     updateFade(dt);
     const p = game.player;
-    if (game.goalPending && !(toast && T <= toastUntil) && !dlg && !pz) { showToast('MÅL · ' + game.goalPending, 3200); game.goalPending = ''; }
+    if (game.goalPending && !(toast && T <= toastUntil) && !dlg && !pz) { showToast(tr('goalToast', { goal: game.goalPending }), 3200); game.goalPending = ''; }
     for (const f of game.fx) f.t += dt;
     game.fx = game.fx.filter(f => f.t < f.dur);
     const cl = game.climb;
@@ -958,13 +960,13 @@
     let hint;
     if (dlg) {
       padBtn(x1 - 62, gy, 62, bh, '▶', false, () => advanceDialog());
-      hint = 'E / MELLEMRUM · VIDERE';
+      hint = tr('keysDialog');
     } else {
       padBtn(x0, gy, bw, bh, '◀', held('L'), null, 'L');
       padBtn(x0 + bw + 4, gy, bw, bh, '▶', held('R'), null, 'R');
       const near = nearestSpot();
-      padBtn(x1 - 62, gy, 62, bh, UI.use || 'BRUG', !!near && Math.sin(T * 5) > -0.6, () => interactNearest());
-      hint = 'E BRUG · J LOMMEBOG';
+      padBtn(x1 - 62, gy, 62, bh, tr('use'), !!near && Math.sin(T * 5) > -0.6, () => interactNearest());
+      hint = tr('keysPlay');
     }
     // the pocket: what Johannes carries, between the walk buttons and BRUG;
     // tapping an object makes him look at it
@@ -996,12 +998,12 @@
   function drawOrient() {
     ctx.fillStyle = '#0d0b14'; ctx.fillRect(0, 0, LOGW, LOGH);
     diamond(Math.round(LOGW / 2), 16, 3, '#c9a227');
-    text(UI.orientTitle || 'VÆLG RETNING', LOGW / 2, 26, FONT_HEAD, '#f4d67c', 'center');
-    text(UI.orientHint || 'Spillet holder sig til den. Skift i MENY.', LOGW / 2, 40, FONT_SMALL, '#9a92a8', 'center');
+    text(tr('orientTitle'), LOGW / 2, 26, FONT_HEAD, '#f4d67c', 'center');
+    text(tr('orientHint'), LOGW / 2, 40, FONT_SMALL, '#9a92a8', 'center');
     buttons = [];
     const bw = Math.min(110, Math.floor((LOGW - 36) / 2)), bh = 92;
     const y = Math.max(56, Math.round(LOGH / 2 - bh / 2));
-    [['landscape', UI.landscape || 'LIGGENDE', 44, 26], ['portrait', UI.portrait || 'STÅENDE', 26, 44]].forEach(([o, label, pw, ph], i) => {
+    [['landscape', tr('landscape'), 44, 26], ['portrait', tr('portrait'), 26, 44]].forEach(([o, label, pw, ph], i) => {
       const x = i === 0 ? Math.round(LOGW / 2 - bw - 6) : Math.round(LOGW / 2 + 6);
       panel(x, y, bw, bh, '#181426', '#c9a227');
       const px = Math.round(x + bw / 2 - pw / 2), py = Math.round(y + 8 + (48 - ph) / 2);
@@ -1026,14 +1028,14 @@
     // logo
     text('SPOR', LOGW / 2 + 1, LOGH * 0.2 + 2, '22px "Press Start 2P", monospace', '#000000', 'center');
     text('SPOR', LOGW / 2, LOGH * 0.2, '22px "Press Start 2P", monospace', '#f4d67c', 'center');
-    text(UI.subtitle || 'ET EVENTYR GENNEM FAMILIENS FORTID', LOGW / 2, LOGH * 0.2 + 30, FONT_SMALL, '#d8c8a8', 'center');
+    text(tr('subtitle'), LOGW / 2, LOGH * 0.2 + 30, FONT_SMALL, '#d8c8a8', 'center');
     // star mark
     diamond(Math.round(LOGW / 2), Math.round(LOGH * 0.2 - 16), 3, '#f4d67c');
-    if (Math.sin(T * 2.4) > -0.2) text(UI.start || 'TRYK FOR AT BEGYNDE', LOGW / 2, LOGH - 34, FONT_HEAD, '#fff2cc', 'center');
-    text(UI.basedOn || 'BASERET PÅ FAMILIENS EGNE HISTORIER', LOGW / 2, LOGH - 16, '8px VT323, monospace', '#8a8298', 'center');
+    if (Math.sin(T * 2.4) > -0.2) text(tr('start'), LOGW / 2, LOGH - 34, FONT_HEAD, '#fff2cc', 'center');
+    text(tr('basedOn'), LOGW / 2, LOGH - 16, '8px VT323, monospace', '#8a8298', 'center');
     // iPhone Safari has no fullscreen API for pages: point to the home-screen app instead
     const standalone = navigator.standalone || (typeof matchMedia === 'function' && matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches);
-    if (TOUCH && !CAN_FS && !standalone) text(UI.iosTip || 'FULD SKÆRM: DEL → FØJ TIL HJEMMESKÆRM', LOGW / 2, LOGH - 50, FONT_SMALL, '#b8b0c8', 'center');
+    if (TOUCH && !CAN_FS && !standalone) text(tr('iosTip'), LOGW / 2, LOGH - 50, FONT_SMALL, '#b8b0c8', 'center');
     drawVignette();
   }
 
@@ -1046,8 +1048,8 @@
       ctx.fillRect(Math.floor(n1 * LOGW), Math.floor(n2 * LOGH), 2, 2);
     }
     diamond(Math.round(LOGW / 2), 14, 3, '#c9a227');
-    text(UI.select || 'FAMILIENS HISTORIER', LOGW / 2, 24, FONT_HEAD, '#f4d67c', 'center');
-    text(UI.selectHint || 'En historie ad gangen. Færdige historier låser de næste op.', LOGW / 2, 40, FONT_SMALL, '#9a92a8', 'center');
+    text(tr('select'), LOGW / 2, 24, FONT_HEAD, '#f4d67c', 'center');
+    text(tr('selectHint'), LOGW / 2, 40, FONT_SMALL, '#9a92a8', 'center');
     buttons = [];
     const topY = 54;
     const rowH = clamp(Math.floor((LOGH - topY - 22) / Math.max(1, CHAPTERS.length)), 26, 32);
@@ -1069,30 +1071,30 @@
       }
       text(t, x + 26, y + 5, FONT_HEAD, active ? '#f2ead4' : '#3e3a4c');
       text(ch.place + ' · ' + ch.date, x + 26, y + 14, FONT_SMALL, active ? '#9a92a8' : '#3e3a4c');
-      if (st === 'done') text(UI.done || 'FÆRDIG', x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#7ab06a', 'right');
-      else if (st === 'locked') text(UI.locked || 'LÅST', x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#4a4658', 'right');
-      else text(UI.play || 'SPIL ▶', x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#f4d67c', 'right');
+      if (st === 'done') text(tr('done'), x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#7ab06a', 'right');
+      else if (st === 'locked') text(tr('locked'), x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#4a4658', 'right');
+      else text(tr('play'), x + w - 8, y + 4, '8px "Press Start 2P", monospace', '#f4d67c', 'right');
       buttons.push({ x, y, w, h, fn: (function (idx) { return function () { selectChapter(idx); }; })(i) });
     }
     // reset
     const ry = topY + CHAPTERS.length * rowH + 2;
-    button(LOGW / 2 - 48, ry, 96, 13, resetArmed ? 'SIKKER? TRYK IGEN' : (UI.reset || 'NULSTIL SPIL'), resetArmed);
+    button(LOGW / 2 - 48, ry, 96, 13, resetArmed ? tr('resetConfirm') : tr('reset'), resetArmed);
     buttons.push({ x: LOGW / 2 - 48, y: ry, w: 96, h: 13, fn: () => {
-      if (!resetArmed) { resetArmed = true; showToast('TRYK IGEN FOR AT NULSTILLE', 2000); }
-      else { localStorage.removeItem(SAVE_KEY); save = loadSave(); resetArmed = false; showToast('SPILLET ER NULSTILLET', 2000); }
+      if (!resetArmed) { resetArmed = true; showToast(tr('resetAgainToast'), 2000); }
+      else { localStorage.removeItem(SAVE_KEY); save = loadSave(); resetArmed = false; showToast(tr('resetDoneToast'), 2000); }
     } });
     drawVignette(); drawToast();
   }
 
   function selectChapter(i) {
-    if (chapterStatus(i) === 'locked') { showToast('FÆRDIGGØR DET FORRIGE KAPITEL FØRST', 2200); return; }
+    if (chapterStatus(i) === 'locked') { showToast(tr('lockedToast'), 2200); return; }
     const ch = CHAPTERS[i];
     mode = 'card';
     card = {
-      title: 'KAPITEL ' + pad(ch.order), sub: ch.title,
+      title: tr('chapterCard', { n: pad(ch.order) }), sub: ch.title,
       meta: ch.place.toUpperCase() + ' · ' + ch.date.toUpperCase(),
       lines: ch.intro || [],
-      btn: UI.enter || 'TRÆD IND',
+      btn: tr('enter'),
       onBtn: () => beginPlay(ch)
     };
   }
@@ -1149,7 +1151,7 @@
     } else {
       const last = card._page >= totalPages - 1;
       const bw = 120, bx = (LOGW - bw) / 2, by = py + ph - 22;
-      if (Math.sin(T * 2.4) > -0.2 || last) button(bx, by, bw, 15, last ? (card.btn || UI.cont || 'VIDERE') : 'MERE ▼', true);
+      if (Math.sin(T * 2.4) > -0.2 || last) button(bx, by, bw, 15, last ? (card.btn || tr('cont')) : tr('more'), true);
       if (!last) text((card._page + 1) + '/' + totalPages, LOGW / 2, py + ph + 1, FONT_SMALL, '#6a6478', 'center');
     }
     drawVignette();
@@ -1252,13 +1254,13 @@
     ctx.fillStyle = 'rgba(5,4,10,0.55)';
     ctx.fillRect(0, 0, LOGW, 16);
     diamond(7, 4, 3, '#c9a227');
-    let barTitle = 'KAP ' + pad(game.ch.order) + ' · ' + (game.scene === 'main' ? game.ch.place : game.sc.title).toUpperCase();
+    let barTitle = tr('barTitle', { n: pad(game.ch.order) }) + ' · ' + (game.scene === 'main' ? game.ch.place : game.sc.title).toUpperCase();
     setFont(FONT_HEAD);
-    if (ui.measureText(barTitle).width > LOGW - 104 - 18) barTitle = 'KAP ' + pad(game.ch.order);
+    if (ui.measureText(barTitle).width > LOGW - 104 - 18) barTitle = tr('barTitle', { n: pad(game.ch.order) });
     text(barTitle, 14, 4, FONT_HEAD, '#c9a227');
-    button(LOGW - 104, 2, 62, 13, UI.journal || 'LOMMEBOG', false);
+    button(LOGW - 104, 2, 62, 13, tr('journal'), false);
     buttons.push({ x: LOGW - 104, y: 2, w: 62, h: 13, fn: toggleJournal });
-    button(LOGW - 36, 2, 32, 13, UI.menu || 'MENY', false);
+    button(LOGW - 36, 2, 32, 13, tr('menu'), false);
     buttons.push({ x: LOGW - 36, y: 2, w: 32, h: 13, fn: toggleMenu });
     if (game.fade) {
       const f = game.fade.t;
@@ -1354,15 +1356,15 @@
       const done = !!matchedBy;
       drawPzChip(rx, y, colW, rowH, item.label, done ? '#2e4a2e' : '#1c1828', done ? '#7ab06a' : '#4a4460');
       buttons.push({ x: rx, y, w: colW, h: rowH, fn: (function (item) { return function () {
-        if (!pz.sel) { pz.feedback = 'Vælg først et navn fra venstre side.'; return; }
-        if (pz.matched[pz.sel]) { pz.feedback = 'Det navn er allerede knyttet til et sted.'; return; }
-        if (item.id === pz.sel) { pz.feedback = 'De to felter skal matche indhold — ikke bare klik.'; return; }
+        if (!pz.sel) { pz.feedback = tr('matchPickFirst'); return; }
+        if (pz.matched[pz.sel]) { pz.feedback = tr('matchAlreadyUsed'); return; }
+        if (item.id === pz.sel) { pz.feedback = tr('matchSameSide'); return; }
         const pair = conf.solution.find(p => p[0] === pz.sel);
         if (pair && pair[1] === item.id) {
           pz.matched[pz.sel] = item.id; pz.sel = null; pz.feedback = '';
           if (Object.keys(pz.matched).length === conf.solution.length) puzzleSolved();
         } else {
-          pz.feedback = conf.wrongFeedback || 'Passer ikke helt. Læs teksten igen — og prøv omvendt.';
+          pz.feedback = conf.wrongFeedback || tr('matchWrong');
         }
       }; })(item) });
     }
@@ -1393,7 +1395,7 @@
     const conf = pz.conf;
     const round = conf.rounds[pz.round];
     const n = round.solution.length;
-    text('OMGANG ' + (pz.round + 1) + '/' + conf.rounds.length, px + pw - 10, py + 8, FONT_SMALL, '#6a6478', 'right');
+    text(tr('orderRound', { n: pz.round + 1, total: conf.rounds.length }), px + pw - 10, py + 8, FONT_SMALL, '#6a6478', 'right');
     const prompt = wrap(round.prompt.toUpperCase(), pw - 24, FONT_SMALL).slice(0, 2);
     let yy = py + 19;
     for (const l of prompt) { text(l, LOGW / 2, yy, FONT_SMALL, '#c8c0a8', 'center'); yy += 10; }
@@ -1421,7 +1423,7 @@
     });
     const bw = 66, bx = px + pw - 12 - bw, by = py + ph - 20;
     buttons.push({ x: bx, y: by, w: bw, h: 14, fn: () => {
-      if (pz.slots.length !== n || pz.slots.some(s => !s)) { pz.feedback = 'Placér alle kortene først — tryk på et kort for at lægge det i næste tomme felt.'; return; }
+      if (pz.slots.length !== n || pz.slots.some(s => !s)) { pz.feedback = tr('orderFillFirst'); return; }
       const ok = pz.slots.every((s, i) => s.id === round.solution[i]);
       if (ok) {
         pz.solvedRounds[pz.round] = true;
@@ -1430,11 +1432,11 @@
           pz.slots = conf.rounds[pz.round].solution.map(() => null);
         } else puzzleSolved();
       } else {
-        pz.feedback = round.wrongFeedback || 'Rækkefølgen passer ikke. Kig på datoerne igen.';
+        pz.feedback = round.wrongFeedback || tr('orderWrong');
       }
     } });
-    button(bx, by, bw, 14, 'TJEK', true);
-    if (!pz.feedback && pz.slots.every(s => !s)) pz.feedback = 'Tryk på kortene i rækkefølge. Tryk på et felt til venstre for at fjerne det.';
+    button(bx, by, bw, 14, tr('check'), true);
+    if (!pz.feedback && pz.slots.every(s => !s)) pz.feedback = tr('orderHint');
     pzFeedback(px, py, ph, '#c8c0a8', pw - bw - 36, 2, py + ph - 23);
   }
 
@@ -1489,21 +1491,21 @@
       }
     }
     yy += LH + 2;
-    text('Tryk på de gule felter for at skifte, til de passer med kortet.', x0, yy, FONT_SMALL, '#8a8298');
+    text(tr('slotHint'), x0, yy, FONT_SMALL, '#8a8298');
     const bw = 66, bx = px + pw - 12 - bw, by = py + ph - 20;
     buttons.push({ x: bx, y: by, w: bw, h: 14, fn: () => {
       const ok = pz.slots.every((s, i) => s.opts[s.i] === conf.blanks[i].correct);
       if (ok) puzzleSolved();
-      else pz.feedback = conf.wrongFeedback || 'Næsten — slå facitlisten efter i indførslen igen.';
+      else pz.feedback = conf.wrongFeedback || tr('slotWrong');
     } });
-    button(bx, by, bw, 14, 'TJEK', true);
+    button(bx, by, bw, 14, tr('check'), true);
     pzFeedback(px, py, ph, '#c8b090', pw - bw - 36, 2, py + ph - 23);
   }
 
   function drawPzRoute(px, py, pw, ph) {
     const conf = pz.conf;
     const step = conf.steps[pz.step];
-    text('TRIN ' + (pz.step + 1) + '/' + conf.steps.length, px + pw - 10, py + 8, FONT_SMALL, '#6a6478', 'right');
+    text(tr('routeStep', { n: pz.step + 1, total: conf.steps.length }), px + pw - 10, py + 8, FONT_SMALL, '#6a6478', 'right');
     const lines = wrap(step.prompt, pw - 24, FONT_BODY).slice(0, 2);
     let yy = py + 20;
     for (const l of lines) { text(l, px + 12, yy, FONT_BODY, '#e8e0d0'); yy += 13; }
@@ -1523,7 +1525,7 @@
           pz.feedback = captured.outcome || '';
           pz.pendingAdvance = true;
         } else {
-          pz.feedback = captured.outcome || 'Tomt. Arkivet svarede ikke.';
+          pz.feedback = captured.outcome || tr('routeEmpty');
           pz.pendingAdvance = false;
         }
       } });
@@ -1537,7 +1539,7 @@
         if (pz.step < conf.steps.length - 1) { pz.step++; pz.feedback = ''; }
         else puzzleSolved();
       } });
-      button(bx, by, bw, 14, 'VIDERE', true);
+      button(bx, by, bw, 14, tr('cont'), true);
       pzFeedback(px, py, ph, '#8ab08a', pw - bw - 36, maxLines, y0);
     } else {
       pzFeedback(px, py, ph, '#c8b090', pw - 24, maxLines, y0);
@@ -1548,19 +1550,19 @@
   function drawJournal() {
     const pw = LOGW - 20, px = 10, py = 20, ph = Math.min(LOGH - py - 8, 560);
     panel(px, py, pw, ph, '#14121e');
-    text(UI.journalTitle || 'LOMMEBOGEN', LOGW / 2, py + 6, FONT_HEAD, '#f4d67c', 'center');
+    text(tr('journalTitle'), LOGW / 2, py + 6, FONT_HEAD, '#f4d67c', 'center');
     buttons = [];
     const tabY = py + 18;
-    const keep = [KNAP.name + ' — fra bundtet derhjemme. Altid i lommen.'].concat(save.items.map(i => i.name));
-    const t1 = button(px + 8, tabY, 90, 12, UI.itemsTab || 'GENSTANDE (' + keep.length + ')', journalTab === 0);
+    const keep = [tr('buttonKeep', { name: KNAP.name })].concat(save.items.map(i => i.name));
+    const t1 = button(px + 8, tabY, 90, 12, tr('itemsTab'), journalTab === 0);
     buttons.push({ x: px + 8, y: tabY, w: 90, h: 12, fn: () => { journalTab = 0; } });
-    const t2 = button(px + 102, tabY, 70, 12, UI.notesTab || 'NOTER (' + save.notes.length + ')', journalTab === 1);
+    const t2 = button(px + 102, tabY, 70, 12, tr('notesTab'), journalTab === 1);
     buttons.push({ x: px + 102, y: tabY, w: 70, h: 12, fn: () => { journalTab = 1; } });
-    const closeB = button(px + pw - 42, tabY, 34, 12, UI.close || 'LUK', false);
+    const closeB = button(px + pw - 42, tabY, 34, 12, tr('close'), false);
     buttons.push({ x: px + pw - 42, y: tabY, w: 34, h: 12, fn: () => { journalOpen = false; } });
     let yy = tabY + 18;
     const list = journalTab === 0 ? keep : save.notes;
-    if (!list.length) text(journalTab === 0 ? (UI.noItems || 'Ingen genstande endnu.') : (UI.noNotes || 'Ingen noter endnu.'), px + 12, yy + 4, FONT_BODY, '#6a6478');
+    if (!list.length) text(journalTab === 0 ? tr('noItems') : tr('noNotes'), px + 12, yy + 4, FONT_BODY, '#6a6478');
     const maxRows = Math.floor((py + ph - yy - 8) / 12);
     const rows = list.slice(-maxRows);
     for (const item of rows) {
