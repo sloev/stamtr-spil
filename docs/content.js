@@ -10817,6 +10817,1830 @@ window.SPOR_CHAPTERS = [
     "range": 12
    }
   ]
+ },
+ {
+  "id": "ch25",
+  "order": 25,
+  "title": "Revisionskontoret i Bangkok",
+  "place": "Bangkok — Kobe",
+  "date": "1900–1931",
+  "room": "street",
+  "worldWidth": 720,
+  "objective": "Dokumentér brødrenes Bangkok-karriere i opslagsværkerne — og lad Kobes «O. Gedde» og dødsdatoens to årstalser stå åbne.",
+  "intro": [
+   "Bangkok, 1912. Elledningerne strækker sig over gaden, Siamese Tramway's vogne dulter forbi, og floden Chao Phraya bærer rispramme og dampskib forbi byens kajer.",
+   "I Siam Electricity Co.'s regnskabskontor står to navne i årets Directory & Chronicle: «Accountant — V. Gedde; Do. — O. C. K. Gedde». To brødre fra Provstlund ved Brædstrup — og tusindvis af kilometer fra kirkebogen, der døbte dem."
+  ],
+  "epilogue": [
+   "Vilhelms karriere står nu år for år: ankomst 21. juli 1900 — bogholder i Siam Electric — chief accountant for vandværket 1917–18 — direktør i Nai Sok Tin Mining Co. til 1930 — auditor 1924. Og titlen: Luang Amnuay Sarabhan.",
+   "Olufs spor er slankere: bogholder 1908–14 sammen med broderen, plantage på Java, elektricitetsselskab i Japan til ca. 1930, grosserer i København. I Kobe står et handelshus med navnet Winkel & Gedde — og «O. Gedde, manager». Forbogstavet alene er ikke en identifikation.",
+   "Dødsdatoen har to årstalser: 22. maj (bogen og nekrologen) og 22. november (familien). Konflikten opbevares — som i kapitel 22, indtil originalen er læst."
+  ],
+  "conclusion": "Dokumenteret: Vilhelm Gedde (f. 28.11.1878 på Provstlund, ankom til Siam 21.7.1900) og Oluf Christian Kleist Gedde (f. 20.12.1879 på Provstlund), sønner af Edvard Hammer Gedde og Vitta Ludvigsen (Danske i Siam 1986, s. 135 og 175); i 1912 opfører Directory & Chronicle begge i Siam Electricity Co.'s regnskabskontor («Accountant — V. Gedde; Do. — O. C. K. Gedde»), Vilhelm også ved Siamese Tramway Co.; chief accountant for Water Works 1917–18, auditor 1924; direktør i Nai Sok Tin Mining Co. 1922–30; siamesisk titel Luang Amnuay Sarabhan; gift 4.9.1926 i Bangkok med Boon Jankit (f. 12.11.1892); død i Bangkok og begravet på den protestantiske kirkegård ifølge bogen. Uafklaret: dødsdatoen (22.5.1931 i bogen og Danmarksposten august 1931 mod 22.11.1931 i familiematerialet — konflikten opbevares), Kobes «O. Gedde, manager» i Winkel & Gedde 1918–22 (arbejdshypotese, ikke identifikation), og Shanghais rolle i 1904 (kun udvandrerkontrakten, ingen samtidig indførsel).",
+  "keepsake": {
+   "id": "directory-opslaget-1912",
+   "name": "Minde om opslaget i Directory & Chronicle 1912"
+  },
+  "notes": [
+   "[DOKUMENTERET] Directory & Chronicle 1912, Siam Electricity Co., Accountant's Office: «Accountant — V. Gedde; Do. — O. C. K. Gedde». Personregistret: «Gedde, O. C. K., accountant, Siam Electricity Co., Bangkok». De fulde forbogstaver er et samtidigt belæg for, at Oluf arbejdede sammen med broderen.",
+   "[DOKUMENTERET] Directory & Chronicle 1912, Siamese Tramway Co.: «V. Gedde, accountant». Water Works Section 1917–18: «Chief Accountant — V. Gedde»; 1924: «Auditor — V. Gedde».",
+   "[DOKUMENTERET] Nai Sok Tin Mining Co., Ltd., Hongkong Bank Lane, Bangkok: «Directors — Vilh Gedde (chairman) …» (1917–18) og «Directors — … V. Gedde …» (1922–30). Bangkok United Club, komité: «V. Gedde» (1918, 1922).",
+   "[DOKUMENTERET] A. Kann Rasmussen, Danske i Siam 1858–1942 (1986), s. 135: Vilhelm — ankomst 21.7.1900, titel Luang Amnuay Sarabhan, gift 4.9.1926 i Bangkok med Boon Jankit (f. 12.11.1892), død 22.5.1931, begravet på den protestantiske kirkegård; bogens kilder: Danmarksposten august 1931 og Danske i Udlandet (1935), s. 342. S. 175: Oluf — Siam Electric 1908–14, Java, Japan til ca. 1930, grosserer i København, død 5.7.1961.",
+   "[DOKUMENTERET] Kobe 1918–1922, samme opslagværk: «WINKEL & GEDDE, LTD., Importers and Exporters — 84B (1922: 94) Yedo-machi … Tel. Ad: Gedde. Head Office: Copenhagen … O. Gedde, manager». Bogen nævner et elektricitetsselskab, ikke et handelshus — forbogstavet O. identificerer ikke manden.",
+   "[DOKUMENTERET] Modstridende dødsdatoer: familiematerialet og træets personpost siger 22.11.1931; bogen og nekrologen i Danmarksposten august 1931 passer kun med 22.5.1931. Oluf: træet 4.7.1961, bogen 5.7.1961. Datoerne er ikke ændret i træet.",
+   "[FORTOLKNING] Shanghai 1904: udvandrerkontrakten angiver Shanghai som rejsemål, men ingen samtidig Shanghai-indførsel er fundet. Det første samtidige spor i Asien er Bangkok 1908/1912. Shanghai kan have været en mellemstation — hypotese, ikke dokumenteret."
+  ],
+  "npcs": [
+   {
+    "id": "vilhelm",
+    "base": "elder",
+    "name": "Vilhelm Gedde",
+    "x": 300,
+    "look": {
+     "hair": "#4a3828",
+     "cloth": "#e8e2d0",
+     "accent": "#2a4a38",
+     "boot": "#2a2622",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Vilhelm Gedde, revisor. Ankom med damperen i juli 1900 — Bogholder i Siam Electric, nu hovedrevisor for vandværket.",
+     "I opslagsværket står jeg som «V. Gedde». Min bror står som «O. C. K. Gedde» — med fulde forbogstaver, samme kontor.",
+     "Kongen har givet mig et navn: Luang Amnuay Sarabhan. Her betyder regnskabernes orden mere end i en kirkebog."
+    ],
+    "after": [
+     "Tinminen? Direktørkollegiet mødes i Hongkong Bank Lane. Det står i værket år for år — det er mere, end en nekrolog kan.",
+     "Min dødsdag? I 1931. Bogen siger maj, familien november. Trykken og kirkegården må afgøre det — ikke vi."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 340
+     },
+     {
+      "face": 1,
+      "t": 3
+     },
+     {
+      "walk": 300
+     },
+     {
+      "anim": "write",
+      "t": 4,
+      "face": -1
+     }
+    ]
+   },
+   {
+    "id": "oluf",
+    "base": "man",
+    "name": "Oluf Christian Kleist Gedde",
+    "x": 500,
+    "look": {
+     "hair": "#2a2018",
+     "cloth": "#4a5a6a",
+     "accent": "#c8b060",
+     "boot": "#2a2622",
+     "skin": "#e2a882"
+    },
+    "dialog": [
+     "Oluf Christian Kleist Gedde — bogholder 1908 til 1914. Efter os to kom Java: en plantage, så et elektricitetsselskab i Japan.",
+     "I Kobe står der et firma: Winkel & Gedde, import and export, Yedo-machi 84B — hovedkontor i København. Der står «O. Gedde, manager».",
+     "Men værkets O. er bare et forbogstav. Elektricitet og handel er ikke samme firma. Spørg Krak og Handelsregistret — før du skriver mig i Kobe."
+    ],
+    "after": [
+     "Hvis det er mig, skal hovedkontorets ejere vise det. Hvis det ikke er mig, skal et andet O. Gedde have sit eget spor.",
+     "Shanghai 1904? Kontrakten siger Shanghai. Værkerne siger intet. Mellemstationen forbliver tegnet med stiplet linje."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 540
+     },
+     {
+      "face": -1,
+      "t": 3
+     },
+     {
+      "walk": 500
+     },
+     {
+      "anim": "reach",
+      "t": 3,
+      "face": 1
+     }
+    ]
+   },
+   {
+    "id": "boon",
+    "base": "woman",
+    "name": "Boon Jankit",
+    "x": 150,
+    "look": {
+     "hair": "#1a1210",
+     "cloth": "#3a6a8a",
+     "accent": "#d8b060",
+     "boot": "#3a2c22",
+     "skin": "#d8a070"
+    },
+    "dialog": [
+     "Boon Jankit — født i november 1892. Viet til Vilhelm her i Bangkok, september 1926.",
+     "Vielsen står i bogen om danskerne i Siam — og i konsulatets register, når nogen bliver færdig med at læse det.",
+     "Byen vokser hurtigere end bøgerne. Værket fra i år er nyere end nogen erindring."
+    ],
+    "after": [
+     "Kirkegården her er protestantisk og lille. De bøger, der skriver om os, er tykkere end den.",
+     "Familien i Danmark husker en november-dag. Bogen og avisen siger maj. Kildene stritter — og begge taler."
+    ],
+    "routine": [
+     {
+      "wait": 5
+     },
+     {
+      "walk": 190
+     },
+     {
+      "face": 1,
+      "t": 4
+     },
+     {
+      "walk": 150
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 700,
+    "text": "BANGKOK"
+   },
+   {
+    "type": "crate",
+    "x": 90
+   },
+   {
+    "type": "cart",
+    "x": 420
+   },
+   {
+    "type": "bush",
+    "x": 620
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "directory-1912",
+    "x": 250,
+    "label": "Opslagsværket",
+    "prompt": "Slå op i Directory & Chronicle 1912",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "«Siam Electricity Co., Accountant's Office: Accountant — V. Gedde; Do. — O. C. K. Gedde.»",
+        "De fulde forbogstaver O. C. K. er det samtidige belæg for, at brødrene delte kontor i 1912."
+       ]
+      }
+     },
+     {
+      "puzzle": "kontor-match"
+     },
+     {
+      "note": "[DOKUMENTERET] Directory & Chronicle 1912: «Accountant — V. Gedde; Do. — O. C. K. Gedde»; personregistret med fulde forbogstaver for Oluf."
+     }
+    ]
+   },
+   {
+    "id": "karriere-vilhelm",
+    "x": 330,
+    "label": "Karriereårene",
+    "prompt": "Læg Vilhelms stillinger i rækkefølge",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Værket udkommer hvert år. Hvert årgangsbind er et kryds i kalenderen: tramway, vandværk, tinmine.",
+        "Rækkefølgen af opslagene ER karrieren."
+       ]
+      }
+     },
+     {
+      "puzzle": "karriere-raekkefoelge"
+     }
+    ]
+   },
+   {
+    "id": "kobe-sporet",
+    "x": 480,
+    "label": "Kobe-sporet",
+    "prompt": "Undersøg Winkel & Gedde i Kobe",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "«WINKEL & GEDDE, LTD., Importers and Exporters — 84B Yedo-machi … Head Office: Copenhagen … O. Gedde, manager.»",
+        "Forbogstavet O. identificerer ikke manden. Bogen siger elektricitetsselskab, værket siger handelshus."
+       ]
+      }
+     },
+     {
+      "puzzle": "kobe-slot"
+     },
+     {
+      "note": "[DOKUMENTERET] Kobe 1918–22: «O. Gedde, manager» — arbejdshypotese; firmaets københavnske ejere skal findes i Kraks Vejviser / Handelsregistret ca. 1915–1925."
+     }
+    ]
+   },
+   {
+    "id": "doedsdatoen",
+    "x": 620,
+    "label": "De to årstalser",
+    "prompt": "Sammenhold dødsdatoens kilder",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Familien skrev 22. november 1931. Bogen og nekrologen i Danmarksposten august 1931 passer kun med 22. maj.",
+        "Ingen af dem kan smøres sammen. Konflikten skal opbevares — som alle de andre."
+       ]
+      }
+     },
+     {
+      "puzzle": "dato-routing"
+     }
+    ]
+   },
+   {
+    "id": "kontor-doer",
+    "x": 385,
+    "label": "Regnskabskontoret",
+    "prompt": "Gå ind i Siam Electric's kontor",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Døren er åben — køen af klienter venter udenfor med konvolutter."
+       ]
+      }
+     },
+     {
+      "goto": "kontoret",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "scenes": {
+   "kontoret": {
+    "title": "Siam Electric — Accountant's Office",
+    "room": "office",
+    "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "revisor",
+      "base": "man",
+      "name": "Kontorets chefrevisor",
+      "x": 220,
+      "look": {
+       "hair": "#3a3a3a",
+       "cloth": "#e8e2d0",
+       "accent": "#2a4a38",
+       "boot": "#2a2622",
+       "skin": "#e0b090"
+      },
+      "dialog": [
+       "Kontoret deler opgaverne som værket deler navnene: «Accountant — V. Gedde; Do. — O. C. K. Gedde».",
+       "Do. betyder: samme stilling, næste mand. Det er opslagets grammatik — og beviset om søskendene.",
+       "Fanen over skrivebordet vender sig ikke for bogføringsformer. Den vender sig for penge."
+      ],
+      "after": [
+       "Værket fra Hongkong når os en måned efter trykket. Her er det stadig nyere end nogen erindring.",
+       "Børnene? Det er ikke en del af værket — og ikke en del af vores kapitel."
+      ],
+      "routine": [
+       {
+        "anim": "write",
+        "t": 5,
+        "face": -1
+       },
+       {
+        "wait": 3
+       },
+       {
+        "walk": 180
+       },
+       {
+        "face": 1,
+        "t": 3
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "table",
+      "x": 260
+     },
+     {
+      "type": "drawers",
+      "x": 90
+     },
+     {
+      "type": "papers",
+      "x": 150
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "klientlisterne",
+      "x": 150,
+      "label": "Klientlistene",
+      "prompt": "Undersøg bogføringsformerne",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Tramway på den ene stak, vandværket på den anden. Siamese Tramway Co.: «V. Gedde, accountant».",
+          "Hver stak er et opslag i værket — og værket udkommer årligt i Hongkong."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Directory & Chronicle 1912: Siamese Tramway Co. — «V. Gedde, accountant»; Water Works Section 1917–18 — «Chief Accountant — V. Gedde»."
+       }
+      ]
+     },
+     {
+      "id": "gade-doer",
+      "x": 30,
+      "label": "Ud til gaden",
+      "prompt": "Tilbage til gaden",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 400
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "puzzles": {
+   "kontor-match": {
+    "type": "match",
+    "title": "Hvem står hvor i værket?",
+    "brief": "Match hver kildeoplysning til den bror, den handler om.",
+    "wrongFeedback": "Læs forbogstaverne igen — værket skelner skarpt mellem V. og O. C. K.",
+    "left": [
+     {
+      "id": "l1",
+      "label": "«Chief Accountant — V. Gedde» (1917–18)"
+     },
+     {
+      "id": "l2",
+      "label": "«O. C. K. Gedde», samme kontor (1912)"
+     },
+     {
+      "id": "l3",
+      "label": "Siam Electric bogholder 1908–14, derefter Java"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "label": "Vilhelm — vandværket"
+     },
+     {
+      "id": "r2",
+      "label": "Begge brødre — Siam Electric"
+     },
+     {
+      "id": "r3",
+      "label": "Oluf — videre i Asien"
+     }
+    ],
+    "solution": [
+     [
+      "l1",
+      "r1"
+     ],
+     [
+      "l2",
+      "r2"
+     ],
+     [
+      "l3",
+      "r3"
+     ]
+    ],
+    "success": [
+     "Bogen (1986) og værket (1912) fortæller samme historie 74 år fra hinanden — det er en stærk kæde."
+    ],
+    "note": "[DOKUMENTERET] 1912-opslaget med de fulde forbogstaver er et samtidigt, uafhængigt belæg for, at Oluf arbejdede i broderens kontor.",
+    "successWho": "Johannes"
+   },
+   "karriere-raekkefoelge": {
+    "type": "order",
+    "title": "Vilhelms Bangkok-karriere",
+    "brief": "Sortér opslagene i den rækkefølge, årgangene viser dem.",
+    "wrongFeedback": "Hold årgangene adskilt — tramway-opslaget er det tidligste af disse.",
+    "rounds": [
+     {
+      "prompt": "Ældste opslag først.",
+      "cards": [
+       {
+        "id": "c1",
+        "label": "Siamese Tramway Co., accountant (1912)"
+       },
+       {
+        "id": "c2",
+        "label": "Chief Accountant, Water Works (1917–18)"
+       },
+       {
+        "id": "c3",
+        "label": "Auditor, Water Works (1924)"
+       },
+       {
+        "id": "c4",
+        "label": "Direktør, Nai Sok Tin Mining (1922–30)"
+       }
+      ],
+      "solution": [
+       "c1",
+       "c2",
+       "c4",
+       "c3"
+      ],
+      "wrongFeedback": "Auditor-opslaget er fra 1924 — tinmine-direktørerne går 1922–30."
+     }
+    ],
+    "success": [
+     "Fra tramwayens bogholderi til vandværkets revision til tinminen: hver årgang bekræfter den foregående."
+    ],
+    "note": "[DOKUMENTERET] Directory & Chronicle: tramway 1912; chief accountant 1917–18; direktør Nai Sok Tin 1922–30; auditor 1924.",
+    "successWho": "Johannes"
+   },
+   "kobe-slot": {
+    "type": "slot",
+    "title": "Hvad siger opslaget — og hvad siger det ikke?",
+    "brief": "Udfyld sætningen om Kobe-sporet med de rigtige ord.",
+    "wrongFeedback": "Værket nævner et forbogstav — ikke et fuldt navn.",
+    "template": "I Kobe 1918–22 står «{0}, manager» for Winkel & Gedde. Identifikationen med Oluf er {1}, og firmaets ejere skal findes i {2}.",
+    "blanks": [
+     {
+      "options": [
+       "O. Gedde",
+       "Oluf Gedde",
+       "O. C. K. Gedde"
+      ],
+      "correct": "O. Gedde"
+     },
+     {
+      "options": [
+       "en arbejdshypotese",
+       "dokumenteret",
+       "modbevist"
+      ],
+      "correct": "en arbejdshypotese"
+     },
+     {
+      "options": [
+       "Kraks Vejviser / Handelsregistret",
+       "kirkebogen",
+       "BACSA-indekset"
+      ],
+      "correct": "Kraks Vejviser / Handelsregistret"
+     }
+    ],
+    "success": [
+     "En arbejdshypotese er et spor — ikke en konklusion. Den bliver stående, indtil registret taler."
+    ],
+    "note": "[FORTOLKNING] Kobe-opslaget (1918–22) kan ikke identificeres med Oluf ud fra forbogstavet alene.",
+    "successWho": "Johannes"
+   },
+   "dato-routing": {
+    "type": "route",
+    "title": "Dødsdatoens konflikt",
+    "brief": "Vælg den kildevej, der kan afgøre konflikten — uden at slette den.",
+    "wrongFeedback": "En konflikt afgøres ikke ved at vælge den pænest lydende årstal.",
+    "steps": [
+     {
+      "prompt": "Nekrologen nævnes som bogens kilde. Hvor skal du læse den?",
+      "options": [
+       {
+        "id": "o1",
+        "label": "Danmarksposten, august 1931",
+        "correct": true,
+        "outcome": "Nekrologen i Danmarksposten august 1931 — bogens kilde for maj-datoen."
+       },
+       {
+        "id": "o2",
+        "label": "Danske i Udlandet 1935",
+        "outcome": "Også en bogens kilde (s. 342), men ikke nekrologen fra 1931."
+       },
+       {
+        "id": "o3",
+        "label": "BACSA's begravelsesindeks",
+        "outcome": "Indekset gav ingen træf på Gedde 19.11.2026 — det kan være ufuldstændigt."
+       }
+      ]
+     },
+     {
+      "prompt": "Konsulatregistret skal også inddrages. Hvor opbevares det?",
+      "options": [
+       {
+        "id": "p1",
+        "label": "Rigsarkivet, Udenrigsministeriets arkiv",
+        "correct": true,
+        "outcome": "Det danske konsulats registre i Bangkok ligger i Udenrigsministeriets arkiv i Rigsarkivet."
+       },
+       {
+        "id": "p2",
+        "label": "Landbohøjskolens kontor",
+        "outcome": "Landbohøjskolen leverede agronomdata — ikke konsulatsregistre."
+       },
+       {
+        "id": "p3",
+        "label": "Geheimearkivets genealogiske samling",
+        "outcome": "Denne samling brugte Thiset i 1882 — den er ikke Bangkok-konsulatets."
+       }
+      ]
+     },
+     {
+      "prompt": "Hvad gør du med familiens 22. november, mens konflikten står?",
+      "options": [
+       {
+        "id": "q1",
+        "label": "Opbevar begge årstalser som konflikt",
+        "correct": true,
+        "outcome": "Træet beholder sine datoer uændret; konflikten registreres — som kapitel 22 lærte."
+       },
+       {
+        "id": "q2",
+        "label": "Ret til maj nu",
+        "outcome": "For tidligt: nekrologen er læst som citation i bogen, ikke i original."
+       },
+       {
+        "id": "q3",
+        "label": "Slet november-datoen",
+        "outcome": "At slette en kilde er værre end at bevare en konflikt."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Kildenævnet står nu i orden: nekrolog i original, konsulatregister, og begge årstalser opbevaret som konflikt."
+    ],
+    "note": "[DOKUMENTERET] Dato-konflikten: 22.5.1931 (bog, Danmarksposten) mod 22.11.1931 (familie). Ingen af dem er valgt i træet.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 710,
+   "label": "Videre i arkivet",
+   "requires": [
+    "kontor-match",
+    "karriere-raekkefoelge",
+    "kobe-slot",
+    "dato-routing"
+   ],
+   "lockedSay": [
+    "Opslagsværket er stadig åbent på bordet — fire opgaver venter."
+   ],
+   "say": [
+    "Brødrene fra Provstlund står nu i værket år for år: tramway, vandværk, tinmine — og det delte kontor i 1912.",
+    "Kobe-sporet og maj/november-konflikten følger med — uafklaret, som det skal være, indtil registret og nekrologen er læst i original."
+   ]
+  }
+ },
+ {
+  "id": "ch26",
+  "order": 26,
+  "title": "Brevene fra 1657",
+  "place": "Møn — Kurland (læst i nutiden)",
+  "date": "1657–1782 — læst i nutiden",
+  "room": "street",
+  "worldWidth": 680,
+  "objective": "Læg de tre kancellibreve i rækkefølge med de rette folioer — og hold både Knuds og Charlottes identitet åben.",
+  "intro": [
+   "Møn, foråret 1657 og — 325 år senere — et læsesal i nutiden. Kancelliets brevbøger for 1657 ligger åbne: Skånske Tegnelser, bind 9, og Sjællandske Tegnelser, bind 34.",
+   "Tre steder i kalenderen står et navn: Knud Giedde. 50 mand i Lund. Præste- og fogedheste i et lens bogholderi. Og en orlov til en søsters begravelse i Norge. Kalenderen siger ikke, hvem han var — den siger blot, hvad der blev skrevet."
+  ],
+  "epilogue": [
+   "Ordlyden står nu i orden: 31. januar — 50 mand i Lund, som Knud Giedde hverver. 16. februar — heste til Knuds EGET kompagni, brevet stilet til Ove Giedde. 26. marts — orlov i 6–8 uger til søsters begravelsen i Norge.",
+   "Grammatikken er bevismaterialet: «sit kompagni» hører til Knud, «hans len» til Ove. Og Christoffer Giedde er en anden mand i et andet brev samme dag.",
+   "Arkivvejen er rettet: orloven ligger i SjT 34, fol. 30 — ikke SkT 9, fol. 30. De ældre bestillingslister pegede på det forkerte bind. Og Kurland-sporet venter i Thisets 1882-citation af et brev fra 1782: Charlotte von Geidem, kommandantens hustru — hendes forældre og fødested er ikke fundet."
+  ],
+  "conclusion": "Dokumenteret (trykt kalender, læst i Wikisources ukorrekturlæste tekstlag 5.12.2026): 31.1.1657 «Item om 50 mand i Lund, som Knud Giedde hverver» (SkT 9, 11; trykt s. 45) og til kommandanten i Malmø «Item om 50 mand af Knud Gieddes i Lund» (SkT 9, 12); 16.2.1657 til Ove Giedde «at Knud Giedde under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len» (SkT 9, 22; trykt s. 73), samme folio Christoffer Gieddes 50 mand i Helsingborg len; 26.3.1657 i Flensborg forlov i 6–8 uger til søsters begravelsen i Norge (SjT 34, 30; trykt s. 103). Charlotte von Geidem fra Kurland som Christian Geddes (kommandant på Møn, død 1707) hustru er oplyst i Hans Christopher Geddes brev til Bertouch 17.2.1782, citeret af Thiset 1882. Uafklaret: hvilken Knud Giedde kalenderen nævner (Ove Gieddes søn død 1707 er arbejdshypotese; major Knud Giedde død 1658 er en anden kandidat), hvem søsteren var (Regitze er hypotese), Charlottes fødested, forældre og slægtsnavn — og Trémoille-identifikationen er spekulation. Ingen kurlandsk adelslinje tilføjes.",
+  "keepsake": {
+   "id": "brevbogen-1657",
+   "name": "Minde om Kancelliets Brevbøger 1657"
+  },
+  "notes": [
+   "[DOKUMENTERET] 31.1.1657, trykt s. 45: «Item om 50 mand i Lund, som Knud Giedde hverver» (SkT 9, 11); til Wulf Hieronymus von Kratz, kommandant i Malmø: «Item om 50 mand af Knud Gieddes i Lund» (SkT 9, 12). Brevene er til kommissarierne og kommandanten — ikke til Knud selv.",
+   "[DOKUMENTERET] 16.2.1657, trykt s. 73: «at Knud Giedde under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len» (SkT 9, 22). «Sit kompagni» = Knuds; «hans len» = Oves len. Samme dag og folio: Christoffer Giedde skal have 50 mand til sit eget kompagni i Helsingborg len — to forskellige mænd.",
+   "[DOKUMENTERET] 26.3.1657, Flensborg, trykt s. 103: «Knud Giedde fik forlov i 6–8 uger til at rejse op til Norge til sin søsters begravelse» (SjT 34, 30). Rettet arkivvej: Sjællandske Tegnelser bind 34, folio 30 — ikke SkT 9, folio 30. SkT 9, fol. 26 er et andet brev samme dag (Niels Lykke og gønger).",
+   "[DOKUMENTERET] Kildestatus: den trykte kalender (Rigsarkivet 2002, red. Ole Degn) læst i Wikisources tekstlag 5.12.2026; siderne er endnu ikke korrekturlæst (pagequality 1); kopibøgerne (SkT 9, fol. 11, 12, 22; SjT 34, fol. 30) er ikke set.",
+   "[DOKUMENTERET] Charlotte von Geidem fra Kurland: oplyst i generalmajor Hans Christopher Geddes brev til Bertouch 17.2.1782, citeret af A. Thiset 1882 fra Geheimearkivets genealogisk-heraldiske arkiv. Søgename: von Geidem, von Geidern, von Geldern, von Geijder/Geider/Geidern.",
+   "[FORTOLKNING] At 1657-Knud er Ove Gieddes søn (død 1707) bygger på navn, år og officerstjenesten i 1657 — ikke kalenderen alene. At søsteren var Regitze Ovesdatter Giedde (død i Bergen 1.3.1657) er arbejdshypotese: datoen passer, men kalenderen beviser det ikke.",
+   "[FORTOLKNING] Trémoille-hypotesen (Charlotte Amalie de la Trémoille, 1652–1732, gift Aldenburg 1680) er en ubekræftet navnelighed fra en 2012-diskussion — ikke dokumentation."
+  ],
+  "npcs": [
+   {
+    "id": "knud-giedde",
+    "base": "man",
+    "name": "Knud Giedde",
+    "x": 240,
+    "look": {
+     "hair": "#3a2c20",
+     "cloth": "#4a5a6a",
+     "accent": "#b03030",
+     "boot": "#2a2622",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Knud Giedde. Kalenderen fra 1657 kender mig ved tre opslag — hverver i Lund, heste til kompagniet, orlov til en begravelse.",
+     "50 mand i Lund står i brevene til kommissarierne — ikke til mig. Kalenderen siger ikke min rang, min fars navn eller mit kompagni.",
+     "Før I kaller mig Oves søn, skal kopibøgerne tales. Kalenderen er en vejviser — ikke et vidnesbyrd."
+    ],
+    "after": [
+     "Søsteren i Norge? Brevet navngiver hende ikke. Regitzes dødsdato passer — men en dato er ikke et navn.",
+     "Og major Knud Giedde, død 1658? Vi er to mænd med samme navn. Forvekslingen er ældre end jer."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 290
+     },
+     {
+      "face": -1,
+      "t": 3
+     },
+     {
+      "walk": 240
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": 1
+     }
+    ]
+   },
+   {
+    "id": "christian-moen",
+    "base": "elder",
+    "name": "Christian Gedde, kommandant på Møn",
+    "x": 430,
+    "look": {
+     "hair": "#8a8a8a",
+     "cloth": "#3a4048",
+     "accent": "#b03030",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Christian Gedde — kommandant på Møn. Kalenderens Knud kaldte mig i 1657; jeg døde i 1707. Linjen mellem os står ikke skrevet endnu.",
+     "Min hustru hedder Charlotte von Geidem — fra Kurland. Det står i et brev, min søn skrev i 1782 — halvtreds år efter min død.",
+     "Bogen fra 1882 gengiver brevet. Men Kurland er et helt hertugdømme — brevet siger ikke, hvor i landet hun var fra."
+    ],
+    "after": [
+     "Vielsen? Møn, København — eller en garnison. Ingen af dem er læst endnu.",
+     "Søg adelsmatriklerne med alle stavemålene: Geidem, Geidern, Geldern, Geijder. Navne skifter hurtigere end kilder."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 470
+     },
+     {
+      "face": 1,
+      "t": 3
+     },
+     {
+      "walk": 430
+     }
+    ]
+   },
+   {
+    "id": "charlotte",
+    "base": "woman",
+    "name": "Charlotte von Geidem",
+    "x": 550,
+    "look": {
+     "hair": "#2a2018",
+     "cloth": "#5a4a6a",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Charlotte von Geidem — det er alt, brevet fra 1782 siger om mig, plus ét ord: Kurland.",
+     "Mine forældre, mit fødested, mit slægtsnavn — de står i hertugdømmets egne arkiver, hvis de står nogen steder.",
+     "Undlad at udfylde mig med en anden Charlottes liv. Det er ikke dokumentation — det er gerningens magi."
+    ],
+    "after": [
+     "Adelsmatrikler, Ritterbank, tyske kirkebøger — det er mine hylder. Søg dem alle, før I skriver mig i træet.",
+     "Hvis I ikke finder mig der, så lad linjen stå åben. Et tomt felt er mere ærligt end et gættet navn."
+    ],
+    "routine": [
+     {
+      "wait": 5
+     },
+     {
+      "walk": 590
+     },
+     {
+      "face": -1,
+      "t": 4
+     },
+     {
+      "walk": 550
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 660,
+    "text": "MØN"
+   },
+   {
+    "type": "fence",
+    "x": 120
+   },
+   {
+    "type": "crate",
+    "x": 340
+   },
+   {
+    "type": "tree",
+    "x": 560
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "brevene-raekkefoelge",
+    "x": 210,
+    "label": "Kalenderens tre opslag",
+    "prompt": "Læg de tre breve i rækkefølge",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Trykt s. 45: 50 mand i Lund. Trykt s. 73: heste til kompagniet. Trykt s. 103: orlov til Norge.",
+        "Kalenderens rækkefølge er karrierens rygrad — men den nævner hverken rang eller fars navn."
+       ]
+      }
+     },
+     {
+      "puzzle": "brev-raekkefoelge"
+     }
+    ]
+   },
+   {
+    "id": "folioerne",
+    "x": 300,
+    "label": "Foliohenvisningerne",
+    "prompt": "Match brev og arkivhenvisning",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "SkT 9, 11. SkT 9, 22. SjT 34, 30 — den sidste var fejlført i ældre lister som SkT 9, fol. 30.",
+        "Bestillingen skal gå til det rigtige bind — ellers står læsesalen med en akt, der handler om noget helt andet."
+       ]
+      }
+     },
+     {
+      "puzzle": "folio-match"
+     }
+    ]
+   },
+   {
+    "id": "grammatikken",
+    "x": 400,
+    "label": "Grammatikken i brevet",
+    "prompt": "Læs 16. februar-brevets ordlyd",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "«at Knud Giedde under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len».",
+        "«Sit kompagni» hører grammatisk til Knud — «hans len» er Oves, fordi brevet er stilet til ham. Og Christoffer Giedde er en anden mand."
+       ]
+      }
+     },
+     {
+      "puzzle": "grammatik-slot"
+     },
+     {
+      "note": "[DOKUMENTERET] 16.2.1657 (SkT 9, 22): «sit kompagni» = Knuds; «hans len» = Oves len; Christoffer Gieddes 50 mand er et separat brev samme dag."
+     }
+    ]
+   },
+   {
+    "id": "kurland-sporet",
+    "x": 510,
+    "label": "Kurland-sporet",
+    "prompt": "Følg brevet fra 1782 til hertugdømmet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hans Christopher Geddes brev til Bertouch, 17. februar 1782: Christian var gift med Charlotte von Geidem fra Kurland.",
+        "Fødested, forældre og slægtsnavn står ikke i brevet — de skal findes i hertugdømmets egne arkiver."
+       ]
+      }
+     },
+     {
+      "puzzle": "kurland-routing"
+     }
+    ]
+   },
+   {
+    "id": "bolig-doer",
+    "x": 465,
+    "label": "Kommandantboligen",
+    "prompt": "Gå ind i kommandantboligen",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En garnisonsbolig omkring 1700: kort over Møn på væggen, en kasse breve ved vinduet."
+       ]
+      }
+     },
+     {
+      "goto": "boligen",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "scenes": {
+   "boligen": {
+    "title": "Kommandantboligen på Møn",
+    "room": "parlour",
+    "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "brevskriver",
+      "base": "elder",
+      "name": "Brevskriveren fra 1782",
+      "x": 210,
+      "look": {
+       "hair": "#6a6a6a",
+       "cloth": "#3a4048",
+       "accent": "#d8c8a8",
+       "boot": "#2a2622",
+       "skin": "#e0b090"
+      },
+      "dialog": [
+       "Generalmajor Hans Christopher Gedde — i 1782 skrev jeg til Bertouch om slægten: min bedstefader Christian og hans Charlotte von Geidem fra Kurland.",
+       "Det er en familieoplysning fra en sønnesøn. Thiset gengav den i 1882 fra Geheimearkivets genealogiske arkiv.",
+       "En oplysning er en start — ikke en afslutning. Hertugdømmet skal tale før træet skriver navnet."
+      ],
+      "after": [
+       "Bestillingslisterne fra gamle dage fejlførte orloven til SkT 9, fol. 30. Ret altid vejviseren, før I bestiller.",
+       "Kopibøgerne er endnu ikke set. Kalenderen kan have sætningsfejl, indtil siderne er korrekturlæst."
+      ],
+      "routine": [
+       {
+        "anim": "write",
+        "t": 5,
+        "face": -1
+       },
+       {
+        "wait": 3
+       },
+       {
+        "walk": 170
+       },
+       {
+        "face": 1,
+        "t": 3
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "table",
+      "x": 120
+     },
+     {
+      "type": "drawers",
+      "x": 260
+     },
+     {
+      "type": "lampdesk",
+      "x": 280
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "kortet",
+      "x": 130,
+      "label": "Kortet over Møn",
+      "prompt": "Undersøg kortet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Møn fæstningssamfund omkring 1700: kommandanten, købstaden, kridtklinten mod øst.",
+          "Christian Gedde står som kommandant her til sin død i 1707 — det er hele hans arkivspor."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Christian Gedde: kommandant på Møn, død 1707 — omtalt i 1782-brevet, gengivet af Thiset 1882."
+       }
+      ]
+     },
+     {
+      "id": "bolig-ud",
+      "x": 30,
+      "label": "Ud til gaden",
+      "prompt": "Tilbage til gaden",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 500
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "puzzles": {
+   "brev-raekkefoelge": {
+    "type": "order",
+    "title": "Kalenderens tre opslag",
+    "brief": "Sortér opslagene efter dato — ældste først.",
+    "wrongFeedback": "Hold brevdatoerne adskilt: januar, februar, marts 1657.",
+    "rounds": [
+     {
+      "prompt": "Fra januar til marts 1657.",
+      "cards": [
+       {
+        "id": "c1",
+        "label": "50 mand i Lund, som Knud Giedde hverver (31.1.)"
+       },
+       {
+        "id": "c2",
+        "label": "Præste- og fogedheste til Knuds kompagni (16.2.)"
+       },
+       {
+        "id": "c3",
+        "label": "Forlov 6–8 uger til søsters begravelsen i Norge (26.3.)"
+       }
+      ],
+      "solution": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "wrongFeedback": "Kalenderens rækkefølge følger datoerne: 31. januar — 16. februar — 26. marts."
+     }
+    ],
+    "success": [
+     "Tre opslag, tre måneder 1657. Kalenderen kender ham kun ved, hvad der blev skrevet om ham."
+    ],
+    "note": "[DOKUMENTERET] Trykte sider 45, 73 og 103 — læst i Wikisources ukorrekturlæste tekstlag 5.12.2026.",
+    "successWho": "Johannes"
+   },
+   "folio-match": {
+    "type": "match",
+    "title": "Det rigtige bind og folio",
+    "brief": "Match hvert brev til dets korrekte arkivhenvisning.",
+    "wrongFeedback": "Orloven fejlførtes til SkT 9, fol. 30 — den ligger i SjT 34, fol. 30.",
+    "left": [
+     {
+      "id": "l1",
+      "label": "50 mand i Lund (31.1.1657)"
+     },
+     {
+      "id": "l2",
+      "label": "Heste til Knuds kompagni (16.2.1657)"
+     },
+     {
+      "id": "l3",
+      "label": "Orlov til søsters begravelsen (26.3.1657)"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "label": "SkT, 9, 11 (trykt s. 45)"
+     },
+     {
+      "id": "r2",
+      "label": "SkT, 9, 22 (trykt s. 73)"
+     },
+     {
+      "id": "r3",
+      "label": "SjT, 34, 30 (trykt s. 103)"
+     }
+    ],
+    "solution": [
+     [
+      "l1",
+      "r1"
+     ],
+     [
+      "l2",
+      "r2"
+     ],
+     [
+      "l3",
+      "r3"
+     ]
+    ],
+    "success": [
+     "Bestillingerne kan nu gå til de rigtige bind — og kopibøgerne er stadig ulæste."
+    ],
+    "note": "[DOKUMENTERET] Rettet arkivvej: orloven ligger i Sjællandske Tegnelser bind 34, folio 30 — ikke SkT 9, folio 30.",
+    "successWho": "Johannes"
+   },
+   "grammatik-slot": {
+    "type": "slot",
+    "title": "Hvem ejer brevets ord?",
+    "brief": "Udfyld aflæsningen af 16. februar-brevet.",
+    "wrongFeedback": "Læs sætningen igen: «sit» og «hans» peger på to forskellige mænd.",
+    "template": "Brevet er stilet til {0}; «sit kompagni» hører til {1}, og Christoffer Gieddes 50 mand er {2}.",
+    "blanks": [
+     {
+      "options": [
+       "Ove Giedde",
+       "Knud Giedde",
+       "von Kratz"
+      ],
+      "correct": "Ove Giedde"
+     },
+     {
+      "options": [
+       "Knud Giedde",
+       "Ove Giedde",
+       "Christoffer Giedde"
+      ],
+      "correct": "Knud Giedde"
+     },
+     {
+      "options": [
+       "et separat brev samme dag",
+       "det samme brev",
+       "en fejl i kalenderen"
+      ],
+      "correct": "et separat brev samme dag"
+     }
+    ],
+    "success": [
+     "En ældre note læste stedet som «Knud under Oves kompagni» — det var for stramt. Grammatikken skelner mændene."
+    ],
+    "note": "[DOKUMENTERET] SkT 9, 22: «sit kompagni» = Knuds; «hans len» = Oves len; Christoffer er en anden mand.",
+    "successWho": "Johannes"
+   },
+   "kurland-routing": {
+    "type": "route",
+    "title": "Fra brev til hertugdømme",
+    "brief": "Vælg den researchvej, der kan bekræfte eller afvise Charlotte — uden at udfylde hul med gæt.",
+    "wrongFeedback": "En 2012-diskussion er ikke en kilde — og et navnelighed er ikke en identitet.",
+    "steps": [
+     {
+      "prompt": "Først: hvor skal brevet fra 17.2.1782 læses?",
+      "options": [
+       {
+        "id": "o1",
+        "label": "Originalbrevet i Rigsarkivet (Geheimearkivets genealogisk-heraldiske arkiv)",
+        "correct": true,
+        "outcome": "Originalen viser stavemåden og eventuelle bilag — Thisets 1882-citation er en gengivelse."
+       },
+       {
+        "id": "o2",
+        "label": "Trémoille-diskussionen fra 2012",
+        "outcome": "Kun en ubekræftet hypotese — ingen dokumentation forbinder hende med Charlotte von Geidem."
+       },
+       {
+        "id": "o3",
+        "label": "1693-mønstringsrullen",
+        "outcome": "Møn-kompilationen bruger den om Christian — men læs originalen før personidentifikation."
+       }
+      ]
+     },
+     {
+      "prompt": "Så: hvor kan vielsen stå?",
+      "options": [
+       {
+        "id": "p1",
+        "label": "Møn, København eller et garnisons-/hofmiljø — ukendt",
+        "correct": true,
+        "outcome": "Ingen af dem er læst endnu; en original vielsesakt er den afgørende kilde."
+       },
+       {
+        "id": "p2",
+        "label": "Kurlands Ritterbank, afgjort",
+        "outcome": "Ritterbank-arkiverne er en prioriteret kilde — men ingen vielse er fundet dér endnu."
+       },
+       {
+        "id": "p3",
+        "label": "Kancelliets Brevbøger 1657",
+        "outcome": "Kalenderen handler om Knud i 1657 — ikke om vielsen mellem Christian og Charlotte."
+       }
+      ]
+     },
+     {
+      "prompt": "Til sidst: hvad må træet indeholde nu?",
+      "options": [
+       {
+        "id": "q1",
+        "label": "Charlotte som «oplyst i brev af 1782» — ingen kurlandsk linje",
+        "correct": true,
+        "outcome": "Familieoplysningen opbevares med proveniens; ingen adelslinje tilføjes før en originalkilde taler."
+       },
+       {
+        "id": "q2",
+        "label": "Charlotte som de la Trémoille",
+        "outcome": "Spekulation — ikke dokumenteret."
+       },
+       {
+        "id": "q3",
+        "label": "En kurlandsk adelsmatrikellinje",
+        "outcome": "Ingen konkret kurlandsk adelslinje må tilføjes, før en vielses-, dåbs-, skifte- eller adelsregisterkilde identificerer hende."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Vejstanden står nu: originalbrev → vielsesakt → kurlandske matrikler med alle navnevarianter — og træet lader sporet stå åbent."
+    ],
+    "note": "[DOKUMENTERET] Charlotte von Geidem: fødested, forældre og slægtsnavn uafklaret; søg Geidem/Geidern/Geldern/Geijder i kurlandske adels- og kirkebøger.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 670,
+   "label": "Videre i arkivet",
+   "requires": [
+    "brev-raekkefoelge",
+    "folio-match",
+    "grammatik-slot",
+    "kurland-routing"
+   ],
+   "lockedSay": [
+    "Kalenderens tre opslag, grammatikken og Kurland-sporet venter."
+   ],
+   "say": [
+    "Kalenderen fra 1657 er nu læst som den er: tre opslag, to mænd ved navn Giedde, en orlov og en begravelse uden navn.",
+    "Kurland-sporet følger med — åbent, som det skal være, indtil originalbrevet, vielsen og hertugdømmets matrikler er læst."
+   ]
+  }
+ },
+ {
+  "id": "ch27",
+  "order": 27,
+  "title": "To årstalser",
+  "place": "Tyrstinggaard — St. Croix — Eldorado (læst i nutiden)",
+  "date": "1875–1954 — læst i nutiden",
+  "room": "farm",
+  "worldWidth": 680,
+  "objective": "Stil de to kilderfamiljer side om side — og hold dispositionen: ingen sammenlægning, ingen rettede datoer, fødselsdagskandidat med proveniens.",
+  "intro": [
+   "Tyrstinggaard ved Brædstrup, efteråret 1875. Trap skriver, at Provstlund netop er solgt til «Forp. E. H. Gedde paa Tyrstinggd.» — og to år senere fødes Vilhelm på Provstlund, som det står i bogen om danskerne i Siam.",
+   "I nutiden ligger to fortegnelser side om side: slægtsopgørelsen skriver 15. november 1876 og dødsåret 1951. Landbohøjskolens fortegnelse fra 1944 skriver 15. november 1875 på Tyrstinggaard — og dødsfaldet 19. juli 1954, bekræftet to gange. Samme dag og måned, forskellige år. Én mand — eller to?"
+  ],
+  "epilogue": [
+   "Den trykte karriere står nu i orden: landbrugskandidat 1896 — forsøgsleder på St. Croix 1915–22 (kapitel ti's eksperimentstation!) — plantageejer i Argentina fra 1923 — formand for sygekassen i Eldorado 1926–31 — vicepræsident for menigheden 1931.",
+   "Familien skriver: udvandret 1922 med Olivia og to børn, død 1951. Fortegnelsen skriver: plantageejer fra 1923, død 19.7.1954, bekræftet af Personhistorisk Tidsskrift 1956.",
+   "Fadersporet er en arbejdshypotese med proveniens: Trap dokumenterer forpagteren «E. H. Gedde paa Tyrstinggd.» i 1875, og Danske i Siam identificerer Edvard Hammer Gedde som forpagter og far til Vilhelm og Oluf — men ingen trykt kilde siger, at Emil er hans søn. Kirkebogens dåbsindførsel er den afgørende kilde. Indtil da: datoerne bevares, ingen relationer ændres."
+  ],
+  "conclusion": "Dokumenteret: to kildefamiljer for Emil Ludvig Edvard/Eduard Gedde. Familien (slægtsopgørelse, Link-Lives 23-1448261 / 12-2288945 / 7-1280759, billedhenvisninger B9886 og B9790): født 15.11.1876, død 1951, udvandret 1922 med Olivia (f. Eddelsen) og to børn. Trykt (Danske Landbrugskandidater 1944 s. 75 nr. 563; 1955 s. 90 nr. 711; PHT 1956 s. 14): født 15.11.1875 på Tyrstinggaard ved Brædstrup, «S. a. Forp. E.G.», landbrugskandidat 1896, forsøgsleder St. Croix 1915–22, klubformand 1919–22, plantageejer Argentina fra 1923, sygekasseformand Eldorado 1926–31, menighedens vicepræsident 1931, død 19.7.1954. Trap 1926 VII s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884; Danske i Siam 1986 s. 135/175: Edvard Hammer Gedde (1845–1925) og Vitta Ludvigsen (1847–1927) som forældre til Vilhelm (f. 1878) og Oluf (f. 1879) på Provstlund. Uafklaret: om 1875–1954 og 1876–1951 er samme mand (arbejdshypotese: meget sandsynligt, men to personer er ikke udelukket), og hvem forpagteren E.G. var — Edvard Hammer er en stærk faderkandidat, men ingen trykt kilde siger faderskabet direkte. Datoerne bevares uændret; ingen sammenlægning.",
+  "keepsake": {
+   "id": "landbrugskandidaterne-1944",
+   "name": "Minde om opslaget i Danske Landbrugskandidater 1944"
+  },
+  "notes": [
+   "[DOKUMENTERET] Familiekilder: maskinskrevne slægtsopgørelse — født 15.11.1876, død 1951, udvandret 1922 med Olivia og to børn; Link-Lives-registreringerne 23-1448261, 12-2288945, 7-1280759; Udvandrerarkivets billedhenvisninger B9886 (PH-1983-1307) og B9790 (PH-1983-1334).",
+   "[DOKUMENTERET] Danske Landbrugskandidater (1944), s. 75, nr. 563: Emil Ludvig Eduard Gedde, født 15.11.1875 på Tyrstinggaard ved Brædstrup, «S. a. Forp. E.G.», landbrugskandidat 1896, forsøgsleder St. Croix 1915–22, formand St. Croix danske Klub og Læseforening 1919–22, plantageejer Argentina fra 1923, formand Sygekassen i Eldorado 1926–31, vicepræsident luthersk menighed 1931, Puerto Eldorado, Misiones. Forordet: fødselsdata og dimissionsår fra Landbohøjskolens kontor; poster via spørgeskemaer.",
+   "[DOKUMENTERET] Dødsdatoen 19.7.1954 bekræftes uafhængigt: Danske Landbrugskandidater (1955), s. 90, nr. 711; Niels Friis, Dødsfald i Danmark i Aaret 1954, PHT 76. årgang (1956), trykt s. 14: «Gedde, Eduard, Plantageejer, Eldorado, Missiones, 19.7.»",
+   "[DOKUMENTERET] Trap, Kongeriget Danmark, 4. udgave, VII (1926), trykt s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884. Danske i Siam (1986), s. 135/175: Edvard Hammer Gedde (1845–1925) og Vitta Ludvigsen (1847–1927) som forældre til Vilhelm (f. 28.11.1878 på Provstlund) og Oluf (f. 20.12.1879 på Provstlund).",
+   "[FORTOLKNING] Fadersporet: initialerne E.G./E.H., efternavnet, forpagterrollen, Tyrstinggaard i 1875 og børnenes fødsler på Provstlund gør Edvard Hammer til en stærk faderkandidat — men ingen trykt kilde siger, at Emil er hans søn. Den afgørende kilde er Tyrsting kirkebogs fødselsindførsel for 15.11.1875.",
+   "[FORTOLKNING] Disposition: personposten bevares med 15.11.1876 / 1951; identiteten med den trykte 1875–1954-person markeres som uafklaret; arbejdshypotese: meget sandsynligt samme person, familieårstalene sandsynligvis fejlbehæftede; to personer er en sekundær forklaring; ingen relationer ændres.",
+   "[DOKUMENTERET] Eldorado i PHT 1956 er stedlig tilknytning — ikke sikkert dokumenteret dødssted."
+  ],
+  "npcs": [
+   {
+    "id": "emil",
+    "base": "man",
+    "name": "Emil Ludvig Edvard/Eduard Gedde",
+    "x": 260,
+    "look": {
+     "hair": "#2a2018",
+     "cloth": "#4a5a44",
+     "accent": "#c8b060",
+     "boot": "#2a2622",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Ét navn, to stavninger og to sæt årstalser. Familien skriver Edvard — 1876 til 1951. Fortegnelsen skriver Eduard — født 1875 på Tyrstinggaard, død 19. juli 1954.",
+     "Fortegnelsen kender min karriere: landbrugskandidat 1896. Forsøgsleder på St. Croix 1915–22. Plantageejer i Eldorado fra 1923.",
+     "Men hvem der var min far, siger den trykte linje ikke — bare «S. a. Forp. E.G.» Initialerne skal kirkebogen svare på."
+    ],
+    "after": [
+     "Sygekassen og menigheden i Eldorado? Det står i spørgeskemaerne — Landbohøjskolens kontor trak dem ind.",
+     "Hvis kirkebogen siger 1875, er familiens år forkerte. Hvis den siger 1876, er der to mænd. Ingen af os kan svare endnu."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 310
+     },
+     {
+      "face": -1,
+      "t": 3
+     },
+     {
+      "walk": 260
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": 1
+     }
+    ]
+   },
+   {
+    "id": "olivia",
+    "base": "woman",
+    "name": "Olivia (Johanne Marie Olivia f. Eddelsen)",
+    "x": 480,
+    "look": {
+     "hair": "#4a3a2a",
+     "cloth": "#6a4a5a",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Olivia — født Eddelsen. Familien opgør: udvandret til Argentina i 1922 med manden og to børn.",
+     "I billedregistret står der henvisninger: B9886 og B9790. Fotografiet skal frem — og billedteksten med det.",
+     "To årstalser for én rejsedag? Derfor skal udvandringskontrakten læses i original."
+    ],
+    "after": [
+     "Familiekopien husker 1951. Fortegnelsen og PHT husker 19. juli 1954. Kirkebogen og den argentinske dødsakt må vise hvem der husker rigtigt.",
+     "Børnene nævnes uden navne i kilderne — det er, hvor privatlivet begynder."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 520
+     },
+     {
+      "face": -1,
+      "t": 3
+     },
+     {
+      "walk": 480
+     }
+    ]
+   },
+   {
+    "id": "vitta",
+    "base": "elder",
+    "name": "Vitta Dorthea Henriette Mathilde Ludvigsen",
+    "x": 560,
+    "look": {
+     "hair": "#8a8a8a",
+     "cloth": "#3a4048",
+     "accent": "#d8c8a8",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Vitta Ludvigsen, gift med Edvard Hammer Gedde. Bogen om danskerne i Siam identificerer os som forældre til Vilhelm og Oluf — begge født på Provstlund.",
+     "Traps danske topografi skriver, at Provstlund i 1875 blev solgt til «Forp. E. H. Gedde paa Tyrstinggd.» — og i 1884 videre.",
+     "Initialerne matcher fortegnelsens «Forp. E.G.» — men at en forpagter står i et amt, gør ham ikke til nogen bestemt persons far."
+    ],
+    "after": [
+     "Kirkebogen i Tyrsting sogn er den afgørende kilde: dåbsindførslen for 15. november 1875 — og 1876, hvis den findes.",
+     "Slægtskab skrives med aktens dato og navne — ikke med initialernes mønster. Bevis eller intet."
+    ],
+    "routine": [
+     {
+      "wait": 5
+     },
+     {
+      "walk": 600
+     },
+     {
+      "face": -1,
+      "t": 4
+     },
+     {
+      "walk": 560
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 660,
+    "text": "TYRSTINGGAARD"
+   },
+   {
+    "type": "fence",
+    "x": 140
+   },
+   {
+    "type": "cart",
+    "x": 380
+   },
+   {
+    "type": "well",
+    "x": 610
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "to-kilder",
+    "x": 230,
+    "label": "To kildefamiljer",
+    "prompt": "Stil slægtsopgørelsen og fortegnelsen side om side",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Familien: Edvard, 1876–1951, udvandret 1922 med Olivia og to børn. Fortegnelsen: Eduard, født 15.11.1875 på Tyrstinggaard, død 19.7.1954.",
+        "Samme dag og måned i fødslen. Forskellige år. Konflikten skal opbevares — ikke glattes."
+       ]
+      }
+     },
+     {
+      "puzzle": "kilder-match"
+     }
+    ]
+   },
+   {
+    "id": "karrieren",
+    "x": 320,
+    "label": "Den trykte karriere",
+    "prompt": "Læg karriereårstallene i rækkefølge",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Fortegnelsen fra 1944 lister årstallene: 1896, 1915–22, 1919–22, 1923, 1926–31, 1931.",
+        "St. Croix-årene er kapitel ti's eksperimentstation — og Eldorado-årene er kapitel elleves by."
+       ]
+      }
+     },
+     {
+      "puzzle": "karriere-raekkefoelge"
+     }
+    ]
+   },
+   {
+    "id": "traps-spor",
+    "x": 430,
+    "label": "Traps topografi",
+    "prompt": "Læs Traps citation korrekt",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Trap 1926, VII, s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884.",
+        "Danske i Siam placerer Vilhelm og Olufs fødsler på Provstlund i 1878 og 1879 — inde i købetiden. Mønsteret er stærkt, men det er ikke et vidnesbyrd."
+       ]
+      }
+     },
+     {
+      "puzzle": "trap-slot"
+     },
+     {
+      "note": "[DOKUMENTERET] Trap 1926 VII s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884."
+     }
+    ]
+   },
+   {
+    "id": "afgoerelsen",
+    "x": 530,
+    "label": "Afgørelsens vej",
+    "prompt": "Planlæg den kildevej, der kan afgøre konflikten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kirkebog i Tyrsting. Udvandrerarkivets original. Argentinsk dødsakt. Originalbillederne B9886 og B9790.",
+        "Hver af dem kan tale for én af årstals-sætningerne — og ingen af dem er læst endnu."
+       ]
+      }
+     },
+     {
+      "puzzle": "afgoerelse-routing"
+     }
+    ]
+   },
+   {
+    "id": "storstue-doer",
+    "x": 585,
+    "label": "Forpagterens storstue",
+    "prompt": "Gå ind i storstuen",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "I 1875 satte en forpagterfamilieregnskaber her: kvæg, korn, kontrakter — og en plads i Traps amtstabel."
+       ]
+      }
+     },
+     {
+      "goto": "storstuen",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "scenes": {
+   "storstuen": {
+    "title": "Forpagterens storstue, Tyrstinggaard",
+    "room": "storstue",
+    "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "kontormand",
+      "base": "man",
+      "name": "Kontormanden fra Landbohøjskolen",
+      "x": 200,
+      "look": {
+       "hair": "#3a3a3a",
+       "cloth": "#5a5a62",
+       "accent": "#d8c8a8",
+       "boot": "#2a2622",
+       "skin": "#e8b088"
+      },
+      "dialog": [
+       "Fortegnelsens forord forklarer proveniensen: fødselsdata og dimissionsår kom fra Landbohøjskolens kontor.",
+       "Stillinger og tillidsposter kom via spørgeskemaer — sendt ud til de opgivne adresser, som Puerto Eldorado, Misiones.",
+       "Forkortelseslisten er vigtig: «S. a.» betyder «Søn af», «Forp.» betyder «Forpagter». Vi trykker kun, hvad spørgeskemaerne returnerede."
+      ],
+      "after": [
+       "Derfor kan fødselsåret være kontorets arkivfejl — eller familiens fejl. Vi er kilder, ikke dommere.",
+       "1955-udgaven korrigerede dødsdatoen til 19. juli — og PHT 1956 bekræftede den uafhængigt."
+      ],
+      "routine": [
+       {
+        "anim": "write",
+        "t": 5,
+        "face": -1
+       },
+       {
+        "wait": 3
+       },
+       {
+        "walk": 150
+       },
+       {
+        "face": 1,
+        "t": 3
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "table",
+      "x": 120
+     },
+     {
+      "type": "crate",
+      "x": 270
+     },
+     {
+      "type": "lampdesk",
+      "x": 290
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "forkortelserne",
+      "x": 130,
+      "label": "Forkortelseslisten",
+      "prompt": "Undersøg fortegnelsens forkortelser",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "«S. a. Forp. E.G.» — søn af en forpagter med initialerne E.G. Det er alt, fortegnelsen siger om faderen.",
+          "Initialernes mønster møder Traps «Forp. E. H. Gedde» — stærkt, men stadig et mønster."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] 1944-fortegnelsen s. 75 nr. 563: «S. a. Forp. E.G.» — forordet: fødselsdata fra Landbohøjskolens kontor; poster via spørgeskemaer."
+       }
+      ]
+     },
+     {
+      "id": "gaard-doer",
+      "x": 30,
+      "label": "Ud til gården",
+      "prompt": "Tilbage til gårdspladsen",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 620
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "puzzles": {
+   "kilder-match": {
+    "type": "match",
+    "title": "Hvem skriver hvad?",
+    "brief": "Match hver oplysning til dens kilderfamilje.",
+    "wrongFeedback": "Hold proveniensen adskilt — slægtsopgørelsen og fortegnelsen er to forskellige kilderfamiljer.",
+    "left": [
+     {
+      "id": "l1",
+      "label": "Født 15.11.1876, død 1951"
+     },
+     {
+      "id": "l2",
+      "label": "Født 15.11.1875 på Tyrstinggaard"
+     },
+     {
+      "id": "l3",
+      "label": "Forsøgsleder St. Croix 1915–22"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "label": "Familien — slægtsopgørelsen"
+     },
+     {
+      "id": "r2",
+      "label": "Fortegnelsen — Landbohøjskolen 1944"
+     },
+     {
+      "id": "r3",
+      "label": "Fortegnelsen — og St. Croix-klubbens år 1919–22"
+     }
+    ],
+    "solution": [
+     [
+      "l1",
+      "r1"
+     ],
+     [
+      "l2",
+      "r2"
+     ],
+     [
+      "l3",
+      "r3"
+     ]
+    ],
+    "success": [
+     "To kildefamiljer, samme dag og måned i fødslen — og to forskellige årstals-sætninger."
+    ],
+    "note": "[DOKUMENTERET] Familien: 15.11.1876 / 1951. Fortegnelsen: 15.11.1875 / 19.7.1954. Ingen af dem er ændret.",
+    "successWho": "Johannes"
+   },
+   "karriere-raekkefoelge": {
+    "type": "order",
+    "title": "Den trykte karriere",
+    "brief": "Sortér de trykte milepæle kronologisk.",
+    "wrongFeedback": "Hold årene adskilt: 1896 før St. Croix; Eldorado-plantagen efter 1923.",
+    "rounds": [
+     {
+      "prompt": "Fra kandidat til menighedsbestyrelse.",
+      "cards": [
+       {
+        "id": "c1",
+        "label": "Landbrugskandidat (1896)"
+       },
+       {
+        "id": "c2",
+        "label": "Forsøgsleder på St. Croix (1915–22)"
+       },
+       {
+        "id": "c3",
+        "label": "Plantageejer i Argentina (fra 1923)"
+       },
+       {
+        "id": "c4",
+        "label": "Formand for Sygekassen i Eldorado (1926–31)"
+       }
+      ],
+      "solution": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "wrongFeedback": "Plantageejerne starter i 1923 — St. Croix-årene slutter 1922."
+     }
+    ],
+    "success": [
+     "Karrieren fortæller kapitel ti og elleves historie igen — fra eksperimentstationens felter til Misiones' plantage."
+    ],
+    "note": "[DOKUMENTERET] Danske Landbrugskandidater 1944 s. 75 nr. 563: 1896; St. Croix 1915–22; klub 1919–22; plantage fra 1923; sygekasse 1926–31; menighed 1931.",
+    "successWho": "Johannes"
+   },
+   "trap-slot": {
+    "type": "slot",
+    "title": "Traps citation, ord for ord",
+    "brief": "Udfyld Traps oplysning om Provstlund.",
+    "wrongFeedback": "Trap skriver om et køb i 1875 — og et salg i 1884.",
+    "template": "Trap (1926, VII, s. 414): Provstlund blev i {0} solgt til «Forp. {1} paa Tyrstinggd.», som solgte gården videre i {2}.",
+    "blanks": [
+     {
+      "options": [
+       "1875",
+       "1876",
+       "1884"
+      ],
+      "correct": "1875"
+     },
+     {
+      "options": [
+       "E. H. Gedde",
+       "E. G. Ludvigsen",
+       "Eduard Gedde"
+      ],
+      "correct": "E. H. Gedde"
+     },
+     {
+      "options": [
+       "1884",
+       "1875",
+       "1878"
+      ],
+      "correct": "1884"
+     }
+    ],
+    "success": [
+     "Købtiden 1875–1884 dækker Vilhelms og Olufs fødsler på Provstlund — mønsteret møder fortegnelsens initialer, men beviser ingenting."
+    ],
+    "note": "[DOKUMENTERET] Trap 1926 VII s. 414 + Danske i Siam 1986 s. 135/175: forpagtersporet og børnenes fødsler tæt på hinanden i tid og sted.",
+    "successWho": "Johannes"
+   },
+   "afgoerelse-routing": {
+    "type": "route",
+    "title": "Konfliktens kildevej",
+    "brief": "Vælg den korrekte rækkefølge af afgørende kilder — uden at rette noget endnu.",
+    "wrongFeedback": "En identitet afgøres af originalakt, ikke af den pænest lydende årstal.",
+    "steps": [
+     {
+      "prompt": "Den afgørende kilde for fødselsåret?",
+      "options": [
+       {
+        "id": "o1",
+        "label": "Tyrsting kirkebogs fødselsindførsel (15.11.1875 / 1876)",
+        "correct": true,
+        "outcome": "Kirkebogens dåbsindførsel med forpagterens navn — den afgør, om der er én eller to fødsler."
+       },
+       {
+        "id": "o2",
+        "label": "Traps bind VII",
+        "outcome": "Trap dokumenterer forpagtersporet — ikke fødselsdatoen."
+       },
+       {
+        "id": "o3",
+        "label": "Danske i Siam (1986)",
+        "outcome": "Bogen identificerer Vilhelms og Olufs forældre — ikke Emils fødselsår."
+       }
+      ]
+     },
+     {
+      "prompt": "Den afgørende kilde for dødsdatoen?",
+      "options": [
+       {
+        "id": "p1",
+        "label": "Argentinsk civil dødsakt (1951 og 19.7.1954 sammenholdt)",
+        "correct": true,
+        "outcome": "Dødsakt med forældre, ægtefælle, alder, bopæl og anmelder — den kan matche manden."
+       },
+       {
+        "id": "p2",
+        "label": "PHT 1956, s. 14, alene",
+        "outcome": "PHT bekræfter 19.7.1954 — men angiver ikke slægtskab; Eldorado er stedlig tilknytning, ikke dødssted."
+       },
+       {
+        "id": "p3",
+        "label": "Familiens slægtsopgørelse",
+        "outcome": "Netop denne kilde er i konflikt — den kan ikke afgøre sig selv."
+       }
+      ]
+     },
+     {
+      "prompt": "Og udvandringsåret 1922 — hvad skal kontrolleres?",
+      "options": [
+       {
+        "id": "q1",
+        "label": "Udvandrerarkivets originalkontrakt + billederne B9886/B9790",
+        "correct": true,
+        "outcome": "Kontraktens navn, alder og fødselsdato sammenholdes med hustruen Olivia og de to børn; billedteksterne læses."
+       },
+       {
+        "id": "q2",
+        "label": "Link-Lives-registreringerne er nok",
+        "outcome": "De tre registreringer (23-1448261, 12-2288945, 7-1280759) skal genåbnes — ikke bruges som afslutning."
+       },
+       {
+        "id": "q3",
+        "label": "Danske Landbrugskandidater 1955",
+        "outcome": "1955-udgaven giver dødsdatoen — ikke udvandringens original."
+       }
+      ]
+     },
+     {
+      "prompt": "Hvad gør du med personposten, mens kilderne læses?",
+      "options": [
+       {
+        "id": "r1",
+        "label": "Bevar 15.11.1876 / 1951 — ingen relationer ændres",
+        "correct": true,
+        "outcome": "Dispositionen: datoerne bevares, identiteten markeres som uafklaret, ingen sammenlægning."
+       },
+       {
+        "id": "r2",
+        "label": "Ret til 1875 / 1954 nu",
+        "outcome": "For tidligt — kirkebogen og dødsakten er ikke læst."
+       },
+       {
+        "id": "r3",
+        "label": "Opret en ny person for 1875–1954",
+        "outcome": "Ingen ny person oprettes, før primærkilderne skelner mellem de to muligheder."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Kildevejen står i orden: kirkebog → dødsakt → udvandreroriginal → billeder — og personposten er urørt indtil da."
+    ],
+    "note": "[FORTOLKNING] Disposition: personposten bevares med 15.11.1876 / 1951; arbejdshypotese «meget sandsynligt samme person»; to personer er en sekundær forklaring.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 670,
+   "label": "Videre i arkivet",
+   "requires": [
+    "kilder-match",
+    "karriere-raekkefoelge",
+    "trap-slot",
+    "afgoerelse-routing"
+   ],
+   "lockedSay": [
+    "De to fortegnelser venter på at blive stilt side om side."
+   ],
+   "say": [
+    "To årstals-sætninger, samme dag og måned, én karriere gennem St. Croix og Eldorado — og en forpagter ved navn E. H. Gedde i Traps topografi.",
+    "Dispositionen følger med: datoerne bevares, fadersporet er en arbejdshypotese med proveniens, og kirkebogen i Tyrsting forbliver den afgørende kilde."
+   ]
+  }
  }
 ];
 // ===CHAPTERS:END===
