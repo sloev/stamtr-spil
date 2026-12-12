@@ -25,6 +25,9 @@ base, Herlufmagle field and thatch roofs are repaired).
 | 15 Silkeborg (ch18) | `silkeborg_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
 | 16 Helsingør/Kronborg (ch20) | `helsingor_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
 | 17 Herlufmagle (ch23) | `herlufmagle_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 18 Bangkok (ch25) | `bangkok_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 19 Møn/Baltic (ch26) | `moen_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
+| 20 Tyrstinggaard (ch27) | `tyrsting_2x2_import.png` | 2×2 | 256×192 | 4 | 2048×1536 |
 
 Cell order is row-major, left to right, top to bottom, matching the prompt.
 
@@ -38,10 +41,16 @@ Cell order is row-major, left to right, top to bottom, matching the prompt.
 - Silkeborg (ch18): water mill with undershot wheel, heath and peat stack, paper-mill hall and chimney, husmandshuse row. This sheet keeps painted scene backgrounds (river, heath plain) — treat cells 1–2 as backdrop tiles, not isolated cut-outs.
 - Helsingør (ch20): Kronborg corner tower, rampart with cannon, barracks wing (door in the centre of cell 3), harbour quay.
 - Herlufmagle (ch23): manor wing (portico door in the centre of cell 1), gate avenue, grain field and oak, stuehuse row.
+- Bangkok (ch25): Siam Electric office facade (louvred shutters, door in the centre of cell 1), river quay with rice barge and far temple roofs, electric tram under catenary poles, brick water-works pumping station. Cells 2–4 keep painted scene backgrounds (river, street, foliage) — treat them as backdrop tiles.
+- Møn (ch26): garrison commandant house (door in the centre of cell 1), chalk cliffs with rowboat, earthwork bastion with cannon, Courland manor with birches.
+- Tyrstinggaard (ch27): tenant farm house with well, lake with reeds below wooded hills, thatched barn and grain stooks with cart, emigrant quay with steamer and luggage.
 
 Chapters 19, 21 and 24 play in the archive room, which the existing code art
 fits (same call as sheets 6–12: no sheet needed). Chapter 22 reuses the
-Fredrikstad sheet.
+Fredrikstad sheet. Chapters 25–27 read their location identity from the
+runtime `LOOKS` table in `docs/rooms.js` (palettes, landmark painters and
+themed office — see `docs/SPRITESHEET_PROMPTS_25_27.md`); the three new
+sheets above are the matching source art.
 
 ## Status
 
