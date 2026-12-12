@@ -99,8 +99,3 @@ tools/
 - Scaling: uniform integer device-pixel scale; letterboxed centered canvas;
   tested at 1280×720, 1920×1080 and 360×800 (portrait).
 - Debug/test hook: `window.SPOR_DEBUG` (mode, dialog index, puzzle state, save).
-
-## Legacy
-
-`legacy-index.html` / `legacy-game.js` / `legacy-style.css` are the old prototype,
-kept for reference and not linked from the new game.

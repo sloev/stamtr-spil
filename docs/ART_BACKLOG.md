@@ -112,9 +112,10 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
    brick Fuglslev farmhouse, half-timbered Herlufmagle stuehuse). Extend
    `B.*` building configs per look.
 4. **Journal and UI artwork.** Dialogue boxes, journal pages and buttons
-   are functional but plain (VT323 + boxes). The processed journal/UI
-   board (`docs/assets/processed/`) has frame/icon references worth
-   adapting. Readability must not regress.
+   are functional but plain (VT323 + boxes). The old processed
+   journal/UI board was removed in the repo tidy-up and is still in git
+   history if its frame/icon references are wanted. Readability must not
+   regress.
 5. **NPC prompt sheets.** `assets/spritesheets/npc/` (user-provided
    pipeline, zip + contact sheet) stays as-is; wiring the 9 documented
    bases into the runtime is a separate integration task with its own

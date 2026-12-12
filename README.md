@@ -48,7 +48,7 @@ All art is procedural pixel art drawn at native resolution — no vector or smoo
 **Play it:** [sloev.github.io/stamtr-spil](https://sloev.github.io/stamtr-spil/)
 **How it works and how to write a new chapter:** [docs/README.md](docs/README.md) and [docs/chapters/TEMPLATE.md](docs/chapters/TEMPLATE.md) — the chapter pipeline validates research integrity and rebuilds the game content from markdown sources.
 
-See [the product and technical plan](docs/PLAN.md) and [the adventure vertical-slice plan](docs/VERTICAL_SLICE_PLAN.md) for direction and acceptance criteria. The [asset inventory](docs/ASSET_INVENTORY.md) records concept material and production requirements.
+See [the product and technical plan](docs/PLAN.md) and [the adventure vertical-slice plan](docs/VERTICAL_SLICE_PLAN.md) for direction and acceptance criteria.
 
 ## Related projects
 
