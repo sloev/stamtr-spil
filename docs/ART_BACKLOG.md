@@ -102,10 +102,21 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
    `base` fields in the chapter markdown and `build_chapters.py`
    validation. Palette variety already carries a lot; do bases before
    touching frame size.
-2. **Critter sheet QA.** The toucan/mongoose rows still read poorly at
-   game size (documented in the animals README before this pass). Redraw
-   the four poses per animal against the per-row palettes; the 2x export
-   is done, the maps need redrawing.
+2. **Critter maps redrawn [FIXED].** The seven runtime animals in
+   `CRIT` (rooms.js) were blobs: single-px combs, no eyes, stick legs.
+   Every frame was redrawn facing right with real anatomy — hen (comb,
+   eye, wing band, peck reaching the ground), cat (ears, green eye,
+   curled tail, four-paw walk), dog (raised tail, ear, muzzle, chest
+   highlight, two-row legs), cow (horns, eye, muzzle, udder, tail tuft,
+   leg stride, graze reaching grass), sheep (wool shading, black face
+   with eye, graze to the ground), goose (neck curve, hiss with the
+   neck stretched out) and horse (mane, eye, muzzle, hooves, a grazing
+   `down` frame that reaches the grass). Frame names and the engine's
+   `critterFrame()` contract unchanged; validated for uniform widths,
+   ground contact and palette coverage by `scripts/render_critters_node.js`
+   (proof sheet + browser screenshots in ch01/ch08/ch17). The unused
+   import-sheet toucan/mongoose rows stay as documentation of the
+   user-provided pipeline.
 3. **Building variety inside themed chapters.** Landmarks carry identity,
    but the `house()` shells (Nybøl barn/house) still appear in themed
    chapters where a local building style would be better (e.g. yellow-
