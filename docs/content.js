@@ -12641,6 +12641,1822 @@ window.SPOR_CHAPTERS = [
     "Dispositionen følger med: datoerne bevares, fadersporet er en arbejdshypotese med kildeangivelse, og kirkebogen i Tyrsting forbliver den afgørende kilde."
    ]
   }
+ },
+ {
+  "id": "ch28",
+  "order": 28,
+  "title": "To Frederik Ejler",
+  "place": "København — Rigsarkivet (læst i nutiden)",
+  "date": "1683 — 1782 — 1913 (læst i nutiden)",
+  "room": "archive",
+  "worldWidth": 680,
+  "objective": "Adskil de to Frederik Ejler Gedder med Linds aldersregnskab — og lad major Knuds identitet stå åben.",
+  "intro": [
+   "Rigsarkivet, nutiden. To bind af Personalhistorisk Tidsskrift ligger åbne side om side: stamtavlen fra 1882 og artiklen fra 1913.",
+   "I protokolfortegnelsen står en sag fra Under-Admiralitetsretten, 1683: et gældsbevis fra Brostrup Gedde — og en faderrelation, der ikke kan passe.",
+   "To mænd bar samme navn i samme årtier: Frederik Ejler Gedde. Én var viceadmiral. Den anden var søn af Brostrup. Protokollen fra 1683 lavede dem om til én."
+  ],
+  "epilogue": [
+   "Aldersregnskabet står nu: Brostrup ville kun have været 13 år ved viceadmiralens fødsel i 1641. Og den yngre Frederik Ejler var ca. 16 år ved Brostrups død i 1668 — det passer med værgeoplysningen.",
+   "Fejlen kan nu dateres: den opstod i Under-Admiralitetsrettens protokol 1683 og levede videre i stamtavlerne — indtil Lind regnede efter i 1913 og forelagde sagen for Thiset i 1912.",
+   "Og brevet fra 1782 står åbent: Samuel Christoffers far var oberst Christian Gjedde, søn af major Knud Gjedde — ikke kanselliråden til Vadskærgaard. Major Knuds identitet er fortsat uafklaret."
+  ],
+  "conclusion": "Dokumenteret (H. D. Lind, Personalhistorisk Tidsskrift 1913, s. 59–62): to samtidige mænd hed Frederik Ejler Gedde — viceadmiralen (1641–1717), søn af rigsadmiral Ove Gedde, og Brostrup Gedes søn (ca. 1652–?), som Brostrup, der skrev sig til Dalsgaard og Vraagaard, efterlod ca. 16-årig ved sin død 1668. Under-Admiralitetsrettens sag 1683 om et gældsbevis fra Brostrup kaldte fejlagtigt viceadmiralen Brostrups søn; aldersregnskabet viser, at Brostrup kun var 13 år ved viceadmiralens fødsel 1641, så faderrelationen i protokollen kan ikke passe. PHT 1882 gengiver Hans Christoffer Gjeddes brev af 17.2.1782: Samuel Christoffers far var oberst Christian Gjedde, søn af major Knud Gjedde — ikke kanselliråd Knud Gjedde til Vadskærgaard (Hofmans ældre stamtavle). Linds arkivvej: Underadmiralitetsprotokoller 1667–1771 og register 1682–1694, datoerne 19.4., 15.11. og 6.12. 1683; originalbrevet til Bertouch 17.2.1782; PHT-indførselen fra 1885 kontrolleret separat. Uafklaret: major Knuds identitet (identifikationen med Vadskærgaard-Knud må ikke uden videre), originalprotokollens ordlyd (endnu ikke læst), og ingen slægtskabsrelationer ændres på artiklen alene.",
+  "keepsake": {
+   "id": "pht-1913-kildekritikken",
+   "name": "Minde om Linds kildekritik i PHT 1913"
+  },
+  "notes": [
+   "[DOKUMENTERET] H. D. Lind, PHT 1913, s. 59–62: to Frederik Ejler Gedder er blandet sammen — viceadmiralen (1641–1717), søn af rigsadmiral Ove Gedde, og Brostrup Gedes søn (ca. 1652–?), født ca. 1652, ca. 16 år ved Brostrups død 1668.",
+   "[DOKUMENTERET] Under-Admiralitetsretten 1683: sagen om et gældsbevis fra Brostrup Gedde omtaler viceadmiralen som Brostrups søn. Lind: Brostrup ville kun have været 13 år ved viceadmiralens fødsel i 1641 — faderrelationen kan ikke passe.",
+   "[DOKUMENTERET] PHT 1882-stamtavlen gengiver Hans Christoffer Gjeddes brev af 17.2.1782: Samuel Christoffers far angives som oberst Christian Gjedde, søn af major Knud Gjedde — ikke kanselliråd Knud Gjedde til Vadskærgaard, som Hofman hævdede.",
+   "[DOKUMENTERET] Lind forelagde i 1912 sagen for arkivar A. Thiset i Rigsarkivet. Artiklens næste skridt: Underadmiralitetsprotokoller 1667–1771 + register 1682–1694; datoerne 19. april, 15. november og 6. december 1683; originalbrevet fra 17.2.1782; PHT-indførselen fra 1885 kontrolleret separat før sammenlægning.",
+   "[FORTOLKNING] At Brostrups søn er den, værgeoplysningen i 1668 gælder, bygger på aldersregnskabet — originalprotokollen fra 1683 er ikke læst, og den kan vise præcis, hvordan den forkerte faderrelation opstod.",
+   "[FORTOLKNING] Major Knuds identitet forbliver åben: PHT 1913 viser, at samme-navn-forvekslinger allerede skete i samtiden, så brevets major Knud må ikke uden videre ligeværdiges med Knud Gedde til Vadskærgaard."
+  ],
+  "npcs": [
+   {
+    "id": "fe-vice",
+    "base": "elder",
+    "name": "Frederik Ejler Gedde, viceadmiral (1641–1717)",
+    "x": 220,
+    "look": {
+     "hair": "#8a8a8a",
+     "cloth": "#2e3440",
+     "accent": "#b09040",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Frederik Ejler Gedde, født 1641 — viceadmiral, søn af rigsadmiral Ove Gedde. Så står det i Linds artikel fra 1913.",
+     "I 1683 kaldte Under-Admiralitetsrettens protokol mig Brostrups søn. Men Brostrup var kun 13 år, da jeg blev født.",
+     "En fejl i en retsprotokol lever længe. Den blev først regnet af i 1913 — 272 år efter."
+    ],
+    "after": [
+     "Datoerne i sagen: 19. april, 15. november og 6. december 1683. Bestil protokollen — og se selv, hvordan fejlen står.",
+     "Mit navn er min brors skæbne: samme navn, samme årtier, to mænd."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 270
+     },
+     {
+      "face": 1,
+      "t": 3
+     },
+     {
+      "walk": 220
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": -1
+     }
+    ]
+   },
+   {
+    "id": "fe-yngre",
+    "base": "man",
+    "name": "Frederik Ejler Gedde, Brostrups søn (ca. 1652–?)",
+    "x": 360,
+    "look": {
+     "hair": "#3a2c20",
+     "cloth": "#4a5a6a",
+     "accent": "#b03030",
+     "boot": "#2a2622",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Frederik Ejler Gedde — født ca. 1652. Min far var Brostrup Gedde, som skrev sig til Dalsgaard og Vraagaard.",
+     "Jeg var ca. 16 år, da min far døde i 1668. Det passer med værgeoplysningen — det var Linds pointe i 1913.",
+     "Stamtavlerne tog viceadmiralens navn og mine årstalser og lavede én mand af to. Det er nemmere end det lyder."
+    ],
+    "after": [
+     "Hvor ligger Dalsgaard og Vraagaard? Protokollen siger kun navnene — resten står ikke skrevet endnu.",
+     "Min dødsdato? Et spørgsmålstegn. Sådan står jeg i træet — indtil et skifte eller en begravelse taler."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 410
+     },
+     {
+      "face": -1,
+      "t": 4
+     },
+     {
+      "walk": 360
+     }
+    ]
+   },
+   {
+    "id": "arkivaren",
+    "base": "elder",
+    "name": "Arkivaren ved protokolreolen",
+    "x": 500,
+    "look": {
+     "hair": "#6a6a6a",
+     "cloth": "#3a4048",
+     "accent": "#d8c8a8",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Underadmiralitetsprotokollerne 1667–1771 — og registeret 1682–1694. Det er serien, Lind bad om i 1913.",
+     "Registeret fører til sagen; datoerne 19. april, 15. november og 6. december 1683 fører til siderne.",
+     "En retsprotokol er ordret: den viser ikke sandheden — den viser, hvad der blev ført. Det er præcis dens værdi her."
+    ],
+    "after": [
+     "Og brevet fra 1782? Originalen i Geheimearkivets genealogisk-heraldiske arkiv — ikke Thisets 1882-gengivelse.",
+     "Lind forelagde sagen for Thiset i 1912. Arkivarer og slægtsforskere reviderer hinanden — det er sådan, det virker."
+    ],
+    "routine": [
+     {
+      "anim": "write",
+      "t": 5,
+      "face": 1
+     },
+     {
+      "wait": 3
+     },
+     {
+      "walk": 560
+     },
+     {
+      "face": -1,
+      "t": 3
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "table",
+    "x": 300
+   },
+   {
+    "type": "drawers",
+    "x": 90
+   },
+   {
+    "type": "papers",
+    "x": 440
+   },
+   {
+    "type": "lampdesk",
+    "x": 470
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "samtiden",
+    "x": 210,
+    "label": "De to samtidige",
+    "prompt": "Adskil de to Frederik Ejler'er",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Samme navn, samme årtier: viceadmiralen (1641–1717), søn af Ove — og Brostrups søn (ca. 1652–?).",
+        "Stamtavlerne lagde dem sammen. Linds artikel fra 1913 skiller dem ad igen."
+       ]
+      }
+     },
+     {
+      "puzzle": "adskillelsen"
+     }
+    ]
+   },
+   {
+    "id": "aldersregnskabet",
+    "x": 310,
+    "label": "Aldersregnskabet",
+    "prompt": "Prøv Linds regnestykke",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "1683-protokollen kaldte viceadmiralen Brostrups søn. Regn selv: hvor gammel var Brostrup i 1641?",
+        "Og hvor gammel var Brostrups egen søn, da faren døde i 1668? Alderene afgør sagen — ikke navnet."
+       ]
+      }
+     },
+     {
+      "puzzle": "alder-slot"
+     },
+     {
+      "note": "[DOKUMENTERET] Lind, PHT 1913: Brostrup kun 13 år ved viceadmiralens fødsel 1641; den yngre Frederik Ejler ca. 16 år ved Brostrups død 1668 — passer med værgeoplysningen."
+     }
+    ]
+   },
+   {
+    "id": "protokollen",
+    "x": 420,
+    "label": "Protokolvejen",
+    "prompt": "Følg artikelens arkivrute",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Underadmiralitetsprotokoller 1667–1771, register 1682–1694. Datoerne: 19. april, 15. november og 6. december 1683.",
+        "Originalprotokollen kan vise, præcis hvordan den forkerte faderrelation blev ført ind. Den er ikke læst endnu."
+       ]
+      }
+     },
+     {
+      "puzzle": "protokol-ruten"
+     }
+    ]
+   },
+   {
+    "id": "brevet-1782",
+    "x": 540,
+    "label": "Brevet fra 1782",
+    "prompt": "Læs PHT 1882-gengivelsen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hans Christoffer Gjedde til Bertouch, 17. februar 1782: Samuel Christoffers far var oberst Christian Gjedde, søn af major Knud Gjedde.",
+        "Hofman havde skrevet Vadskærgaard. PHT 1882 skriver major Knud. Og 1913 viser, at samme-navn-fejl er en gammel sag."
+       ]
+      }
+     },
+     {
+      "puzzle": "knud-slot"
+     }
+    ]
+   },
+   {
+    "id": "studie-doer",
+    "x": 620,
+    "label": "Historikerens studie",
+    "prompt": "Gå ind i studiet",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Et studie med tidsskriftbind og registraturkort: her lavede Lind regnestykket, der skiller to mænd."
+       ]
+      }
+     },
+     {
+      "goto": "studien",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "scenes": {
+   "studien": {
+    "title": "Historikerens studie, 1912–13",
+    "room": "office",
+    "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "lind",
+      "base": "elder",
+      "name": "H. D. Lind",
+      "x": 210,
+      "look": {
+       "hair": "#5a5a5a",
+       "cloth": "#3a3230",
+       "accent": "#8a6a3a",
+       "boot": "#2a2622",
+       "skin": "#e0b090"
+      },
+      "dialog": [
+       "H. D. Lind. I Personalhistorisk Tidsskrift 1913, s. 59–62, skrev jeg sagen om de to Frederik Ejler'er.",
+       "Metoden er simpel: tag faderens fødselsår og barnets fødselsår og træk fra. 13 år — så er der noget galt i protokollen.",
+       "I 1912 forelagde jeg sagen for Thiset i Rigsarkivet. Originalprotokollen er der — den skal bare genfindes og læses."
+      ],
+      "after": [
+       "Og husk 1885-indførselen: indholdsfortegnelsen registrerer den også under mit navn. Den skal kontrolleres separat — ikke sammenlægges med 1913.",
+       "En korrektion er også en kilde. Læs den med samme skepsis som fejlen."
+      ],
+      "routine": [
+       {
+        "anim": "write",
+        "t": 5,
+        "face": -1
+       },
+       {
+        "wait": 3
+       },
+       {
+        "walk": 170
+       },
+       {
+        "face": 1,
+        "t": 3
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "table",
+      "x": 120
+     },
+     {
+      "type": "drawers",
+      "x": 260
+     },
+     {
+      "type": "lampdesk",
+      "x": 280
+     },
+     {
+      "type": "papers",
+      "x": 180
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "pht-hyllerne",
+      "x": 130,
+      "label": "PHT-hyllerne",
+      "prompt": "Undersøg tidsskriftbindene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Stamtavlen fra 1882 og artiklen fra 1913 — samme tidsskrift, 31 år mellem dem.",
+          "1882 gengiver brevet fra 1782. 1913 viser, hvorfor brevets navne skal håndteres med aldersregnskab."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] PHT 1882 (stamtavlen, brevet 17.2.1782) og PHT 1913 (Linds kildekritik, s. 59–62) kontrolleres separat; 1885-indførselen er en særskilt post."
+       }
+      ]
+     },
+     {
+      "id": "studie-ud",
+      "x": 30,
+      "label": "Ud til læsesalen",
+      "prompt": "Tilbage til læsesalen",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 580
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "puzzles": {
+   "adskillelsen": {
+    "type": "match",
+    "title": "To mænd, ét navn",
+    "brief": "Match hver Frederik Ejler til det, kilderne skriver om ham.",
+    "wrongFeedback": "Stamtavlerne lavede én mand af to — skill dem ad med faderskab og årstalser.",
+    "left": [
+     {
+      "id": "l1",
+      "label": "Frederik Ejler Gedde (1641–1717)"
+     },
+     {
+      "id": "l2",
+      "label": "Frederik Ejler Gedde (ca. 1652–?)"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "label": "Viceadmiral; søn af rigsadmiral Ove Gedde"
+     },
+     {
+      "id": "r2",
+      "label": "Søn af Brostrup Gedde, som skrev sig til Dalsgaard og Vraagaard"
+     }
+    ],
+    "solution": [
+     [
+      "l1",
+      "r1"
+     ],
+     [
+      "l2",
+      "r2"
+     ]
+    ],
+    "success": [
+     "To mandsposter med samme navn. 1683-protokollen lagde dem sammen — 1913-artiklen skiller dem ad."
+    ],
+    "note": "[DOKUMENTERET] Lind, PHT 1913, s. 59–62: viceadmiralen (1641–1717) er Ove Gedes søn; den yngre er Brostrups søn, ca. 16 år ved farens død 1668.",
+    "successWho": "Johannes"
+   },
+   "alder-slot": {
+    "type": "slot",
+    "title": "Regnestykket mod protokollen",
+    "brief": "Udfyld Linds aldersregnskab.",
+    "wrongFeedback": "Træk årstallene fra: 1641 mod Brostrups fødsel; 1668 mod sønnens.",
+    "template": "Ved viceadmiralens fødsel i 1641 var Brostrup kun {0} år. Ved Brostrups død i 1668 var den yngre Frederik Ejler ca. {1} år — det passer med {2}.",
+    "blanks": [
+     {
+      "options": [
+       "13",
+       "31",
+       "41"
+      ],
+      "correct": "13"
+     },
+     {
+      "options": [
+       "ca. 16",
+       "ca. 6",
+       "ca. 26"
+      ],
+      "correct": "ca. 16"
+     },
+     {
+      "options": [
+       "værgeoplysningen",
+       "dåbsindførslen",
+       "stamtavlen fra 1882"
+      ],
+      "correct": "værgeoplysningen"
+     }
+    ],
+    "success": [
+     "13 år kan ikke være far til et barn. Faderrelationen i 1683-protokollen kan derfor ikke passe."
+    ],
+    "note": "[DOKUMENTERET] Aldersregnskabet er Linds kildekritik mod Under-Admiralitetsrettens 1683-faderrelation.",
+    "successWho": "Johannes"
+   },
+   "protokol-ruten": {
+    "type": "route",
+    "title": "Til originalprotokollen",
+    "brief": "Vælg den arkivvej, der kan efterprøve fejlen — uden at gætte på indholdet.",
+    "wrongFeedback": "Protokollen er ikke læst endnu — vejen går gennem registraturet og datoerne.",
+    "steps": [
+     {
+      "prompt": "Først: hvilken serie bestilles?",
+      "options": [
+       {
+        "id": "o1",
+        "label": "Underadmiralitetsprotokoller 1667–1771 + register 1682–1694",
+        "correct": true,
+        "outcome": "Registraturet fører til sagen; serien er konkret og identificeret — Linds 1913-oplysning."
+       },
+       {
+        "id": "o2",
+        "label": "Kancelliets Brevbøger 1657",
+        "outcome": "Kalenderen handler om Knud Giedde i 1657 — ikke om gældsbeviset fra 1683."
+       },
+       {
+        "id": "o3",
+        "label": "Hofmans gamle stamtavle",
+        "outcome": "En sekundær stamtavle med en fejltillagt identitet — ikke originalprotokollen."
+       }
+      ]
+     },
+     {
+      "prompt": "Så: hvilke dage kontrolleres i protokollen?",
+      "options": [
+       {
+        "id": "p1",
+        "label": "19. april, 15. november og 6. december 1683",
+        "correct": true,
+        "outcome": "Tre daterede sagsdage — sammenholdes med registeret 1682–1694, som Daisy også registrerer."
+       },
+       {
+        "id": "p2",
+        "label": "Én tilfældig sag fra 1683",
+        "outcome": "Gætteri — sagen er dateret til tre kendte dage."
+       },
+       {
+        "id": "p3",
+        "label": "Årgangene 1668–1672",
+        "outcome": "Brostrups dødsår er 1668 — retssagen er ført i 1683."
+       }
+      ]
+     },
+     {
+      "prompt": "Til sidst: hvad må træet indeholde nu?",
+      "options": [
+       {
+        "id": "q1",
+        "label": "Ingen relation ændret; faderrelationen i protokollen føreres som fejl",
+        "correct": true,
+        "outcome": "Ingen slægtskabsrelationer ændres på baggrund af artiklen alene — protokollen skal læses først."
+       },
+       {
+        "id": "q2",
+        "label": "Viceadmiralen skrevet som Brostrups søn",
+        "outcome": "Aldersregnskabet viser, at relationen ikke kan passe."
+       },
+       {
+        "id": "q3",
+        "label": "Major Knud skrevet som Vadskærgaard-Knud",
+        "outcome": "Identifikationen er fortsat uafklaret — samme-navn-fejl er netop sagen."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Registratur → protokol → tre sagsdage. Originalens ordlyd venter — og træet rører ikke relationen."
+    ],
+    "note": "[DOKUMENTERET] Linds næste skridt: Underadmiralitetsprotokoller 1667–1771, register 1682–1694, datoerne 19.4., 15.11., 6.12.1683; originalbrev 17.2.1782; PHT 1885 separat.",
+    "successWho": "Johannes"
+   },
+   "knud-slot": {
+    "type": "slot",
+    "title": "Hvem var major Knud?",
+    "brief": "Udfyld aflæsningen af 1782-brevet og dens grænse.",
+    "wrongFeedback": "PHT 1882 skriver major Knud Gjedde — Hofman skrev Vadskærgaard. Og 1913 siger: identiteten er åben.",
+    "template": "Brevet af 17.2.1782 (gengivet i PHT 1882): Samuel Christoffers far var oberst Christian Gjedde, søn af {0} — ikke {1}, som Hofmans ældre stamtavle hævdede. {2}",
+    "blanks": [
+     {
+      "options": [
+       "major Knud Gjedde",
+       "kanselliråd Knud Gjedde til Vadskærgaard",
+       "Ove Gedde"
+      ],
+      "correct": "major Knud Gjedde"
+     },
+     {
+      "options": [
+       "kanselliråd Knud Gjedde til Vadskærgaard",
+       "major Knud Gjedde",
+       "Brostrup Gedde"
+      ],
+      "correct": "kanselliråd Knud Gjedde til Vadskærgaard"
+     },
+     {
+      "options": [
+       "Identiteten er fortsat uafklaret.",
+       "Identiteten er nu bevist.",
+       "Protokollen har afgjort sagen."
+      ],
+      "correct": "Identiteten er fortsat uafklaret."
+     }
+    ],
+    "success": [
+     "Brevet er en familieoplysning med proveniens — og major Knud venter på originalen, ikke på en stamtavles gæt."
+    ],
+    "note": "[DOKUMENTERET] PHT 1882: oberst Christian Gjedes far = major Knud Gjedde. PHT 1913: samme-navn-forveksling er dokumenteret; identifikationen med Vadskærgaard må ikke uden videre.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 660,
+   "label": "Videre i arkivet",
+   "requires": [
+    "adskillelsen",
+    "alder-slot",
+    "protokol-ruten",
+    "knud-slot"
+   ],
+   "lockedSay": [
+    "Aldersregnskabet, protokolvejen og 1782-brevet venter."
+   ],
+   "say": [
+    "To Frederik Ejler'er står nu adskilt: viceadmiralen og Brostrups søn — og 1683-protokollens fejl er dateret og forklaret.",
+    "Major Knuds identitet følger med — åben, som den skal være, indtil Underadmiralitetsprotokollerne og originalbrevet fra 1782 er læst."
+   ]
+  }
+ },
+ {
+  "id": "ch29",
+  "order": 29,
+  "title": "Matriklen fra 1665",
+  "place": "Magleby, Langeland (læst i nutiden)",
+  "date": "1665 — 1719 — læst i nutiden",
+  "room": "street",
+  "worldWidth": 700,
+  "objective": "Følg matrikelens navne til gårde og jordparter — uden at gøre en skattenotat til en slægtsbog.",
+  "intro": [
+   "Magleby, Langeland. Stråtagerne ligger lavt langs byens gade, og kirken står borte ved marken — som den kan have gjort, da amtstuen i Nyborg skrev sognets gårde ned i 1665.",
+   "Matriklen er en jordebog: ejer, bruger, landgilde, hartkorn. Navnene — Lauridz Jensen, Rassmus Madtzen, Hans Hansen Fynboe, Troels Smid — er spor til gårde og jordparter, ikke en familiefortegnelse.",
+   "Femten år senere begynder kirkebogen. Fyrre år efter optæller fæstekataloget 1719, hvem der overtager hus og gård. Tre kilder, tre slags svar."
+  ],
+  "epilogue": [
+   "Kildernes roller står nu: matriklen fra 1665 fortæller om jord og skat; kirkebogen fra 1682 om dåb, vielse og begravelse; fæstekataloget 1719 om succession på hus og gård.",
+   "Noten «Moens Madtzen nu TN» er en matrikel- og afgiftsnotat — TN er transskriptionens redaktionelle forklaring, Thomas Nissen. Det er ingen identitetsbevis.",
+   "Og tilnavnene står som de er: Skomager, Smed, Fynboe, Egertsen — søgenøgler i kirkebog og godsarkiv. Ingen forældre-barn-relation udledes af et erhvervsnavn."
+  ],
+  "conclusion": "Dokumenteret: Nyborg Amtstues matrikel 1665 (Magleby sogn fra folio 76) opremner navngivne gårdbrugere og jordparter med landgilde — Lauridz Jensen, Rassmus Madtzen, Hans Thomesen, Thomas Nissen, Godfred Rasmussen, Morten Rasmussen, Michel Pedersen, Peder Christensen, Hans Rasmussen, Rasmus Egertsen, Hans Hansen Fynboe, Troels Smid, Rasmus Michelsen — og stednavnene Wraastrup, Bøsseballe, Hvidbjerggård. Transskriptionen (Finn R. Hansen og Jytte Grevsen) er en lokal afskrift sammenholdt med originalen i Rentekammeret, ikke et billede af den; dens noter er redaktionelle. «Moens Madtzen nu TN» er en tvetydig afgiftsnotat — ikke identitetsbevis. Fæstekataloget 1719 (M10 nr. 67–68): Thomas Nielsen efter Jens Skomager på gård; Jens Nielsen Skomager efter Rasmus Hansen på hus; Rasmus Larsen Smed på hus — tilnavne er ikke slægtskabsbevis. DAISY registrerer matrikelprotokol 1680–1687, skifteprotokol 1683–1850, fæsteprotokol 1699–1917 og særskilte fæstebreve 1699–1837. Magleby kirkebog begynder 1682; 1682–1706-rekonstruktionen er sekundær. Uafklaret: om Skomager-posterne i 1719 er samme familie, hvilke matrikelnavne der kan følges videre til gårde og fæstere — og matrikelens afgørende læsninger venter på originalens syn.",
+  "keepsake": {
+   "id": "matriklen-1665",
+   "name": "Minde om Nyborg Amtstues matrikel 1665"
+  },
+  "notes": [
+   "[DOKUMENTERET] Matriklen 1665, Magleby sogn fra folio 76: navngivne gårdbrugere og jordparter med landgilde; stedmarkørerne Wraastrup, Bøsseballe, Hvidbjerggård; navnene står i original stavemåde.",
+   "[DOKUMENTERET] Transskriptionens forord: udarbejdet af Finn R. Hansen og Jytte Grevsen; navne gengivet i original stavemåde; kopien er forsøgt holdt tæt på originalen og erklæret sammenholdt med originalen i Rentekammeret. Redaktionelle noter (fx «TN = Thomas Nissen») hører til materialet, ikke til 1665-teksten.",
+   "[DOKUMENTERET] Matriklerne 1662/1664 angiver typisk ejer, bruger, landgilde og hartkorn (Rigsarkivets vejledning). Matriklen er en kilde om jordbesiddelse og beskatning — ikke en kirkebog.",
+   "[DOKUMENTERET] «Moens Madtzen nu TN» er en tvetydig matrikel-/afgiftsnote; TN er en redaktionel forklaring — ikke bevis for at Moens Madtzen og Thomas Nissen er identiske.",
+   "[DOKUMENTERET] Fæstekataloget 1719, M10 katalogposter 67–68: Thomas Nielsen overtager gård efter Jens Skomager; Jens Nielsen Skomager overtager hus efter Rasmus Hansen; Rasmus Larsen Smed på hus. Tilnavnene er ikke bevis for slægtskab.",
+   "[DOKUMENTERET] DAISY, Grevskabet Langelands Gods: matrikelprotokol 1680–1687; skifteprotokol 1683–1850 (navneregister 1683–1960); fæsteprotokol 1699–1917; særskilte fæstebreve 1699–1837; register til fæsteprotokollen 1699–1990; landmålingsprotokol + register 1702–1746.",
+   "[FORTOLKNING] 1682–1706-familier rekonstruktionen er en sekundær sammenstilling: hver foreslået relation skal kontrolleres mod originale dåbs-, vielses- og begravelsesindførsler, før personer føjes til træet.",
+   "[FORTOLKNING] De sjældne tilnavne Fynboe, Egertsen og Smid bruges som identifikationsnøgler — ikke som slægtskab."
+  ],
+  "npcs": [
+   {
+    "id": "lauridz",
+    "base": "elder",
+    "name": "Lauridz Jensen, gårdbruger i 1665",
+    "x": 230,
+    "look": {
+     "hair": "#8a8a8a",
+     "cloth": "#5e5240",
+     "accent": "#8a6a3a",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Lauridz Jensen — det er hele min post i matriklen. Navn, gårdens jord, landgilden i øre og daler.",
+     "Amtstuen skrev sognet op fra folio 76 og frem. Stavemåden er amtskrivernes — ikke min egen.",
+     "Fødselsdag? Det har amtstuen ikke spurgt om. Matriklen døber ikke og begraver ikke."
+    ],
+    "after": [
+     "Min gård i 1719? Følg jordparterne og hartkornet — navne skifter, gårde består.",
+     "Og sammenhold med originalen: transskriptionen er en afskrift, ikke et billede."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 280
+     },
+     {
+      "face": 1,
+      "t": 3
+     },
+     {
+      "walk": 230
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": -1
+     }
+    ]
+   },
+   {
+    "id": "fynboe",
+    "base": "man",
+    "name": "Hans Hansen Fynboe",
+    "x": 420,
+    "look": {
+     "hair": "#3a2c20",
+     "cloth": "#4e5a3e",
+     "accent": "#b03030",
+     "boot": "#2a2622",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Hans Hansen Fynboe. Fynboe — et sjældent tilnavn i sognet. Det er en søgenøgle, ikke en slægtsbog.",
+     "Matrikelnavne kan være navnebrødre adskilt af århundreder. Ingen af dem beviser, at vi er i familie.",
+     "Følg tilnavnet gennem kirkebogen fra 1682 og godsarkivet — så ser du, om navnet følger en gård eller to familier."
+    ],
+    "after": [
+     "Egertsen og Smid er også sjældne tilnavne. Prioritér dem — sjældne navne leder bedst.",
+     "Og skriv aldrig et matrikelnavn ind i træet uden originalen ved hånden."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 470
+     },
+     {
+      "face": -1,
+      "t": 4
+     },
+     {
+      "walk": 420
+     }
+    ]
+   },
+   {
+    "id": "smid",
+    "base": "man",
+    "name": "Troels Smid",
+    "x": 560,
+    "look": {
+     "hair": "#2a2018",
+     "cloth": "#3e4436",
+     "accent": "#5e5240",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Troels Smid. Smid — navnet på et erhverv. I 1719 står der både Jens Skomager og Jens Nielsen Skomager i fæstekataloget.",
+     "To poster med samme tilnavn er ikke én familie. Erhvervsnavne kan gå igen i helt forskellige familier.",
+     "Ingen forældre-barn-relation udledes af et tilnavn. Kun kirkebog, fæsteprotokol og skifter kan knytte husstande sammen."
+    ],
+    "after": [
+     "M10, katalogposter 67 og 68: Thomas Nielsen på gård efter Jens Skomager — Jens Nielsen Skomager på hus efter Rasmus Hansen.",
+     "Originalfæstebrevet er stadig at bestille. Katalogen er en forside — protokollen er teksten."
+    ],
+    "routine": [
+     {
+      "wait": 5
+     },
+     {
+      "walk": 610
+     },
+     {
+      "face": -1,
+      "t": 4
+     },
+     {
+      "walk": 560
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 680,
+    "text": "MAGLEBY"
+   },
+   {
+    "type": "fence",
+    "x": 130
+   },
+   {
+    "type": "cart",
+    "x": 330
+   },
+   {
+    "type": "tree",
+    "x": 500
+   },
+   {
+    "type": "well",
+    "x": 600
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "kilderne",
+    "x": 210,
+    "label": "Tre kilder, tre svar",
+    "prompt": "Match kilde og indhold",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Matriklen 1665: ejer, bruger, landgilde, hartkorn. Kirkebogen fra 1682: dåb, vielse, begravelse. Fæstekataloget 1719: succession på hus og gård.",
+        "Én kilde om jord og skat, én om menneskene, én om gårdenes videreførelse."
+       ]
+      }
+     },
+     {
+      "puzzle": "kilde-match"
+     }
+    ]
+   },
+   {
+    "id": "aarene",
+    "x": 300,
+    "label": "Kildernes rækkefølge",
+    "prompt": "Sortér kilderne i tidsorden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "1665-matriklen er før-kirkeboglig baseline. Kirkebogen begynder 1682. Fæstekataloget optæller successionsposterne i 1719.",
+        "Først derefter kommer folketællingen i 1787 — den første med hele husstande."
+       ]
+      }
+     },
+     {
+      "puzzle": "aarene-order"
+     }
+    ]
+   },
+   {
+    "id": "tn-noten",
+    "x": 400,
+    "label": "«Moens Madtzen nu TN»",
+    "prompt": "Læs matrikelnoten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En senere linje i matriklen: «Moens Madtzen nu TN» — med transskriptionens forklaring: TN = Thomas Nissen.",
+        "Det er en matrikel- og afgiftsnotat. En navneforkortelse er ingen identitetsbevis."
+       ]
+      }
+     },
+     {
+      "puzzle": "tn-slot"
+     },
+     {
+      "note": "[DOKUMENTERET] «Moens Madtzen nu TN»: tvetydig matrikel-/afgiftsnote; TN er transskriptionens redaktionelle forklaring (Thomas Nissen) — ikke bevis for identitet."
+     }
+    ]
+   },
+   {
+    "id": "spor-ruten",
+    "x": 500,
+    "label": "Sporingsvejen",
+    "prompt": "Følg arkiveruten fra matrikel til kirkebog",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Udtræk navnene med gård- og jordbeskrivelser fra folio 76 og frem. Kontrollér læsningerne mod originalmatriklen.",
+        "Så sammenholdes gårdene med fæstekataloget 1719, folketællingen 1787 og kirkebogen fra 1682 — med tilnavnene som nøgler."
+       ]
+      }
+     },
+     {
+      "puzzle": "spor-ruten"
+     }
+    ]
+   },
+   {
+    "id": "arkiv-doer",
+    "x": 640,
+    "label": "Læsesalen i nutiden",
+    "prompt": "Gå ind i læsesalen",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "I nutiden ligger transskriptionen og Daisy-registraturen side om side: en afskrift og et arkivkort."
+       ]
+      }
+     },
+     {
+      "goto": "arkivet",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "scenes": {
+   "arkivet": {
+    "title": "Læsesalen — transskription og registratur",
+    "room": "archive",
+    "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "arkivaren",
+      "base": "elder",
+      "name": "Arkivaren ved godsserien",
+      "x": 210,
+      "look": {
+       "hair": "#6a6a6a",
+       "cloth": "#3a4048",
+       "accent": "#d8c8a8",
+       "boot": "#2a2622",
+       "skin": "#e0b090"
+      },
+      "dialog": [
+       "Grevskabet Langelands Gods i Daisy: matrikelprotokol 1680–1687, skifteprotokol 1683–1850, fæsteprotokol 1699–1917 — og særskilte fæstebreve 1699–1837.",
+       "Mange serier betyder flere indgange: en manglende post i én protokol beviser ikke, at fæstebrevet ikke findes.",
+       "Transskriptionen fra 1665 er lokalt fremstillet. Den erklærer selv sammenhold med originalen i Rentekammeret — men originalens folio er endnu ikke visuelt sammenholdt."
+      ],
+      "after": [
+       "Registret til fæsteprotokollen 1699–1990 er et selvstændigt søgemiddel — brug det ved siden af M10-kataloget.",
+       "Kantede parenteser i transskriptionen er moderne redaktionelle noter. De må ikke læses som original tekst."
+      ],
+      "routine": [
+       {
+        "anim": "write",
+        "t": 5,
+        "face": 1
+       },
+       {
+        "wait": 3
+       },
+       {
+        "walk": 170
+       },
+       {
+        "face": -1,
+        "t": 3
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "table",
+      "x": 120
+     },
+     {
+      "type": "drawers",
+      "x": 260
+     },
+     {
+      "type": "papers",
+      "x": 180
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "transskriptionen",
+      "x": 130,
+      "label": "Transskriptionens forord",
+      "prompt": "Læs materialeteskilden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Forordet: Magleby-sognet begynder ved folio 76; navne gengives i original stavemåde; transskription ved Finn R. Hansen og Jytte Grevsen.",
+          "Kopien erklæres sammenholdt med originalen i Rentekammeret — men det er stadig en afskrift, ikke et billede."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Transskriptionens forord og kolofon: folio 76 frem; original stavemåde; redaktionelle noter adskilt fra 1665-teksten."
+       }
+      ]
+     },
+     {
+      "id": "arkiv-ud",
+      "x": 30,
+      "label": "Ud til byen",
+      "prompt": "Tilbage til byen",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 600
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "puzzles": {
+   "kilde-match": {
+    "type": "match",
+    "title": "Hvad kan kilden sige?",
+    "brief": "Match hver kilde til den oplysning, den faktisk fører.",
+    "wrongFeedback": "Matrikler skatter jord; kirkebøger fører mennesker; fæstekataloger fører succession.",
+    "left": [
+     {
+      "id": "l1",
+      "label": "Matriklen fra 1665"
+     },
+     {
+      "id": "l2",
+      "label": "Magleby kirkebog fra 1682"
+     },
+     {
+      "id": "l3",
+      "label": "Fæstekataloget fra 1719"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "label": "Ejer, bruger, landgilde og hartkorn"
+     },
+     {
+      "id": "r2",
+      "label": "Dåb, vielse og begravelse"
+     },
+     {
+      "id": "r3",
+      "label": "Succession på gård og hus"
+     }
+    ],
+    "solution": [
+     [
+      "l1",
+      "r1"
+     ],
+     [
+      "l2",
+      "r2"
+     ],
+     [
+      "l3",
+      "r3"
+     ]
+    ],
+    "success": [
+     "Tre kilder, tre slags svar. En jordebog er aldrig en familiefortegnelse."
+    ],
+    "note": "[DOKUMENTERET] Matriklerne 1662/1664 angiver typisk ejer, bruger, landgilde og hartkorn — en kilde om jordbesiddelse og beskatning, ikke en kirkebog.",
+    "successWho": "Johannes"
+   },
+   "aarene-order": {
+    "type": "order",
+    "title": "Sognets kilder i tidsorden",
+    "brief": "Sortér kilderne efter, hvornår de er oprettet.",
+    "wrongFeedback": "Matriklen er først, kirkebogen tredjendes år tog over, kataloget 1719, tællingen 1787.",
+    "rounds": [
+     {
+      "prompt": "Fra før-kirkeboglig baseline til den første husstandstælling.",
+      "cards": [
+       {
+        "id": "c1",
+        "label": "Nyborg Amtstues matrikel (1665)"
+       },
+       {
+        "id": "c2",
+        "label": "Magleby kirkebog begynder (1682)"
+       },
+       {
+        "id": "c3",
+        "label": "Grevskabets fæstekatalog (1719)"
+       },
+       {
+        "id": "c4",
+        "label": "Folketælling (1787)"
+       }
+      ],
+      "solution": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "wrongFeedback": "1665 → 1682 → 1719 → 1787. Matriklen er baseline, tællingen den sidste."
+     }
+    ],
+    "success": [
+     "En kildehusstand rækkefølge: først jordbogen, så menneskenes bog, så fæsternes katalog, så husstandene."
+    ],
+    "note": "[DOKUMENTERET] Matrikel 1665 → kirkebog 1682 → fæstekatalog 1719 → folketælling 1787 — claim'ens sammenholdningsplan.",
+    "successWho": "Johannes"
+   },
+   "tn-slot": {
+    "type": "slot",
+    "title": "Aflæs afgiftsnoten",
+    "brief": "Udfyld aflæsningen af «Moens Madtzen nu TN».",
+    "wrongFeedback": "Forkortelsen står i transskriptionens noter — og en notat er ingen identitetsbevis.",
+    "template": "Noten «Moens Madtzen nu TN» er en {0}. Forkortelsen TN er transskriptionens {1}: Thomas Nissen. Noten er {2} for, at de to er den samme mand.",
+    "blanks": [
+     {
+      "options": [
+       "tvetydig matrikel-/afgiftsnote",
+       "dåbsindførsel",
+       "vielsesnotat"
+      ],
+      "correct": "tvetydig matrikel-/afgiftsnote"
+     },
+     {
+      "options": [
+       "redaktionelle forklaring",
+       "original tekst",
+       "kancellistempel"
+      ],
+      "correct": "redaktionelle forklaring"
+     },
+     {
+      "options": [
+       "ikke bevis",
+       "det direkte bevis",
+       "det eneste bevis"
+      ],
+      "correct": "ikke bevis"
+     }
+    ],
+    "success": [
+     "Kantede parenteser og forklarede forkortelser er moderne redaktion — de må aldrig læses som 1665-fakta."
+    ],
+    "note": "[DOKUMENTERET] «Moens Madtzen nu TN»: tvetydig matrikel-/afgiftsnote med redaktionel forklaring — ikke identitetsbevis.",
+    "successWho": "Johannes"
+   },
+   "spor-ruten": {
+    "type": "route",
+    "title": "Fra folio 76 til fæsteprotokollen",
+    "brief": "Vælg den sporingsvej, der kan følge matrikelens navne — uden at gætte slægtskab.",
+    "wrongFeedback": "Tilnavn er ikke slægtskab — vejen går gennem jord, fæste og kirkebog.",
+    "steps": [
+     {
+      "prompt": "Først: hvordan behandles transskriptionen?",
+      "options": [
+       {
+        "id": "o1",
+        "label": "Navne udtrækkes med gård- og jordbeskrivelser; afgørende læsninger kontrolleres mod originalmatriklen",
+        "correct": true,
+        "outcome": "Originalmatriklen er det afgørende syn — transskriptionens noter holdes adskilt."
+       },
+       {
+        "id": "o2",
+        "label": "Transskriptionens noter læses som 1665-tekst",
+        "outcome": "Kantede parenteser og forklaringer er moderne redaktion — ikke originalen."
+       },
+       {
+        "id": "o3",
+        "label": "Navnene oprettes straks i træet",
+        "outcome": "Matrikelnavne er spor til gårde — ikke oprettede personer."
+       }
+      ]
+     },
+     {
+      "prompt": "Så: hvor kontrolleres 1719-successionerne?",
+      "options": [
+       {
+        "id": "p1",
+        "label": "Originalfæstebrevene og fæsteprotokollen (M10 nr. 67–68), derefter kirkebogen",
+        "correct": true,
+        "outcome": "Katalogposterne er forsider; originalerne fastslår navneform, erhverv, ejendom og eventuelle familieforhold."
+       },
+       {
+        "id": "p2",
+        "label": "Tilnavnet Skomager som familiebevis",
+        "outcome": "Erhvervsnavne kan gå igen i forskellige familier — ingen relation udledes af tilnavnet."
+       },
+       {
+        "id": "p3",
+        "label": "Folketællingen 1787 alene",
+        "outcome": "Tællingen er senere — successionskæden står i fæstekataloget og protokollen."
+       }
+      ]
+     },
+     {
+      "prompt": "Til sidst: hvad er tilnavnenes rolle?",
+      "options": [
+       {
+        "id": "q1",
+        "label": "Søgenøgler — sjældne tilnavne som Fynboe, Egertsen og Smid prioriteres",
+        "correct": true,
+        "outcome": "Sjældne navne leder bedst — men de er nøgler, ikke slægtskabsbeviser."
+       },
+       {
+        "id": "q2",
+        "label": "Bevis for én Skomager-familie",
+        "outcome": "To poster med samme tilnavn er ikke én familie — det er netop uafklaret."
+       },
+       {
+        "id": "q3",
+        "label": "Understøttende gæt ved oprettelse i træet",
+        "outcome": "Ingen oprettelse uden originale dåbs-, vielses- eller skifteindførsler."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Vejstanden: folio 76 → originalmatriklen → fæsteprotokollen → kirkebogen. Jord først, mennesker så — og tilnavnene som nøgler."
+    ],
+    "note": "[DOKUMENTERET] Claim'ens næste skridt: navne + jordbeskrivelser ud; sammenhold med 1719, 1787 og kirkebog 1682; sjældne tilnavne som nøgler; originalkontrol.",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 680,
+   "label": "Videre i arkivet",
+   "requires": [
+    "kilde-match",
+    "aarene-order",
+    "tn-slot",
+    "spor-ruten"
+   ],
+   "lockedSay": [
+    "Kildeklassen, tidsordenen, afgiftsnoten og sporingsvejen venter."
+   ],
+   "say": [
+    "Matriklen fra 1665 står nu som den er: en jordebog med navne og landgilde — ikke en slægtsbog.",
+    "Skomager-spørgsmålet fra 1719 følger med — åbent, som det skal være, indtil originalfæstebrevene og kirkebogen er sammenholdt."
+   ]
+  }
+ },
+ {
+  "id": "ch30",
+  "order": 30,
+  "title": "Folketællingen 1940",
+  "place": "Nybøl (læst i nutiden)",
+  "date": "5. november 1940 — læst i nutiden",
+  "room": "farm",
+  "worldWidth": 720,
+  "objective": "Læs husstandene på tællingens dato — og lad både beretningen og tællingen være, hvad de er.",
+  "intro": [
+   "Nybøl, 5. november 1940. Novembergråt over gården: bjørkene står nøgne, hønseriet lugter af tørv og fjer, og folketællingsbogen ligger på skrivebordet — husstand for husstand.",
+   "Sophus Petersen, gårdejer siden 1937. Hans hustru Christine fra Notmark. To døtre, født 1938 og 1940 — deres navne står ikke i spillet, for de er sandsynligvis levende mennesker.",
+   "To brødre bor sognet: Jørgen med fire børn, Asmus som hønseriejer. Og i nutiden venter slægtskabsregnestykket: hvis familien vil efterprøve beretningen om Sophus, er det deres efterkommere, tællingen peger på."
+  ],
+  "epilogue": [
+   "Husstandene står nu: billede 145 — Sophus, Christine, to døtre (1938, 1940), forkarl og andenkarl; 147 — enken Anna Cathrine Marie Petersen, lever af formue; 97 — Jørgen, gift 1929, fire børn; 143 — Asmus, hønseriejer, to børn.",
+   "Datoen er rettet: Jørgen er født 20. september 1904. Dåbsindførslen er ikke «26» — cifferet er «20.» med punktum, og begge folketaellingerne (1930 og 1940) skriver 20/9.",
+   "Og Krogh-sporet står adskilt: Wilhelm Krogh er ikke i Nybøl 1940; karetmageren Detlef Krogh, født 1/12 1909, er en anden person end Wilhelms bror fra 1905. Tællingen lister husstande — den beviser ingen faderskab."
+  ],
+  "conclusion": "Dokumenteret (Folketælling 5.11.1940, Nybøl sogn, Arkivalieronline bsid 228080, 211 husstandssider, gennemset i navnekolonnen): billede 145 Sophus Petersen (f. 28/6 1903), gårdejer fra 1937, hustru Christine (f. 21/2 1907, Notmark), to døtre f. 1938 og 1940, forkarl og andenkarl; billede 147 Anna Cathrine Marie Petersen (f. 12/8 1869, Dybbøl), enke, lever af formue; billede 97 Jørgen Petersen (f. 20.9.1904), gift 11/8 1929 med Christiane (f. 21/5 1908), fire børn f. 1929, 1930, 1933, 1935; billede 143 Asmus Petersen (f. 3/12 1901), hønseriejer, gift 1931, hustru f. 1905, to børn f. 1932 og 1935. Rettelse: Jørgens dåbsindførsel (1904 nr. 12, bsid 202179, billede 90) står «20.» med punktum — «26»-aflæsningen var forkert; folketaellingerne 1930 og 1940 angiver begge 20/9. Wilhelm Krogh står ikke i Nybøl 1940; Detlef Krogh (f. 1/12 1909, karetmager, gift 1935) er en anden person end Wilhelms bror Detlef (f. 1905). Uafklaret: faderskabet — folketællingen beviser det ikke; den giver kun kortet over, hvis efterkommere kan efterprøve familiens beretning (Petersen-brødrenes efterkommere) mod alternativet (Krogh-familien: Detlef Krogh f. 1876 og Kirstine Marie Jensens efterkommere). Børnenes navne står ikke i spillet.",
+  "keepsake": {
+   "id": "husstandskortet-1940",
+   "name": "Minde om husstandskortet fra 1940"
+  },
+  "notes": [
+   "[DOKUMENTERET] Folketælling 5.11.1940, Nybøl sogn (bsid 228080, 211 husstandssider), gennemset i navnekolonnen: billede 145 Sophus Petersen (f. 28/6 1903), gårdejer fra 1937, hustru Christine (f. 21/2 1907, Notmark), to døtre f. 1938 og 1940, forkarl og andenkarl.",
+   "[DOKUMENTERET] Billede 147: Anna Cathrine Marie Petersen (f. 12/8 1869, Dybbøl), enke, lever af formue. Billede 97: Jørgen Petersen (f. 20.9.1904), gift 11/8 1929 med Christiane (f. 21/5 1908), fire børn f. 1929, 1930, 1933, 1935.",
+   "[DOKUMENTERET] Billede 143: Asmus Petersen (f. 3/12 1901), hønseriejer, gift 1931, hustru f. 1905, to børn f. 1932 og 1935.",
+   "[DOKUMENTERET] Rettelse: Jørgens fødselsdato er 20. september 1904. Aflæsningen «26» var forkert: cifferet er «20.» med punktum. Folketællingerne 1930 og 1940 angiver begge 20/9. Kilde: Nybøl kirkebog 1880–1931, dåb 1904 nr. 12 (bsid 202179, billede 90).",
+   "[DOKUMENTERET] Wilhelm Krogh står ikke i Nybøl 1940. En Detlef Krogh, født 1/12 1909, karetmager, gift 1935, med to børn, er en anden person end Wilhelms bror Detlef (f. 1905).",
+   "[FORTOLKNING] Folketællingen beviser ikke faderskab. Hvis familiens beretning om, at Sophus var Lorenz' biologiske far, er rigtig, ville brødrenes efterkommere matche på fætre-/kusineniveau og tredjefætre-/tredjekusineniveau — hvis Wilhelm Krogh var faren, ville matchene stå i Krogh-familien. DNA-efterprøvningen er en fremtidig, separat undersøgelse.",
+   "[PRIVATLIV] Børnene (f. 1929–1943) er sandsynligvis levende: ingen navne, ingen husstandspositioner for dem — kun årgange og antal, som claim'et selv gengiver."
+  ],
+  "npcs": [
+   {
+    "id": "sophus",
+    "base": "man",
+    "name": "Sophus Petersen (f. 1903)",
+    "x": 300,
+    "look": {
+     "hair": "#3a2c20",
+     "cloth": "#4e5a3e",
+     "accent": "#b03030",
+     "boot": "#2a2622",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Sophus Petersen, født 28. juni 1903. Gårdejer her siden 1937 — tællingen 1940 lister husstanden med hustru, to små døtre og to karle.",
+     "Folketællingen skriver stillinger og årgange. Den skriver ingen slægtsberetning — og den kan heller ikke tilbagevise en.",
+     "Hvis familien en dag vil efterprøve beretningen om mig, står vejen i tællingens husstandskort: mine brødres linjer."
+    ],
+    "after": [
+     "Brødrene Jørgen og Asmus bor i sognet med deres børn. Fætre og kusiner på papiret — hvis beretningen passer.",
+     "Tællingen er et øjebliksbillede. Alt andet står åbent, som det skal."
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 350
+     },
+     {
+      "face": 1,
+      "t": 3
+     },
+     {
+      "walk": 300
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": -1
+     }
+    ]
+   },
+   {
+    "id": "christine",
+    "base": "woman",
+    "name": "Christine Petersen (f. Notmark, 1907)",
+    "x": 430,
+    "look": {
+     "hair": "#2a2018",
+     "cloth": "#5e4a3e",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Christine, født 21. februar 1907 i Notmark — det står i tællingens kolonne, lige efter gårdejeren.",
+     "Tællingsdagen i november 1940: tællingen kom til gården, og husstanden skrev under på sig selv — navne, fødesteder, stillinger.",
+     "Småbørnene listes med årgange. Resten af deres historie er deres egen — den hører ikke i et spil."
+    ],
+    "after": [
+     "Enken Anna Cathrine bor for sig — billede 147: lever af formue. Tællingen viser husstandene, side for side.",
+     "Kig også efter, hvem der IKKE står: et navn, der ikke er i sognet 1940, kan være et spor."
+    ],
+    "routine": [
+     {
+      "wait": 5
+     },
+     {
+      "walk": 480
+     },
+     {
+      "face": -1,
+      "t": 4
+     },
+     {
+      "walk": 430
+     }
+    ]
+   },
+   {
+    "id": "asmus",
+    "base": "man",
+    "name": "Asmus Petersen (f. 1901), hønseriejer",
+    "x": 600,
+    "look": {
+     "hair": "#6a5a44",
+     "cloth": "#3e4a44",
+     "accent": "#8a6a3a",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Asmus Petersen, født 3. december 1901 — hønseriejer, egen husstand i tællingen: billede 143, gift 1931, to børn.",
+     "Jørgen er før mig i årgangen: født 20. september 1904 — en aflæsning af dåbsindførslen som «26» blev senere rettet; cifferet er «20.» med punktum.",
+     "Og folketaellingerne 1930 og 1940 skriver begge 20/9. Én kilde aflæses forkert; tre kilder retter den."
+    ],
+    "after": [
+     "Karetmageren Detlef Krogh, født 1/12 1909? En anden mand end Wilhelms bror fra 1905 — tjek altid fødselsdato og erhverv.",
+     "Vilhelm Krogh står i hvert fald ikke i Nybøl 1940. Hvad det betyder — det er netop ikke tællingens sag at sige."
+    ],
+    "routine": [
+     {
+      "wait": 3
+     },
+     {
+      "walk": 650
+     },
+     {
+      "face": -1,
+      "t": 4
+     },
+     {
+      "walk": 600
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 700,
+    "text": "NYBØL"
+   },
+   {
+    "type": "fence",
+    "x": 150
+   },
+   {
+    "type": "cart",
+    "x": 240
+   },
+   {
+    "type": "well",
+    "x": 520
+   },
+   {
+    "type": "tree",
+    "x": 380
+   }
+  ],
+  "critters": [
+   {
+    "type": "hen",
+    "x": 630
+   },
+   {
+    "type": "hen",
+    "x": 660
+   },
+   {
+    "type": "dog",
+    "x": 200
+   },
+   {
+    "type": "horse",
+    "x": 480
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "husstandene",
+    "x": 210,
+    "label": "Tællingens husstande",
+    "prompt": "Match billede og husstand",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Billede 145: gårdejeren med hustru, to døtre og to karle. Billede 97: broderen gift 1929 med fire børn. Billede 143: hønserieieren med to børn.",
+        "Femten år efter den første tælling i dette spil — 1930 — er det næste husstandskort: 5. november 1940."
+       ]
+      }
+     },
+     {
+      "puzzle": "husstand-match"
+     }
+    ]
+   },
+   {
+    "id": "datoen",
+    "x": 330,
+    "label": "Den omstridte dato",
+    "prompt": "Rekonstruér rettelsen af Jørgens fødselsdato",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Dåbsindførslen 1904 nr. 12 blev én gang aflæst som «26». Cifferet er «20.» — med punktum.",
+        "Og folketaellingerne 1930 og 1940 angiver begge 20/9. Rettelsen hviler på tre kilder, ikke én."
+       ]
+      }
+     },
+     {
+      "puzzle": "dato-slot"
+     },
+     {
+      "note": "[DOKUMENTERET] Jørgen Petersen f. 20.9.1904; Nybøl kirkebog 1880–1931, dåb 1904 nr. 12 (bsid 202179, billede 90); folketaellingerne 1930 og 1940 angiver 20/9."
+     }
+    ]
+   },
+   {
+    "id": "krogh-noten",
+    "x": 450,
+    "label": "Krogh-sporet",
+    "prompt": "Læs registraturnoten om de to Detlef'er",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En Detlef Krogh, født 1/12 1909, karetmager, gift 1935, to børn — og Wilhelms bror Detlef, født 1905.",
+        "Samme navn, to årgange. En omtale skal verificeres mod fødselsdato og erhverv — og Wilhelms eget navn står ikke i Nybøl 1940."
+       ]
+      }
+     },
+     {
+      "puzzle": "krogh-slot"
+     }
+    ]
+   },
+   {
+    "id": "dna-ruten",
+    "x": 550,
+    "label": "Efterprøvelsens kort",
+    "prompt": "Følg claim'ets skitse til efterprøvelsen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tællingen beviser ingen faderskab — den lister husstande. Men den giver det præcise kort: hvis beretningen om Sophus passer, står matchene hos brødrenes efterkommere.",
+        "Og hvis de ikke gør — så peger alternativet på Krogh-familien. Det er et fremtidigt, separat regnestykke."
+       ]
+      }
+     },
+     {
+      "puzzle": "dna-ruten"
+     }
+    ]
+   },
+   {
+    "id": "arkiv-doer",
+    "x": 670,
+    "label": "Læsesalen i nutiden",
+    "prompt": "Gå ind i læsesalen",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "I nutiden viser Arkivalieronline husstandsside for husstandsside — bsid 228080, 211 sider gennemset i navnekolonnen."
+       ]
+      }
+     },
+     {
+      "goto": "arkivet",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "scenes": {
+   "arkivet": {
+    "title": "Læsesalen — husstandsside for husstandsside",
+    "room": "archive",
+    "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "arkivaren",
+      "base": "elder",
+      "name": "Arkivaren ved tællingsbøgerne",
+      "x": 210,
+      "look": {
+       "hair": "#6a6a6a",
+       "cloth": "#3a4048",
+       "accent": "#d8c8a8",
+       "boot": "#2a2622",
+       "skin": "#e0b090"
+      },
+      "dialog": [
+       "Folketællingen 5. november 1940, Nybøl sogn: 211 husstandssider, gennemset i navnekolonnen. Fire billeder er sagens husstande.",
+       "En tælling skriver, hvem der boede hvor på ét tidspunkt. Den er et kort — ikke en dom.",
+       "Privatlivet gælder stadig: børnene er sandsynligvis levende. Årgange og stillinger — ingen navne i spillet."
+      ],
+      "after": [
+       "Fremad: hvis familien en dag efterprøver beretningen, er det efterkommernes samtykke, der åbner døren — ikke tællingens.",
+       "Én aflæsning («26») blev rettet af tre kilder. Sådan lyder kildekritik i praksis."
+      ],
+      "routine": [
+       {
+        "anim": "write",
+        "t": 5,
+        "face": 1
+       },
+       {
+        "wait": 3
+       },
+       {
+        "walk": 170
+       },
+       {
+        "face": -1,
+        "t": 3
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "table",
+      "x": 120
+     },
+     {
+      "type": "drawers",
+      "x": 260
+     },
+     {
+      "type": "papers",
+      "x": 180
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "bsid-228080",
+      "x": 130,
+      "label": "Husstandssiderne",
+      "prompt": "Undersøg tællingens kildeside",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bsid 228080, billeder 97, 143, 145 og 147: fire husstande på samme dato, femten år efter kapitel 2's dåbsindførsel.",
+          "Enken Anna Cathrine Marie Petersen (f. 12/8 1869 i Dybbøl) lever af formue — billede 147."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Folketælling 5.11.1940, Nybøl sogn, bsid 228080, 211 husstandssider; billeder 97, 143, 145, 147."
+       }
+      ]
+     },
+     {
+      "id": "arkiv-ud",
+      "x": 30,
+      "label": "Ud til gården",
+      "prompt": "Tilbage til gården",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 630
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "puzzles": {
+   "husstand-match": {
+    "type": "match",
+    "title": "Husstand for husstand",
+    "brief": "Match hvert tællingsbillede til husstanden, det viser.",
+    "wrongFeedback": "Læs husstandens kendetegn: stilling, årgange, erhverv.",
+    "left": [
+     {
+      "id": "l1",
+      "label": "Billede 145"
+     },
+     {
+      "id": "l2",
+      "label": "Billede 97"
+     },
+     {
+      "id": "l3",
+      "label": "Billede 143"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "label": "Gårdejer fra 1937, hustru fra Notmark, to døtre (1938, 1940), forkarl og andenkarl"
+     },
+     {
+      "id": "r2",
+      "label": "Gift 1929, fire børn (1929–1935)"
+     },
+     {
+      "id": "r3",
+      "label": "Hønseriejer, gift 1931, to børn (1932, 1935)"
+     }
+    ],
+    "solution": [
+     [
+      "l1",
+      "r1"
+     ],
+     [
+      "l2",
+      "r2"
+     ],
+     [
+      "l3",
+      "r3"
+     ]
+    ],
+    "success": [
+     "Tre husstande på én dato. Den fjerde — enken på billede 147 — lever af formue for sig selv."
+    ],
+    "note": "[DOKUMENTERET] Billede 145 Sophus' husstand; 97 Jørgen; 143 Asmus; 147 enken Anna Cathrine Marie Petersen.",
+    "successWho": "Johannes"
+   },
+   "dato-slot": {
+    "type": "slot",
+    "title": "Cifferet med punktummet",
+    "brief": "Udfyld rettelsen af Jørgens fødselsdato.",
+    "wrongFeedback": "«26»-aflæsningen var forkert: cifferet er «20.» med punktum — og to tællinger støtter den.",
+    "template": "Dåbsindførslen i 1904 nr. 12 er aflæst som «26», men cifferet er {0} med punktum. Folketaellingerne {1} angiver begge {2}.",
+    "blanks": [
+     {
+      "options": [
+       "«20.»",
+       "«26.»",
+       "«2.0»"
+      ],
+      "correct": "«20.»"
+     },
+     {
+      "options": [
+       "1930 og 1940",
+       "1904 og 1930",
+       "1911 og 1916"
+      ],
+      "correct": "1930 og 1940"
+     },
+     {
+      "options": [
+       "20. september 1904",
+       "26. september 1904",
+       "20. november 1904"
+      ],
+      "correct": "20. september 1904"
+     }
+    ],
+    "success": [
+     "Én aflæsning, tre kilder: dåbsindførslen, tællingen 1930, tællingen 1940. Sådan begrundes en rettelse."
+    ],
+    "note": "[DOKUMENTERET] Jørgen Petersen f. 20.9.1904 (dåb 1904 nr. 12, bsid 202179, billede 90; tællingerne 1930 og 1940).",
+    "successWho": "Johannes"
+   },
+   "krogh-slot": {
+    "type": "slot",
+    "title": "To mænd ved navn Detlef Krogh",
+    "brief": "Udfyld registraturnoten om navneforvekslingen.",
+    "wrongFeedback": "Tjek årgangen: karetmageren er født 1909 — Wilhelms bror 1905.",
+    "template": "Wilhelm Krogh står {0} i Nybøl 1940. En Detlef Krogh, født {1}, karetmager, gift 1935, er en anden person end Wilhelms bror Detlef, født {2}.",
+    "blanks": [
+     {
+      "options": [
+       "ikke",
+       "som karl",
+       "som nabo"
+      ],
+      "correct": "ikke"
+     },
+     {
+      "options": [
+       "1/12 1909",
+       "1905",
+       "1876"
+      ],
+      "correct": "1/12 1909"
+     },
+     {
+      "options": [
+       "1905",
+       "1909",
+       "1869"
+      ],
+      "correct": "1905"
+     }
+    ],
+    "success": [
+     "Samme navn, to mandsposter. En omtale tilskrives først, når fødselsdato og erhverv passer."
+    ],
+    "note": "[DOKUMENTERET] Detlef Krogh (f. 1/12 1909, karetmager) er en anden person end Detlef (f. 1905); Wilhelm Krogh står ikke i Nybøl 1940.",
+    "successWho": "Johannes"
+   },
+   "dna-ruten": {
+    "type": "route",
+    "title": "Hvis beretningen skal efterprøves",
+    "brief": "Vælg den vej, claim'et skitserer — uden at lade tællingen afgøre sagen.",
+    "wrongFeedback": "Tællingen lister husstande — den beviser ingen faderskab.",
+    "steps": [
+     {
+      "prompt": "Først: hvad kan tællingen selv sige om beretningen?",
+      "options": [
+       {
+        "id": "o1",
+        "label": "Ingenting direkte — den giver husstandskortet",
+        "correct": true,
+        "outcome": "Folketællingen lister husstande på ét tidspunkt; faderskab er ikke dens opgave at bevise."
+       },
+       {
+        "id": "o2",
+        "label": "Den beviser beretningen om Sophus",
+        "outcome": "Ingen tælling beviser faderskab — det er netop grænsen for kilden."
+       },
+       {
+        "id": "o3",
+        "label": "Den tilbageviser beretningen, fordi Wilhelm ikke står i sognet",
+        "outcome": "Fravær på ét tællingstidspunkt er ingen bevisførelse — sagen forbliver åben."
+       }
+      ]
+     },
+     {
+      "prompt": "Så: hvis familiens beretning om Sophus er rigtig, hvem matcher så?",
+      "options": [
+       {
+        "id": "p1",
+        "label": "Petersen-brødrenes efterkommere — fætre/kusiner og tredjefætre/-kusiner",
+        "correct": true,
+        "outcome": "Brødrenes børn ville være fætre og kusiner; deres børnebørn tredjefætre og -kusiner — claim'ets egne niveauer."
+       },
+       {
+        "id": "p2",
+        "label": "Ingen levende efterkommere",
+        "outcome": "Tællingen lister fire husstande med børn — efterkommere findes netop som mulige respondenter."
+       },
+       {
+        "id": "p3",
+        "label": "Kun enken på billede 147",
+        "outcome": "Enken er en del af husstandskortet — efterprøvelsen står ved efterkommerne."
+       }
+      ]
+     },
+     {
+      "prompt": "Til sidst: hvem peger alternativet på?",
+      "options": [
+       {
+        "id": "q1",
+        "label": "Krogh-familien: Detlef Krogh (f. 1876) og Kirstine Marie Jensens efterkommere",
+        "correct": true,
+        "outcome": "Hvis beretningen ikke passer, er det dér, matchene skulle stå — claim'ets alternative linje."
+       },
+       {
+        "id": "q2",
+        "label": "Karetmageren fra 1909",
+        "outcome": "Han er en anden person end Wilhelms bror — en registraturpost, ingen testlinje."
+       },
+       {
+        "id": "q3",
+        "label": "Folketællingen afgør det selv",
+        "outcome": "En tælling kan hverken bekræfte eller tilbagevise faderskab."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Kortet står: husstande 1940, match-niveauerne, og det alternative Krogh-spor. Selve svaret venter på en fremtidig, separat efterprøvelse."
+    ],
+    "note": "[FORTOLKNING] Claim'ets skitse: tællingen beviser ingen faderskab; Petersen-linjerne vs. Krogh-linjen (Detlef f. 1876 og Kirstine Marie Jensens efterkommere).",
+    "successWho": "Johannes"
+   }
+  },
+  "final": {
+   "x": 700,
+   "label": "Videre i arkivet",
+   "requires": [
+    "husstand-match",
+    "dato-slot",
+    "krogh-slot",
+    "dna-ruten"
+   ],
+   "lockedSay": [
+    "Husstandene, datorettelsen, Krogh-sporet og efterprøvelsens kort venter."
+   ],
+   "say": [
+    "Husstandskortet fra 5. november 1940 står nu — fire husstande, en rettet dato, to mænd ved navn Detlef Krogh adskilt.",
+    "Beretningen om Sophus følger med — åben, som den skal være. Tællingen beviser ingen faderskab; den viser kun, hvor svarene kan hentes, hvis familien en dag ønsker det."
+   ]
+  }
  }
 ];
 // ===CHAPTERS:END===

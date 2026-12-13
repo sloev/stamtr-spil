@@ -102,10 +102,21 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
    `base` fields in the chapter markdown and `build_chapters.py`
    validation. Palette variety already carries a lot; do bases before
    touching frame size.
-2. **Critter sheet QA.** The toucan/mongoose rows still read poorly at
-   game size (documented in the animals README before this pass). Redraw
-   the four poses per animal against the per-row palettes; the 2x export
-   is done, the maps need redrawing.
+2. **Critter maps redrawn [FIXED].** The seven runtime animals in
+   `CRIT` (rooms.js) were blobs: single-px combs, no eyes, stick legs.
+   Every frame was redrawn facing right with real anatomy — hen (comb,
+   eye, wing band, peck reaching the ground), cat (ears, green eye,
+   curled tail, four-paw walk), dog (raised tail, ear, muzzle, chest
+   highlight, two-row legs), cow (horns, eye, muzzle, udder, tail tuft,
+   leg stride, graze reaching grass), sheep (wool shading, black face
+   with eye, graze to the ground), goose (neck curve, hiss with the
+   neck stretched out) and horse (mane, eye, muzzle, hooves, a grazing
+   `down` frame that reaches the grass). Frame names and the engine's
+   `critterFrame()` contract unchanged; validated for uniform widths,
+   ground contact and palette coverage by `scripts/render_critters_node.js`
+   (proof sheet + browser screenshots in ch01/ch08/ch17). The unused
+   import-sheet toucan/mongoose rows stay as documentation of the
+   user-provided pipeline.
 3. **Building variety inside themed chapters.** Landmarks carry identity,
    but the `house()` shells (Nybøl barn/house) still appear in themed
    chapters where a local building style would be better (e.g. yellow-
@@ -123,6 +134,88 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
 6. **Sun position coherence.** The default sunset scenes put the sun at a
    fixed screen x regardless of cam; themed day scenes have no sun disc.
    A per-look sun/moon position would stabilise lighting direction.
+
+## P2 — December 2026 pass 2: chapters 25-30 [FIXED]
+
+Chapters 25-27 were written after the scene-theme pass and chapters 28-30
+are new; all six now have their own look, and one global art error was
+found and repaired in the process:
+
+- **Weather was global, not per-chapter [FIXED].** The `FX.street` layer
+  painted falling snow on *every* street room: Bangkok 1912, spring Møn
+  1657, Magleby 1665-1719, red-dust Kimberley 1934 and the October 1807
+  bombardment night all snowed. `FX.street` now reads the chapter look and
+  only draws snow when a look opts in (`weather: 'snow'`): ch16, ch20 and
+  ch22 (census day 1 February 1801) keep their shipped snow; ch03 (spring/
+  summer 1932) gets a minimal `{ weather: 'none' }` entry; chapters without
+  a look entry (ch02's January 1932) keep the default.
+- **LOOKS for ch25-30 [FIXED].** ch25 Bangkok (tropical sky, dusty road,
+  the Chao Phraya as the horizon band, palms, power lines, a tramway wagon,
+  a rice barge and steam launch, and a Siam Electric office with louvred
+  window, fan, potted palm and pale-green walls); ch26 Møn (spring over the
+  sound, chalk cliff, galeas, brick gables, hawthorn); ch27 Tyrstinggaard
+  (autumn dusk farm); ch29 Magleby (spring green, thatch cottage row,
+  church far, field wall); ch30 Nybøl 1940 (grey November, dry-grass tuft
+  override `tuftC`/`tuftC2`, bare elms, henhouse with wire run).
+- **New landmark painters [FIXED].** `powerLines`, `tramway`, `riverBarge`,
+  `chalkCliff` (solid mass with striations and green cap, anchored to the
+  sea band — first attempt drew segmented blocks that read as pickets),
+  `thatchRow`, `henhouse`, `bareTrees`. `street` learned a `noWorks` flag
+  so the Egernsund brickworks silhouette can be skipped; `farm` learned
+  `tuftC`/`tuftC2` overrides.
+- **Verified in-browser** via headless screenshots of ch25 (street + Siam
+  Electric office), ch26 (cliff composition), ch27, ch28 archive, ch29
+  (thatch row) and ch30 (November farm) — no snow in tropical/spring
+  scenes, landmarks readable at game size.
+
+**Acceptance criteria.** Same as P0: every chapter's main scene
+identifiable from art alone; nothing contradicts place and date — now
+including weather.
+
+## P2 — December 2026 pass 3: local buildings for themed chapters [FIXED]
+
+The audit of the themed outdoor scenes found four **wrong-building errors**
+and finished backlog item 3 (building variety):
+
+- **Egernsund 1932 stood in Fredrikstad 1801 and Helsingør 1778-1843
+  [FIXED].** The `street` painter hardcoded the 1932 yellow-brick birth
+  house, the 1932 register office (mansard roof, REGISTER sign), the
+  Egernsund brickworks silhouette and two gas lamps into every street
+  chapter without flags. ch20 and ch22 now get their own buildings:
+  `helsingorStue` (plaster gable-to-street house, fanlight door) +
+  `helsingorPakhus` (tarred harbour warehouse with hoist hatch), and
+  `fredrikstadGaar` (ochre timber gård nr. 18, lit gable window) +
+  `fredrikstadExer` (plaster garrison block with the Dannebrog on its
+  pole), with `noWorks` and `noLamps` (gas lamps post-date both streets).
+- **Snogbæk's fisherman cottage stood in Fredrikstad 1740-1829 [FIXED].**
+  The `coast` painter hardcoded `B.snogbaek` — including its front()
+  court notice, which is ch03's puzzle prop — so ch15's harbour showed it.
+  ch15 now sets `noHouse: true` (the bastion, fortress tower and galeas
+  carry the scene).
+- **The Nybøl farmhouses stood in Eldorado [FIXED].** ch11's look sets
+  `noHouses: true`, but the `farm` painter ignored the flag and drew
+  Nybøl's barn and house in Misiones; the flag is now respected.
+- **grainField stalks grew through the house walls [FIXED].** The mark
+  pass drew after the buildings, so ch23's wheat stripe cut across the
+  façades. `grainField` now draws before the houses, the other marks
+  keep their order.
+
+New per-look building keys ( painters fall back to the originals ):
+`farm` reads `stueB`/`barnB`, `street` reads `homeB`/`officeB`, `coast`
+reads `coastB`. Thirteen new configs in `B`: `vosnaesStue` (half-timbered,
+bread oven, its door kept on the x=387 hotspot), `vosnaesBarn` (brick
+arch threshing gate), `fuglslevHouse` (yellow Djursland brick), 
+`fuglslevSmithy` (tarred timber, glowing forge window, smoking chimney —
+stands under the x=500 «smeden» hotspot), `herlufmagleStue`,
+`herlufmagleLaenge`, `tyrstingStue` (shutters, firewood), `tyrstingBarn`,
+`hovenStue` (peat lean-to), `helsingorStue`, `helsingorPakhus`,
+`fredrikstadGaar`, `fredrikstadExer`; ch18 reuses `vosnaesBarn`. ch01/ch30 keep the Nybøl originals;
+ch02/ch03 keep Egernsund and Snogbæk.
+
+**Acceptance criteria.** No building contradicts its chapter's place and
+date; every themed farm/street/coast scene carries local architecture.
+Verified in-browser (warp + screenshot per chapter) and by a Node painter
+smoke test over all themed chapter ids at two camera positions.
 
 ## Rules this work follows
 

@@ -730,6 +730,209 @@
       dormers: [{ kind: 'front', x: 56, w: 26, h: 16, wall: { kind: 'brick', c: '#a8483a', d: '#8a3a2e' }, gable: WHITE_FR, edge: '#7e6a3c', vent: true }],
       chim: [{ x: 30, kind: 'brick', c: '#9a4434', d: '#7a3024', h: 8 }, { x: 80, kind: 'brick', c: '#9a4434', d: '#7a3024', h: 8 }],
       front(ctx, V, x, wallY, wl) { bench(ctx, x + 72, wl, 12); hollyhocks(ctx, V, x + 104, wl, 2, 9); }
+    },
+    // Vosnæsgaard 1792: the tenant's stuehus — low half-timbering under a
+    // mossy thatch, a bread oven bulging out of one gable and a bench by
+    // the door. Doors and windows small, the way the 1790s built them.
+    vosnaesStue: {
+      yard: { g1: '#5a5a36', g2: '#7a7a48' },
+      w: 88, h: 28, lit: true,
+      wall: { kind: 'lime', c: '#e2d8c0', d: '#cec4a8', timber: '#4a3c2c', post: 14, rail: 10 },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 28, c: '#9a8450', d: '#7a663c', l: '#b8a068', ridge: '#5a4a2e', moss: '#6a7a44', sink: 3 },
+      winStyle: { frame: '#c8bca0', cols: 2, rows: 2 },
+      win: [{ x: 16, y: 10, w: 9, h: 9 }, { x: 72, y: 10, w: 9, h: 9 }],
+      door: { x: 57, w: 11, h: 20, kind: 'plank', c: '#4a3a2a', l: '#5e4c38', frame: '#4a3c2c' },
+      chim: [{ x: 12, c: '#e2d8c0', d: '#c4bca8', cap: '#3a3028', h: 7, w: 7 }],
+      front(ctx, V, x, wallY, wl) { breadOven(ctx, x + 84, wl, '#c8b088', '#8a7448'); bench(ctx, x + 30, wl, 10); }
+    },
+    // Vosnæsgaard: the tenant's barn — black timber posts over clay-red
+    // brick, a mossy thatch and the threshing gate under its brick arch.
+    vosnaesBarn: {
+      yard: { g1: '#5a5a36', g2: '#7a7a48' },
+      w: 96, h: 28,
+      wall: { kind: 'brick', c: '#8a4a3a', d: '#6e3a2c', l: '#9a5a48', timber: '#2e2820', post: 14, rail: 10 },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 30, c: '#8a7448', d: '#6a5634', l: '#a8905c', ridge: '#4a3e28', over: 7, sink: 3 },
+      winStyle: { frame: '#2e2820', glass: '#1e1a16', cols: 2, rows: 1 },
+      win: [{ x: 10, y: 14, w: 8, h: 6, arch: true }, { x: 78, y: 14, w: 8, h: 6, arch: true }],
+      door: { x: 48, w: 26, h: 26, kind: 'gate', c: '#4a3626', l: '#5e4a34', d: '#322518', frame: '#2e2820', arch: '#8a5a44' },
+      dormers: [{ kind: 'hoist', x: 48, w: 14, h: 11, c: '#4a3626' }],
+      smoke: false,
+      front(ctx, V, x, wallY, wl) { woodpile(ctx, x + 100, wl, 14, 3); }
+    },
+    // Fuglslev 1755-1922: the Visbeholm farmhouse — yellow Djursland brick
+    // under a red tile half-hip, a white frontkvist over the door and
+    // hollyhocks along both gables.
+    fuglslevHouse: {
+      yard: { g1: '#6e7a44', g2: '#8a9a52' },
+      w: 104, h: 36, lit: true,
+      wall: { kind: 'brick', c: '#c2a45c', d: '#9a8040', l: '#d4b870', dentil: true },
+      plinth: { kind: 'brick', c: '#7a3a2e', d: '#5e2e24', h: 5 },
+      roof: { kind: 'tile', shape: 'halfhip', h: 28, c: '#8a3a30', d: '#6a2a24', l: '#a8503e', ridge: '#5a2420' },
+      winStyle: { frame: WHITE_FR, cols: 3, rows: 2 },
+      win: [{ x: 10, y: 12, w: 11, h: 13 }, { x: 27, y: 12, w: 11, h: 13 }, { x: 66, y: 12, w: 11, h: 13 }, { x: 83, y: 12, w: 11, h: 13 }],
+      door: { x: 52, w: 12, h: 22, kind: 'panel', c: '#3e5a4a', l: '#4e6e5a', orn: WHITE_FR, frame: WHITE_FR, fan: true, steps: 1 },
+      dormers: [{ kind: 'front', x: 52, w: 22, h: 13, wall: { kind: 'brick', c: '#b89850', d: '#94783a' }, gable: WHITE_FR, edge: '#6a2a24' }],
+      chim: [{ x: 14, kind: 'brick', c: '#9a4a3a', d: '#7a3628', h: 8 }, { x: 84, kind: 'brick', c: '#9a4a3a', d: '#7a3628', h: 8 }],
+      front(ctx, V, x, wallY, wl) { hollyhocks(ctx, V, x + 2, wl, 3, 2); hollyhocks(ctx, V, x + 98, wl, 2, 7); }
+    },
+    // Fuglslev: the Visbeholm smithy — tarred timber under a low felt
+    // roof, the forge window glowing, the work gate ajar and the tall
+    // slender chimney pulling the smoke off the forge.
+    fuglslevSmithy: {
+      yard: { g1: '#6e7a44', g2: '#8a9a52' },
+      w: 68, h: 24,
+      wall: { kind: 'boards', c: '#3a322a', d: '#2c2620', l: '#4a4236' },
+      plinth: { kind: 'stone', h: 4 },
+      roof: { kind: 'felt', shape: 'halfhip', h: 18, c: '#4a4440', d: '#36322e', l: '#5a544e', over: 5 },
+      winStyle: { frame: '#2c2620', cols: 2, rows: 1 },
+      win: [{ x: 8, y: 10, w: 10, h: 8, lit: true }, { x: 48, y: 10, w: 8, h: 8 }],
+      door: { x: 34, w: 24, h: 22, kind: 'gate', c: '#2e2820', l: '#3e362c', d: '#1e1a14', frame: '#2c2620', ajar: true },
+      chim: [{ x: 58, kind: 'brick', c: '#8a4434', d: '#6a3024', h: 14, w: 5 }],
+      smoke: true,
+      front(ctx, V, x, wallY, wl) { woodpile(ctx, x + 72, wl, 12, 3); }
+    },
+    // Herlufmagle 1755-1843: a half-timbered stuehus in the manor park —
+    // pale lime fields between dark posts, red tile, small-paned windows
+    // and a bench in the sun by the dutch door.
+    herlufmagleStue: {
+      yard: { g1: '#5e6e3c', g2: '#7e8a4c' },
+      w: 92, h: 30, lit: true,
+      wall: { kind: 'lime', c: '#e6dcc4', d: '#d4c8ac', timber: '#4a3a2c', post: 12, rail: 11 },
+      plinth: { kind: 'brick', c: '#6a3a2e', d: '#523024', h: 4 },
+      roof: { kind: 'tile', shape: 'halfhip', h: 26, c: '#8a3a30', d: '#6a2a24', l: '#a8503e', ridge: '#5a2420' },
+      winStyle: { frame: WHITE_FR, cols: 3, rows: 2 },
+      win: [{ x: 16, y: 10, w: 10, h: 11 }, { x: 34, y: 10, w: 10, h: 11 }, { x: 66, y: 10, w: 10, h: 11 }],
+      door: { x: 52, w: 11, h: 21, kind: 'dutch', c: '#4a5a3a', l: '#5e6e4c', d: '#34422a', frame: WHITE_FR },
+      chim: [{ x: 78, kind: 'brick', c: '#8a4a3a', d: '#6a3024', h: 7 }],
+      front(ctx, V, x, wallY, wl) { bench(ctx, x + 20, wl, 11); hollyhocks(ctx, V, x + 88, wl, 2, 4); }
+    },
+    // Herlufmagle: the farmyard længe — a long low wing under a heavy
+    // thatch, half-timbered over fieldstone, straw gate standing open.
+    herlufmagleLaenge: {
+      yard: { g1: '#5e6e3c', g2: '#7e8a4c' },
+      w: 100, h: 26,
+      wall: { kind: 'lime', c: '#ded2b6', d: '#c8bca0', timber: '#3e3226', post: 13, rail: 10 },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 28, c: '#8a7448', d: '#6a5634', l: '#a8905c', ridge: '#4a3e28', over: 7, sink: 3 },
+      winStyle: { frame: '#3e3226', glass: '#2a2620', cols: 2, rows: 1 },
+      win: [{ x: 12, y: 12, w: 8, h: 6, arch: true }, { x: 80, y: 12, w: 8, h: 6, arch: true }],
+      door: { x: 50, w: 24, h: 24, kind: 'gate', c: '#4a3a28', l: '#5e4e38', d: '#362a1c', frame: '#3e3226', ajar: true },
+      dormers: [{ kind: 'hoist', x: 50, w: 14, h: 11, c: '#4a3a28' }],
+      smoke: false
+    },
+    // Tyrstinggaard 1875: the tenant's stuehus in late autumn — grey wash
+    // and grey thatch kept low against the wind, shutters on the north
+    // windows, a winter's firewood already stacked against the gable.
+    tyrstingStue: {
+      yard: { g1: '#5e5236', g2: '#7e6e46' },
+      w: 86, h: 28, lit: true,
+      wall: { kind: 'lime', c: '#d6ccb2', d: '#c2b89e', timber: '#463a2c', post: 13, rail: 10 },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 28, c: '#8a7a54', d: '#6e6242', l: '#a4946a', ridge: '#4e442e', sink: 3 },
+      winStyle: { frame: '#d0c6ac', cols: 2, rows: 2, shut: '#5a4a36' },
+      win: [{ x: 18, y: 10, w: 10, h: 10 }, { x: 62, y: 10, w: 10, h: 10, shut: null }],
+      door: { x: 42, w: 11, h: 21, kind: 'dutch', c: '#4e3e2c', l: '#62503a', frame: '#463a2c' },
+      chim: [{ x: 70, c: '#d6ccb2', d: '#b2a68c', cap: '#3a3028', h: 7, w: 7 }],
+      front(ctx, V, x, wallY, wl) { woodpile(ctx, x + 90, wl, 16, 4); }
+    },
+    // Tyrstinggaard: the barn — black timber on clay-red brick, a big
+    // hipped thatch with kragtræer along the ridge, the loading door open.
+    tyrstingBarn: {
+      yard: { g1: '#5e5236', g2: '#7e6e46' },
+      w: 98, h: 28,
+      wall: { kind: 'brick', c: '#7a4434', d: '#5e3428', l: '#8a5442', timber: '#26201a', post: 14, rail: 11 },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 32, c: '#8a7448', d: '#6a5634', l: '#a8905c', ridge: '#4a3e28', over: 7, sink: 3 },
+      winStyle: { frame: '#26201a', glass: '#1a1614', cols: 2, rows: 1 },
+      win: [{ x: 10, y: 14, w: 8, h: 6, arch: true }, { x: 80, y: 14, w: 8, h: 6, arch: true }],
+      door: { x: 49, w: 26, h: 26, kind: 'gate', c: '#3a2c20', l: '#4a3a2c', d: '#2a2016', frame: '#26201a', ajar: true },
+      dormers: [{ kind: 'hoist', x: 49, w: 15, h: 12, c: '#3a2c20' }],
+      smoke: false
+    },
+    // Hoven 1834-1931: the heath farm's stuehus — lime on fieldstone, a
+    // mossy thatch hugging the walls, turves stacked under the lean-to.
+    hovenStue: {
+      yard: { g1: '#5e6a42', g2: '#7e8a52' },
+      w: 84, h: 28, lit: true,
+      wall: { kind: 'lime', c: '#e4dcca', d: '#d0c6ae', timber: '#4a3e30', post: 14, rail: 10 },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'thatch', shape: 'hip', h: 26, c: '#7e6c46', d: '#5e4e30', l: '#9a8a5a', ridge: '#4a5a34', moss: '#5a6a3a', sink: 4 },
+      winStyle: { frame: '#d8d0bc', cols: 2, rows: 2 },
+      win: [{ x: 16, y: 10, w: 9, h: 10 }, { x: 56, y: 10, w: 9, h: 10 }],
+      door: { x: 38, w: 11, h: 21, kind: 'plank', c: '#4e4030', l: '#62523e', frame: '#4a3e30' },
+      chim: [{ x: 66, c: '#e4dcca', d: '#c4bca8', cap: '#3a3028', h: 6, w: 7 }],
+      lean: { side: 'L', w: 20, h: 20, open: true, stuff: 'peat', roof: { c: '#6a5c3e', d: '#4e4430' } },
+      smoke: true
+    },
+    // Helsingør 1778-1843: the captain's house — plastered pale yellow with
+    // quoins, its gable to the street, a green oak door under a fanlight.
+    helsingorStue: {
+      yard: { snow: true },
+      w: 74, h: 34, lit: true,
+      wall: { kind: 'lime', c: '#d2c29c', d: '#c0b088', quoins: '#e4d6b2' },
+      plinth: { kind: 'granite', h: 4 },
+      roof: { kind: 'tile', shape: 'gableEnd', h: 34, c: '#7a4438', d: '#5e342a', l: '#8e5444', over: 4, edge: 4, snow: true, dentil: true },
+      winStyle: { frame: '#e8e2d2', cols: 2, rows: 3, snow: true },
+      win: [{ x: 12, y: 9, w: 12, h: 15 }, { x: 30, y: 9, w: 10, h: 15, lit: false, curtain: null, shut: '#4a6e5a' }],
+      door: { x: 56, w: 12, h: 22, kind: 'panel', c: '#2e5a4a', l: '#3e6e5a', orn: '#e8e2d2', frame: '#e8e2d2', fan: true, steps: 2 },
+      chim: [{ x: 36, kind: 'brick', c: '#7a4a3c', d: '#5c362c', h: 6 }],
+      gable(ctx, V, cx, yTop, RH) {
+        houseWindow(ctx, V, cx - 5, yTop + 14, 10, 10, { frame: '#e8e2d2', lit: true, cols: 2, rows: 2, snow: true });
+        band(ctx, cx - 1, yTop + 8, 3, 3, '#2a2622');
+      }
+    },
+    // Helsingør: the pakhus by the harbour — tarred timber, a hipped tile
+    // roof, the loading hatch with its hoist beam facing the sound.
+    helsingorPakhus: {
+      yard: { snow: true },
+      w: 88, h: 32,
+      wall: { kind: 'boards', c: '#4e4436', d: '#3c342a', l: '#5e5444' },
+      plinth: { kind: 'granite', h: 5 },
+      roof: { kind: 'tile', shape: 'hip', h: 26, c: '#6a3e34', d: '#52302a', l: '#7e4e42', over: 5, snow: true },
+      winStyle: { frame: '#2e2a24', glass: '#26303a', cols: 2, rows: 1 },
+      win: [{ x: 10, y: 12, w: 9, h: 8 }, { x: 68, y: 12, w: 9, h: 8 }],
+      door: { x: 44, w: 26, h: 26, kind: 'gate', c: '#3a3228', l: '#4a4234', d: '#2a241c', frame: '#2e2a24' },
+      dormers: [{ kind: 'hoist', x: 44, w: 16, h: 12, c: '#3c342a' }],
+      smoke: false
+    },
+    // Fredrikstad 1 February 1801: gård nr. 18 — ochre timber with white
+    // frames, its gable to the garrison street, snow on the tiles and a
+    // lit gable window (the census household is up and counting).
+    fredrikstadGaar: {
+      yard: { snow: true },
+      w: 76, h: 32, lit: true,
+      wall: { kind: 'boards', c: '#c2a06a', d: '#a8874e', l: '#d4b87c' },
+      plinth: { kind: 'stone', h: 5 },
+      roof: { kind: 'tile', shape: 'gableEnd', h: 32, c: '#7a4438', d: '#5e342a', l: '#8e5444', over: 4, edge: 4, snow: true },
+      winStyle: { frame: WHITE_FR, cols: 2, rows: 3, snow: true },
+      win: [{ x: 12, y: 9, w: 12, h: 14 }, { x: 34, y: 9, w: 10, h: 14, lit: false, curtain: null }],
+      door: { x: 58, w: 11, h: 21, kind: 'panel', c: '#3e5a4a', l: '#4e6e5a', frame: WHITE_FR, fan: true, steps: 1 },
+      chim: [{ x: 38, kind: 'brick', c: '#7a4a3c', d: '#5c362c', h: 6 }],
+      gable(ctx, V, cx, yTop, RH) {
+        houseWindow(ctx, V, cx - 5, yTop + 13, 10, 10, { frame: WHITE_FR, lit: true, cols: 2, rows: 2, snow: true });
+      }
+    },
+    // Fredrikstad: the garrison block by the gate — pale plaster over a
+    // granite base, arched windows, a slate hipped roof and the Dannebrog
+    // on its pole in the yard.
+    fredrikstadExer: {
+      yard: { snow: true },
+      w: 92, h: 42, lit: true,
+      wall: { kind: 'lime', c: '#c2a96a', d: '#b2985a', quoins: '#d4bc80' },
+      plinth: { kind: 'granite', h: 5 },
+      roof: { kind: 'slate', shape: 'hip', h: 24, c: '#3e4450', d: '#2e323c', l: '#5a6270', over: 4, snow: true },
+      winStyle: { frame: '#c8c8cc', cols: 2, rows: 3, snow: true },
+      win: [{ x: 9, y: 13, w: 10, h: 16, arch: true, lit: true }, { x: 25, y: 13, w: 10, h: 16, arch: true, lit: true }, { x: 57, y: 13, w: 10, h: 16, arch: true, lit: true }, { x: 73, y: 13, w: 10, h: 16, arch: true, lit: true }],
+      door: { x: 45, w: 13, h: 24, kind: 'panel', c: '#3a3028', l: '#4a3e32', frame: '#c8c8cc', fan: true, steps: 3 },
+      chim: [{ x: 10, kind: 'brick', c: '#5a4a48', d: '#3e3232', h: 6 }, { x: 74, kind: 'brick', c: '#5a4a48', d: '#3e3232', h: 6 }],
+      front(ctx, V, x, wallY, wl) {
+        band(ctx, x - 2, wallY, 96, 2, '#d4bc80');   // cornice
+        // the flag pole: Dannebrog with its white cross
+        band(ctx, x + 100, wl - 40, 1, 40, '#4a3a2e'); band(ctx, x + 100, wl - 40, 1, 7, '#c2a06a');
+        band(ctx, x + 101, wl - 40, 6, 4, '#a83a30'); band(ctx, x + 102, wl - 40, 1, 4, '#e8e4da'); band(ctx, x + 101, wl - 39, 6, 1, '#e8e4da');
+      }
     }
   };
   // Egernsund's brickworks far behind the street: kiln chimneys and sheds.
@@ -937,7 +1140,10 @@
   const LOOKS = {
     ch08: { // Vosnæsgaard 1792: manor fields behind a stone gate avenue
       day: true, ground: ['#8a7a4e', '#7a6c42', '#5e5232'], path: '#a89870',
-      hillC: '#5e6a48', marks: ['manorFar', 'stoneGate'] },
+      hillC: '#5e6a48', marks: ['manorFar', 'stoneGate'],
+      stueB: 'vosnaesStue', barnB: 'vosnaesBarn' },
+    ch03: { // 1932: the three dates fall in spring and summer — no snow
+      weather: 'none' },
     ch10: { // St. Croix 1918: hard Caribbean midday over the cane fields
       day: true, noHouse: true,
       sky: ['#2a8ab8', '#55a8c8', '#8ac4dc', '#c4e0e8', '#e8f0ec'],
@@ -969,10 +1175,11 @@
       sea: true, seaC: '#3e6a86', seaHi: '#a8cede', foam: '#e8f0f0',
       ground: ['#8a8a76', '#7a7a68', '#5e5e50'], path: '#a8a088',
       hillC: '#4e6a52', cloud: '#f2f4f2', marks: ['bastion', 'fortressTower', 'galeas'],
+      noHouse: true,
       office: { walls: { wall: '#8a94a0', wallD: '#7a8490', beam: '#2e343e', panel: '#4e5662', panelD: '#3e4650', floor: '#5e5a4c', floorD: '#524e42', base: '#34302a', stripe: 16 },
         winKind: 'grey', door: '#3e4450', board: true, mapRack: true, mapSheet: true } },
     ch16: { // Copenhagen 1886: gas lamps, brick gables, the print shop
-      night: true, noSnow: true, noLamps: true,
+      night: true, noSnow: true, noLamps: true, weather: 'snow',
       sky: ['#1a2036', '#28304c', '#3e4460', '#5a5876', '#8a6a76'],
       ground: ['#5a5462', '#4c4856', '#383440'], path: '#6a6472',
       hillC: '#2a3048', cloud: '#3e4258', marks: ['brickGables', 'printshop', 'gasLamps', 'nightWindows'],
@@ -983,18 +1190,24 @@
       sky: ['#6a8aac', '#8aa2ba', '#aac2d0', '#cee0e2', '#eceded'],
       sea: true, seaC: '#3a6a8a', seaHi: '#a8cede',
       ground: ['#9a9a54', '#8a8c48', '#6c7038'], path: '#c2b28a',
-      hillC: '#5e7a52', cloud: '#f6f8f6', marks: ['thatchBarn', 'hawthorn', 'churchFar'] },
+      hillC: '#5e7a52', cloud: '#f6f8f6', marks: ['thatchBarn', 'hawthorn', 'churchFar'],
+      stueB: 'fuglslevHouse', barnB: 'fuglslevSmithy' },
     ch18: { // Hoven-Silkeborg 1834-1931: heath, the mill and the paper town
       day: true,
       sky: ['#5a809a', '#7a9ab2', '#a2c0ce', '#cadade', '#e6e6dc'],
       ground: ['#8a7a5a', '#7a6c50', '#5c5238'], path: '#a8986e',
-      hillC: '#6e6a4e', cloud: '#f0f2f0', marks: ['heathMounds', 'peatStack', 'waterMill', 'factoryHall'] },
+      hillC: '#6e6a4e', cloud: '#f0f2f0', marks: ['heathMounds', 'peatStack', 'waterMill', 'factoryHall'],
+      stueB: 'hovenStue', barnB: 'vosnaesBarn' },
     ch20: { // Helsingør 1778-1843: Kronborg above the sound
+      weather: 'snow', noWorks: true, noLamps: true,
+      homeB: 'helsingorStue', officeB: 'helsingorPakhus',
       sky: ['#4a6a92', '#6a8aac', '#92b0c4', '#bcd0da', '#e0e6e2'],
       sea: true, seaC: '#2e6284', seaHi: '#9cc8dc',
       ground: ['#8a846c', '#7c7662', '#605c4c'], path: '#a89e7e',
       hillC: '#4c6a56', cloud: '#f4f6f4', marks: ['fortressTowerFar', 'bastion', 'galeas'] },
-    ch22: { // Fredrikstad 1801: census day in the garrison street
+    ch22: { // Fredrikstad 1801: census day 1 February in the garrison street
+      weather: 'snow', noWorks: true, noLamps: true,
+      homeB: 'fredrikstadGaar', officeB: 'fredrikstadExer',
       sky: ['#6a8aaa', '#8aa4bc', '#aebfd0', '#d2dde2', '#e8e8e0'],
       sea: true, seaC: '#3e6a86', seaHi: '#b0d2e0',
       ground: ['#90907c', '#82826e', '#666656'], path: '#b0a88e',
@@ -1003,7 +1216,39 @@
       day: true,
       sky: ['#5e88ac', '#80a2bc', '#a6c2d0', '#cce0e0', '#eceeec'],
       ground: ['#7a8a48', '#6e7e42', '#566432'], path: '#b2a274',
-      hillC: '#587a4e', cloud: '#f6f8f6', marks: ['manorFar', 'avenue', 'grainField'] }
+      hillC: '#587a4e', cloud: '#f6f8f6', marks: ['manorFar', 'avenue', 'grainField'],
+      stueB: 'herlufmagleStue', barnB: 'herlufmagleLaenge' },
+    ch25: { // Bangkok 1900-1931: tropical street under power lines, the Chao Phraya at the end
+      day: true, noSnow: true, noStars: true, noHouses: true, noWorks: true,
+      sea: true, seaC: '#3e7282', seaHi: '#7ab0b8', foam: '#e8f0ec',
+      sky: ['#4a8ab0', '#6ea2c0', '#96bcd2', '#c2d8e0', '#e6e8da'],
+      ground: ['#8a7a5e', '#7a6a50', '#5e523e'], path: '#a8987a',
+      hillC: '#4e6a52', cloud: '#f4f6ee',
+      marks: ['palms', 'powerLines', 'tramway', 'riverBarge'],
+      office: { walls: { wall: '#c2c2ac', wallD: '#b2b29c', beam: '#4e4632', panel: '#4a5a50', panelD: '#3c4c42', floor: '#8a7a56', floorD: '#7a6c48', base: '#3a3028', stripe: 12 },
+        winKind: 'louvred', door: '#4a5a50', board: true, fan: true, palmPot: true, deskTop: '#4e4632', sheet: '#f2ecd8' } },
+    ch26: { // Møn 1657: spring over the sound, the chalk cliff and a galeas at anchor
+      day: true, noSnow: true, noStars: true, noHouses: true, noWorks: true,
+      sea: true, seaC: '#3e6a8a', seaHi: '#a8cede', foam: '#e8f0f0',
+      sky: ['#5e86a8', '#7a9abc', '#9cb4cc', '#c6d4da', '#e2e6dc'],
+      ground: ['#8a8272', '#7a7264', '#5e584c'], path: '#a89e8c',
+      hillC: '#4e6a52', cloud: '#f4f6f0', marks: ['brickGables', 'chalkCliff', 'galeas', 'hawthorn'] },
+    ch27: { // Tyrstinggaard 1875: an East Jutland tenant farm in late autumn
+      day: true, noSnow: true,
+      sky: ['#7e7e88', '#92868c', '#a89896', '#c2ae9c', '#d8c4b0'],
+      ground: ['#8a6a4a', '#7a5c40', '#5e4630'], path: '#a88a68',
+      hillC: '#5e6a4a', cloud: '#e4d8c8', marks: ['thatchBarn', 'hawthorn'],
+      stueB: 'tyrstingStue', barnB: 'tyrstingBarn' },
+    ch29: { // Magleby 1665-1719: thatch cottages along the village street, the church by the fields
+      day: true, noSnow: true, noStars: true, noHouses: true, noWorks: true,
+      sky: ['#6e8ea8', '#8aa2b8', '#a8bcd0', '#c8d6dc', '#e2e6dc'],
+      ground: ['#7e8a5e', '#6e7a50', '#565e3c'], path: '#a89870',
+      hillC: '#4e6a4a', cloud: '#f0f2ea', marks: ['thatchRow', 'churchFar', 'fieldWall'] },
+    ch30: { // Nybøl 5 November 1940: a grey census morning, bare elms and the hen run
+      day: true, noSnow: true, tuftC: '#5e5638', tuftC2: '#6e6a44',
+      sky: ['#6e6e7a', '#7e7e8a', '#92929c', '#a8a8b0', '#c2c2c4'],
+      ground: ['#6e5a44', '#5e4c3a', '#463828'], path: '#8a7c68',
+      hillC: '#5e5a4e', cloud: '#d8d8da', marks: ['henhouse', 'bareTrees', 'thatchBarn'] }
   };
   // Far manor wing for the manor chapters (Vosnæsgaard, Herlufmagle).
   function manorFar(ctx, V) {
@@ -1368,10 +1613,122 @@
     }
   }
 
+  /* ---- landmarks for chapters 25-30: Bangkok, Møn, Magleby, Nybøl 1940 ---- */
+  // Bangkok 1912: creosoted poles with a crossarm; two sagging wires between them
+  function powerLines(ctx, V) {
+    const yb = V.wl - 2;
+    for (let i = 0; i < 3; i++) {
+      const x = X(V, 150 + i * 210);
+      if (x < -40 || x > V.w + 40) continue;
+      const top = yb - 52;
+      band(ctx, x, top, 3, 52, '#4e3e30'); band(ctx, x, top, 3, 2, '#3e3024');
+      band(ctx, x - 9, top + 3, 21, 2, '#4e3e30');        // crossarm
+      band(ctx, x - 8, top + 5, 2, 2, '#3e3024'); band(ctx, x + 6, top + 5, 2, 2, '#3e3024');
+      band(ctx, x + 9, top + 6, 1, 10, '#26221e');        // drop wire toward a roof
+    }
+    for (let i = 0; i < 2; i++) {
+      const x1 = X(V, 150 + i * 210), x2 = X(V, 360 + i * 210);
+      if (x1 < -40 || x2 < 0 || x2 > V.w + 40 || x2 <= x1) continue;
+      for (let t = 0; t <= 24; t++) {
+        const px = Math.round(x1 + (x2 - x1) * t / 24);
+        const sag = Math.round(Math.sin(Math.PI * t / 24) * 5);
+        band(ctx, px, V.wl - 50 + sag + (i ? 1 : 0), 2, 1, '#26221e');
+      }
+    }
+  }
+  // Bangkok: a Siamese Tramway wagon far down the street, trolley pole up
+  function tramway(ctx, V) {
+    const x = X(V, 470); if (x < -80 || x > V.w + 80) return;
+    const y = V.horizon + 2;
+    band(ctx, x - 26, y - 12, 52, 12, '#5a6a5e');
+    band(ctx, x - 26, y - 12, 52, 2, '#6a7a6e');
+    band(ctx, x - 26, y, 52, 1, '#2e2824');
+    for (let i = 0; i < 4; i++) band(ctx, x - 20 + i * 11, y - 8, 6, 5, '#c8d8dc');
+    band(ctx, x - 26, y - 16, 2, 5, '#3a322a'); band(ctx, x - 24, y - 22, 1, 7, '#3a322a');
+  }
+  // Bangkok: a rice barge with mast and a small steam launch on the river band
+  function riverBarge(ctx, V) {
+    const x = X(V, 90);
+    if (x < -70 || x > V.w + 70) return;
+    const y = V.horizon - 1;
+    band(ctx, x - 18, y, 36, 3, '#4a3628');
+    band(ctx, x - 12, y - 3, 22, 3, '#5e4a36');
+    band(ctx, x + 4, y - 14, 1, 14, '#3a322a');
+    band(ctx, x - 2, y - 9, 6, 4, '#d8d0bc');
+    const lx = X(V, 620);
+    if (lx < V.w + 60 && lx > -60) {
+      band(ctx, lx - 8, y, 16, 2, '#3e4440');
+      band(ctx, lx + 2, y - 6, 2, 6, '#26221e');
+      for (let k = 0; k < 3; k++) band(ctx, lx + 3 + Math.round(Math.sin(V.t * 0.6 + k) * 2), y - 9 - k * 3, 3, 2, k % 2 ? '#a8a4a0' : '#b8b4b0');
+    }
+  }
+  // Møn: the white chalk cliff — one solid mass along the horizon with a
+  // green cap, vertical striations and a debris fan meeting the sea band
+  function chalkCliff(ctx, V) {
+    const x0 = X(V, 240);
+    if (x0 > V.w + 320 || x0 < -320) return;
+    const base = V.horizon, W = 300;
+    for (let c = 0; c < W; c++) {
+      const t = c / W;
+      const h = Math.round(10 + 14 * Math.sin(Math.PI * t));
+      const x = x0 + c;
+      band(ctx, x, base - h, 1, h + 2, c % 7 < 5 ? '#ecead8' : '#dcd8c4');
+      band(ctx, x, base - h, 1, 3, '#5e7a4a');
+      if (c % 23 === 0) band(ctx, x, base - h + 4, 1, Math.max(2, h - 8), '#c8c2b2');
+    }
+    band(ctx, x0, base, W, 2, '#c8c2b2');
+  }
+  // Magleby 1665-1719: a row of low thatched cottages along the village street
+  function thatchRow(ctx, V) {
+    const x0 = X(V, 160);
+    if (x0 > V.w || x0 < -280) return;
+    for (let i = 0; i < 3; i++) {
+      const x = x0 + i * 92, yb = V.wl - 2, w = 64, h = 26 + (i % 2) * 4;
+      band(ctx, x, yb - h, w, h, i % 2 ? '#c2b088' : '#d8c898');
+      for (let r = 0; r < 12; r++) {
+        const rw = w + r * 2;
+        band(ctx, x - r, yb - h - 12 + r, rw, 1, r % 2 ? '#c8a85a' : '#b8984e');
+      }
+      band(ctx, x - 2, yb - h - 13, w + 4, 1, '#8a7440');
+      band(ctx, x + 8, yb - 10, 8, 10, '#4e3a28');
+      band(ctx, x + 40, yb - 14, 9, 9, '#f2e2b8'); band(ctx, x + 40, yb - 14, 9, 1, '#5e4a34');
+      band(ctx, x, yb, w, 2, '#8a8478');
+    }
+  }
+  // Nybøl 1940: a board henhouse with nest-box window and a wire run
+  function henhouse(ctx, V) {
+    const x = X(V, 600); if (x < -60 || x > V.w + 60) return;
+    const yb = V.wl - 2;
+    band(ctx, x, yb - 16, 34, 16, '#5e4632');
+    for (let r = 0; r < 10; r++) band(ctx, x - 2 - r, yb - 26 + r, 38 + r * 2, 1, r % 2 ? '#8a7448' : '#7a6440');
+    band(ctx, x - 3, yb - 27, 42, 1, '#4a3e28');
+    band(ctx, x + 4, yb - 10, 8, 10, '#26221e');            // the dark doorway
+    band(ctx, x + 20, yb - 11, 7, 6, '#f2e2b8');            // the nest-box window
+    for (let i = 0; i < 5; i++) band(ctx, x + 40 + i * 12, yb - 9, 1, 9, '#4e4438');
+    for (let i = 0; i < 4; i++) band(ctx, x + 40, yb - 7, 48, 1, '#6e685c');
+    for (let i = 0; i < 4; i++) band(ctx, x + 40, yb - 3, 48, 1, '#6e685c');
+  }
+  // Nybøl in November: dark trunks with a low lattice of bare branches
+  function bareTrees(ctx, V) {
+    for (let i = 0; i < 4; i++) {
+      const x = X(V, 200 + i * 130);
+      if (x < -20 || x > V.w + 20) continue;
+      const yb = V.wl - 2, h = 30 + (i % 2) * 8;
+      band(ctx, x, yb - h, 3, h, '#4e4034');
+      for (let b = 0; b < 5; b++) {
+        const by = yb - h + 4 + b * 5, w = h - b * 6;
+        band(ctx, x - Math.round(w / 4), by, Math.round(w / 2), 1, '#4e4034');
+        band(ctx, x + Math.round(w / 4), by - 2, 1, 3, '#3e3228');
+        band(ctx, x - Math.round(w / 4) - 1, by - 2, 1, 3, '#3e3228');
+      }
+    }
+  }
+
   const LMARK = { manorFar, stoneGate, palms, sugarMill, fieldWall, yerbaRows,
     araucaria, missionFar, headframe, shackRow, mullock, burntGables,
     rampartCannon, smokeNight, bastion, fortressTower, fortressTowerFar, galeas, brickGables,
     printshop, gasLamps, nightWindows, thatchBarn, hawthorn,
+    powerLines, tramway, riverBarge, chalkCliff, thatchRow, henhouse, bareTrees,
     churchFar: (ctx, V) => churchFar(ctx, V, 540, 0.5),
     heathMounds, peatStack, waterMill, factoryHall, avenue, grainField };
 
@@ -1398,10 +1755,13 @@
       if (L.sea) { band(ctx, 0, V.horizon - 2, V.w, 4, L.seaC || '#3a6a8a'); band(ctx, 0, V.horizon - 2, V.w, 1, L.seaHi || '#4a7a98'); }
       const g = L.ground || ['#7a5c40', '#6b4a34', '#54381f'];
       ground(ctx, V, g[0], g[1], g[2], L.path || '#8a6a48', V.wl - 2);
-      grassTufts(ctx, V, 31, L.day ? '#5e6a3c' : '#4a3a28', L.day ? '#7a8a4c' : '#5c4a34', V.horizon + 6, V.wl - 12);
-      house(ctx, V, 470, B.nybolBarn);
-      house(ctx, V, 330, B.nybolHouse);
-      (L.marks || []).forEach(k => LMARK[k](ctx, V));
+      grassTufts(ctx, V, 31, L.tuftC || (L.day ? '#5e6a3c' : '#4a3a28'), L.tuftC2 || (L.day ? '#7a8a4c' : '#5c4a34'), V.horizon + 6, V.wl - 12);
+      (L.marks || []).forEach(k => { if (k === 'grainField') LMARK[k](ctx, V); });   // the crop stays behind the buildings
+      if (!L.noHouses) {
+        house(ctx, V, 470, B[L.barnB] || B.nybolBarn);
+        house(ctx, V, 330, B[L.stueB] || B.nybolHouse);
+      }
+      (L.marks || []).forEach(k => { if (k !== 'grainField') LMARK[k](ctx, V); });
       // crows
       for (let i = 0; i < 3; i++) {
         const cx = Math.round((40 + i * 90 + Math.sin(V.t * 0.7 + i * 2) * 14 - V.cam * 0.5));
@@ -1428,9 +1788,9 @@
         ctx.fillRect(Math.floor(n1 * V.w), V.horizon + 4 + Math.floor(n2 * (V.wl - V.horizon - 6)), 3 + Math.floor(n2 * 4), 2);
       }
       if (!L.night && !L.noHouses) {
-        brickworks(ctx, V, 250, 0.3);
-        house(ctx, V, 120, B.egernHome);   // warm window: the birth room
-        house(ctx, V, 400, B.egernOffice);
+        if (!L.noWorks) brickworks(ctx, V, 250, 0.3);
+        house(ctx, V, 120, B[L.homeB] || B.egernHome);   // warm window: the birth room
+        house(ctx, V, 400, B[L.officeB] || B.egernOffice);
         if (!L.noLamps) { lampPost(ctx, V, 300, true); lampPost(ctx, V, 560, false); }
       }
       (L.marks || []).forEach(k => LMARK[k](ctx, V));
@@ -1453,7 +1813,7 @@
       const g = L.ground || ['#5e7a4a', '#527044', '#3e5a36'];
       ground(ctx, V, g[0], g[1], g[2], L.path || '#8a7c60', V.wl - 2);
       grassTufts(ctx, V, 61, L.tuftC || '#4e6a3e', L.tuftC2 || '#6a8a54', V.horizon + 4, V.wl - 10);
-      if (!L.noHouse) house(ctx, V, 420, B.snogbaek);   // the court notice hangs by its door (x 470)
+      if (!L.noHouse) house(ctx, V, 420, B[L.coastB] || B.snogbaek);   // the court notice hangs by its door (x 470)
       // gulls
       for (let i = 0; i < 2; i++) {
         const cx = Math.round(90 + i * 150 + Math.sin(V.t * 0.9 + i * 3) * 20 - V.cam * 0.4);
@@ -2531,58 +2891,58 @@
     hen: {
       pal: { w: '#e8e0d0', W: '#b8ac98', r: '#c83a2a', k: '#1a1410', y: '#e0a030' },
       frames: {
-        idle: ['.....r..', '....wwy.', 'w...wk..', 'Ww.wwww.', '.Wwwwww.', '..WWWW..', '...y.y..'],
-        walk: ['.....r..', '....wwy.', 'w...wk..', 'Ww.wwww.', '.Wwwwww.', '..WWWW..', '..y...y.'],
-        peck: ['........', '........', 'w.......', 'Ww.www..', '.Wwwwwr.', '..WWWwky', '...y.y..']
+        idle: ['.....rr...', '....rww...', '....wwk...', '....wwy...', 'w...ww....', 'wW.wwwww..', '.Wwwwwwww.', '.WWwwwwww.', '..WWWWWw..', '...y..y...'],
+        walk: ['.....rr...', '....rww...', '....wwk...', '....wwy...', 'w...ww....', 'wW.wwwww..', '.Wwwwwwww.', '.WWwwwwww.', '..WWWWWw..', '..y....y..'],
+        peck: ['..........', '..........', '..........', 'w.....ww..', 'wW...wwww.', '.Wwwwwwwww', '.WWwwwwww.', '..WWWWww..', '...y..wwk.', '...y..wwy.']
       }
     },
     cat: {
       pal: { k: '#2a2430', K: '#3e3646', e: '#a8d04a' },
       frames: {
-        sit: ['.......k.k', '.......kkk', '.......kek', 'k...KKkkk.', 'k..KKKKkk.', '.kKKKKKkk.', '..kk.kk.k.'],
-        flick: ['.......k.k', '.......kkk', '.k.....kek', 'k...KKkkk.', '...KKKKkk.', '..KKKKKkk.', '..kk.kk.k.'],
-        walk: ['..........', '.......k.k', 'k......kkk', '.k.....kek', '..kkkkkkk.', '..KKKKKKk.', '..k.k.k.k.'],
-        walk2: ['..........', '.......k.k', 'k......kkk', '.k.....kek', '..kkkkkkk.', '..KKKKKKk.', '.k..k..kk.']
+        sit: ['.......kk.k.', '.......kkkkk', '.......kekkk', '.k.....KKkk.', 'kk...KKKKkk.', 'kk.KKKKKKkk.', '.kKKKKKKkk..', '..kkkkkkk...', '..k.k..k.k..'],
+        flick: ['.......kk.k.', '.k.....kkkkk', 'kk.....kekkk', 'kk....KKkk..', '.k..KKKKkk..', '...KKKKKkk..', '..KKKKKkk...', '..kkkkkkk...', '..k.k..k.k..'],
+        walk: ['...........k.', '..........kkk', '.k........kek', '.kk.....KKkkk', '..kkKKKKKKkk.', '..KKKKKKKKk..', '..kkkkkkkk...', '..k.k..k.k...', '..k.k..k.k...'],
+        walk2: ['...........k.', '..........kkk', '.k........kek', '.kk.....KKkkk', '..kkKKKKKKkk.', '..KKKKKKKKk..', '..kkkkkkkk...', '.k.k..k.k....', '.k..k..k..k..']
       }
     },
     dog: {
-      pal: { b: '#8a5e3a', B: '#5e3e24', k: '#1a1410' },
+      pal: { b: '#8a5e3a', B: '#5e3e24', k: '#1a1410', l: '#a87848' },
       frames: {
-        idle: ['........B...', '.......bbbbk', '.......bkbb.', 'B.....bbbb..', '.BbbbbbbbB..', '..bbbbbbbB..', '..bB...bB...', '..B....B....'],
-        wag: ['B.......B...', '.B.....bbbbk', '.......bkbb.', '......bbbb..', '.BbbbbbbbB..', '..bbbbbbbB..', '..bB...bB...', '..B....B....'],
-        walk: ['........B...', '.......bbbbk', '.......bkbb.', 'B.....bbbb..', '.BbbbbbbbB..', '..bbbbbbbB..', '...bB.bB....', '...B..B.....']
+        idle: ['B..............', '.B.......bbbbk.', '..B......bkbb..', '.B.....bbbbbb..', '.Bbbbbbbbbbbb..', '.Blbbbbbbbbbb..', '..bbbbbbbbbb...', '..bB.....bB....', '..bB.....bB....', '..B.......B....'],
+        wag: ['.B.............', 'B.........bbbbk', '..B......bkbb..', '.B.....bbbbbb..', '.Bbbbbbbbbbbb..', '.Blbbbbbbbbbb..', '..bbbbbbbbbb...', '..bB.....bB....', '..bB.....bB....', '..B.......B....'],
+        walk: ['B..............', '.B.......bbbbk.', '..B......bkbb..', '.B.....bbbbbb..', '.Bbbbbbbbbbbb..', '.Blbbbbbbbbbb..', '..bbbbbbbbbb...', '...bB....bB....', '...bB....bB....', '...B......B....']
       }
     },
     cow: {
       pal: { w: '#a85a3c', W: '#84442e', b: '#7a3a26', p: '#d89a8a', k: '#141010', h: '#e4dcc4' },  // red Danish dairy cow
       frames: {
-        idle: ['............h..h', '............bbbb', '.wwwbbwwwwwwwbkb', 'bwwbbbbwwwwwwbbb', 'b.wwbbwwwwwwwwpp', '..wwwwwwwbbwww..', '..WWWWWWWWWWWW..', '..wb..pp...bw...', '..wb.......bw...', '..kk.......kk...'],
-        walk: ['............h..h', '............bbbb', '.wwwbbwwwwwwwbkb', 'bwwbbbbwwwwwwbbb', 'b.wwbbwwwwwwwwpp', '..wwwwwwwbbwww..', '..WWWWWWWWWWWW..', '...wb.pp..bw....', '...wb.....bw....', '...kk.....kk....'],
-        graze: ['................', '................', '.wwwbbwwwwwww...', 'bwwbbbbwwwwwwwh.', 'b.wwbbwwwwwwwbbh', '..wwwwwwwbbwbbbb', '..WWWWWWWWWWbkbb', '..wb..pp...bwbbb', '..wb.......bw.pp', '..kk.......kk.pp'],
-        chew: ['................', '................', '.wwwbbwwwwwww...', '.wwbbbbwwwwwwwh.', 'bbwwbbwwwwwwwbbh', 'b.wwwwwwwbbwbbbb', '..WWWWWWWWWWbkbb', '..wb..pp...bwbbb', '..wb.......bw.pp', '..kk.......kk.p.']
+        idle: ['...............hh...', '..............hbb...', '..............bbkb..', 'w.............bbb...', 'w.............bppp..', 'w..wwwwwwwwwbbb.....', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwww.....', '.wwwwwwwppwwwww.....', '.wwwwwwwwwwwww......', '..ww.........ww.....', '..kk.........kk.....'],
+        walk: ['...............hh...', '..............hbb...', '..............bbkb..', 'w.............bbb...', 'w.............bppp..', 'w..wwwwwwwwwbbb.....', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwww.....', '.wwwwwwwppwwwww.....', '.wwwwwwwwwwwww......', '..ww.......ww.......', '...kk.......kk......'],
+        graze: ['....................', '....................', '....................', 'w...................', 'w..wwwwwwwwwbb......', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwbbb....', '.wwwwwwwppwwwbwk....', '.wwwwwwwwwwwwbbp....', '.wwwwwwwwwwwwwpp....', '..ww.........ww.....', '..kk.........kk.....'],
+        chew: ['...............hh...', '..............hbb...', '..............bbkb..', 'w.............bbb...', 'w..............bpp..', 'w..wwwwwwwwwbbb.....', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwww.....', '.wwwwwwwppwwwww.....', '.wwwwwwwwwwwww......', '..ww.........ww.....', '..kk.........kk.....']
       }
     },
     sheep: {
       pal: { w: '#e8e2d0', W: '#c8c0a8', f: '#2e2824', k: '#0e0c0a' },
       frames: {
-        idle: ['.........ff.', '.wwwwwww.fkf', 'wwwwwwwwwfff', 'wWwwwwwwwwf.', '.WWWWWWWW...', '..f.f..f.f..', '..f.f..f.f..'],
-        walk: ['.........ff.', '.wwwwwww.fkf', 'wwwwwwwwwfff', 'wWwwwwwwwwf.', '.WWWWWWWW...', '...f.f.f.f..', '..f...f...f.'],
-        graze: ['............', '.wwwwwww....', 'wwwwwwwwwf..', 'wWwwwwwwwff.', '.WWWWWWWWfkf', '..f.f..f.fff', '..f.f..f....']
+        idle: ['..........ff..', '.wwwwwww..fkf.', 'wwwwwwwwwwwfff', 'wWwwwwwwwwwwf.', '.WWWWWWWWWW...', '..ff.....ff...', '..ff.....ff...'],
+        walk: ['..........ff..', '.wwwwwww..fkf.', 'wwwwwwwwwwwfff', 'wWwwwwwwwwwwf.', '.WWWWWWWWWW...', '...ff...ff....', '..ff......ff..'],
+        graze: ['..............', '.wwwwwww......', 'wwwwwwwwwwwf..', 'wWwwwwwwwwwwf.', '.WWWWWWWWWWfkf', '..ff.....ff.f.', '..ff.....ff...']
       }
     },
     goose: {
       pal: { w: '#f4f2ea', W: '#c8c4b8', o: '#e8902a', k: '#141010' },
       frames: {
-        idle: ['.....ww.', '.....wko', '.....w..', '.....w..', 'w...ww..', 'Wwwwww..', '.WWWww..', '..WWW...', '...o.o..'],
-        walk: ['.....ww.', '.....wko', '.....w..', '.....w..', 'w...ww..', 'Wwwwww..', '.WWWww..', '..WWW...', '..o...o.'],
-        hiss: ['........', '........', '........', '......wo', 'w...wwwk', 'Wwwwww..', '.WWWwwW.', '..WWW...', '...o.o..']
+        idle: ['.....ww...', '.....ww...', '.....wko..', 'w....ww...', 'wW..www...', '.Wwwwwww..', '.WWwwwww..', '..WWWWW...', '...o.o....'],
+        walk: ['.....ww...', '.....ww...', '.....wko..', 'w....ww...', 'wW..www...', '.Wwwwwww..', '.WWwwwww..', '..WWWWW...', '..o...o...'],
+        hiss: ['..........', '..........', '..........', '..........', 'w....wwwwk', 'wW..wwww.o', '.Wwwwwww..', '..WWWWW...', '...o.o....']
       }
     },
     horse: {
       pal: { h: '#7a4a30', H: '#4e2e1e', m: '#2a1a12', k: '#0e0a08' },
       frames: {
-        idle: ['...m.m....', '...mhhh...', '..mhhhhh..', '.mmhkhhhh.', '.mmhhhhhhh', 'mmHh..hhhh', 'mmH....hhk', 'mmH.......', 'mHH.......', 'HHH.......'],
-        down: ['..........', '..m.m.....', '..mhhh....', '.mhhhhh...', 'mmhkhhhh..', 'mmhhhhhhh.', 'mHh...hhhh', 'mH......hk', 'HH........', 'HH........']
+        idle: ['...........mm...', '..........mhhh..', 'H.........mhhhh.', 'H........mmhkhh.', 'H........mhhhhhh', 'H.......mhhhhhh.', 'HH..hhhhhhhhhh..', 'HHhhhhhhhhhhh...', '.Hhhhhhhhhhhh...', '..hhhhhhhhhh....', '..hh.......hh...', '..kk.......kk...'],
+        down: ['................', '................', 'H...............', 'H...............', 'HH....hhhhh.....', '.HHhhhhhhhhhh...', '.Hhhhhhhhhhhh...', '..hhhhhhhhhhhh..', '..hhhhhhhhhhhh..', '..hhhhhhhhhhhh..', '..hh.......hhhh.', '..kk.......hkkk.']
       }
     }
   };
@@ -2608,7 +2968,9 @@
 
   /* ---------- foreground effects, drawn over the characters ---------- */
   const FX = {
-    street(ctx, V) {  // falling snow, January 1932
+    street(ctx, V) {  // falling snow — chapters with a LOOKS entry opt in via weather:'snow'
+      const L = LOOKS[V.chapterId];
+      if (L && L.weather !== 'snow') return;
       ctx.fillStyle = '#f0f0f8';
       const W = V.w + 40;
       for (let i = 0; i < 48; i++) {
