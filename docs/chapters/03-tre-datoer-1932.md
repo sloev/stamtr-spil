@@ -76,7 +76,8 @@ missing from the public research summary. Chapter 4 takes the search to the arch
   "notes": [
     "[DOKUMENTERET] Erklæring dateret 5. april 1932; rettens afgørelse dateret 10. juni 1932; marginalnote i fødselsregistret dateret 11. juli 1932 føres Wilhelm Krogh som far.",
     "[FAMILIEOPLYSNING] Familiens maskinskrevne beretning udpeger Sophus Petersen som biologisk far og fortæller, at Wilhelm accepterede faderskabet. Det er familiens hypotese — ikke dokumenteret bevis.",
-    "[FORTOLKNING] Tre roller adskilles: registreret far (Wilhelm Krogh), familie-tillagt biologisk far (Sophus Petersen), social far (den, der vokser op med drengen)."
+    "[FORTOLKNING] Tre roller adskilles: registreret far (Wilhelm Krogh), familie-tillagt biologisk far (Sophus Petersen), social far (den, der vokser op med drengen).",
+    "[FORTOLKNING] Bygen, budens papirkurv og landsbyens rygter er scenesat for spillets skyld — rygterne er kystens mundtlige tøj, ikke kilder. De tre datoer og de tre roller står som i noterne; det biologiske faderskab forbliver uafklaret."
   ],
   "npcs": [
     {
@@ -115,6 +116,55 @@ missing from the public research summary. Chapter 4 takes the search to the arch
         {
           "wait": 3
         }
+      ],
+      "react": [
+        {
+          "lines": [
+            "Du igen. Fra den anden side af tiden. Så skal du have min version først — den jeg selv går og tror på.",
+            "Jeg skrev under af pligt og ordning, den 5. april. En erklæring er ikke en kærlighedserklæring; den er en kolonne i en bog. Dommen den 10. juni, margenen den 11. juli — sådan går det til, når staten skriver en familie om.",
+            "Familien taler om Sophus. Jeg siger ikke imod. Men bogen er den, der bliver."
+          ],
+          "actions": [
+            {
+              "note": "[FORTOLKNING] Wilhelms første version (muntlig): erklæring 5.4, dom 10.6, margen 11.7 — pligt og ordning. Han regner med bogen, ikke med familien. Ingen kilde afgør, hvem der har ret."
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "rygte-havne"
+          },
+          "lines": [
+            "Du har budens rygter med. Lad mig se — damerne ved havnen, ja.",
+            "'To hænder', står der. Jo. Min egen var den koldeste den 5. april. Maj-fiskeri før april erklæringen — man skriver, som man står: våd om kanten."
+          ],
+          "actions": [
+            {
+              "use_up": "rygte-havne"
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "rygte-pram"
+          },
+          "lines": [
+            "Og prammen, ja. Marginalnoten sejlede bedre end jeg gjorde den gang.",
+            "Familien siger Sophus. Jeg siger ikke imod, og jeg siger ikke med. Bogen bliver — men margenen var tæt på, til at nogen har gemt en afskrift af den her i huset. Kig hvor folk sidder, når regnen kommer."
+          ],
+          "actions": [
+            {
+              "use_up": "rygte-pram"
+            },
+            {
+              "note": "[ÅBENT SPØRGSMÅL] Hvem var den biologiske far? Wilhelms version: bogen. Familiens version: Sophus. Begge versioner lever videre — ingen af dem lukker spørgsmålet."
+            }
+          ]
+        }
+      ],
+      "chatter": [
+        "Foråret er løgn på kysten. Sol, slud, sol — og garnet tynger, uanset himlen.",
+        "Tre datoer. Det lyder lille. Det er tre gange, at andre skrev, hvad min familie blev."
       ]
     },
     {
@@ -135,6 +185,47 @@ missing from the public research summary. Chapter 4 takes the search to the arch
       ],
       "after": [
         "Godt sorteret. Nu kan du forklare nogen hele forløbet — på under et minut."
+      ],
+      "react": [
+        {
+          "if": {
+            "weather": [
+              "byge"
+            ]
+          },
+          "lines": [
+            "Byge! Kom ind under taget, menneske — og vær så venlig at stå mellem mine papirer og himlen.",
+            "Her: sagsudplukket. Læs det, før papiret bliver til papirmasse. Dommen 10. juni, margenen 11. juli — og bemærk, hvem der står i dem."
+          ],
+          "actions": [
+            {
+              "note": "[DOKUMENTERET] Retsbudets sagspapirer (udpluk, læst i bygen): dommen 10.6.1932 sendt til registerkontoret; marginalnoten 11.7.1932 føres Wilhelm Krogh som far. Papirerne fører kun Wilhelms navn."
+            }
+          ]
+        },
+        {
+          "if": {
+            "met": [
+              "budet"
+            ]
+          },
+          "lines": [
+            "Og noget, der ikke er papir: to rygter, sådan som kysten gemmer dem i sin lomme.",
+            "Damerne ved havnen og prammens folk. Tag dem med til Wilhelm — han lever i dem, som jeg lever i mine sedler."
+          ],
+          "actions": [
+            {
+              "give": "rygte-havne"
+            },
+            {
+              "give": "rygte-pram"
+            }
+          ]
+        }
+      ],
+      "chatter": [
+        "Retssager tørrer aldrig helt. Der er altid en marginal, der venter.",
+        "Jeg går i alle vejr. Det er derfor, mine sedler lugter af årstiderne."
       ]
     }
   ],
@@ -240,6 +331,81 @@ missing from the public research summary. Chapter 4 takes the search to the arch
             "who": "Johannes",
             "lines": [
               "Jollen er trukket op over tangranden. Årerne ligger klar, som om nogen bare er gået op efter kaffe."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "byge-skyer",
+      "x": 520,
+      "kind": "vista",
+      "label": "Skyerne over kysten",
+      "prompt": "Se på skyerne",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Vest for Snogbæk hænger en grå væg af sky. Fuglene flyver lavt; garnfolkene kigger op og regner.",
+              "Den byge når kysten om få minutter. Papirer i lomme, mennesker under tag — nå ja, præcis det, som kysten gør i april."
+            ]
+          }
+        },
+        {
+          "set_weather": "byge"
+        }
+      ]
+    },
+    {
+      "id": "diget",
+      "x": 60,
+      "kind": "ambience",
+      "label": "Diget",
+      "prompt": "Se på diget",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Diget er græsklædt og lidt for lavt i forårsvandet. Havet hvirbler bag det, som en der har travlt.",
+              "Alt herude er bygget for at holde to ting adskilt: vand og land, vilje og papir."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fjorden",
+      "x": 118,
+      "kind": "ambience",
+      "label": "Udsigt til fjorden",
+      "prompt": "Se ud over fjorden",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Fjorden ligger blank som tin mellem pælene. En måge står fuldstændig stille på en af dem.",
+              "Fra højde her kan man se hele ruten: Snogbæk, Egernsund, arkivet. Tre stop — og et spørgsmål, der bor i det sidste."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kystvejen",
+      "x": 350,
+      "kind": "ambience",
+      "label": "Kystvejen",
+      "prompt": "Se på kystvejen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Grusvejen snor sig ind mod Egernsund. Hjulspor i vådt grus fortæller, hvem der kom før mig.",
+              "Erklæringen og dommen er begge rejst denne vej — i forskellige måneder. Papirer rejser langsomt; datoerne venter på dem."
             ]
           }
         }
@@ -432,9 +598,89 @@ missing from the public research summary. Chapter 4 takes the search to the arch
               }
             }
           ]
+        },
+        {
+          "id": "baenken",
+          "x": 110,
+          "label": "Bænken ved bordet",
+          "prompt": "Undersøg bænken",
+          "collectible": true,
+          "look_stages": [
+            [
+              "Bænken er skavet ind af tredive års arme. Her sidder man, når garn skal øves, og når kaffen er for varm til at stå op."
+            ],
+            [
+              "Sædets underkant har en løs vinkel. Nogen har gemt noget fladt der — papir mod papir, væk fra regnen."
+            ],
+            [
+              "En afskrift af marginalnoten, 11. juli 1932. Bedstemor har siddet her og læst; papiret er foldet som noget, der er læst mange gange."
+            ]
+          ],
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Marginalnoten — eller i hvert fald en af dens afskrifter — bor i en bænk. Det er sådan familier gemmer ting: hvor en vil finde dem, og hvor ingen andre kigger.",
+                  "Den skal med i lommebogen. Tre datoer, og nu også det papir, som bærer den tredje."
+                ]
+              }
+            },
+            {
+              "note": "[DOKUMENTERET] Afskrift af marginalnoten 11.7.1932 (fundet i bænken i fiskerhuset): Wilhelm Krogh føres som far i fødselsregistret. Marginalnoten bekræfter erklæring og dom."
+            }
+          ]
         }
       ]
     }
-  }
+  },
+  "weather": {
+    "states": [
+      "klart",
+      "byge"
+    ],
+    "start": "klart",
+    "styles": {
+      "byge": {
+        "kind": "rain",
+        "color": "rgba(44,60,86,0.16)"
+      }
+    }
+  },
+  "hint": {
+    "nudge": [
+      "Tre datoer venter på opslaget. Skyerne over kysten gemmer også på noget."
+    ],
+    "help": [
+      "Retsbudet har rygter med i tasken — de bruges hos Wilhelm. Og i bygen tager budet papirerne ind under taget."
+    ]
+  },
+  "items": {
+    "rygte-havne": {
+      "name": "Rygtet fra damerne ved havnen",
+      "desc": [
+        "En lille seddel i budens grifikrift: 'Registerkontoret skriver aldrig ind, uden at papiret har været gennem to hænder.'",
+        "Ikke en kilde — en ørefigen. Men ørefigener har været gennem hænder."
+      ],
+      "found_at": "Retsbudets taske",
+      "consumed_on_use": true,
+      "give_only_to": "wilhelm"
+    },
+    "rygte-pram": {
+      "name": "Rygtet fra prammen",
+      "desc": [
+        "Budens andet rygte: 'Marginalnoten kom med samme pram som aviserne. Uden den pram havde margenen ventet en uge mere.'",
+        "Papirer rejser med pram. Historier rejser med pram. Nogle gange er det det samme pram."
+      ],
+      "found_at": "Retsbudets taske",
+      "consumed_on_use": true,
+      "give_only_to": "wilhelm"
+    }
+  },
+  "landmarks": [
+    "diget",
+    "fjorden",
+    "kystvejen"
+  ]
 }
 ```

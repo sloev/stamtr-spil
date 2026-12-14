@@ -1284,9 +1284,45 @@ window.SPOR_CHAPTERS = [
    "name": "Afskrift af fødselsindførslen, Egernsund 1932 nr. 4"
   },
   "notes": [
-   "[DOKUMENTERET] Egernsund civile fødselsregister 1932 nr. 4 (Rigsarkivet, Arkivalieronline, BSID 37658, billede 125): Lorenz Heinrich Frederiksen født 12. januar 1932 kl. 05:30. I marginalnoten af 11. juli 1932 føres Wilhelm Krogh som far — se kapitel 3."
+   "[DOKUMENTERET] Egernsund civile fødselsregister 1932 nr. 4 (Rigsarkivet, Arkivalieronline, BSID 37658, billede 125): Lorenz Heinrich Frederiksen født 12. januar 1932 kl. 05:30. I marginalnoten af 11. juli 1932 føres Wilhelm Krogh som far — se kapitel 3.",
+   "[FORTOLKNING] Morgenscenen er scenesat: hvornår kontoret åbner, hvem der er på gaden og lygtetændingens rytme er dramatiseret for spillets skyld. Registrets oplysninger og registratur er uforandrede kilder."
   ],
-  "npcs": [],
+  "npcs": [
+   {
+    "id": "prammen",
+    "base": "man",
+    "name": "Manden ved prammen",
+    "x": 500,
+    "look": {
+     "hair": "#4a3a2c",
+     "cloth": "#3a4438",
+     "accent": "#2a3028",
+     "boot": "#22201c",
+     "skin": "#d8a880"
+    },
+    "bark": [
+     "Første pram over sundet går, når lyset er rigtigt. Jeg venter på lyset.",
+     "Broen er ny, siger nogen. Vandet under den er ældst — det har set alle navnene."
+    ]
+   },
+   {
+    "id": "lygtemanden",
+    "base": "elder",
+    "name": "Lygtetænderen på vej hjem",
+    "x": 332,
+    "look": {
+     "hair": "#8a8278",
+     "cloth": "#4a4438",
+     "accent": "#38342c",
+     "boot": "#2a2620",
+     "skin": "#d8b090"
+    },
+    "bark": [
+     "Halv seks. Lygten må brænde, til gråt lys siger, at solen overtager.",
+     "Alles navne står i bøger, så. Min står også — i en anden bog."
+    ]
+   }
+  ],
   "props": [
    {
     "type": "crate",
@@ -1312,6 +1348,30 @@ window.SPOR_CHAPTERS = [
         "Jeg hører min egen families historie trække vejret. Den er lige så ny som morgenen."
        ]
       }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "tod": [
+        "før daggry"
+       ]
+      },
+      "prompt": "Se ind ad vinduet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Lampen inde brænder lavt, og det blå mørke udenfor begynder at slippe taget.",
+          "Over sundet bliver der en grå stribe. Det er ikke morgen endnu — men det er på vej. Halv seks bliver det, før nogen har rørt registret."
+         ]
+        }
+       },
+       {
+        "set_tod": "halv seks"
+       }
+      ]
      }
     ]
    },
@@ -1355,6 +1415,81 @@ window.SPOR_CHAPTERS = [
      {
       "goto": "kontoret",
       "x": 40
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "tod": [
+        "før daggry"
+       ]
+      },
+      "prompt": "Gå ind på kontoret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Låst. Bag ruderne er der mørkt — kun ovnen gløder svagt inde i lokalet.",
+          "Kontoret åbner ikke af sig selv. Jeg må vente til dagen er rigtig: gråt lys over sundet, lygten slukket, halv seks."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sundet",
+    "x": 560,
+    "kind": "ambience",
+    "label": "Sundet",
+    "prompt": "Se over sundet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Egernsund ligger og hvæser: mørkt vand, som har travlt mod havet.",
+        "Her deler vandet to lande og en hel del slægtshistorier. I dag står kun en smal stribe gråt lys på det."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "broen",
+    "x": 588,
+    "kind": "ambience",
+    "label": "Broen",
+    "prompt": "Se på broen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Jernbjælker i kulden. Broen forbinder krydstogt med de små huse på den anden side — som en titelblad forbinder to kapitler.",
+        "Sne ligger på vandreturene som hvidt papir, som ikke er beskrevet endnu."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "teglvaerket",
+    "x": 26,
+    "kind": "ambience",
+    "label": "Teglværksskorstenen",
+    "prompt": "Se mod teglværket",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "På den anden side rager en teglværksskorsten op i det blå mørke. Røgen står stille — selv den sover.",
+        "Stenene herfra bygger huse i to lande. Et barn født i nat kommer til at bo under en af dem, tror jeg."
+       ]
+      }
      }
     ]
    }
@@ -1465,6 +1600,10 @@ window.SPOR_CHAPTERS = [
        {
         "wait": 3
        }
+      ],
+      "chatter": [
+       "Skriget er skiftet ud med søvn. Det koster en hel nat hver gang — og det gør det værd hver gang.",
+       "Kaffen står klar til, når kontoret åbner. Nyfødt i huset: alt andet kan vente."
       ]
      }
     ],
@@ -1594,6 +1733,34 @@ window.SPOR_CHAPTERS = [
        {
         "walk": 196
        }
+      ],
+      "react": [
+       {
+        "if": {
+         "has": "registerside"
+        },
+        "lines": [
+         "'Lorenz Heinrich Frederiksen, født 12. januar 1932 kl. halv seks — adressen passer til huset ved sundet. Stempler og underskrift.'",
+         "'Siden kommer i bogen. Sedlen er din — arkiver husker ikke folk, kun sedler.'"
+        ],
+        "actions": [
+         {
+          "hand_over": {
+           "item": "registerside",
+           "to": "clerk",
+           "flag": "registret-ført",
+           "note": "[DOKUMENTERET] Indførselssiden er verificeret og arkiveret i Egernsund civile fødselsregister 1932 nr. 4 (BSID 37658, billede 125); kvittering udleveret."
+          }
+         },
+         {
+          "give": "kvittering"
+         }
+        ]
+       }
+      ],
+      "chatter": [
+       "Blæk tørrer i Januarluften, hvis det får lov. Derfor holder jeg bogen i varmen ved ovnen.",
+       "Nummer tre i år var en dreng fra over broen. Nummer fire blev barnet fra i nat."
       ]
      }
     ],
@@ -1680,6 +1847,30 @@ window.SPOR_CHAPTERS = [
        {
         "puzzle": "register"
        }
+      ],
+      "when": [
+       {
+        "if": {
+         "solved": [
+          "register"
+         ]
+        },
+        "prompt": "Slå indførslen op",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Indførslen står nu i bogen. Anders løfter siden på kanten: 'Siden skal verificeres — tag den med til mig, så ser jeg adressen efter.'",
+            "Han rækker mig indførselssiden. Blækket er tørt; papiret let som en vinterfugl."
+           ]
+          }
+         },
+         {
+          "give": "registerside"
+         }
+        ]
+       }
       ]
      },
      {
@@ -1701,7 +1892,56 @@ window.SPOR_CHAPTERS = [
      }
     ]
    }
-  }
+  },
+  "clock": {
+   "tods": [
+    "før daggry",
+    "halv seks"
+   ],
+   "start": "før daggry",
+   "styles": {
+    "før daggry": {
+     "kind": "tint",
+     "color": "rgba(30,36,62,0.40)"
+    },
+    "halv seks": {
+     "kind": "tint",
+     "color": "rgba(126,142,168,0.14)"
+    }
+   }
+  },
+  "hint": {
+   "nudge": [
+    "Bygaden er kort, men klokken står stille for nogen. Se på lyset i vinduet."
+   ],
+   "help": [
+    "Fødselsvinduet viser, hvor tidlig det er. Først når lyset er gråt over sundet, åbner kontoret — og sidet med siden, som skal vises til kontoristen."
+   ]
+  },
+  "items": {
+   "registerside": {
+    "name": "Indførselssiden",
+    "desc": [
+     "Siden med indførsel nummer fire — frisk blæk: Lorenz Heinrich Frederiksen, 12. januar 1932 kl. 05:30.",
+     "Anders vil se adressen verificeret, før siden kommer tilbage i bogen."
+    ],
+    "found_at": "Egernsund registerkontor",
+    "give_only_to": "clerk"
+   },
+   "kvittering": {
+    "name": "Kvitteringsseddel",
+    "desc": [
+     "En lille seddel i stiliseret håndskrift: 'Indført og forsynet. Egernsund registratur 1932, nr. 4.'",
+     "Beviset på, at bogen tog imod siden — og på at jeg var der, da det skete."
+    ],
+    "found_at": "Egernsund registerkontor"
+   }
+  },
+  "landmarks": [
+   "sundet",
+   "broen",
+   "teglvaerket"
+  ]
  },
  {
   "id": "ch03",
@@ -1733,7 +1973,8 @@ window.SPOR_CHAPTERS = [
   "notes": [
    "[DOKUMENTERET] Erklæring dateret 5. april 1932; rettens afgørelse dateret 10. juni 1932; marginalnote i fødselsregistret dateret 11. juli 1932 føres Wilhelm Krogh som far.",
    "[FAMILIEOPLYSNING] Familiens maskinskrevne beretning udpeger Sophus Petersen som biologisk far og fortæller, at Wilhelm accepterede faderskabet. Det er familiens hypotese — ikke dokumenteret bevis.",
-   "[FORTOLKNING] Tre roller adskilles: registreret far (Wilhelm Krogh), familie-tillagt biologisk far (Sophus Petersen), social far (den, der vokser op med drengen)."
+   "[FORTOLKNING] Tre roller adskilles: registreret far (Wilhelm Krogh), familie-tillagt biologisk far (Sophus Petersen), social far (den, der vokser op med drengen).",
+   "[FORTOLKNING] Bygen, budens papirkurv og landsbyens rygter er scenesat for spillets skyld — rygterne er kystens mundtlige tøj, ikke kilder. De tre datoer og de tre roller står som i noterne; det biologiske faderskab forbliver uafklaret."
   ],
   "npcs": [
    {
@@ -1772,6 +2013,55 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ],
+    "react": [
+     {
+      "lines": [
+       "Du igen. Fra den anden side af tiden. Så skal du have min version først — den jeg selv går og tror på.",
+       "Jeg skrev under af pligt og ordning, den 5. april. En erklæring er ikke en kærlighedserklæring; den er en kolonne i en bog. Dommen den 10. juni, margenen den 11. juli — sådan går det til, når staten skriver en familie om.",
+       "Familien taler om Sophus. Jeg siger ikke imod. Men bogen er den, der bliver."
+      ],
+      "actions": [
+       {
+        "note": "[FORTOLKNING] Wilhelms første version (muntlig): erklæring 5.4, dom 10.6, margen 11.7 — pligt og ordning. Han regner med bogen, ikke med familien. Ingen kilde afgør, hvem der har ret."
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "rygte-havne"
+      },
+      "lines": [
+       "Du har budens rygter med. Lad mig se — damerne ved havnen, ja.",
+       "'To hænder', står der. Jo. Min egen var den koldeste den 5. april. Maj-fiskeri før april erklæringen — man skriver, som man står: våd om kanten."
+      ],
+      "actions": [
+       {
+        "use_up": "rygte-havne"
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "rygte-pram"
+      },
+      "lines": [
+       "Og prammen, ja. Marginalnoten sejlede bedre end jeg gjorde den gang.",
+       "Familien siger Sophus. Jeg siger ikke imod, og jeg siger ikke med. Bogen bliver — men margenen var tæt på, til at nogen har gemt en afskrift af den her i huset. Kig hvor folk sidder, når regnen kommer."
+      ],
+      "actions": [
+       {
+        "use_up": "rygte-pram"
+       },
+       {
+        "note": "[ÅBENT SPØRGSMÅL] Hvem var den biologiske far? Wilhelms version: bogen. Familiens version: Sophus. Begge versioner lever videre — ingen af dem lukker spørgsmålet."
+       }
+      ]
+     }
+    ],
+    "chatter": [
+     "Foråret er løgn på kysten. Sol, slud, sol — og garnet tynger, uanset himlen.",
+     "Tre datoer. Det lyder lille. Det er tre gange, at andre skrev, hvad min familie blev."
     ]
    },
    {
@@ -1792,6 +2082,47 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Godt sorteret. Nu kan du forklare nogen hele forløbet — på under et minut."
+    ],
+    "react": [
+     {
+      "if": {
+       "weather": [
+        "byge"
+       ]
+      },
+      "lines": [
+       "Byge! Kom ind under taget, menneske — og vær så venlig at stå mellem mine papirer og himlen.",
+       "Her: sagsudplukket. Læs det, før papiret bliver til papirmasse. Dommen 10. juni, margenen 11. juli — og bemærk, hvem der står i dem."
+      ],
+      "actions": [
+       {
+        "note": "[DOKUMENTERET] Retsbudets sagspapirer (udpluk, læst i bygen): dommen 10.6.1932 sendt til registerkontoret; marginalnoten 11.7.1932 føres Wilhelm Krogh som far. Papirerne fører kun Wilhelms navn."
+       }
+      ]
+     },
+     {
+      "if": {
+       "met": [
+        "budet"
+       ]
+      },
+      "lines": [
+       "Og noget, der ikke er papir: to rygter, sådan som kysten gemmer dem i sin lomme.",
+       "Damerne ved havnen og prammens folk. Tag dem med til Wilhelm — han lever i dem, som jeg lever i mine sedler."
+      ],
+      "actions": [
+       {
+        "give": "rygte-havne"
+       },
+       {
+        "give": "rygte-pram"
+       }
+      ]
+     }
+    ],
+    "chatter": [
+     "Retssager tørrer aldrig helt. Der er altid en marginal, der venter.",
+     "Jeg går i alle vejr. Det er derfor, mine sedler lugter af årstiderne."
     ]
    }
   ],
@@ -1897,6 +2228,81 @@ window.SPOR_CHAPTERS = [
        "who": "Johannes",
        "lines": [
         "Jollen er trukket op over tangranden. Årerne ligger klar, som om nogen bare er gået op efter kaffe."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "byge-skyer",
+    "x": 520,
+    "kind": "vista",
+    "label": "Skyerne over kysten",
+    "prompt": "Se på skyerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vest for Snogbæk hænger en grå væg af sky. Fuglene flyver lavt; garnfolkene kigger op og regner.",
+        "Den byge når kysten om få minutter. Papirer i lomme, mennesker under tag — nå ja, præcis det, som kysten gør i april."
+       ]
+      }
+     },
+     {
+      "set_weather": "byge"
+     }
+    ]
+   },
+   {
+    "id": "diget",
+    "x": 60,
+    "kind": "ambience",
+    "label": "Diget",
+    "prompt": "Se på diget",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Diget er græsklædt og lidt for lavt i forårsvandet. Havet hvirbler bag det, som en der har travlt.",
+        "Alt herude er bygget for at holde to ting adskilt: vand og land, vilje og papir."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "fjorden",
+    "x": 118,
+    "kind": "ambience",
+    "label": "Udsigt til fjorden",
+    "prompt": "Se ud over fjorden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Fjorden ligger blank som tin mellem pælene. En måge står fuldstændig stille på en af dem.",
+        "Fra højde her kan man se hele ruten: Snogbæk, Egernsund, arkivet. Tre stop — og et spørgsmål, der bor i det sidste."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kystvejen",
+    "x": 350,
+    "kind": "ambience",
+    "label": "Kystvejen",
+    "prompt": "Se på kystvejen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Grusvejen snor sig ind mod Egernsund. Hjulspor i vådt grus fortæller, hvem der kom før mig.",
+        "Erklæringen og dommen er begge rejst denne vej — i forskellige måneder. Papirer rejser langsomt; datoerne venter på dem."
        ]
       }
      }
@@ -2089,10 +2495,90 @@ window.SPOR_CHAPTERS = [
         }
        }
       ]
+     },
+     {
+      "id": "baenken",
+      "x": 110,
+      "label": "Bænken ved bordet",
+      "prompt": "Undersøg bænken",
+      "collectible": true,
+      "look_stages": [
+       [
+        "Bænken er skavet ind af tredive års arme. Her sidder man, når garn skal øves, og når kaffen er for varm til at stå op."
+       ],
+       [
+        "Sædets underkant har en løs vinkel. Nogen har gemt noget fladt der — papir mod papir, væk fra regnen."
+       ],
+       [
+        "En afskrift af marginalnoten, 11. juli 1932. Bedstemor har siddet her og læst; papiret er foldet som noget, der er læst mange gange."
+       ]
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Marginalnoten — eller i hvert fald en af dens afskrifter — bor i en bænk. Det er sådan familier gemmer ting: hvor en vil finde dem, og hvor ingen andre kigger.",
+          "Den skal med i lommebogen. Tre datoer, og nu også det papir, som bærer den tredje."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Afskrift af marginalnoten 11.7.1932 (fundet i bænken i fiskerhuset): Wilhelm Krogh føres som far i fødselsregistret. Marginalnoten bekræfter erklæring og dom."
+       }
+      ]
      }
     ]
    }
-  }
+  },
+  "weather": {
+   "states": [
+    "klart",
+    "byge"
+   ],
+   "start": "klart",
+   "styles": {
+    "byge": {
+     "kind": "rain",
+     "color": "rgba(44,60,86,0.16)"
+    }
+   }
+  },
+  "hint": {
+   "nudge": [
+    "Tre datoer venter på opslaget. Skyerne over kysten gemmer også på noget."
+   ],
+   "help": [
+    "Retsbudet har rygter med i tasken — de bruges hos Wilhelm. Og i bygen tager budet papirerne ind under taget."
+   ]
+  },
+  "items": {
+   "rygte-havne": {
+    "name": "Rygtet fra damerne ved havnen",
+    "desc": [
+     "En lille seddel i budens grifikrift: 'Registerkontoret skriver aldrig ind, uden at papiret har været gennem to hænder.'",
+     "Ikke en kilde — en ørefigen. Men ørefigener har været gennem hænder."
+    ],
+    "found_at": "Retsbudets taske",
+    "consumed_on_use": true,
+    "give_only_to": "wilhelm"
+   },
+   "rygte-pram": {
+    "name": "Rygtet fra prammen",
+    "desc": [
+     "Budens andet rygte: 'Marginalnoten kom med samme pram som aviserne. Uden den pram havde margenen ventet en uge mere.'",
+     "Papirer rejser med pram. Historier rejser med pram. Nogle gange er det det samme pram."
+    ],
+    "found_at": "Retsbudets taske",
+    "consumed_on_use": true,
+    "give_only_to": "wilhelm"
+   }
+  },
+  "landmarks": [
+   "diget",
+   "fjorden",
+   "kystvejen"
+  ]
  },
  {
   "id": "ch04",
@@ -14765,7 +15251,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Rettelse: Jørgens fødselsdato er 20. september 1904. Aflæsningen «26» var forkert: cifferet er «20.» med punktum. Folketællingerne 1930 og 1940 angiver begge 20/9. Kilde: Nybøl kirkebog 1880–1931, dåb 1904 nr. 12 (bsid 202179, billede 90).",
    "[DOKUMENTERET] Wilhelm Krogh står ikke i Nybøl 1940. En Detlef Krogh, født 1/12 1909, karetmager, gift 1935, med to børn, er en anden person end Wilhelms bror Detlef (f. 1905).",
    "[FORTOLKNING] Folketællingen beviser ikke faderskab. Hvis familiens beretning om, at Sophus var Lorenz' biologiske far, er rigtig, ville brødrenes efterkommere matche på fætre-/kusineniveau og tredjefætre-/tredjekusineniveau — hvis Wilhelm Krogh var faren, ville matchene stå i Krogh-familien. DNA-efterprøvningen er en fremtidig, separat undersøgelse.",
-   "[PRIVATLIV] Børnene (f. 1929–1943) er sandsynligvis levende: ingen navne, ingen husstandspositioner for dem — kun årgange og antal, som claim'et selv gengiver."
+   "[PRIVATLIV] Børnene (f. 1929–1943) er sandsynligvis levende: ingen navne, ingen husstandspositioner for dem — kun årgange og antal, som claim'et selv gengiver.",
+   "[FORTOLKNING] Læsesalens indretning (vogn, skridbord, hylder, regntøj, tønde) og novemberregnen er scenesat for spillets skyld — hentningen af husstandskortet er spilmekanik, ikke arkivpraksis. Tællingens data, datorettelsen og Krogh-adskillelsen er uforandrede kilder; faderskabet forbliver uafklaret."
   ],
   "npcs": [
    {
@@ -14808,6 +15295,10 @@ window.SPOR_CHAPTERS = [
       "t": 4,
       "face": -1
      }
+    ],
+    "chatter": [
+     "1937 var året, gården skiftede hænder til mig. Tællingen 1940 skriver det som stilling: gårdejer.",
+     "Tællingen er et øjebliksbillede. November den 5. kl 8 — og så er blækket tørt, uanset hvad resten af året gør."
     ]
    },
    {
@@ -14845,6 +15336,10 @@ window.SPOR_CHAPTERS = [
      {
       "walk": 430
      }
+    ],
+    "chatter": [
+     "Notmark står i fødestedkolonnen. Det er alt, tællingen vil vide om, hvor jeg kommer fra.",
+     "Døtrene listes med årgange. Deres navne er deres — ikke bogens."
     ]
    },
    {
@@ -14882,6 +15377,22 @@ window.SPOR_CHAPTERS = [
      {
       "walk": 600
      }
+    ],
+    "follow_if_item": "korn",
+    "react": [
+     {
+      "if": {
+       "has": "korn"
+      },
+      "lines": [
+       "Kornet i lommen — hønseriet lugter det med det samme. Hønsene er ikke dumme; er jeg det?",
+       "I tællingen står der 'hønseriejer' ved mit navn. Billede 143, født 3/12 1901, gift 1931, to børn. Kort sagt — men sagt kort."
+      ]
+     }
+    ],
+    "chatter": [
+     "Hønsene kender mit trin bedre end tællingen gør. Det er en form for registrering også.",
+     "Billede 143: fire tal — født, gift, børn, børn. Et liv i kolonner; hønsene lever uden for margenen."
     ]
    }
   ],
@@ -14945,6 +15456,27 @@ window.SPOR_CHAPTERS = [
      {
       "puzzle": "husstand-match"
      }
+    ],
+    "when": [
+     {
+      "if": {
+       "lacks": [
+        "husstandskort"
+       ]
+      },
+      "prompt": "Match billede og husstand",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Husstandene kan ikke matches fra hukommelsen — billederne står på husstandskortet, og det ligger på læsesalens hylde i nutiden.",
+          "Først kortet, så sammenligningen. Arkiver arbejder med hænderne først."
+         ]
+        }
+       }
+      ]
+     }
     ]
    },
    {
@@ -14957,16 +15489,10 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "Dåbsindførslen 1904 nr. 12 blev én gang aflæst som «26». Cifferet er «20.» — med punktum.",
-        "Og folketaellingerne 1930 og 1940 angiver begge 20/9. Rettelsen hviler på tre kilder, ikke én."
+        "Dåbsindførslen 1904 nr. 12 blev én gang aflæst som «26». Cifferet er «20.» — med punktum, som nogen med blyant slog fast.",
+        "Det her er historien om en aflæsning, der skulle rettes. Selve rettelsen læses højt i læsesalen — med husstandskortet på bordet."
        ]
       }
-     },
-     {
-      "puzzle": "dato-slot"
-     },
-     {
-      "note": "[DOKUMENTERET] Jørgen Petersen f. 20.9.1904; Nybøl kirkebog 1880–1931, dåb 1904 nr. 12 (bsid 202179, billede 90); folketaellingerne 1930 og 1940 angiver 20/9."
      }
     ]
    },
@@ -15008,6 +15534,27 @@ window.SPOR_CHAPTERS = [
      {
       "puzzle": "dna-ruten"
      }
+    ],
+    "when": [
+     {
+      "if": {
+       "noflag": [
+        "dato-laest"
+       ]
+      },
+      "prompt": "Følg claim'ets skitse til efterprøvelsen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Efterprøvelsens kort kan ikke skrives, før datorettelsen står — og rettelsen skal læses højt for arkivaren i nutiden.",
+          "Dåbsindførslen, begge tællinger, husstandskortet. Læs det op, og skriv det ned."
+         ]
+        }
+       }
+      ]
+     }
     ]
    },
    {
@@ -15028,6 +15575,101 @@ window.SPOR_CHAPTERS = [
      {
       "goto": "arkivet",
       "x": 40
+     }
+    ]
+   },
+   {
+    "id": "november-himmelen",
+    "x": 100,
+    "kind": "vista",
+    "label": "Novemberhimlen",
+    "prompt": "Se mod himlen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Novembergråten har kun én plan: regn. Fuglene flyver lavt, og tagrenden på gården begynder allerede at mumle.",
+        "Inde i læsesalen bliver regnen til lyd i en tønde. Måske nok til, at nogen får lyst til at snakke."
+       ]
+      }
+     },
+     {
+      "set_weather": "regn"
+     }
+    ]
+   },
+   {
+    "id": "korn-skoen",
+    "x": 610,
+    "label": "Kornskoen ved hønseriet",
+    "prompt": "Ta en håndfuld korn",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En skovlfuld korn i en gammel træsko. Hønsene regner hurtigt ud, hvad det betyder.",
+        "Jeg tager en håndfuld. I en tælling ville det hedde 'inkomst: ingen' — i gårdspladsens økonomi er det rigdom."
+       ]
+      }
+     },
+     {
+      "give": "korn"
+     }
+    ]
+   },
+   {
+    "id": "bjoerkene",
+    "x": 60,
+    "kind": "ambience",
+    "label": "November-bjørkene",
+    "prompt": "Se på bjørkene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bjørkene står nøgne langs marken. Hver gren er en streget linje, der venter på nytår.",
+        "Femten år efter den første tælling i dette spil står de her endnu — træerne tæller ikke, de bare står."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "hoenseriet",
+    "x": 655,
+    "kind": "ambience",
+    "label": "Hønseriet",
+    "prompt": "Se på hønseriet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hønseriet lugter af tørv og fjer. To høns patruljerer, som om de fik løn for det.",
+        "I tællingen er det her 'hønseri, hønseriejer'. I hønsenes verden er det centrum for alt."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "markvejen",
+    "x": 470,
+    "kind": "ambience",
+    "label": "Markvejen",
+    "prompt": "Se på markvejen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Markvejen fører forbi gården og videre. Hjulspor i vådt ler fortæller, hvem der kom før mig.",
+        "I 1940 gik tællingen denne vej — husstand for husstand. Billeder 97, 143, 145, 147 bor langs den."
+       ]
+      }
      }
     ]
    }
@@ -15075,6 +15717,54 @@ window.SPOR_CHAPTERS = [
         "face": -1,
         "t": 3
        }
+      ],
+      "react": [
+       {
+        "if": {
+         "weather": [
+          "regn"
+         ]
+        },
+        "lines": [
+         "Hør — tagrenden. Novemberregnen løber i tønden ved døren, og læsesalen får sin egen vejr-lyd.",
+         "Når regnen alligevel holder os inde: tællingen står på hylden bag vognen. Skub vognen til side, tag skridbordet med — og så er husstandskortet dit, mens du læser her."
+        ],
+        "actions": [
+         {
+          "flag": "hylden-kendt"
+         },
+         {
+          "note": "[FORTOLKNING] Læsesalens skiltning (nutidens arkiv): tællingen bsid 228080 står på hylden bag vognen. Hylden, vognen og skridbordet er læsesalens indretning — ikke kilder."
+         }
+        ]
+       },
+       {
+        "if": {
+         "has": [
+          "husstandskort"
+         ],
+         "noflag": [
+          "dato-laest"
+         ]
+        },
+        "lines": [
+         "'Nu skal du høre den læst højt,' siger arkivaren og lægger husstandskortet på bordet.",
+         "'Jørgen Petersen, født 20. september 1904. Dåbsindførslen 1904 nr. 12 — cifferet er «20.» med punktum; folketaellingerne 1930 og 1940 angiver begge 20/9.'",
+         "Tre kilder, læst med stemmen. Rettelsen står nu — i blyant, i note og i ørerne."
+        ],
+        "actions": [
+         {
+          "note": "[DOKUMENTERET] Jørgen Petersen f. 20.9.1904; Nybøl kirkebog 1880–1931, dåb 1904 nr. 12 (bsid 202179, billede 90); folketaellingerne 1930 og 1940 angiver 20/9. Rettelsen læst højt i læsesalen."
+         },
+         {
+          "flag": "dato-laest"
+         }
+        ]
+       }
+      ],
+      "chatter": [
+       "Tønden udenfor samler novemberregnen. Lyden hører til læsesalen — som blyanterne også gør.",
+       "Læs med blyant, ikke med pen. Reglerne er små, men de er reelle."
       ]
      }
     ],
@@ -15125,8 +15815,184 @@ window.SPOR_CHAPTERS = [
         "x": 630
        }
       ]
+     },
+     {
+      "id": "vognen",
+      "x": 170,
+      "label": "Bogvognen i gangen",
+      "prompt": "Skub vognen",
+      "when": [
+       {
+        "if": {
+         "noflag": [
+          "hylden-kendt"
+         ]
+        },
+        "prompt": "Skub vognen",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "En bogvogn spærrer gangen — fuld af bind, som venter på at blive sat tilbage på hylderne.",
+            "Skubbe den? Jeg ved ikke engang, hvad jeg søger endnu. Hyldeskiltene siger intet. Spørg arkivaren."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Vognen triller tungt langs gangen, hjulene knirker i takt med regnen udefra.",
+          "Nu er hylden fri. Bag den står de grønne bogbind: tællingen, årgang 1940, Nybøl sogn."
+         ]
+        }
+       },
+       {
+        "flag": "gangen-aaben"
+       }
+      ]
+     },
+     {
+      "id": "skridbordet",
+      "x": 100,
+      "label": "Skridbordet",
+      "prompt": "Ta skridbordet",
+      "when": [
+       {
+        "if": {
+         "noflag": [
+          "gangen-aaben"
+         ]
+        },
+        "prompt": "Ta skridbordet",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Skridbordet står parat — to trin af mahogni og en hylde, der har båret tusind hænder.",
+            "Men hylden med tællingen er bag vognen. Først vognen, så bordet, så trinene."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skridbordet bæres hen til hylden. To trin op — og læsesalen får en ny udsigt: papirkasserne ovenfra, som små byer på et kort."
+         ]
+        }
+       },
+       {
+        "climb": "hylden",
+        "x": 100
+       }
+      ]
+     },
+     {
+      "id": "hylden-ned",
+      "x": 70,
+      "level": "hylden",
+      "label": "Ned fra hylden",
+      "prompt": "Klatr ned",
+      "actions": [
+       {
+        "climb": "ground"
+       }
+      ]
+     },
+     {
+      "id": "hylden-228080",
+      "x": 250,
+      "level": "hylden",
+      "label": "Hylden med tællingen",
+      "prompt": "Hent husstandskortet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bsid 228080 — 211 husstandssider. Fire af dem er sagens husstande: 97, 143, 145, 147.",
+          "Jeg henter husstandssiderne ned. Nu kan tællingen læses, hvor den hører hjemme."
+         ]
+        }
+       },
+       {
+        "give": "husstandskort"
+       }
+      ]
+     },
+     {
+      "id": "skuffene",
+      "x": 260,
+      "kind": "ambience",
+      "label": "Registerkasserne",
+      "prompt": "Se på skuffeskiltene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skuffeskiltene i håndmalet træ: 'Personalhistorie', 'Markbøger', 'Topografisk citatarkiv'.",
+          "Nogen har malet alle tre med samme omhyggelige hånd. Arkiver er fulde af folk, der aldrig kommer i noterne."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "regntoejet",
+      "x": 55,
+      "kind": "ambience",
+      "label": "Regntøjet ved døren",
+      "prompt": "Se på regntøjet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Regntøj på knagen ved døren — nutidens: gennemsigtigt, grumt og praktisk.",
+          "I 1940 hang olietøj her af samme grund. Vejret skifter årstal; regnen skifter ikke."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "blyantkopperne",
+      "x": 145,
+      "kind": "ambience",
+      "label": "Blyantkoppene",
+      "prompt": "Se på blyantkoppene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Blyantkopper på bordene — spitser i ulige højder, som samlet af ti års hænder.",
+          "Arkivreglen lever i dem: pen kan man ikke fjerne, blyant kan man radere. Respekt, der kan radureres."
+         ]
+        }
+       }
+      ]
      }
-    ]
+    ],
+    "levels": {
+     "hylden": {
+      "dy": -44,
+      "min": 60,
+      "max": 290
+     }
+    }
    }
   },
   "puzzles": {
@@ -15181,44 +16047,6 @@ window.SPOR_CHAPTERS = [
      "Tre husstande på én dato. Den fjerde — enken på billede 147 — lever af formue for sig selv."
     ],
     "note": "[DOKUMENTERET] Billede 145 Sophus' husstand; 97 Jørgen; 143 Asmus; 147 enken Anna Cathrine Marie Petersen.",
-    "successWho": "Johannes"
-   },
-   "dato-slot": {
-    "type": "slot",
-    "title": "Cifferet med punktummet",
-    "brief": "Udfyld rettelsen af Jørgens fødselsdato.",
-    "wrongFeedback": "«26»-aflæsningen var forkert: cifferet er «20.» med punktum — og to tællinger støtter den.",
-    "template": "Dåbsindførslen i 1904 nr. 12 er aflæst som «26», men cifferet er {0} med punktum. Folketaellingerne {1} angiver begge {2}.",
-    "blanks": [
-     {
-      "options": [
-       "«20.»",
-       "«26.»",
-       "«2.0»"
-      ],
-      "correct": "«20.»"
-     },
-     {
-      "options": [
-       "1930 og 1940",
-       "1904 og 1930",
-       "1911 og 1916"
-      ],
-      "correct": "1930 og 1940"
-     },
-     {
-      "options": [
-       "20. september 1904",
-       "26. september 1904",
-       "20. november 1904"
-      ],
-      "correct": "20. september 1904"
-     }
-    ],
-    "success": [
-     "Én aflæsning, tre kilder: dåbsindførslen, tællingen 1930, tællingen 1940. Sådan begrundes en rettelse."
-    ],
-    "note": "[DOKUMENTERET] Jørgen Petersen f. 20.9.1904 (dåb 1904 nr. 12, bsid 202179, billede 90; tællingerne 1930 og 1940).",
     "successWho": "Johannes"
    },
    "krogh-slot": {
@@ -15341,18 +16169,61 @@ window.SPOR_CHAPTERS = [
    "label": "Videre i arkivet",
    "requires": [
     "husstand-match",
-    "dato-slot",
     "krogh-slot",
     "dna-ruten"
    ],
    "lockedSay": [
-    "Husstandene, datorettelsen, Krogh-sporet og efterprøvelsens kort venter."
+    "Husstandene, Krogh-sporet og efterprøvelsens kort venter — kortet først, så datorettelsen læst højt."
    ],
    "say": [
     "Husstandskortet fra 5. november 1940 står nu — fire husstande, en rettet dato, to mænd ved navn Detlef Krogh adskilt.",
     "Beretningen om Sophus følger med — åben, som den skal være. Tællingen beviser ingen faderskab; den viser kun, hvor svarene kan hentes, hvis familien en dag ønsker det."
    ]
-  }
+  },
+  "weather": {
+   "states": [
+    "graa",
+    "regn"
+   ],
+   "start": "graa",
+   "styles": {
+    "regn": {
+     "kind": "rain",
+     "color": "rgba(36,50,74,0.16)"
+    }
+   }
+  },
+  "hint": {
+   "nudge": [
+    "Husstandskortet ligger ikke på gården. Læsesalen i nutiden har hylderne — og novemberhimlen kan hjælpe."
+   ],
+   "help": [
+    "Spørg arkivaren, når det regner: tønden og tagrenden giver anledning til en snak om hylden. Skub vognen, tag skridbordet, hent husstandskortet — og læs datorettelsen højt."
+   ]
+  },
+  "items": {
+   "husstandskort": {
+    "name": "Husstandskortet, bsid 228080",
+    "desc": [
+     "Husstandssiderne fra læsesalens hylde: billeder 97, 143, 145 og 147 — fire husstande på samme dato, 5. november 1940.",
+     "Nu kan tællingen læses, hvor den hører hjemme: på gården, femten år efter kapitel 2."
+    ],
+    "found_at": "Læsesalen, hylden bag vognen"
+   },
+   "korn": {
+    "name": "En håndfuld korn",
+    "desc": [
+     "Skoen ved hønseriet er halv fuld. Hønsene følger mig med øjnene — og Asmus følger mig med resten.",
+     "Ikke en kilde. Men den åbner samtaler, kilder ikke kan."
+    ],
+    "found_at": "Gårdspladsen ved hønseriet"
+   }
+  },
+  "landmarks": [
+   "bjoerkene",
+   "hoenseriet",
+   "markvejen"
+  ]
  },
  {
   "id": "ch31",

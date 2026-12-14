@@ -66,9 +66,45 @@ itself is handled honestly in chapters 3 and 4.
     "name": "Afskrift af fødselsindførslen, Egernsund 1932 nr. 4"
   },
   "notes": [
-    "[DOKUMENTERET] Egernsund civile fødselsregister 1932 nr. 4 (Rigsarkivet, Arkivalieronline, BSID 37658, billede 125): Lorenz Heinrich Frederiksen født 12. januar 1932 kl. 05:30. I marginalnoten af 11. juli 1932 føres Wilhelm Krogh som far — se kapitel 3."
+    "[DOKUMENTERET] Egernsund civile fødselsregister 1932 nr. 4 (Rigsarkivet, Arkivalieronline, BSID 37658, billede 125): Lorenz Heinrich Frederiksen født 12. januar 1932 kl. 05:30. I marginalnoten af 11. juli 1932 føres Wilhelm Krogh som far — se kapitel 3.",
+    "[FORTOLKNING] Morgenscenen er scenesat: hvornår kontoret åbner, hvem der er på gaden og lygtetændingens rytme er dramatiseret for spillets skyld. Registrets oplysninger og registratur er uforandrede kilder."
   ],
-  "npcs": [],
+  "npcs": [
+    {
+      "id": "prammen",
+      "base": "man",
+      "name": "Manden ved prammen",
+      "x": 500,
+      "look": {
+        "hair": "#4a3a2c",
+        "cloth": "#3a4438",
+        "accent": "#2a3028",
+        "boot": "#22201c",
+        "skin": "#d8a880"
+      },
+      "bark": [
+        "Første pram over sundet går, når lyset er rigtigt. Jeg venter på lyset.",
+        "Broen er ny, siger nogen. Vandet under den er ældst — det har set alle navnene."
+      ]
+    },
+    {
+      "id": "lygtemanden",
+      "base": "elder",
+      "name": "Lygtetænderen på vej hjem",
+      "x": 332,
+      "look": {
+        "hair": "#8a8278",
+        "cloth": "#4a4438",
+        "accent": "#38342c",
+        "boot": "#2a2620",
+        "skin": "#d8b090"
+      },
+      "bark": [
+        "Halv seks. Lygten må brænde, til gråt lys siger, at solen overtager.",
+        "Alles navne står i bøger, så. Min står også — i en anden bog."
+      ]
+    }
+  ],
   "props": [
     {
       "type": "crate",
@@ -94,6 +130,30 @@ itself is handled honestly in chapters 3 and 4.
               "Jeg hører min egen families historie trække vejret. Den er lige så ny som morgenen."
             ]
           }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "tod": [
+              "før daggry"
+            ]
+          },
+          "prompt": "Se ind ad vinduet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Lampen inde brænder lavt, og det blå mørke udenfor begynder at slippe taget.",
+                  "Over sundet bliver der en grå stribe. Det er ikke morgen endnu — men det er på vej. Halv seks bliver det, før nogen har rørt registret."
+                ]
+              }
+            },
+            {
+              "set_tod": "halv seks"
+            }
+          ]
         }
       ]
     },
@@ -137,6 +197,81 @@ itself is handled honestly in chapters 3 and 4.
         {
           "goto": "kontoret",
           "x": 40
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "tod": [
+              "før daggry"
+            ]
+          },
+          "prompt": "Gå ind på kontoret",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Låst. Bag ruderne er der mørkt — kun ovnen gløder svagt inde i lokalet.",
+                  "Kontoret åbner ikke af sig selv. Jeg må vente til dagen er rigtig: gråt lys over sundet, lygten slukket, halv seks."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sundet",
+      "x": 560,
+      "kind": "ambience",
+      "label": "Sundet",
+      "prompt": "Se over sundet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Egernsund ligger og hvæser: mørkt vand, som har travlt mod havet.",
+              "Her deler vandet to lande og en hel del slægtshistorier. I dag står kun en smal stribe gråt lys på det."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "broen",
+      "x": 588,
+      "kind": "ambience",
+      "label": "Broen",
+      "prompt": "Se på broen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Jernbjælker i kulden. Broen forbinder krydstogt med de små huse på den anden side — som en titelblad forbinder to kapitler.",
+              "Sne ligger på vandreturene som hvidt papir, som ikke er beskrevet endnu."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "teglvaerket",
+      "x": 26,
+      "kind": "ambience",
+      "label": "Teglværksskorstenen",
+      "prompt": "Se mod teglværket",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "På den anden side rager en teglværksskorsten op i det blå mørke. Røgen står stille — selv den sover.",
+              "Stenene herfra bygger huse i to lande. Et barn født i nat kommer til at bo under en af dem, tror jeg."
+            ]
+          }
         }
       ]
     }
@@ -247,6 +382,10 @@ itself is handled honestly in chapters 3 and 4.
             {
               "wait": 3
             }
+          ],
+          "chatter": [
+            "Skriget er skiftet ud med søvn. Det koster en hel nat hver gang — og det gør det værd hver gang.",
+            "Kaffen står klar til, når kontoret åbner. Nyfødt i huset: alt andet kan vente."
           ]
         }
       ],
@@ -376,6 +515,34 @@ itself is handled honestly in chapters 3 and 4.
             {
               "walk": 196
             }
+          ],
+          "react": [
+            {
+              "if": {
+                "has": "registerside"
+              },
+              "lines": [
+                "'Lorenz Heinrich Frederiksen, født 12. januar 1932 kl. halv seks — adressen passer til huset ved sundet. Stempler og underskrift.'",
+                "'Siden kommer i bogen. Sedlen er din — arkiver husker ikke folk, kun sedler.'"
+              ],
+              "actions": [
+                {
+                  "hand_over": {
+                    "item": "registerside",
+                    "to": "clerk",
+                    "flag": "registret-ført",
+                    "note": "[DOKUMENTERET] Indførselssiden er verificeret og arkiveret i Egernsund civile fødselsregister 1932 nr. 4 (BSID 37658, billede 125); kvittering udleveret."
+                  }
+                },
+                {
+                  "give": "kvittering"
+                }
+              ]
+            }
+          ],
+          "chatter": [
+            "Blæk tørrer i Januarluften, hvis det får lov. Derfor holder jeg bogen i varmen ved ovnen.",
+            "Nummer tre i år var en dreng fra over broen. Nummer fire blev barnet fra i nat."
           ]
         }
       ],
@@ -462,6 +629,30 @@ itself is handled honestly in chapters 3 and 4.
             {
               "puzzle": "register"
             }
+          ],
+          "when": [
+            {
+              "if": {
+                "solved": [
+                  "register"
+                ]
+              },
+              "prompt": "Slå indførslen op",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Indførslen står nu i bogen. Anders løfter siden på kanten: 'Siden skal verificeres — tag den med til mig, så ser jeg adressen efter.'",
+                      "Han rækker mig indførselssiden. Blækket er tørt; papiret let som en vinterfugl."
+                    ]
+                  }
+                },
+                {
+                  "give": "registerside"
+                }
+              ]
+            }
           ]
         },
         {
@@ -483,6 +674,55 @@ itself is handled honestly in chapters 3 and 4.
         }
       ]
     }
-  }
+  },
+  "clock": {
+    "tods": [
+      "før daggry",
+      "halv seks"
+    ],
+    "start": "før daggry",
+    "styles": {
+      "før daggry": {
+        "kind": "tint",
+        "color": "rgba(30,36,62,0.40)"
+      },
+      "halv seks": {
+        "kind": "tint",
+        "color": "rgba(126,142,168,0.14)"
+      }
+    }
+  },
+  "hint": {
+    "nudge": [
+      "Bygaden er kort, men klokken står stille for nogen. Se på lyset i vinduet."
+    ],
+    "help": [
+      "Fødselsvinduet viser, hvor tidlig det er. Først når lyset er gråt over sundet, åbner kontoret — og sidet med siden, som skal vises til kontoristen."
+    ]
+  },
+  "items": {
+    "registerside": {
+      "name": "Indførselssiden",
+      "desc": [
+        "Siden med indførsel nummer fire — frisk blæk: Lorenz Heinrich Frederiksen, 12. januar 1932 kl. 05:30.",
+        "Anders vil se adressen verificeret, før siden kommer tilbage i bogen."
+      ],
+      "found_at": "Egernsund registerkontor",
+      "give_only_to": "clerk"
+    },
+    "kvittering": {
+      "name": "Kvitteringsseddel",
+      "desc": [
+        "En lille seddel i stiliseret håndskrift: 'Indført og forsynet. Egernsund registratur 1932, nr. 4.'",
+        "Beviset på, at bogen tog imod siden — og på at jeg var der, da det skete."
+      ],
+      "found_at": "Egernsund registerkontor"
+    }
+  },
+  "landmarks": [
+    "sundet",
+    "broen",
+    "teglvaerket"
+  ]
 }
 ```

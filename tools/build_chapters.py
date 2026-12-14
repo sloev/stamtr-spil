@@ -546,7 +546,9 @@ def parse_chapter(path: Path) -> dict:
                 if not any(a.get("say") for a in acts):
                     warn(f"{name} [{sid}]: decoy '{h['id']}' has no authored look text")
         for n in sc.get("npcs", []):
-            if not n.get("chatter") or len(n["chatter"]) < 2:
+            # a bark-only crowd (bark, no dialog) is its own design (§29) —
+            # the chatter rule targets exposition NPCs only
+            if (not n.get("chatter") or len(n["chatter"]) < 2) and not ("bark" in n and "dialog" not in n):
                 warn(f"{name} [{sid}]: npc '{n['id']}' has fewer than 2 chatter lines")
     if data.get("room") in EXTERIOR_ROOMS and not data.get("schematic") and len(data.get("landmarks") or []) < 3:
         warn(f"{name}: exterior has fewer than 3 landmarks (the triad rule)")
