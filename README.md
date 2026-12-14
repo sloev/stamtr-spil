@@ -16,7 +16,7 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 
 ## Project status
 
-**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Thirty chapters ship, gated one story at a time:
+**SPOR v2 is playable.** The game is a fullscreen late-90s-style point-and-click pixel adventure: tap to walk, talk to ancestors, keep a journal ("Lommebogen") and solve one grounded puzzle per chapter. Thirty-three chapters ship, gated one story at a time:
 
 1. **En pige på avlsgården** — Nybøl, 5 November 1930 (the census day)
 2. **Klokken halv seks om morgenen** — Egernsund, 12 January 1932 (the birth and the civil register)
@@ -48,6 +48,9 @@ The game is designed for Danish-speaking players aged 10–16. Danish (da-DK) is
 28. **To Frederik Ejler** — København 1683 — 1913, læst i nutiden (H. D. Lind's age arithmetic against the 1683 court protocol's wrong father claim; major Knud's identity stays open)
 29. **Matriklen fra 1665** — Magleby, Langeland, læst i nutiden (the pre-churchbook land register: names as traces to farms, bynames as keys — never as kinship)
 30. **Folketællingen 1940** — Nybøl, læst i nutiden (the 1940 census households as the map for a future DNA check of the family story; the census itself proves no paternity, and no living person is named)
+31. **Kommissærens datter** — Viborggaard, Herlufmagle, januar 1893 (Charlotte Møller's two dates; the calendars prove an office, not a family; «paa Oringe» kept a place)
+32. **Smeden og gårdkøbet** — Fuglslev, 1790–1803 (the 1790 probate extract and the 280-rigsdaler deed behind matrikel nr. 5, Birkely; the identity stays open)
+33. **Skiftet i Tønsberg** — Tønsberg, Norge, 1790–1793 (the register post with ten named heirs, the unexplained star and the rank conflict; the original page stays unread)
 
 All art is procedural pixel art drawn at native resolution — no vector or smooth-scaled assets. Progress saves locally; the game is installable and playable offline (PWA).
 
