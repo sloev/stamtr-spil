@@ -14457,6 +14457,1519 @@ window.SPOR_CHAPTERS = [
     "Beretningen om Sophus følger med — åben, som den skal være. Tællingen beviser ingen faderskab; den viser kun, hvor svarene kan hentes, hvis familien en dag ønsker det."
    ]
   }
+ },
+ {
+  "id": "ch31",
+  "order": 31,
+  "title": "Kommissærens datter",
+  "place": "Viborggaard, Herlufmagle",
+  "date": "januar 1893",
+  "room": "farm",
+  "worldWidth": 640,
+  "objective": "Saml Charlottes livslinje fra Garnisons sogn 1815 til Herlufmagle 1893 — og hold styr på, hvad kalendrene kan bevise, og hvad de ikke kan.",
+  "intro": [
+   "Frost ligger som en hvid rand på tagstenene ved Viborggaard. Markerne er stive af rimfrost, og åen ved lavningen har fået en mørk, skarp kant af is.",
+   "Johannes trækker vejret i små skyer. På gårdpladsen står en ældre dame og ser mod vest, hvor solen endnu ikke er kommet over skoven. «Så du kom alligevel,» siger hun. «Kom inden døre, når du har set dig om. Frosten bider i januar.»"
+  ],
+  "epilogue": [
+   "Sneen begynder at falde, mens Johannes sidder i storstuen og skriver i lommebogen.",
+   "«To datoer,» siger Charlotte roligt. «Det er det, de har tilbage af mig: den dag jeg blev født, i Garnisons sogn i København — og den dag jeg slutter her i Herlufmagle. Alt imellem står i andres bøger: min mands, min faders.»",
+   "«Kalendrene kan bevise, hvad min fader arbejdede ved,» tilføjer hun. «De kan ikke bevise, at jeg var hans datter. Det er en helt anden ting, Johannes — husk forskellen.»"
+  ],
+  "conclusion": "[DOKUMENTERET] Charlotte Frederikke Christine Møller: født 12. marts 1815 i Garnisons sogn, København, død 9. januar 1893 i Herlufmagle (Danske Jurister 1736–1936, bind II, s. 13). [DOKUMENTERET] Hendes fader Magnus Cornelius Møller: administrator ved Brandassurance-Compagniet fra 16. januar 1822, i kalenderen 1839; «Directeur ved Brandassurancecompagniet» i kalenderen 1847. [FORTOLKNING] Faderskabet hviler kun på det trykte opslag og er ført med «conf: probable». Kirkebogsindførslerne — Charlottes dåb 1815, begravelserne 1864 og 1893, faderens fødsel og død — er endnu ikke fundet, og spørgsmålet forbliver uafklaret.",
+  "keepsake": {
+   "id": "hof-og-statskalenderen-1847",
+   "name": "Minde om opslaget i Hof- og Statskalenderen 1847"
+  },
+  "items": {
+   "ark": {
+    "name": "Opslagsstrimlen",
+    "desc": [
+     "En gulnet strimmel, klippet af Danske Jurister 1736–1936, bind II, s. 13.",
+     "Papiret siger: «Gedde, Ove Frederik Christopher, f. 27. Juni 1808 i Fredensborg, d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)»."
+    ]
+   }
+  },
+  "notes": [
+   "[DOKUMENTERET] Charlotte Frederikke Christine Møller født 12.3.1815 i København (Garnisons sogn), død 9.1.1893 i Herlufmagle — Danske Jurister 1736–1936, bind II, s. 13.",
+   "[DOKUMENTERET] Magnus Cornelius Møller: udnævnt 16.1.1822 administrator ved Brandassurance-Compagniet (Hof- og Statskalenderen 1839, s. 98); «Directeur» i 1847 (s. 121). Årgangene 1839–1847 imellem er ikke læst.",
+   "[DOKUMENTERET] «Nykjøbing paa Morsø» i kalenderen 1839 hører til nabospalten — ikke til Møllers bopæl.",
+   "[FORTOLKNING] Magnus Cornelius Møller og Emilie Charlotte Bertelsen som Charlottes forældre: kun det ene trykte opslag; begge ført med conf: probable (hypotese).",
+   "[DOKUMENTERET] Manden Ove Frederik Christopher Gedde døde 13.10.1864 «paa Oringe» i Vordingborg Landsogn. Kilden siger kun stedet — ikke, hvad der skete dér.",
+   "[DOKUMENTERET] Viborggaard: «Bestyrer, senere Ejer» — overgangen er ikke dateret; personposten tilføjer «for mosteren 1840–50»."
+  ],
+  "npcs": [
+   {
+    "id": "charlotte",
+    "base": "elder",
+    "name": "Charlotte Frederikke Christine Møller",
+    "x": 300,
+    "look": {
+     "hair": "#c8c4bc",
+     "cloth": "#3a3440",
+     "accent": "#5a4a3a",
+     "boot": "#2a2420",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Så du er den, de taler om — ganske lille, men med store øjne, ligesom Johannes.",
+     "Jeg blev født i København, i Garnisons sogn, den 12. marts 1815. Det står i en trykt bog — men selve kirkebogen har ingen læst endnu.",
+     "Min fader sad ved Brandassurance-Compagniet. Først som administrator, senere — sådan står det i kalenderen — som Directeur.",
+     "Vielse... dåb... begravelse. Tre ting en kirkebog husker, og tre ting der mangler i min linje."
+    ],
+    "after": [
+     "To datoer og en kalender. Det er ikke meget, Johannes — men det er ærligt.",
+     "Og hvis du en dag finder min dåb i Garnisons sogn, så husk at skrive præstens navn med."
+    ]
+   },
+   {
+    "id": "ida",
+    "base": "woman",
+    "name": "Pigen Ida",
+    "x": 480,
+    "look": {
+     "hair": "#5a3a22",
+     "cloth": "#6e6a5a",
+     "accent": "#8a7a5a",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Frosten får gårdvandet til at synge i spanden. Man må slå isen op hver morgen.",
+     "Fruen på Viborggaard sidder ved vinduet hver dag. Hun taler om København som om det var i går.",
+     "Gården hedder Viborggaard — men hvorfor hedder den det? Det må andre svare på."
+    ],
+    "after": [
+     "Du fik hende til at smile. Det er ikke altid, der sker i januar."
+    ],
+    "chatter": [
+     [
+      "Katten sover i køkkenvinduet, hvor frosten ikke når ind. Den ved tingene."
+     ],
+     [
+      "Rimfrost på stakitten ligner rådpels. Jeg sagde det til fruens kusine engang — hun lo."
+     ]
+    ],
+    "react": [
+     {
+      "if": {
+       "flag": "strippen-laest"
+      },
+      "lines": [
+       "Hun læste højt i dag. Første gang på tre dage — jeg hørte det fra køkkenet."
+      ]
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 70,
+    "text": "VIBORGGAARD · HERLUFMAGLE"
+   },
+   {
+    "type": "fence",
+    "x": 110
+   },
+   {
+    "type": "tree",
+    "x": 200
+   },
+   {
+    "type": "tree",
+    "x": 430
+   },
+   {
+    "type": "cart",
+    "x": 560
+   }
+  ],
+  "critters": [
+   {
+    "type": "cat",
+    "x": 380,
+    "range": 24
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "storstue-doer",
+    "x": 340,
+    "label": "Storstuen",
+    "prompt": "Gå ind i storstuen",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Døren giver efter med et lavt knirk.",
+        "Inde er der varmt: kaklelse, vokslys og en gryde med gløder."
+       ]
+      }
+     },
+     {
+      "goto": "storstue",
+      "x": 40
+     }
+    ]
+   },
+   {
+    "id": "gaardnavnet",
+    "x": 70,
+    "label": "Gårdskiltet",
+    "prompt": "Læs navnetræet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "VIBORGGAARD · HERLUFMAGLE. Malingen er revnet, men navnet står fast."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] «Bestyrer, senere Ejer af Viborggaard, Herlufmagle Sogn» — overgangen er ikke dateret; personposten tilføjer «for mosteren 1840–50»."
+     }
+    ]
+   },
+   {
+    "id": "bordet",
+    "x": 320,
+    "label": "Bordet ved gårdmuren",
+    "prompt": "Ved Charlottes side",
+    "when": [
+     {
+      "if": {
+       "has": "ark"
+      },
+      "prompt": "Vis Charlotte strimlen",
+      "actions": [
+       {
+        "say": {
+         "who": "Charlotte",
+         "lines": [
+          "Strimlen... fra bindet. Læs den, Johannes: «f. 27. Juni 1808 i Fredensborg, d. 13. Okt. 1864 paa Oringe.»",
+          "Der står det hele. To datoer og et sted — det, en trykt bog har tilbage af et menneske."
+         ]
+        }
+       },
+       {
+        "give": "ark"
+       },
+       {
+        "flag": "strippen-laest"
+       },
+       {
+        "note": "[DOKUMENTERET] Opslaget, Danske Jurister 1736–1936, bind II, s. 13: «Gedde, Ove Frederik Christopher, f. 27. Juni 1808 i Fredensborg, d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)»."
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Et lille bord ved gårdmuren. Charlotte læner sig mod det og ser mod vest.",
+        "Hun venter på noget — noget af papir, føler jeg."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vinduet",
+    "x": 400,
+    "kind": "ambience",
+    "label": "Vinduet med rimfrost",
+    "prompt": "Se på ruderne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Ruderne er hvide i kanterne. Inderst er der en klar dråbe, hvor nogen har åndet på glasset.",
+        "Ude på marken står rimmørket lys og venter på solen."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "oringe-minde",
+    "x": 560,
+    "label": "Minnet om efteråret 1864",
+    "prompt": "Undersøg det, fruens stemme undgår",
+    "when": [
+     {
+      "if": {
+       "noflag": "strippen-laest"
+      },
+      "prompt": "Et minde, hun gemmer",
+      "actions": [
+       {
+        "say": {
+         "who": "Charlotte",
+         "lines": [
+          "Ikke endnu, Johannes. Først vil jeg se strimlen igen — det trykte er det eneste, der er tilbage af ham."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Charlotte",
+       "lines": [
+        "Efteråret 1864 tog ham fra mig. Den trykte bog skriver: «d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)».",
+        "Oringe er et sted, Johannes. En egn ved Vordingborg. Sikkert et skønt sted, når det ikke er januar.",
+        "Men bogen siger ikke andet. Og jeg skriver ikke mere, end bogen kan bære."
+       ]
+      }
+     },
+     {
+      "puzzle": "oringe-slot"
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "kalender-match": {
+    "type": "match",
+    "title": "Hvad kan kalenderen bevise?",
+    "brief": "Sæt hvert opslag til det, det faktisk viser.",
+    "wrongFeedback": "Ikke helt — læs opslagsordene igen. Kalendrene viser embeder; en håndbog viser noget andet.",
+    "left": [
+     {
+      "id": "k1839",
+      "label": "Hof- og Statskalenderen 1839"
+     },
+     {
+      "id": "k1847",
+      "label": "Hof- og Statskalenderen 1847"
+     },
+     {
+      "id": "dj",
+      "label": "Danske Jurister 1736–1936"
+     }
+    ],
+    "right": [
+     {
+      "id": "admin",
+      "label": "Magnus Cornelius Møller, administrator ved Brandassurance-Compagniet"
+     },
+     {
+      "id": "dir",
+      "label": "Magnus Cornelius Møller, Directeur ved Brandassurancecompagniet"
+     },
+     {
+      "id": "far",
+      "label": "kalder Magnus Cornelius Møller far til Charlotte — det eneste belæg"
+     }
+    ],
+    "solution": [
+     [
+      "k1839",
+      "admin"
+     ],
+     [
+      "k1847",
+      "dir"
+     ],
+     [
+      "dj",
+      "far"
+     ]
+    ],
+    "success": [
+     "Charlotte nikker langsomt.",
+     "«Kalendrene viser embedet. Håndbogen viser slægtskabet — som hypotese. Sådan skal det stå.»"
+    ],
+    "note": "[DOKUMENTERET] 1839: administrator (udnævnt 16.1.1822). 1847: Directeur ved Brandassurancecompagniet. Årgangene imellem er ikke læst.",
+    "successWho": "Johannes"
+   },
+   "livslinjen": {
+    "type": "order",
+    "title": "Charlottes livslinje",
+    "brief": "Læg hendes og familiens datoer i rækkefølge — kun det, der står i kilderne.",
+    "wrongFeedback": "Rækkefølgen passer ikke endnu. Husk: fødslen før udnævnelsen, udnævnelsen før kommissionen.",
+    "rounds": [
+     {
+      "prompt": "Ældst øverst — læg de fire datoer i orden.",
+      "cards": [
+       {
+        "id": "d1815",
+        "label": "Charlotte født i Garnisons sogn, København (1815)"
+       },
+       {
+        "id": "d1845",
+        "label": "Ægtemanden tiendekommissær i Vordingborg distrikt (1845)"
+       },
+       {
+        "id": "d1864",
+        "label": "Ægtemanden dør «paa Oringe» i Vordingborg Landsogn (1864)"
+       },
+       {
+        "id": "d1893",
+        "label": "Charlotte dør i Herlufmagle (1893)"
+       }
+      ],
+      "solution": [
+       "d1815",
+       "d1845",
+       "d1864",
+       "d1893"
+      ],
+      "wrongFeedback": "Ikke endnu — tjek årstallene: 1815, 1845, 1864, 1893."
+     }
+    ],
+    "success": [
+     "Fire datoer i række — Charlottes liv set gennem andres dokumenter.",
+     "«Og bemærk,» siger Charlotte, «datoen 9. januar 1893 er min egen. Ikke mange kvinder i en stamtavle får en hel linje.»"
+    ],
+    "note": "[DOKUMENTERET] Livslinjen: 12.3.1815 født · 13.10.1864 «paa Oringe» · 9.1.1893 død i Herlufmagle. Faderen udnævnt administrator 16.1.1822; tiendekommissær 19.2.1845; formand 19.4.1854 — alle to datoer står i mandens kapitel.",
+    "successWho": "Johannes"
+   },
+   "oringe-slot": {
+    "type": "slot",
+    "title": "Et stednavn er ikke en diagnose",
+    "brief": "Udfyld sætningen, så den kun siger det, kilderne siger.",
+    "wrongFeedback": "Det står der ikke. Kilden siger kun «paa Oringe» — vi må ikke skrive mere end det.",
+    "template": "Kilden skriver «d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)». Oringe var stedet for {0}, som åbnede i 1858 — men kilden siger ikke, at han var {1}. Det kræver en begravelsesindførsel eller en indlæggelsesprotokol, før vi skriver mere.",
+    "blanks": [
+     {
+      "options": [
+       "Østifternes Sindssygeanstalt",
+       "Kronens Regiment",
+       "Vordingborg tiendekommission"
+      ],
+      "correct": "Østifternes Sindssygeanstalt"
+     },
+     {
+      "options": [
+       "patient",
+       "directeur",
+       "formand"
+      ],
+      "correct": "patient"
+     }
+    ],
+    "success": [
+     "«Godt,» siger Charlotte. «Et stednavn er et stednavn. Resten venter på kirkebogen.»"
+    ],
+    "note": "[FORTOLKNING] «paa Oringe» behandles som et stednavn i alle kapitler — indtil en begravelsesindførsel eller patientprotokol findes.",
+    "successWho": "Johannes"
+   }
+  },
+  "scenes": {
+   "storstue": {
+    "title": "Storstuen på Viborggaard",
+    "room": "storstue",
+    "worldWidth": 320,
+    "npcs": [],
+    "hotspots": [
+     {
+      "id": "kalender-opslag",
+      "x": 120,
+      "label": "Kalenderopslagene",
+      "prompt": "Læs de to kalenderopslag",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "To tykke årgange ligger på bordet: 1839 og 1847.",
+          "Samme navn, to titler — og en håndbog ved siden af."
+         ]
+        }
+       },
+       {
+        "puzzle": "kalender-match"
+       }
+      ]
+     },
+     {
+      "id": "livslinje-papirer",
+      "x": 250,
+      "label": "Livslinjen",
+      "prompt": "Læg livslinjen i orden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Jeg lægger Charlottes datoer ud på bordet, som frostkrystaller på glas."
+         ]
+        }
+       },
+       {
+        "puzzle": "livslinjen"
+       }
+      ]
+     },
+     {
+      "id": "skrivebords-skuffen",
+      "x": 300,
+      "label": "Skrivebordsskuffen",
+      "prompt": "Træk forsigtigt i skuffen",
+      "kind": "secret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skuffen glider op med et knirk. Under en række kollegiedehefter ligger en gulnet strimmel papir.",
+          "Jeg tager den forsigtigt — den er tør som efterårsblade."
+         ]
+        }
+       },
+       {
+        "take": "ark"
+       },
+       {
+        "flag": "strippen-fundet"
+       }
+      ]
+     },
+     {
+      "id": "tilbage-doer",
+      "x": 20,
+      "label": "Ud på gårdpladsen",
+      "prompt": "Gå ud",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 360
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "final": {
+   "x": 645,
+   "label": "Vejen videre",
+   "requires": [
+    "kalender-match",
+    "livslinjen",
+    "oringe-slot",
+    "gaardnavnet",
+    "skrivebords-skuffen",
+    "bordet"
+   ],
+   "lockedSay": [
+    "Charlotte ryster blidt på hovedet: «Kalenderen, livslinjen — og husk hvad Oringe er: et sted. Kom igen, når du har det hele.»"
+   ],
+   "say": [
+    "Sneen tykner over Viborggaard.",
+    "«To datoer og en kalender,» siger Charlotte. «Og tre kirkebøger, ingen har læst. Det er mit eftermæle — indtil nogen finder dem.»",
+    "Johannes lukker lommebogen om frost og vokslys og en kvinde med to datoer."
+   ]
+  }
+ },
+ {
+  "id": "ch32",
+  "order": 32,
+  "title": "Smeden og gårdkøbet",
+  "place": "Fuglslev, Djursland",
+  "date": "18. januar 1790 — 5. august 1803",
+  "room": "farm",
+  "worldWidth": 640,
+  "objective": "Før to dokumenter sammen — skifteuddraget fra 1790 og skødet fra 1803 — uden at konkludere mere, end kilderne kan bære.",
+  "intro": [
+   "Sommervarme ligger over Fuglslev. Kornet er tæt på at være modent, og en grå røgslør stiger fra smedjen, hvor hamrene har slået deres rytmme hele morgenen.",
+   "På bordet foran gården ligger et foldet papir: skødet, dateret 5. august 1803. «Trehundrede og firs rigsdaler,» mummer køberen. «Det er et helbredelsesbeløb, man husker.» Men Johannes bemærker noget andet: et ældre uddrag ligger under papiret — fra 1790, tretten år tidligere, med et andet navn øverst."
+  ],
+  "epilogue": [
+   "Smedjen er blevet kold; hamrene holder op. Johannes samler de to papirer — skifteuddraget og skødet — og lægger dem ved siden af hinanden.",
+   "«Samme navn,» siger smeden. «Samme sogn. Og så? Tretten år imellem, og ingen, der kan binde dem sammen med én tråd.»",
+   "«Det er det, arkivet er til for,» svarer Johannes. «Ikke for at binde — men for at se, om tråden findes. Indtil da står de to mænd ved siden af hinanden, hver med sit papir.»"
+  ],
+  "conclusion": "[DOKUMENTERET] Skifteuddraget efter Jens Jensen Obsen, Fuglslev, 18.1.1790 (Søholt Gods G297, entry 59, fol. 100 og 104): enken Dorthe Sørensdatter «som ægter Peder Jensen Smed», datteren Maren på 16 år, farbroderen Søren Jensen i Ulstrup. [DOKUMENTERET] Skødet 5.8.1803: Peder Jensen Smed køber størstedelen af en gård og halvdelen af bygningerne i Fuglslev for 280 rigsdaler — senere matrikel nr. 5, Birkely (Aksel Rousing, Fuglslev — En by og dens historie). [FORTOLKNING] At brudgommen fra 1790 og køberen fra 1803 er samme mand, er tidligt og stedligt muligt — men ikke bevist, og spørgsmålet forbliver uafklaret, til originalskiftet, vielsen og 1801-folketællingen er sammenholdt.",
+  "keepsake": {
+   "id": "soeholt-g297-skifteuddrag",
+   "name": "Minde om skifteuddraget fra Søholt Gods (G297)"
+  },
+  "notes": [
+   "[DOKUMENTERET] Skifte 18.1.1790, fol. 100 og 104: Dorthe Sørensdatter «som ægter Peder Jensen Smed»; Maren, 16 år; Søren Jensen i Ulstrup (farbroder).",
+   "[DOKUMENTERET] Skøde 5.8.1803: størstedelen af en gård og halvdelen af bygningerne i Fuglslev, 280 rigsdaler; senere matrikel nr. 5, Birkely.",
+   "[FORTOLKNING] 1790-brudgommen og 1803-køberen er ført adskilt i træet, til originalskødet og kirkebogen er sammenholdt.",
+   "[DOKUMENTERET] Rute i arkivet: køber kendt → navneregisteret til skøde- og panteprotokollen (1747–1806); matrikel kendt → realregisteret; den fulde ordlyd står i skødeprotokollen.",
+   "[DOKUMENTERET] 1790-skiftet ligger før herredsfogedens skifteprotokol 1794–1824 og hører til Søholt G297's egen protokol."
+  ],
+  "npcs": [
+   {
+    "id": "peder",
+    "base": "man",
+    "name": "Peder Jensen Smed",
+    "x": 300,
+    "look": {
+     "hair": "#3a2a1a",
+     "cloth": "#4a4038",
+     "accent": "#6e5a3a",
+     "boot": "#2a241c",
+     "skin": "#d8a070"
+    },
+    "dialog": [
+     "Papiret siger Peder Jensen Smed. Smed — det er både navn og håndværk hos os.",
+     "280 rigsdaler for det meste af en gård og halvdelen af husene. Og skiftet? Det er tretten år siden, i januar 1790.",
+     "Du spørger, om det er den samme mand. Godt spørgsmål. Arkivet svarede ikke i går, og det svarer ikke i dag."
+    ],
+    "after": [
+     "To papirer, ét navn — og en grænse imellem. Sådan skal det stå.",
+     "Når du finder vielsen i kirkebogen 1790–1803, så skriv også vidnerne med."
+    ],
+    "chatter": [
+     [
+      "280 rigsdaler. Man holder sådan et tal i kroppen, længere end man holder datoer."
+     ],
+     [
+      "En smed i et sogn kan være mange ting: et navn, et erhverv — begge dele."
+     ]
+    ]
+   },
+   {
+    "id": "skriveren",
+    "base": "man",
+    "name": "Herredsfogedens skriver",
+    "x": 480,
+    "look": {
+     "hair": "#c8bca8",
+     "cloth": "#3a3a4a",
+     "accent": "#5a5a6a",
+     "boot": "#2a2a30",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Skødeprotokollen står hos herredsfogeden i Djurs Sønder-Mols. Navneregisteret først — køberen er kendt.",
+     "Skødet giver ordlyden. Realregisteret giver gården. Og hvis nogen tvivler, er der altid en justitsprotokol.",
+     "Undertegnede skriver, som protokollen skriver. Ikke bedre, ikke mere."
+    ],
+    "after": [
+     "Navneregister, skødeprotokol, realregister. Tre trin — og så matrikel nr. 5 til sidst."
+    ],
+    "react": [
+     {
+      "if": {
+       "flag": "baelgen-gaar"
+      },
+      "lines": [
+       "Du har været i smedjen — jeg kan lugte kul på dig. Fik du læst papirstumpen, når jernet var afkølet?"
+      ]
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 60,
+    "text": "FUGLSLEV"
+   },
+   {
+    "type": "table",
+    "x": 360
+   },
+   {
+    "type": "papers",
+    "x": 360
+   },
+   {
+    "type": "fence",
+    "x": 180
+   },
+   {
+    "type": "tree",
+    "x": 520
+   },
+   {
+    "type": "stones",
+    "x": 590
+   }
+  ],
+  "critters": [
+   {
+    "type": "hen",
+    "x": 240,
+    "range": 30
+   },
+   {
+    "type": "goose",
+    "x": 420,
+    "range": 26
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "skifte-1790",
+    "x": 360,
+    "label": "Skifteuddraget fra 1790",
+    "prompt": "Læs skifteuddraget fra 18. januar 1790",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Uddraget er gulnet. Øverst: Jens Jensen Obsen, Fuglslev. Datoen: 18. januar 1790. Søholt Gods, G297 — fol. 100 og 104.",
+        "Da jeg læser linjerne højt, trækker januar 1790 sin egen kulde ind i sommerdagen."
+       ]
+      }
+     },
+     {
+      "puzzle": "skiftet-match"
+     }
+    ]
+   },
+   {
+    "id": "skoeet-1803",
+    "x": 480,
+    "label": "Skødet fra 1803",
+    "prompt": "Læs skødet fra 5. august 1803",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skødet: 5. august 1803. Køberen: Peder Jensen Smed. Summen: 280 rigsdaler.",
+        "Og bagefter: gården fik matrikel nr. 5 — og navnet Birkely."
+       ]
+      }
+     },
+     {
+      "puzzle": "koebet-slot"
+     }
+    ]
+   },
+   {
+    "id": "arkivruten",
+    "x": 180,
+    "label": "Skriverens bord",
+    "prompt": "Følg arkivruten til originalen",
+    "actions": [
+     {
+      "say": {
+       "who": "skriveren",
+       "lines": [
+        "Vi finder ikke et skøde ved at ønske det. Vi finder det ved at følge registrene i orden."
+       ]
+      }
+     },
+     {
+      "puzzle": "ruten"
+     }
+    ]
+   },
+   {
+    "id": "kornmarken",
+    "x": 520,
+    "kind": "ambience",
+    "label": "Kornmarken",
+    "prompt": "Se ud over kornet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kornet står stille i varmen, men det suser, når vinden skifter.",
+        "En due går på markstien og venter på efterårets nedfald."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "smedjen-doer",
+    "x": 600,
+    "label": "Smedjen",
+    "prompt": "Gå ind i smedjen",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Varme slår imod mig, som døren går op. Læderet, kulstøvet, det blå stål.",
+        "På væggen hænger en hammer og en tvist — og en stump papir, nogen har gemt."
+       ]
+      }
+     },
+     {
+      "goto": "smedjen",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "skiftet-match": {
+    "type": "match",
+    "title": "Skiftets folk, 18. januar 1790",
+    "brief": "Sæt hver person til det, uddraget siger om dem.",
+    "wrongFeedback": "Ikke som uddraget læser. Hold dig til fol. 100 og 104.",
+    "left": [
+     {
+      "id": "dorthe",
+      "label": "Dorthe Sørensdatter"
+     },
+     {
+      "id": "maren",
+      "label": "Maren"
+     },
+     {
+      "id": "soeren",
+      "label": "Søren Jensen i Ulstrup"
+     }
+    ],
+    "right": [
+     {
+      "id": "enke",
+      "label": "enken — «som ægter Peder Jensen Smed»"
+     },
+     {
+      "id": "datter",
+      "label": "datteren, 16 år"
+     },
+     {
+      "id": "farbroder",
+      "label": "farbroderen"
+     }
+    ],
+    "solution": [
+     [
+      "dorthe",
+      "enke"
+     ],
+     [
+      "maren",
+      "datter"
+     ],
+     [
+      "soeren",
+      "farbroder"
+     ]
+    ],
+    "success": [
+     "Enke, datter, farbroder. Uddraget siger netop dette — og intet mere.",
+     "Flashbacket lukker, og sommeren 1803 vender tilbage med sine fluer og sit korn."
+    ],
+    "note": "[DOKUMENTERET] Søholt Gods G297, entry 59, fol. 100 og 104 — skiftet efter Jens Jensen Obsen, Fuglslev, 18.1.1790.",
+    "successWho": "Johannes"
+   },
+   "koebet-slot": {
+    "type": "slot",
+    "title": "Skødet, 5. august 1803",
+    "brief": "Skriv købet af, som Rousings bog og matriklen husker det.",
+    "wrongFeedback": "Tjek tallene og ordene igen — 1803, rigsdaler, matrikel nr. 5.",
+    "template": "Den 5. august 1803 fik Peder Jensen Smed skøde på {0} af en gård og {1} af bygningerne i Fuglslev for {2} rigsdaler; ejendommen fik senere matrikel nr. 5 og navnet {3}.",
+    "blanks": [
+     {
+      "options": [
+       "størstedelen",
+       "et hjørne",
+       "hele"
+      ],
+      "correct": "størstedelen"
+     },
+     {
+      "options": [
+       "halvdelen",
+       "en tredjedel",
+       "ingen af"
+      ],
+      "correct": "halvdelen"
+     },
+     {
+      "options": [
+       "280",
+       "28",
+       "2800"
+      ],
+      "correct": "280"
+     },
+     {
+      "options": [
+       "Birkely",
+       "Vosnæsgaard",
+       "Ulstrup"
+      ],
+      "correct": "Birkely"
+     }
+    ],
+    "success": [
+     "Størstedelen af gården, halvdelen af bygningerne, 280 rigsdaler — matrikel nr. 5, Birkely.",
+     "«Læs den højt en gang om året,» siger smeden. «Så bliver tallene ved med at passe.»"
+    ],
+    "note": "[DOKUMENTERET] Aksel Rousing, Fuglslev — En by og dens historie: skøde 5.8.1803, 280 rigsdaler, senere matrikel nr. 5, Birkely.",
+    "successWho": "Johannes"
+   },
+   "ruten": {
+    "type": "route",
+    "title": "Arkivruten til originalen",
+    "brief": "Vælg den rigtige vej gennem herredsfogedens registre — og lær, hvor hver rute hører hjemme.",
+    "wrongFeedback": "Den rute fører til et tomt bord. Prøv igen — hvem kendes, og hvad ledes efter?",
+    "steps": [
+     {
+      "prompt": "Køberen er kendt: Peder Jensen Smed. Hvilket register åbner ruten?",
+      "options": [
+       {
+        "id": "navne",
+        "label": "Navneregisteret til skøde- og panteprotokollen (1747–1806)",
+        "correct": true,
+        "outcome": "Navneregisteret peger på protokollen — og på et folio-nummer."
+       },
+       {
+        "id": "real",
+        "label": "Realregisteret, sorteret efter matrikel",
+        "outcome": "Realregisteret forudsiger, at du allerede kender matrikel nr. 5. Du vender om."
+       },
+       {
+        "id": "kirke",
+        "label": "Fuglslev kirkebogsregister",
+        "outcome": "Kirkebogen husker mennesker, ikke skøder. Bordet er tomt."
+       }
+      ]
+     },
+     {
+      "prompt": "Du har folio-nummeret. Hvor findes den fulde ordlyd af overdragelsen?",
+      "options": [
+       {
+        "id": "skoe",
+        "label": "Skødeprotokollen hos herredsfogeden",
+        "correct": true,
+        "outcome": "Skødeprotokollen åbner sig: 5. august 1803, 280 rigsdaler — ord for ord."
+       },
+       {
+        "id": "justits",
+        "label": "Justitsprotokollen 1688–1919",
+        "outcome": "Justitsprotokollen er til sager — og sagerne er ikke startet. Tilbage til skødeprotokollen."
+       },
+       {
+        "id": "g297",
+        "label": "Søholt G297's skifteprotokol",
+        "outcome": "G297 husker 1790-skiftet — ikke skødet fra 1803. Forkert protokol."
+       }
+      ]
+     },
+     {
+      "prompt": "Til sidst: gården skal peges ud. Hvad afslutter ruten?",
+      "options": [
+       {
+        "id": "matrikel",
+        "label": "Realregisteret via matrikel nr. 5 — Birkely",
+        "correct": true,
+        "outcome": "Realregisteret peger på matrikel nr. 5. Birkely har nu papir, nummer og navn."
+       },
+       {
+        "id": "ulstrup",
+        "label": "Søren Jensens gård i Ulstrup",
+        "outcome": "Ulstrup er farbroderens sted i 1790 — ikke købet i 1803."
+       },
+       {
+        "id": "maale",
+        "label": "Fuglslev målebordsblad 1780",
+        "outcome": "Målebordsbladet viser markerne — ikke ejeren. Realregisteret blegner og venter."
+       }
+      ]
+     }
+    ],
+    "success": [
+     "Navneregister → skødeprotokol → realregister. Tre trin, ét skøde, én matrikel.",
+     "«Og den rute,» siger skriveren, «kan gentages af enhver. Det er dens styrke.»"
+    ],
+    "note": "[DOKUMENTERET] Rigsarkivets ejendomsvejledning: køber kendt → navneregister; matrikel/ejerlav kendt → realregister; den fulde ordlyd → skødeprotokollen.",
+    "successWho": "Johannes"
+   }
+  },
+  "scenes": {
+   "smedjen": {
+    "title": "Smedjen",
+    "room": "barn",
+    "worldWidth": 320,
+    "npcs": [],
+    "hotspots": [
+     {
+      "id": "hamrene",
+      "x": 120,
+      "label": "Hamrene",
+      "prompt": "Se på hamrene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Amboltet bærer spor efter årtier af hamre og ild.",
+          "Smede skifter slægt og beholder redskaberne — et navn kan være både slægt og erhverv."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] «Smed» i Peder Jensen Smed kan både være et efternavn og et erhverv — uddragene siger ikke, hvilken del der bærer."
+       }
+      ]
+     },
+     {
+      "id": "baelgen",
+      "x": 80,
+      "label": "Bælgen",
+      "prompt": "Tag fat i bælgen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Jeg får fat i de to håndtag og presser. Bælgen klager i langsomme åbninger, og kuldet gløder op.",
+          "Smeden nikker uden at se op: hamrene tager en ny runde."
+         ]
+        }
+       },
+       {
+        "flag": "baelgen-gaar"
+       }
+      ]
+     },
+     {
+      "id": "papirstumpen",
+      "x": 240,
+      "label": "Papirstumpen",
+      "prompt": "Læs den gemte papirstump",
+      "when": [
+       {
+        "if": {
+         "noflag": "baelgen-gaar"
+        },
+        "prompt": "Papirstumpen bag hammeren",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Den ligger bag den varme hammer. Jeg venter til jernet er afkølet — og hamrene holder op."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "En afkrog af skifteuddraget — gemt bag hammeren.",
+          "«Dorthe Sørensdatter som ægter Peder Jensen Smed.» Nogen har villet huske netop denne linje."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Linjen «Dorthe Sørensdatter som ægter Peder Jensen Smed» står i skifteuddraget til Søholt G297, 18.1.1790."
+       }
+      ]
+     },
+     {
+      "id": "ud-doer",
+      "x": 20,
+      "label": "Ud til gården",
+      "prompt": "Gå ud",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 580
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "final": {
+   "x": 645,
+   "label": "Vejen videre",
+   "requires": [
+    "skiftet-match",
+    "koebet-slot",
+    "ruten",
+    "smedjen-doer",
+    "papirstumpen"
+   ],
+   "lockedSay": [
+    "Smeden ryster på hovedet: «Uddraget, skødet, ruten — find dem alle tre, før du går. Og lad de to mænd stå ved siden af hinanden.»"
+   ],
+   "say": [
+    "Johannes lægger de to papirer ved siden af hinanden én sidste gang.",
+    "«Samme navn,» siger han, «men ikke samme bevis. Det er forskellen på et match og et bevis.»",
+    "Smedjen ryger, kornet venter — og spørgsmålet fra 1790 til 1803 følger med i lommebogen, åbent."
+   ]
+  }
+ },
+ {
+  "id": "ch33",
+  "order": 33,
+  "title": "Skiftet i Tønsberg",
+  "place": "Tønsberg, Norge",
+  "date": "efteråret 1790",
+  "room": "coast",
+  "worldWidth": 640,
+  "objective": "Kom ind til skifteregistret — og lær forskellen på en registreringsdato, en dødsdato og en kvittering, der ikke passer.",
+  "intro": [
+   "Tønsberg ligger lavt ved fjorden: trekantede skur, reb og tørrende net, og bag dem en bakke med et lille tårn. Røgen fra et peiskurv står lodret — det blæser ikke i dag.",
+   "Ved kajen taler to mænd højt om et hus de ingen af dem har set. Johannes lytter, inden han selv siger noget. For i Tønsberg i efteråret 1790 er det vigtigste papir ikke på kajen — det ligger hos byfogedens sekretær, bag en regel om, hvem der må blive introduceret."
+  ],
+  "epilogue": [
+   "Sekretæren lukker registret og lægger protokol-nummeret på plads: 4b, side 528b — et nummer for et papir, ingen af dem har set.",
+   "«Registreret den 24. september,» siger han. «Schøller skriver, at han døde den 23. Sluttet i december 1792. Kvittering i april 1793. Tre datoer, der ikke kan bo i samme hus — og alligevel gør de det.»",
+   "«Og stjernen efter Fridericha Fischer,» tilføjer han lavt. «Transskribenten skrev den med, men forklarer den ikke. Nogen må op til Kongsberg og læse selve siden.»"
+  ],
+  "conclusion": "[DOKUMENTERET] Skifteregistrets post, Tønsberg byfogd, 24.9.1790: skifte efter «Nicolay Daniel von Fischer», «afskeedigede Major af Jnfanteriet», bosted «udi Sr: Peder Brandahls Scheens Huus»; protokol 4b, side 528b, nr. 10790; ti navngivne arvinger og svigersønner i registerets egen stavemåde; «Skiftet sluttet 08.12.1792»; kvittering dat. 16.04.1793. [FORTOLKNING] Stjernen ved Fridericha Fischer, de to unavngivne svigersønner («? von Giedde» i Fredrikstad, «? Giedde», oberst), rangstriden løytnant/oberstløytnant, tydningen af «Scheens Huus» og kvitteringens dato er hypoteser og kildekonflikter — intet af det er afgjort. Identitetsspørgsmålet bag dem forbliver uafklaret, til originalprotokollens side 528b er læst.",
+  "keepsake": {
+   "id": "skifteregistret-tonsberg-1790",
+   "name": "Minde om skifteregistrets post fra Tønsberg 1790"
+  },
+  "notes": [
+   "[DOKUMENTERET] Tønsberg byfogd, skifteregister (Digitalarkivet, transskription 2008): 24.9.1790 skifte efter Nicolay Daniel von Fischer, protokol 4b side 528b, nr. 10790, KildeID 100239.",
+   "[DOKUMENTERET] Arvingerne i registerets orden: Øllegaard Sophie Giedde (ektefelle); Samuel Christian Fischer (løytnant, Friderichshald); Friderich Ferdinant von Fischer (løytnant, Christiania); Gerhard Falch Fischer (landmåler, Kiøbenhavn); Fridericha Fischer* (Friderichstad); ? von Giedde (svigersønn, Friderichstad); Øllegaard Sophie Fischer; ? Giedde (svigersønn, oberst); Mette Margrethe Fischer; Elias Holst (kaptein).",
+   "[DOKUMENTERET] «Skiftet sluttet 08.12.1792»; kvittering i skiftet dat. 16.04.1793 — parentesen om skrivefejl er transskribentens, ikke protokollens.",
+   "[DOKUMENTERET] Schøller: majoren død 23.9.1790; enken død 17.5.1793. Registreringsdatoen er ikke en dødsdato, og dødsstedet er ikke eksplicit Tønsberg.",
+   "[FORTOLKNING] «? von Giedde» og «? Giedde», oberst: arbejdshypoteser om Hans Christopher Gedde (karakteriseret oberst 1785, gift 1789 med Øllegaard Sophie Fischer; første hustru Frederikke Christiane Fischer død i Fredrikstad 28.2.1787) — registret giver ingen fornavne.",
+   "[DOKUMENTERET] Rangstriden: registeret kalder Friderich Ferdinant von Fischer løytnant i 1790; Anker i Personalhistorisk Tidsskrift 1883 gengiver oberstløytnant fra 1788. Ingen af læsningerne er afgjort."
+  ],
+  "items": {
+   "ark": {
+    "name": "Visitsedlen",
+    "desc": [
+     "En kort seddel i enke-håndskrift: navn, adresse og en anmodning om at blive ført ind til skifteregistret.",
+     "Reglerne er reglerne: uden en, der introducerer, kommer ingen ind."
+    ]
+   }
+  },
+  "npcs": [
+   {
+    "id": "enken",
+    "base": "elder",
+    "name": "Øllegaard Sophie Giedde",
+    "x": 280,
+    "look": {
+     "hair": "#b0aca4",
+     "cloth": "#2e2a32",
+     "accent": "#4a4048",
+     "boot": "#241f22",
+     "skin": "#e8b088"
+    },
+    "dialog": [
+     "Registeret kalder mig ektefelle. Og det skriver min mands navn i en sats, jeg aldrig har hørt ham selv bruge: von Fischer.",
+     "Seks børn står i registeret. Hirsch skrev «6 smaa Børn» allerede i 1758. Talen stemmer — det beviser ikke, at det er de samme seks.",
+     "Mine døtre er i Fredrikstad. Registeret skriver to svigersønner uden fornavn. Nogen skulle tro, svigersønner ikke behøver navne.",
+     "Her — en seddel til sekretæren. Uden den kommer du ikke ind. Sådan er det ved skifter."
+    ],
+    "after": [
+     "Du har set posten nu. Ti navne i registerets orden — glem ingen af dem.",
+     "Og når nogen en dag læser side 528b i Kongsberg: så skriv, hvad stjernen betyder."
+    ]
+   },
+   {
+    "id": "ola",
+    "base": "man",
+    "name": "Ola, seiler",
+    "x": 480,
+    "look": {
+     "hair": "#4a3420",
+     "cloth": "#5a5248",
+     "accent": "#7a6a50",
+     "boot": "#33281f",
+     "skin": "#d8a070"
+    },
+    "dialog": [
+     "Majoren døde i Peder Brandahls hus — «Scheens Huus», står der i registeret.",
+     "Skien, sier jeg. Et husnavn, sier min bror. Ingen av oss har lest protokollen — vi har bare stemmer.",
+     "Men der er noget, alle er enige om: en kvittering i april 1793, når skiftet blev sluttet i december 1792 — den dato giver ingen mening."
+    ],
+    "after": [
+     "To læsninger af samme ord. Det er ikke løgn, Johannes — det er en kilde, der er læst to gange."
+    ],
+    "chatter": [
+     [
+      "Silden står tæt på kysten i år. Det siger nettene mere end nogen journal."
+     ],
+     [
+      "Byen lugter af tjære og tørrede kroker. Det er lugten af, at folk bliver."
+     ]
+    ]
+   }
+  ],
+  "props": [
+   {
+    "type": "sign",
+    "x": 60,
+    "text": "TØNSBERG"
+   },
+   {
+    "type": "boat",
+    "x": 180
+   },
+   {
+    "type": "net",
+    "x": 420
+   },
+   {
+    "type": "stones",
+    "x": 560
+   },
+   {
+    "type": "tree",
+    "x": 620
+   }
+  ],
+  "critters": [
+   {
+    "type": "goose",
+    "x": 340,
+    "range": 30
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "enkens-bord",
+    "x": 300,
+    "label": "Enkens bord",
+    "prompt": "Få visitsedlen skrevet",
+    "actions": [
+     {
+      "say": {
+       "who": "enken",
+       "lines": [
+        "Hun skriver langsomt: navn, adresse, anmodning. Blækket tørrer langsommere end reglerne.",
+        "«Bær den til sekretæren. Og sig, at enken beder.»"
+       ]
+      }
+     },
+     {
+      "take": "ark"
+     },
+     {
+      "flag": "visitseddel-fundet"
+     }
+    ]
+   },
+   {
+    "id": "kajen",
+    "x": 500,
+    "kind": "ambience",
+    "label": "Samtalen på kajen",
+    "prompt": "Lyt til kajen",
+    "actions": [
+     {
+      "say": {
+       "who": "Ola",
+       "lines": [
+        "«Scheens Huus» — Skien, sier den ene. Et husnavn, sier den andre. Ingen av dem har sett protokollen.",
+        "Der står de og er enige om én ting: datoen 16. april 1793 gir ingen mening."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kontoret-doer",
+    "x": 240,
+    "label": "Byfogedkontoret",
+    "prompt": "Gå op til kontoret",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Trappen op til kontoret er slidt i midten. Reglerne hænger på døren — i praksis, ikke på skilt."
+       ]
+      }
+     },
+     {
+      "goto": "kontoret",
+      "x": 40
+     }
+    ]
+   }
+  ],
+  "puzzles": {
+   "heirs-match": {
+    "type": "match",
+    "title": "Arvingerne, registerets orden",
+    "brief": "Sæt navnene til det, registeret skriver — ord for ord, stavning og alt.",
+    "wrongFeedback": "Ikke som registeret læser. Hold dig til postens egen stavemåde — også de norske former.",
+    "left": [
+     {
+      "id": "samuel",
+      "label": "Samuel Christian Fischer"
+     },
+     {
+      "id": "gerhard",
+      "label": "Gerhard Falch Fischer"
+     },
+     {
+      "id": "ollegaard-g",
+      "label": "Øllegaard Sophie Giedde"
+     }
+    ],
+    "right": [
+     {
+      "id": "loeytnant",
+      "label": "sønn — «løytnant af Jnfanteriet i Friderichshald»"
+     },
+     {
+      "id": "landmaaler",
+      "label": "sønn — landmåler, Kiøbenhavn"
+     },
+     {
+      "id": "ektefelle",
+      "label": "ektefelle — enken"
+     }
+    ],
+    "solution": [
+     [
+      "samuel",
+      "loeytnant"
+     ],
+     [
+      "gerhard",
+      "landmaaler"
+     ],
+     [
+      "ollegaard-g",
+      "ektefelle"
+     ]
+    ],
+    "success": [
+     "Søn, søn, ektefelle — i registerets egen stavemåde, med de norske former bevaret.",
+     "«Vi gengiver, som posten gengiver,» siger sekretæren. «Også når det ser mærkeligt ud.»"
+    ],
+    "note": "[DOKUMENTERET] Registerets arvinger med roller og bosteder: Samuel Christian Fischer (løytnant, Friderichshald); Gerhard Falch Fischer (landmåler, Kiøbenhavn); Øllegaard Sophie Giedde (ektefelle).",
+    "successWho": "Johannes"
+   },
+   "kronologi": {
+    "type": "order",
+    "title": "Tre datoer der ikke kan bo i samme hus",
+    "brief": "Læg datoerne i rækkefølge — og læg mærke til, hvilken der ikke passer.",
+    "wrongFeedback": "Rækkefølgen passer ikke endnu. 1790 ligger før 1792, og 1792 før 1793.",
+    "rounds": [
+     {
+      "prompt": "Ældst først — fire datoer fra skiftet.",
+      "cards": [
+       {
+        "id": "k1790doed",
+        "label": "Majoren dør — 23. september 1790 (Schøller)"
+       },
+       {
+        "id": "k1790reg",
+        "label": "Skiftet registreres — 24. september 1790"
+       },
+       {
+        "id": "k1792",
+        "label": "Skiftet sluttet — 8. december 1792"
+       },
+       {
+        "id": "k1793k",
+        "label": "Kvittering i skiftet — 16. april 1793 (den mærkelige dato)"
+       }
+      ],
+      "solution": [
+       "k1790doed",
+       "k1790reg",
+       "k1792",
+       "k1793k"
+      ],
+      "wrongFeedback": "Ikke endnu — 1790 først, så 1792, så 1793. Registreringsdatoen er ikke dødsdatoen."
+     }
+    ],
+    "success": [
+     "23. september (Schøllers dødsdato). 24. september (registreringen). December 1792. April 1793.",
+     "«Registreringsdatoen er ikke en dødsdato,» siger sekretæren. «Og kvitteringen fra april 1793 — med enken død 17. maj samme år efter Schøller — skal forklares af originalen.»"
+    ],
+    "note": "[DOKUMENTERET] 23.9.1790 død (Schøller) · 24.9.1790 registreret · 8.12.1792 sluttet · 16.4.1793 kvittering · enken død 17.5.1793 (Schøller). Registreringsdato ≠ dødsdato; dødsstedet ikke eksplicit Tønsberg.",
+    "successWho": "Johannes"
+   }
+  },
+  "scenes": {
+   "kontoret": {
+    "title": "Byfogedkontoret",
+    "room": "office",
+    "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "sekretaeren",
+      "base": "man",
+      "name": "Sekretæren ved byfogeden",
+      "x": 90,
+      "look": {
+       "hair": "#8a8478",
+       "cloth": "#3a3a48",
+       "accent": "#5a5a68",
+       "boot": "#2a2a30",
+       "skin": "#e8b088"
+      },
+      "dialog": [
+       "Registret er her. Reglen er også her: ingen uden introduktion.",
+       "Posten er fra den 24. september 1790 — transskriberet i 2008. Originalen ligger i Kongsberg, ulest.",
+       "Friderich Ferdinant: registeret sier løytnant i 1790. Anker 1883 gengiver oberstløytnant fra 1788. Vi vælger ikke — vi læser originalen. En dag."
+      ],
+      "after": [
+       "Ti navne, tre datoer og en stjerne. Det er en god dags arbejde for et register.",
+       "Originalen i Kongsberg er stadig den, der afgør tingene."
+      ],
+      "react": [
+       {
+        "if": {
+         "flag": "indfoert"
+        },
+        "lines": [
+         "Du er indført nu. Posten står åben for dig — og stjernen skal du også have set."
+        ]
+       }
+      ]
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "register-bogen",
+      "x": 160,
+      "label": "Skifteregistret",
+      "prompt": "Få posten frem",
+      "when": [
+       {
+        "if": {
+         "lacks": "ark"
+        },
+        "prompt": "Registret forbliver lukket",
+        "actions": [
+         {
+          "say": {
+           "who": "sekretaeren",
+           "lines": [
+            "Visitseddel? Introduktion? Enken må introducere dig først, dreng. Sådan er reglerne — også i dag."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "sekretaeren",
+         "lines": [
+          "Seddelen læses, et kryds sættes — og registerbogen åbner sig.",
+          "Posten fra den 24. september 1790: ti navne, protokol 4b, side 528b, nr. 10790.",
+          "«Scheen — Skien i Telemark, sier nogen. Et husnavn, sier andre. Registeret skriver ikke mere.»"
+         ]
+        }
+       },
+       {
+        "give": "ark"
+       },
+       {
+        "flag": "indfoert"
+       },
+       {
+        "puzzle": "heirs-match"
+       }
+      ]
+     },
+     {
+      "id": "kronologi-bordet",
+      "x": 250,
+      "label": "Datoerne",
+      "prompt": "Læg datoerne i orden",
+      "when": [
+       {
+        "if": {
+         "noflag": "indfoert"
+        },
+        "prompt": "Bordet er ryddet",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Bordet er ryddet, og registret er lukket. Først posten — så datoerne."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Jeg lægger skiftets datoer ud i trækket fra peisen — registrering, slutning, kvittering."
+         ]
+        }
+       },
+       {
+        "puzzle": "kronologi"
+       }
+      ]
+     },
+     {
+      "id": "stjernen",
+      "x": 300,
+      "label": "Stjernen efter Fridericha",
+      "prompt": "Læg mærke til den lille stjerne",
+      "kind": "secret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bag navnet Fridericha Fischer står en lille stjerne. Transskriptet forklarer den ikke.",
+          "En hypotese siger, at den betyder «død ved skiftet» — og at svigersønnen «? von Giedde» i Fredrikstad er hendes enkemand. Hypotese — intet mere."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] Stjernen ved Fridericha Fischer: betydningen er ikke forklaret i transskriptionen. Hypotese: hun var død ved skiftet, og «? von Giedde» i Fredrikstad er Hans Christopher Gedde (første hustru Frederikke Christiane Fischer død i Fredrikstad 28.2.1787). Intet af det er bevist."
+       }
+      ]
+     },
+     {
+      "id": "ud-doer",
+      "x": 20,
+      "label": "Ned til kajen",
+      "prompt": "Gå ned",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 260
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "final": {
+   "x": 645,
+   "label": "Vejen videre",
+   "requires": [
+    "heirs-match",
+    "kronologi",
+    "register-bogen",
+    "stjernen",
+    "enkens-bord"
+   ],
+   "lockedSay": [
+    "Sekretæren lukker registret: «Ti navne og tre datoer først, Johannes. Og stjernen — den skal du også have set.»"
+   ],
+   "say": [
+    "Fjorden ligger stille, og netene tørrer videre i efterårslyset.",
+    "«Ti navne,» siger enken, «og ikke ét fornavn på de to mænd, mine døtre giftede sig med. Det er registrets slags humør.»",
+    "Johannes lukker lommebogen om en stjerne, en kvittering og en side i Kongsberg, som stadig venter på at blive læst."
+   ]
+  }
  }
 ];
 // ===CHAPTERS:END===
