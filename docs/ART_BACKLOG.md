@@ -217,6 +217,18 @@ date; every themed farm/street/coast scene carries local architecture.
 Verified in-browser (warp + screenshot per chapter) and by a Node painter
 smoke test over all themed chapter ids at two camera positions.
 
+## Chapters 31-33 (new)
+
+- ch31 «Kommissærens datter» (Viborggaard, Herlufmagle, januar 1893): winter
+  farm look on the manor config (`manorFar`, `avenue`, `bareTrees`;
+  `herlufmagleStue`/`herlufmagleLaenge` reused). No new sheet needed.
+- ch32 «Smeden og gårdkøbet» (Fuglslev, sommer 1803): summer palette on the
+  Fuglslev config (`fuglslevHouse`/`fuglslevSmithy`). No new sheet needed.
+- ch33 «Skiftet i Tønsberg» (Tønsberg, efterår 1790): new Norwegian harbour
+  coast look (sea, `galeas`, `bareTrees`, `hawthorn`). A timber-houses coast
+  building config (`tonsbergTrek`) is proposed for a later pass — the chapter
+  ships with the coast default until then.
+
 ## Rules this work follows
 
 - Meaningful detail only: shape recognition, material definition, depth,

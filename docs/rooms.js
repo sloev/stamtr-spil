@@ -1248,7 +1248,25 @@
       day: true, noSnow: true, tuftC: '#5e5638', tuftC2: '#6e6a44',
       sky: ['#6e6e7a', '#7e7e8a', '#92929c', '#a8a8b0', '#c2c2c4'],
       ground: ['#6e5a44', '#5e4c3a', '#463828'], path: '#8a7c68',
-      hillC: '#5e5a4e', cloud: '#d8d8da', marks: ['henhouse', 'bareTrees', 'thatchBarn'] }
+      hillC: '#5e5a4e', cloud: '#d8d8da', marks: ['henhouse', 'bareTrees', 'thatchBarn'] },
+    ch31: { // Herlufmagle januar 1893: Viborggaard under frost, bare elms and the manor park
+      day: true, noSnow: true,
+      sky: ['#5e6a7a', '#7a8698', '#9aa6b8', '#c2ccd8', '#e2e6ea'],
+      ground: ['#6e6a5e', '#5e5c50', '#4a483e'], path: '#8a8272',
+      hillC: '#4a524a', cloud: '#d8d8d8', marks: ['manorFar', 'avenue', 'bareTrees'],
+      stueB: 'herlufmagleStue', barnB: 'herlufmagleLaenge' },
+    ch32: { // Fuglslev sommer 1803: ripening grain, the yellow-brick farm and its smoking smithy
+      day: true,
+      sky: ['#5e86a8', '#80a2bc', '#a6c2d0', '#cee0e2', '#eceded'],
+      ground: ['#8a8a48', '#7a7e42', '#5e6434'], path: '#c2b28a',
+      hillC: '#5e7a52', cloud: '#f6f8f6', marks: ['thatchBarn', 'hawthorn', 'churchFar', 'grainField'],
+      stueB: 'fuglslevHouse', barnB: 'fuglslevSmithy' },
+    ch33: { // Tønsberg efterår 1790: a Norwegian harbour town under a still, grey sky
+      day: true, noSnow: true,
+      sky: ['#4e6a7e', '#6e8696', '#8ea2ae', '#b2c2c8', '#d8dede'],
+      sea: true, seaC: '#3a5a70', seaHi: '#9ab4bc', foam: '#e2e8e6',
+      ground: ['#6e6a60', '#5e5c52', '#4a4a42'], path: '#8a8272',
+      hillC: '#4a5248', cloud: '#e2e4e4', marks: ['galeas', 'bareTrees', 'hawthorn'] }
   };
   // Far manor wing for the manor chapters (Vosnæsgaard, Herlufmagle).
   function manorFar(ctx, V) {
