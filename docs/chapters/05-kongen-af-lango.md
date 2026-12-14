@@ -83,7 +83,7 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
   "date": "1894–1911",
   "room": "lango",
   "worldWidth": 660,
-  "objective": "Sæt øens dokumenterede tidslinje i rækkefølge — og lær, hvad der stadig mangler.",
+  "objective": "Kom over noret, sæt øens årbilleder i orden — og lær, hvad der stadig mangler.",
   "intro": [
     "Nutiden igen. Fjorden ligger blank under en lav himmel, og en smal jorddæmning løber ud mod en lille ø.",
     "Søgeplanen fra arkivet ligger i min lomme. Men før nye arkiver: en ø, en familie og et øgenavn, der blev en titel."
@@ -148,6 +148,49 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
           "face": 1,
           "t": 3
         }
+      ],
+      "chatter": [
+        [
+          "Klokken deroppe ringede vi, når vandet stod højt. Det hører man hele øen — og naboerne på den anden side."
+        ],
+        [
+          "Græsset herude vokser langsomt. Salten holder det nede. Køerne klager ikke — men de tygger længe."
+        ],
+        [
+          "Min far kaldte dæmningen 'vor herregård'. Han gravede mere end han talte."
+        ]
+      ],
+      "hear": {
+        "on_noise": "klokke",
+        "lines": [
+          "Marius vender hovedet ved klokken. 'Der! Hør det — hunden i haven svarer, og rørskovens fugle letter. Alt på øen kender den tone.'"
+        ],
+        "actions": [
+          {
+            "flag": "fugle-skraemmes"
+          }
+        ]
+      },
+      "react": [
+        {
+          "if": {
+            "flag": "kysten-set",
+            "noflag": "skitse-presset",
+            "solved": "tidslinjen"
+          },
+          "lines": [
+            "Dæmningen set fra begge sider — det er mere end de fleste gør sig. Ane Marie har en skitse af den, tegnet af familien.",
+            "Hun vil presse den flad. Find noget tungt — stranden har sten nok."
+          ]
+        },
+        {
+          "if": {
+            "flag": "kysten-set"
+          },
+          "lines": [
+            "Du har set øen fra vandet nu. Det er sådan, den så ud i 1910: en ø uden vej."
+          ]
+        }
       ]
     },
     {
@@ -190,6 +233,37 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
         {
           "wait": 3
         }
+      ],
+      "chatter": [
+        [
+          "Mælk står og sætter fløde i fadene. Fløden driver op — som historier gør, når de får lov at ligge stille."
+        ],
+        [
+          "Regn udenfor gør huset varmere indefra. Det er husets eneste tryllegrep."
+        ]
+      ],
+      "react": [
+        {
+          "if": {
+            "has": "sten",
+            "noflag": "skitse-presset",
+            "solved": "tidslinjen"
+          },
+          "lines": [
+            "En strandsten? Giv den her — min skitse af dæmningen krøller sig sammen hver gang trækken rykker.",
+            "Der. Stenen hviler på papiret, og skitsen er flad. Se selv: pilene, bredden, året — familien har tegnet det hele."
+          ],
+          "actions": [
+            {
+              "hand_over": {
+                "item": "sten",
+                "to": "ane-marie",
+                "flag": "skitse-presset",
+                "note": "[FAMILIEOPLYSNING] Skitsen af Langø-dæmningen (1911) er familiens egen tegning — bredde, pile og år satt med håndskrift. Stenen fra stranden bruges som presse. Skitsen er familieerindring, ikke originalakte."
+              }
+            }
+          ]
+        }
       ]
     }
   ],
@@ -222,6 +296,331 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
   ],
   "hotspots": [
     {
+      "id": "strand-stenen",
+      "x": 205,
+      "kind": "clue",
+      "label": "Strandstenen",
+      "prompt": "Tag strandstenen",
+      "show": {
+        "noflag": "sten-taget"
+      },
+      "draw": {
+        "icon": "sten",
+        "dy": 1
+      },
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "En rund strandsten, så tung som en god bog. Den har ligget her længe nok til at blive en del af stranden.",
+              "Tung nok til ballast — og tung nok til at presse et papir fladt."
+            ]
+          }
+        },
+        {
+          "give": "sten"
+        },
+        {
+          "flag": "sten-taget"
+        }
+      ]
+    },
+    {
+      "id": "baaden",
+      "x": 180,
+      "label": "Båden",
+      "prompt": "Se på båden",
+      "when": [
+        {
+          "if": {
+            "noflag": "kysten-set",
+            "lacks": "sten"
+          },
+          "prompt": "Se på båden",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Båden trækker sig ned i mudderet og sidder fast som en skål.",
+                  "Den behøver ballast, før den er en båd. Stranden ligger fuld af sten."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "noflag": "kysten-set",
+            "weather": "klart"
+          },
+          "prompt": "Læg ballast i båden",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Jeg lægger stenen i bunden af båden. Den rejser sig lidt — men vandet står for lavt til at bære nogen.",
+                  "Marius peger mod vest: 'Skyerne kommer, når de kommer. Noret venter på regn, som vi alle gør.'"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "noflag": "kysten-set",
+            "weather": "regn"
+          },
+          "prompt": "Læg ballast i båden",
+          "actions": [
+            {
+              "say": {
+                "who": "Marius",
+                "lines": [
+                  "Marius tager stenen og anbringer den i bunden. 'Ballast. Sådan har min far sagt det — ballast gør en båd til en båd.'",
+                  "Regnet har løftet noret. Han roer dig over til den anden side — og giver dig stenen igen på vejen tilbage."
+                ]
+              }
+            },
+            {
+              "take": "sten"
+            },
+            {
+              "flag": "kysten-set"
+            },
+            {
+              "fx": "splash",
+              "to": 150
+            },
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Fra vandet ses dæmningen fra den side, dens byggere aldrig så færdig: hele ryggen af jord og vilje.",
+                  "På tilbagevejen røber Marius stenen til mig. 'Den har tjent. Nu skal den måske presse et papir fladt.'"
+                ]
+              }
+            },
+            {
+              "give": "sten"
+            },
+            {
+              "note": "[FORTOLKNING] Dæmningen set fra vandet er spillets illustration — selve turen er dramatiseret. Længden (334 m) og byggeriet (1911, i håndkraft) er dokumenteret."
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "kysten-set"
+          },
+          "prompt": "Se på båden",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Båden ligger roligt og fuld af regnvand. Turen er gjort — dæmningen er set fra begge sider."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "vejr-tegn",
+      "x": 95,
+      "kind": "clue",
+      "label": "Skyerne over vest",
+      "prompt": "Se på skyerne over vest",
+      "when": [
+        {
+          "if": {
+            "weather": "klart"
+          },
+          "prompt": "Se på skyerne over vest",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Vest over noret samler skyerne sig i en grå mur. Fuglene flyver lavt. En farmand ville kalde det regn inden en time.",
+                  "Det første dryp rammer strandkanten. Så kommer det — regnen, i sin egen tid."
+                ]
+              }
+            },
+            {
+              "set_weather": "regn"
+            }
+          ]
+        },
+        {
+          "if": {
+            "weather": "regn"
+          },
+          "prompt": "Se op i regnen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Regnen står som en tynd grim over noret. Vandet stiger — det kan ses på strandkanten."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "dam-klokken",
+      "x": 385,
+      "kind": "clue",
+      "label": "Damklokken",
+      "prompt": "Ring damklokken",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "En lille klokke på en pæl ved dæmningens fod — vandstandens telegraf. Ringet tre gange: vandet er oppe.",
+              "Jeg tager rebet og ringer."
+            ]
+          }
+        },
+        {
+          "fx": "bell",
+          "to": 385
+        },
+        {
+          "noise": "klokke"
+        }
+      ]
+    },
+    {
+      "id": "roerskoven",
+      "x": 330,
+      "kind": "clue",
+      "label": "Rørskoven",
+      "prompt": "Se i rørskoven",
+      "when": [
+        {
+          "if": {
+            "noflag": "fugle-skraemmes"
+          },
+          "prompt": "Se i rørskoven",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Rørskoven summer og skvatter. Fuglene sidder som vagter i rørene — intet kommer derind, før de letter.",
+                  "Klokken ved dæmningen er måske den eneste ting, de adlyder."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "fugle-skraemmes",
+            "noflag": "fjer-fundet"
+          },
+          "prompt": "Gå ned i rørskoven",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Fuglene er væk. Rørskoven står stille og våd. Og der — en fjer, stor og stribet, faldet hvor vagtstanden stod.",
+                  "En rørdrums fjer. Jeg vender den mellem fingrene og lader den komme i lommen som et minde om et lille natskovskoncert."
+                ]
+              }
+            },
+            {
+              "flag": "fjer-fundet"
+            }
+          ],
+          "collectible": true
+        },
+        {
+          "if": {
+            "flag": "fugle-skraemmes"
+          },
+          "prompt": "Se i rørskoven",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Rørskoven er stille. Rørdrummen kommer ikke tilbage, før klokken glemmes igen."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "fiskernet",
+      "x": 250,
+      "kind": "ambience",
+      "label": "Fiskernet",
+      "prompt": "Se på fiskernet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Et net hænger til tørre over en stang. Maskerne er rene — nogen passer det, selv om fiskeriet herude mest er historie.",
+              "Naboerne på fastlandet kaldte dem 'øboerne'. Net, køer og en dæmning: det var beviset nok."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mudderet",
+      "x": 260,
+      "kind": "ambience",
+      "label": "Mudderet",
+      "prompt": "Se på mudderet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Mudderet suger ved skoene og slipper med et slagslug. Køernes spor fra i morges er halvt fyldt med vand.",
+              "Ca. 300 alen af dæmningens grund var blød bund — sådan her må det have set ud hele vejen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "den-store-eg",
+      "x": 555,
+      "kind": "ambience",
+      "label": "Den store eg",
+      "prompt": "Se på den store eg",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Egen står ved husets gavl, ældre end dæmningen. Den har set øen som ø og som halvø.",
+              "Kronen er trimmet på oversiden — nogen har skåret den væk fra vinduerne, så lyset slipper ind."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "causeway",
       "x": 380,
       "label": "Dæmningen",
@@ -238,6 +637,29 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
         },
         {
           "puzzle": "tidslinjen"
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": "fugle-skraemmes",
+            "unsolved": "tidslinjen"
+          },
+          "prompt": "Gå ud på dæmningen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Fuglene er let fra rørskoven. Dæmningen ligger stille: ca. 530 alen vand, hvoraf ca. 300 alen var blød bund.",
+                  "Længden er dokumenteret: 334 meter. Startdatoen — 11. januar 1911 — er familieerindring. Fire årbilleder skal i orden."
+                ]
+              }
+            },
+            {
+              "puzzle": "tidslinjen"
+            }
+          ]
         }
       ]
     },
@@ -262,7 +684,7 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
       "id": "the-nor",
       "x": 130,
       "label": "Noret",
-      "prompt": "Se ud over fjorden",
+      "prompt": "Se ud over noret",
       "actions": [
         {
           "say": {
@@ -273,7 +695,27 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
             ]
           }
         }
-      ]
+      ],
+      "when": [
+        {
+          "if": {
+            "weather": "regn"
+          },
+          "prompt": "Se ud over fjorden i regnen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Regnstreger slår hul i norets blankhed. Vandet stiger langsomt — det kan man se på strandkanten.",
+                  "En båd, der grunded i mudder i morgen, bærer igen før aften. Regnet betaler sin gæld."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "vista"
     },
     {
       "id": "door-huset",
@@ -441,9 +883,97 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
               }
             }
           ]
+        },
+        {
+          "id": "skitsen-paa-vaeggen",
+          "x": 100,
+          "kind": "clue",
+          "label": "Skitsen under stenen",
+          "prompt": "Læg skitsen på bordet",
+          "show": {
+            "flag": "skitse-presset"
+          },
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Papiret ligger fladt under strandstenen. Pilene fra strand til strand, bredden mellem 6 og 8 meter — og året i hjørnet: 1911.",
+                  "Det er ikke en originalakte. Det er en familiehånd, der husker. Begge dele har deres ret i denne historie."
+                ]
+              }
+            }
+          ]
         }
       ]
     }
-  }
+  },
+  "weather": {
+    "states": [
+      "klart",
+      "regn"
+    ],
+    "start": "klart",
+    "styles": {
+      "regn": {
+        "kind": "rain",
+        "color": "rgba(38,58,88,0.16)"
+      }
+    }
+  },
+  "hint": {
+    "nudge": [
+      "Båden, klokken og stranden har alle tre noget at sige. Klokken kan høres hele øen."
+    ],
+    "help": [
+      "Tag stenen fra stranden som ballast, ring damklokken, og se på skyerne over vest — så bærer båden dig over."
+    ]
+  },
+  "landmarks": [
+    "causeway",
+    "the-nor",
+    "memorial-stones"
+  ],
+  "items": {
+    "sten": {
+      "name": "Strandstenen",
+      "desc": [
+        "En rund, tung strandsten fra norets bred. Ballast i en båd — eller en presse på et bord."
+      ],
+      "found_at": "Fundet på stranden ved båden"
+    }
+  },
+  "goals": [
+    {
+      "if": {
+        "noflag": [
+          "kysten-set",
+          "sten-taget"
+        ]
+      },
+      "text": "Båden trækker sig i mudderet. Se på stranden ved noret."
+    },
+    {
+      "if": {
+        "has": "sten",
+        "noflag": "kysten-set"
+      },
+      "text": "Læg ballast i båden — og se på skyerne over vest."
+    },
+    {
+      "if": {
+        "flag": "kysten-set",
+        "unsolved": "tidslinjen"
+      },
+      "text": "Sæt øens fire årbilleder i orden ved dæmningen."
+    },
+    {
+      "if": {
+        "solved": "tidslinjen",
+        "noflag": "skitse-presset"
+      },
+      "text": "Bring strandstenen til Ane Marie i huset — skitsen skal presses flad."
+    }
+  ]
 }
 ```

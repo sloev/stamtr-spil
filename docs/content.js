@@ -60,9 +60,20 @@ window.SPOR_UI = {
  "journalTitle": "LOMMEBOGEN",
  "itemsTab": "GENSTANDE",
  "notesTab": "NOTER",
+ "meetsTab": "MØDER",
  "close": "LUK",
  "noItems": "Ingen genstande endnu. De kommer ved gennemførte kapitler.",
  "noNotes": "Ingen noter endnu. Undersøg, tal og løs gåder.",
+ "noMeets": "Ingen møder endnu. Folk åbner sig, når du taler med dem.",
+ "collectCount": "Funde uden formål: {n}",
+ "collectToast": "FUNDET · Uden formål, men med værdi ({n})",
+ "wearToast": "TAGET PÅ · {item}",
+ "handOverToast": "GIVET FRA · {item}",
+ "combineToast": "Det hænger sammen nu.",
+ "npcLeft": "De går hver sin vej.",
+ "hintNudge": "Der er stadig noget her, der ikke er set.",
+ "hintHelp": "Prøv at se på det, der skiller sig ud — og tal med folk om det, du bærer.",
+ "hintWander": "Mange scener uden fremskridt. Svaret er måske dér, du kom fra.",
  "resume": "FORTSÆT",
  "toPortrait": "SKIFT TIL STÅENDE",
  "toLandscape": "SKIFT TIL LIGGENDE",
@@ -521,6 +532,42 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "yard-sign",
+    "x": 640,
+    "kind": "ambience",
+    "label": "Vej-skiltet",
+    "prompt": "Se på skiltet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "NYBØL, står der, i hvidt på blåt. Malingen skaller langs kanten.",
+        "Sådan et skilt siger mere end sitt navn: her bor folk, der regnes i dag."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "barn-gable",
+    "x": 475,
+    "kind": "ambience",
+    "label": "Ladegavlen",
+    "prompt": "Se på ladegavlen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bindingsværk og blankt, gult strå. Lugene sidder højt oppe — det er derfor, vinden kan tage et ark med derind.",
+        "Stråtaget er nyere end ladens øvrige kanter. Nogen har lappet med stigen i morges."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "door-stuen",
     "x": 387,
     "kind": "door",
@@ -727,6 +774,11 @@ window.SPOR_CHAPTERS = [
     "type": "dog",
     "x": 150,
     "range": 40
+   },
+   {
+    "type": "goose",
+    "x": 356,
+    "range": 22
    }
   ],
   "scenes": {
@@ -1059,6 +1111,26 @@ window.SPOR_CHAPTERS = [
         "flag": "aeg-fundet"
        }
       ]
+     },
+     {
+      "id": "loft-flower",
+      "x": 196,
+      "level": "loft",
+      "kind": "secret",
+      "label": "En presset blomst",
+      "prompt": "Se i bjælkernes sprække",
+      "collectible": true,
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "I sprækken mellem to bjælker ligger en blomst, presset flad af tyngden af høet.",
+          "En sommerblomst i novemberladens. Nogen har gemt den her — og glemt den igen. Jeg lader den ligge, hvor den hører hjemme."
+         ]
+        }
+       }
+      ]
      }
     ],
     "levels": {
@@ -1079,30 +1151,47 @@ window.SPOR_CHAPTERS = [
    "Messingknappen fra bundtet derhjemme. Et lille stjernemærke i midten.",
    "Den var varm, da jeg kom gennem porten. Nu er den bare kold messing. Hvem den har tilhørt, ved jeg ikke."
   ],
+  "landmarks": [
+   "well-spot",
+   "yard-sign",
+   "barn-gable"
+  ],
+  "hint": {
+   "nudge": [
+    "Nogle ting her venter på at blive set. Gården er lille — men fuld af detaljer."
+   ],
+   "help": [
+    "Stigen ved ladegavlen kan bæres ind i laden. En sten fra brøndkanten kan holde arket nede."
+   ]
+  },
   "items": {
    "stige": {
     "name": "Stigen",
     "desc": [
      "Ladens stige. Lang, tung og fuld af splinter. Den hører hjemme under høloftet."
-    ]
+    ],
+    "found_at": "Fundet ved ladegavlen i Nybøl"
    },
    "ark": {
     "name": "Det sidste ark",
     "desc": [
      "Det sidste ark af tællingslisten. Krøllet og med høstrå i folden, men navnene kan læses."
-    ]
+    ],
+    "found_at": "Fundet på høloftet i laden"
    },
    "sten": {
     "name": "Brøndstenen",
     "desc": [
      "En flad sten fra brøndkanten. Tung nok til at holde et ark nede i blæsten."
-    ]
+    ],
+    "found_at": "Fundet ved brøndens kant"
    },
    "aeg": {
     "name": "Tre æg",
     "desc": [
      "Tre æg fra en rede i høet, stadig lune. Dem må nogen på gården kunne bruge."
-    ]
+    ],
+    "found_at": "Fundet i en rede på høloftet"
    }
   },
   "goals": [
@@ -2051,6 +2140,28 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Du fandt sporet og lod spørgsmålet stå åbent. Det er det sværeste — og det mest rigtige."
     ],
+    "chatter": [
+     [
+      "Grønne lamper — ikke for hyggens skyld. De skærer det gule ud af lyset, så papiret ikke ældes af varmen."
+     ],
+     [
+      "Vi glatter aldrig en side ud med hænderne. Fingre har fugt, og fugt har mening."
+     ],
+     [
+      "Du leder som en, der har lovet nogen noget. Det er den bedste måde at lede på."
+     ]
+    ],
+    "react": [
+     {
+      "if": {
+       "flag": "hylden-set"
+      },
+      "lines": [
+       "Godt, at du tog trappen. Øverste hylde er også arkiv — bare længere væk fra dagens lys."
+      ],
+      "bark_only": true
+     }
+    ],
     "routine": [
      {
       "anim": "write",
@@ -2098,6 +2209,65 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "step-stool",
+    "x": 310,
+    "label": "Trin-trappen",
+    "prompt": "Klatr op ad trin-trappen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En trin-trappe på hjul, skubbet lidt til side. Arkivets egen genvej til himlen."
+       ]
+      }
+     },
+     {
+      "climb": "trappe",
+      "x": 308
+     }
+    ]
+   },
+   {
+    "id": "top-shelf",
+    "x": 306,
+    "level": "trappe",
+    "kind": "clue",
+    "label": "Øverste hylde",
+    "prompt": "Læs hyldeskiltet øverst",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hyldeskiltet øverst: AA-SG. Aabenraa-Sønderborg Amt — det nye amtsnavn efter 1. april 1932.",
+        "Og ved siden af: SO-NB. Sønderborg Amt, som det hed før. To skilte, samme gang. Én sag, måske to steder."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Hyldeskiltene afspejler amtsdelingen i rækkerne: Sønderborg Amt (før 1.4.1932) og Aabenraa-Sønderborg Amt (fra 1.4.1932) — amtsdelingen er dokumenteret; selve gangens opstilling er spillets illustration."
+     },
+     {
+      "flag": "hylden-set"
+     }
+    ]
+   },
+   {
+    "id": "stool-down",
+    "x": 306,
+    "level": "trappe",
+    "kind": "door",
+    "label": "Gulvet",
+    "prompt": "Klatr ned",
+    "actions": [
+     {
+      "climb": "ground",
+      "x": 308
+     }
+    ]
+   },
+   {
     "id": "shelves",
     "x": 280,
     "label": "Reolerne",
@@ -2119,17 +2289,77 @@ window.SPOR_CHAPTERS = [
     "x": 430,
     "label": "Skuffene",
     "prompt": "Søg i skuffene",
+    "when": [
+     {
+      "if": {
+       "unsolved": "archive",
+       "noflag": "laest-hoejt"
+      },
+      "prompt": "Læs søgeplanen højt for Berit",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Berit krydser armene. 'Før du rører skuffene: læs mig planen op. Hvert trin skal kunne begrundes — hørt med ørerne.'",
+          "Jeg læser højt: 'Landsarkivet. Registeret til alimentationsjournalen. Journalen. Sagen. Begge amtsdelinger.'",
+          "'Godt,' siger Berit. 'Nu lyder ruten som noget, du kan stå inde for.'"
+         ]
+        }
+       },
+       {
+        "flag": "laest-hoejt"
+       }
+      ]
+     },
+     {
+      "if": {
+       "unsolved": "archive"
+      },
+      "prompt": "Søg i skuffene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Berit vender sig mod skuffevæggen og nikker. 'Nu må du gerne spørge skufferne.'"
+         ]
+        }
+       },
+       {
+        "puzzle": "archive"
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Berit vender sig mod skuffevæggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
+        "Skuffene er stille nu. Ruten er gået. Spørgsmålet bor stadig åbent."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "reading-lamp",
+    "x": 70,
+    "kind": "clue",
+    "label": "Den grønne lampe",
+    "prompt": "Bøj lampen hen over bordet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Jeg bøjer lampens grønne skærm hen over bordet. Lyset bliver gammeldags og solidt — som en hånd, der holder om papiret."
        ]
       }
      },
      {
-      "puzzle": "archive"
+      "flag": "lampe-taendt"
      }
     ]
    },
@@ -2138,13 +2368,127 @@ window.SPOR_CHAPTERS = [
     "x": 90,
     "label": "Læsebordet",
     "prompt": "Undersøg læsebordet",
+    "when": [
+     {
+      "if": {
+       "flag": "lampe-taendt",
+       "noflag": "plan-skitsset"
+      },
+      "prompt": "Læs skitsen i lampens lys",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Under beretningen ligger en blyantsskitse i Berits håndskrift: en pil fra LANDSARKIV til REGISTER, fra REGISTER til JOURNAL, fra JOURNAL til SAG.",
+          "Ved SAG har hun skrevet — og siden streget over: 'endnu ikke registreret'. Streget er kraftigt. Hun har skrevet det til sig selv først."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] Berits blyantsskitse viser ruten: landsarkiv → register til alimentationsjournalen → journalen → sagen. Ved sagen står 'endnu ikke registreret' — skrevet og bevidst streget over af arkivaren selv."
+       },
+       {
+        "flag": "plan-skitsset"
+       }
+      ]
+     },
+     {
+      "if": {
+       "noflag": "lampe-taendt"
+      },
+      "prompt": "Undersøg læsebordet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
+          "Nedenunder ligger noget smallere — men lampens lys når ikke helt ned i hjørnet. Jeg vil se det i skarp lampe."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
-        "Jeg vil så gerne have et svar. Berit ser det. 'Ønske er ikke en kilde,' siger hun mildt."
+        "Skitse, streget linje, stjernemærke i margen. Berit har tegnet ruten, før jeg spurgte."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "card-catalog",
+    "x": 200,
+    "kind": "ambience",
+    "label": "Katalogskabet",
+    "prompt": "Se på katalogskabet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hundrede små skuffer med messingskilt: efternavn, efternavn, efternavn. Der er en skuffe til Gedde — jeg kigger alligevel ikke nu.",
+        "Kataloget er en løgnagtig ting: det ligner et svar, men det er kun et kort over, hvor svarene bor."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "copy-machine",
+    "x": 360,
+    "kind": "ambience",
+    "label": "Kopimaskinen",
+    "prompt": "Se på kopimaskinen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En kopimaskine med en seddel: 'Venligst én kopi ad gangen — også når historien haster.'",
+        "Prisen er skrevet i hånden: 2 kr. per kopi. Nogen har regnet på det."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "shelf-label",
+    "x": 344,
+    "kind": "hidden",
+    "label": "Et gammelt hyldeskilt",
+    "prompt": "Se bag kopimaskinen",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bag kopimaskinen hænger et gammelt hyldeskilt i perforeret karton: 'FORSADET — 1949'. Hullet i kassen passer til en krog, der ikke findes mere.",
+        "Jeg beholder det i lommen — et lille bevis på, at selv arkiver flytter rundt på sandet."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "reading-room-window",
+    "x": 560,
+    "kind": "ambience",
+    "label": "Vinduet",
+    "prompt": "Se ud af vinduet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Ude på plænen står en cykel i stativet og venter. Hvorhen? Nogen forsker også i deres egen eftermiddag."
        ]
       }
      }
@@ -2161,13 +2505,29 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "Kasser med påskriften 'AFLEVERET'. Et helt sogns papirer, der venter på et nummer i systemet."
+        "Kasser med påskriften 'AFLEVERET'. Et helt sogns papirer, der venter på et nummer i systemet.",
+        "Øverst på én kasse: en blyantsseddel. 'HASTER IKKE — MEN GLEMMES IKKE.'"
        ]
       }
      }
     ]
    }
   ],
+  "levels": {
+   "trappe": {
+    "dy": -30,
+    "min": 284,
+    "max": 336
+   }
+  },
+  "hint": {
+   "nudge": [
+    "Trin-trappen ved reolerne og den grønne lampe har mere at sige end deres størrelse antyder."
+   ],
+   "help": [
+    "Klatr op ad trin-trappen, bøj lampen hen over bordet — og læs søgeplanen højt for Berit, før du må røre skuffene."
+   ]
+  },
   "puzzles": {
    "archive": {
     "type": "route",
@@ -2270,7 +2630,7 @@ window.SPOR_CHAPTERS = [
   "date": "1894–1911",
   "room": "lango",
   "worldWidth": 660,
-  "objective": "Sæt øens dokumenterede tidslinje i rækkefølge — og lær, hvad der stadig mangler.",
+  "objective": "Kom over noret, sæt øens årbilleder i orden — og lær, hvad der stadig mangler.",
   "intro": [
    "Nutiden igen. Fjorden ligger blank under en lav himmel, og en smal jorddæmning løber ud mod en lille ø.",
    "Søgeplanen fra arkivet ligger i min lomme. Men før nye arkiver: en ø, en familie og et øgenavn, der blev en titel."
@@ -2335,6 +2695,49 @@ window.SPOR_CHAPTERS = [
       "face": 1,
       "t": 3
      }
+    ],
+    "chatter": [
+     [
+      "Klokken deroppe ringede vi, når vandet stod højt. Det hører man hele øen — og naboerne på den anden side."
+     ],
+     [
+      "Græsset herude vokser langsomt. Salten holder det nede. Køerne klager ikke — men de tygger længe."
+     ],
+     [
+      "Min far kaldte dæmningen 'vor herregård'. Han gravede mere end han talte."
+     ]
+    ],
+    "hear": {
+     "on_noise": "klokke",
+     "lines": [
+      "Marius vender hovedet ved klokken. 'Der! Hør det — hunden i haven svarer, og rørskovens fugle letter. Alt på øen kender den tone.'"
+     ],
+     "actions": [
+      {
+       "flag": "fugle-skraemmes"
+      }
+     ]
+    },
+    "react": [
+     {
+      "if": {
+       "flag": "kysten-set",
+       "noflag": "skitse-presset",
+       "solved": "tidslinjen"
+      },
+      "lines": [
+       "Dæmningen set fra begge sider — det er mere end de fleste gør sig. Ane Marie har en skitse af den, tegnet af familien.",
+       "Hun vil presse den flad. Find noget tungt — stranden har sten nok."
+      ]
+     },
+     {
+      "if": {
+       "flag": "kysten-set"
+      },
+      "lines": [
+       "Du har set øen fra vandet nu. Det er sådan, den så ud i 1910: en ø uden vej."
+      ]
+     }
     ]
    },
    {
@@ -2377,6 +2780,37 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ],
+    "chatter": [
+     [
+      "Mælk står og sætter fløde i fadene. Fløden driver op — som historier gør, når de får lov at ligge stille."
+     ],
+     [
+      "Regn udenfor gør huset varmere indefra. Det er husets eneste tryllegrep."
+     ]
+    ],
+    "react": [
+     {
+      "if": {
+       "has": "sten",
+       "noflag": "skitse-presset",
+       "solved": "tidslinjen"
+      },
+      "lines": [
+       "En strandsten? Giv den her — min skitse af dæmningen krøller sig sammen hver gang trækken rykker.",
+       "Der. Stenen hviler på papiret, og skitsen er flad. Se selv: pilene, bredden, året — familien har tegnet det hele."
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "sten",
+         "to": "ane-marie",
+         "flag": "skitse-presset",
+         "note": "[FAMILIEOPLYSNING] Skitsen af Langø-dæmningen (1911) er familiens egen tegning — bredde, pile og år satt med håndskrift. Stenen fra stranden bruges som presse. Skitsen er familieerindring, ikke originalakte."
+        }
+       }
+      ]
+     }
     ]
    }
   ],
@@ -2409,6 +2843,331 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "strand-stenen",
+    "x": 205,
+    "kind": "clue",
+    "label": "Strandstenen",
+    "prompt": "Tag strandstenen",
+    "show": {
+     "noflag": "sten-taget"
+    },
+    "draw": {
+     "icon": "sten",
+     "dy": 1
+    },
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En rund strandsten, så tung som en god bog. Den har ligget her længe nok til at blive en del af stranden.",
+        "Tung nok til ballast — og tung nok til at presse et papir fladt."
+       ]
+      }
+     },
+     {
+      "give": "sten"
+     },
+     {
+      "flag": "sten-taget"
+     }
+    ]
+   },
+   {
+    "id": "baaden",
+    "x": 180,
+    "label": "Båden",
+    "prompt": "Se på båden",
+    "when": [
+     {
+      "if": {
+       "noflag": "kysten-set",
+       "lacks": "sten"
+      },
+      "prompt": "Se på båden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Båden trækker sig ned i mudderet og sidder fast som en skål.",
+          "Den behøver ballast, før den er en båd. Stranden ligger fuld af sten."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "noflag": "kysten-set",
+       "weather": "klart"
+      },
+      "prompt": "Læg ballast i båden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Jeg lægger stenen i bunden af båden. Den rejser sig lidt — men vandet står for lavt til at bære nogen.",
+          "Marius peger mod vest: 'Skyerne kommer, når de kommer. Noret venter på regn, som vi alle gør.'"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "noflag": "kysten-set",
+       "weather": "regn"
+      },
+      "prompt": "Læg ballast i båden",
+      "actions": [
+       {
+        "say": {
+         "who": "Marius",
+         "lines": [
+          "Marius tager stenen og anbringer den i bunden. 'Ballast. Sådan har min far sagt det — ballast gør en båd til en båd.'",
+          "Regnet har løftet noret. Han roer dig over til den anden side — og giver dig stenen igen på vejen tilbage."
+         ]
+        }
+       },
+       {
+        "take": "sten"
+       },
+       {
+        "flag": "kysten-set"
+       },
+       {
+        "fx": "splash",
+        "to": 150
+       },
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Fra vandet ses dæmningen fra den side, dens byggere aldrig så færdig: hele ryggen af jord og vilje.",
+          "På tilbagevejen røber Marius stenen til mig. 'Den har tjent. Nu skal den måske presse et papir fladt.'"
+         ]
+        }
+       },
+       {
+        "give": "sten"
+       },
+       {
+        "note": "[FORTOLKNING] Dæmningen set fra vandet er spillets illustration — selve turen er dramatiseret. Længden (334 m) og byggeriet (1911, i håndkraft) er dokumenteret."
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "kysten-set"
+      },
+      "prompt": "Se på båden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Båden ligger roligt og fuld af regnvand. Turen er gjort — dæmningen er set fra begge sider."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": []
+   },
+   {
+    "id": "vejr-tegn",
+    "x": 95,
+    "kind": "clue",
+    "label": "Skyerne over vest",
+    "prompt": "Se på skyerne over vest",
+    "when": [
+     {
+      "if": {
+       "weather": "klart"
+      },
+      "prompt": "Se på skyerne over vest",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Vest over noret samler skyerne sig i en grå mur. Fuglene flyver lavt. En farmand ville kalde det regn inden en time.",
+          "Det første dryp rammer strandkanten. Så kommer det — regnen, i sin egen tid."
+         ]
+        }
+       },
+       {
+        "set_weather": "regn"
+       }
+      ]
+     },
+     {
+      "if": {
+       "weather": "regn"
+      },
+      "prompt": "Se op i regnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Regnen står som en tynd grim over noret. Vandet stiger — det kan ses på strandkanten."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": []
+   },
+   {
+    "id": "dam-klokken",
+    "x": 385,
+    "kind": "clue",
+    "label": "Damklokken",
+    "prompt": "Ring damklokken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En lille klokke på en pæl ved dæmningens fod — vandstandens telegraf. Ringet tre gange: vandet er oppe.",
+        "Jeg tager rebet og ringer."
+       ]
+      }
+     },
+     {
+      "fx": "bell",
+      "to": 385
+     },
+     {
+      "noise": "klokke"
+     }
+    ]
+   },
+   {
+    "id": "roerskoven",
+    "x": 330,
+    "kind": "clue",
+    "label": "Rørskoven",
+    "prompt": "Se i rørskoven",
+    "when": [
+     {
+      "if": {
+       "noflag": "fugle-skraemmes"
+      },
+      "prompt": "Se i rørskoven",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Rørskoven summer og skvatter. Fuglene sidder som vagter i rørene — intet kommer derind, før de letter.",
+          "Klokken ved dæmningen er måske den eneste ting, de adlyder."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "fugle-skraemmes",
+       "noflag": "fjer-fundet"
+      },
+      "prompt": "Gå ned i rørskoven",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Fuglene er væk. Rørskoven står stille og våd. Og der — en fjer, stor og stribet, faldet hvor vagtstanden stod.",
+          "En rørdrums fjer. Jeg vender den mellem fingrene og lader den komme i lommen som et minde om et lille natskovskoncert."
+         ]
+        }
+       },
+       {
+        "flag": "fjer-fundet"
+       }
+      ],
+      "collectible": true
+     },
+     {
+      "if": {
+       "flag": "fugle-skraemmes"
+      },
+      "prompt": "Se i rørskoven",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Rørskoven er stille. Rørdrummen kommer ikke tilbage, før klokken glemmes igen."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": []
+   },
+   {
+    "id": "fiskernet",
+    "x": 250,
+    "kind": "ambience",
+    "label": "Fiskernet",
+    "prompt": "Se på fiskernet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Et net hænger til tørre over en stang. Maskerne er rene — nogen passer det, selv om fiskeriet herude mest er historie.",
+        "Naboerne på fastlandet kaldte dem 'øboerne'. Net, køer og en dæmning: det var beviset nok."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mudderet",
+    "x": 260,
+    "kind": "ambience",
+    "label": "Mudderet",
+    "prompt": "Se på mudderet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Mudderet suger ved skoene og slipper med et slagslug. Køernes spor fra i morges er halvt fyldt med vand.",
+        "Ca. 300 alen af dæmningens grund var blød bund — sådan her må det have set ud hele vejen."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "den-store-eg",
+    "x": 555,
+    "kind": "ambience",
+    "label": "Den store eg",
+    "prompt": "Se på den store eg",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Egen står ved husets gavl, ældre end dæmningen. Den har set øen som ø og som halvø.",
+        "Kronen er trimmet på oversiden — nogen har skåret den væk fra vinduerne, så lyset slipper ind."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "causeway",
     "x": 380,
     "label": "Dæmningen",
@@ -2425,6 +3184,29 @@ window.SPOR_CHAPTERS = [
      },
      {
       "puzzle": "tidslinjen"
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "fugle-skraemmes",
+       "unsolved": "tidslinjen"
+      },
+      "prompt": "Gå ud på dæmningen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Fuglene er let fra rørskoven. Dæmningen ligger stille: ca. 530 alen vand, hvoraf ca. 300 alen var blød bund.",
+          "Længden er dokumenteret: 334 meter. Startdatoen — 11. januar 1911 — er familieerindring. Fire årbilleder skal i orden."
+         ]
+        }
+       },
+       {
+        "puzzle": "tidslinjen"
+       }
+      ]
      }
     ]
    },
@@ -2449,7 +3231,7 @@ window.SPOR_CHAPTERS = [
     "id": "the-nor",
     "x": 130,
     "label": "Noret",
-    "prompt": "Se ud over fjorden",
+    "prompt": "Se ud over noret",
     "actions": [
      {
       "say": {
@@ -2460,7 +3242,27 @@ window.SPOR_CHAPTERS = [
        ]
       }
      }
-    ]
+    ],
+    "when": [
+     {
+      "if": {
+       "weather": "regn"
+      },
+      "prompt": "Se ud over fjorden i regnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Regnstreger slår hul i norets blankhed. Vandet stiger langsomt — det kan man se på strandkanten.",
+          "En båd, der grunded i mudder i morgen, bærer igen før aften. Regnet betaler sin gæld."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "kind": "vista"
    },
    {
     "id": "door-huset",
@@ -2628,10 +3430,98 @@ window.SPOR_CHAPTERS = [
         }
        }
       ]
+     },
+     {
+      "id": "skitsen-paa-vaeggen",
+      "x": 100,
+      "kind": "clue",
+      "label": "Skitsen under stenen",
+      "prompt": "Læg skitsen på bordet",
+      "show": {
+       "flag": "skitse-presset"
+      },
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Papiret ligger fladt under strandstenen. Pilene fra strand til strand, bredden mellem 6 og 8 meter — og året i hjørnet: 1911.",
+          "Det er ikke en originalakte. Det er en familiehånd, der husker. Begge dele har deres ret i denne historie."
+         ]
+        }
+       }
+      ]
      }
     ]
    }
-  }
+  },
+  "weather": {
+   "states": [
+    "klart",
+    "regn"
+   ],
+   "start": "klart",
+   "styles": {
+    "regn": {
+     "kind": "rain",
+     "color": "rgba(38,58,88,0.16)"
+    }
+   }
+  },
+  "hint": {
+   "nudge": [
+    "Båden, klokken og stranden har alle tre noget at sige. Klokken kan høres hele øen."
+   ],
+   "help": [
+    "Tag stenen fra stranden som ballast, ring damklokken, og se på skyerne over vest — så bærer båden dig over."
+   ]
+  },
+  "landmarks": [
+   "causeway",
+   "the-nor",
+   "memorial-stones"
+  ],
+  "items": {
+   "sten": {
+    "name": "Strandstenen",
+    "desc": [
+     "En rund, tung strandsten fra norets bred. Ballast i en båd — eller en presse på et bord."
+    ],
+    "found_at": "Fundet på stranden ved båden"
+   }
+  },
+  "goals": [
+   {
+    "if": {
+     "noflag": [
+      "kysten-set",
+      "sten-taget"
+     ]
+    },
+    "text": "Båden trækker sig i mudderet. Se på stranden ved noret."
+   },
+   {
+    "if": {
+     "has": "sten",
+     "noflag": "kysten-set"
+    },
+    "text": "Læg ballast i båden — og se på skyerne over vest."
+   },
+   {
+    "if": {
+     "flag": "kysten-set",
+     "unsolved": "tidslinjen"
+    },
+    "text": "Sæt øens fire årbilleder i orden ved dæmningen."
+   },
+   {
+    "if": {
+     "solved": "tidslinjen",
+     "noflag": "skitse-presset"
+    },
+    "text": "Bring strandstenen til Ane Marie i huset — skitsen skal presses flad."
+   }
+  ]
  },
  {
   "id": "ch06",

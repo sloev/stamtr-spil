@@ -165,8 +165,8 @@
   const SAVE_KEY = 'spor-adventure-v2';
   let save = loadSave();
   function loadSave() {
-    try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.v === 2) return s; } catch (e) {}
-    return { v: 2, done: {}, items: [], notes: [], shownEpilogue: [] };
+    try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.v === 2) { s.met = s.met || {}; s.collectibles = s.collectibles || {}; return s; } } catch (e) {}
+    return { v: 2, done: {}, items: [], notes: [], shownEpilogue: [], met: {}, collectibles: {} };
   }
   function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 
@@ -278,7 +278,11 @@
       ch, scene: 'main', sc: ch, ww: ch.worldWidth || 640,
       player: { x: 48, tx: 48, face: 1, moving: false, reachUntil: 0, walkDist: 0, y: 0, lvl: 'ground' },
       cam: 0, puzzleDone: {}, seen: {}, acting: false, fade: null, spots: [], critters: [],
-      inv: [], flags: {}, heard: {}, chat: {}, climb: null, fx: [], goal: '', goalPending: ''
+      inv: [], flags: {}, heard: {}, chat: {}, climb: null, fx: [], goal: '', goalPending: '',
+      // WP-6 diegetic clock & weather (set only by story actions, never a timer)
+      // and WP-7 hint bookkeeping (idle time, scene transitions, fired hints).
+      worn: [], tod: (ch.clock && ch.clock.start) || null, weather: (ch.weather && ch.weather.start) || null,
+      stuck: { idle: 0, trans: 0, fired: {} }
     };
     enterScene('main', 48);
     mode = 'play'; menuOpen = false; journalOpen = false;
@@ -308,24 +312,56 @@
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
   /* ================= actions ================= */
-  // Actions run in order: say, puzzle, note, goto (last), and the adventure
-  // verbs give/take (carried objects), flag (story state), climb (to a
-  // level of the scene, e.g. a hay loft) and fx (a short world effect).
+  // Actions run in order: say, puzzle, note, goto (last), noise (last — an
+  // overheard reaction), and the adventure verbs give/take (carried objects),
+  // flag (story state), climb (to a level of the scene, e.g. a hay loft),
+  // fx (a short world effect), wear/unwear (work clothes, coats),
+  // hand_over (an object given away FOR GOOD — the journal keeps the fact),
+  // and set_tod / set_weather (the diegetic clock and the sky).
   function runActions(list, i) {
     i = i || 0;
     if (!list || i >= list.length) { game.acting = false; checkGoal(); return; }
     const a = list[i], next = () => runActions(list, i + 1);
     if (a.say) { say(a.say.who, a.say.lines || [a.say.text], next); }
     else if (a.puzzle) { openPuzzle(a.puzzle, next); }
-    else if (a.note) { if (!save.notes.includes(a.note)) { save.notes.push(a.note); persist(); } next(); }
+    else if (a.note) { if (!save.notes.includes(a.note)) { save.notes.push(a.note); persist(); } resetStuck(); next(); }
     else if (a.goto) { game.acting = false; gotoScene(a.goto, a.x); }
-    else if (a.give) { give(a.give); next(); }
-    else if (a.take) { game.inv = game.inv.filter(id => id !== a.take); next(); }
-    else if (a.flag) { game.flags[a.flag] = true; next(); }
+    else if (a.give) { give(a.give); resetStuck(); next(); }
+    else if (a.take) { game.inv = game.inv.filter(id => id !== a.take); resetStuck(); next(); }
+    else if (a.flag) { game.flags[a.flag] = true; resetStuck(); next(); }
     else if (a.climb) { if (a.x != null) game.player.x = game.player.tx = a.x; climbTo(a.climb, next); }
     else if (a.fx) { startFx(a); next(); }
+    else if (a.wear) { if (game.worn.indexOf(a.wear) < 0) game.worn.push(a.wear); showToast(tr('wearToast', { item: itemDef(a.wear).name }), 2000); resetStuck(); next(); }
+    else if (a.unwear) { game.worn = game.worn.filter(x => x !== a.unwear); next(); }
+    else if (a.hand_over) {
+      const ho = a.hand_over;
+      game.inv = game.inv.filter(x => x !== ho.item);
+      if (ho.flag) game.flags[ho.flag] = true;
+      if (ho.note && !save.notes.includes(ho.note)) { save.notes.push(ho.note); persist(); }
+      showToast(tr('handOverToast', { item: itemDef(ho.item).name }), 2200);
+      resetStuck(); next();
+    }
+    else if (a.set_tod) { game.tod = a.set_tod; next(); }
+    else if (a.set_weather) { game.weather = a.set_weather; next(); }
+    else if (a.noise) {
+      // A diegetic sound event: one hear-handler in the scene answers it once,
+      // spoken as an overheard line; its own actions may chain on (a flag, an fx).
+      const spec = typeof a.noise === 'string' ? { id: a.noise } : a.noise;
+      game.noise = { id: spec.id, x: spec.at != null ? spec.at : game.player.x, t: T };
+      resetStuck();
+      const spot = game.spots.find(s => s.type === 'npc' && s.npc.hear && s.npc.hear.on_noise === spec.id && !game.heard[s.id + '#noise']);
+      if (spot) {
+        game.heard[spot.id + '#noise'] = true;
+        const h = spot.npc.hear;
+        say(h.who || spot.npc.name, h.lines || ['…'], () => runActions((h.actions || []).slice(), 0));
+        return;
+      }
+      next();
+    }
     else next();
   }
+  // Progress resets the hint clock (WP-7): any flag, object or note counts.
+  function resetStuck() { if (game && game.stuck) { game.stuck.idle = 0; game.stuck.trans = 0; game.stuck.fired = {}; } }
 
   /* ================= carried objects & story state ================= */
   // The brass button is always in Johannes' pocket, in every chapter; other
@@ -339,19 +375,34 @@
     showToast(tr('pocketToast', { item: itemDef(id).name.toUpperCase() }), 2200);
   }
   // A condition: every key given must hold. has/lacks (objects), flag/noflag,
-  // solved/unsolved (puzzles), met (an NPC whose first talk is heard).
-  function cond(c) {
+  // solved/unsolved (puzzles), met (an NPC whose first talk is heard),
+  // worn/not_worn (clothes actually worn), tod/weather (the diegetic clock
+  // and sky), scene/not_scene (current sub-scene), empty_hands (pocket empty),
+  // and present/absent/witness — NPCs near the spot being examined (§69, §70).
+  function cond(c, spot) {
     if (!c) return true;
     const L = v => (v == null ? [] : [].concat(v));
+    if (c.present != null || c.absent != null || c.witness != null) {
+      const cx = spot ? spot.x : game.player.x;
+      const near = id => game.spots.some(s => s.type === 'npc' && s.id === id && Math.abs(s.x - cx) < 64);
+      const crowd = game.spots.filter(s => s.type === 'npc' && Math.abs(s.x - cx) < 80).length;
+      if (!L(c.present).every(near)) return false;
+      if (L(c.absent).some(near)) return false;
+      if (c.witness != null && crowd < c.witness) return false;
+    }
     return L(c.has).every(has) && L(c.lacks).every(i => !has(i)) &&
       L(c.flag).every(f => game.flags[f]) && L(c.noflag).every(f => !game.flags[f]) &&
       L(c.solved).every(k => game.puzzleDone[k]) && L(c.unsolved).every(k => !game.puzzleDone[k]) &&
-      L(c.met).every(n => game.heard[n]);
+      L(c.met).every(n => game.heard[n]) &&
+      L(c.worn).every(w => game.worn.indexOf(w) >= 0) && L(c.not_worn).every(w => game.worn.indexOf(w) < 0) &&
+      L(c.tod).every(t => game.tod === t) && L(c.weather).every(w => game.weather === w) &&
+      L(c.scene).every(sc => game.scene === sc) && L(c.not_scene).every(sc => game.scene !== sc) &&
+      (c.empty_hands ? game.inv.length === 0 : true);
   }
   // A hotspot's active state: its first "when" entry whose "if" holds, else itself.
   function spotState(s) {
     const W = s.hs && s.hs.when;
-    if (W) for (let i = 0; i < W.length; i++) if (cond(W[i].if)) return { i, st: W[i] };
+    if (W) for (let i = 0; i < W.length; i++) if (cond(W[i].if, s)) return { i, st: W[i] };
     return { i: -1, st: s.hs || {} };
   }
   function spotPrompt(s) {
@@ -365,12 +416,12 @@
     return L ? L.dy : 0;
   }
   function spotShown(s) {
-    if (s.type === 'spot' && s.hs.show && !cond(s.hs.show)) return false;
+    if (s.type === 'spot' && s.hs.show && !cond(s.hs.show, s)) return false;
     return (s.level || 'ground') === game.player.lvl;
   }
-  function pendingReact(npc) {
+  function pendingReact(npc, spot) {
     const R = npc.react || [];
-    for (let i = 0; i < R.length; i++) if ((R[i].repeat || !game.heard[npc.id + '#' + i]) && cond(R[i].if)) return i;
+    for (let i = 0; i < R.length; i++) if ((R[i].repeat || !game.heard[npc.id + '#' + i]) && cond(R[i].if, spot)) return i;
     return -1;
   }
   // Johannes climbs the ladder he is standing at, to a level of the scene
@@ -383,6 +434,8 @@
   function startFx(a) {
     const p = game.player;
     if (a.fx === 'gust') game.fx.push({ kind: 'paper', x0: p.x + p.face * 6, y0: -14, x1: a.to, y1: a.dy || -40, t: 0, dur: a.t || 1.9 });
+    else if (a.fx === 'bell') game.fx.push({ kind: 'ring', x: a.to != null ? a.to : p.x, t: 0, dur: a.t || 1.2 });
+    else if (a.fx === 'splash') game.fx.push({ kind: 'splash', x: a.to != null ? a.to : p.x, t: 0, dur: a.t || 0.9 });
   }
   function checkGoal() {
     const t = objectiveText();
@@ -390,6 +443,23 @@
   }
   function lookAt(id) {
     if (game.acting || dlg || pz || menuOpen || journalOpen || game.fade || game.climb) return;
+    // Two carried objects that belong together combine on tap (§33):
+    // itemA.combine[partnerB] fires, consumes both, gives the result.
+    if (id !== 'knap' && itemDef(id).combine) {
+      for (const partner of Object.keys(itemDef(id).combine)) {
+        if (game.inv.indexOf(partner) >= 0) {
+          const R = itemDef(id).combine[partner];
+          game.acting = true;
+          game.inv = game.inv.filter(x => x !== id && x !== partner);
+          if (R.result) give(R.result);
+          if (R.flag) game.flags[R.flag] = true;
+          if (R.note && !save.notes.includes(R.note)) { save.notes.push(R.note); persist(); }
+          resetStuck();
+          say('Johannes', (R.say || [tr('combineToast')]).slice(), () => { game.acting = false; checkGoal(); });
+          return;
+        }
+      }
+    }
     game.acting = true;
     const lines = id === 'knap' ? (game.ch.button || KNAP.desc) : (itemDef(id).desc || [itemDef(id).name]);
     say('Johannes', [].concat(lines), () => { game.acting = false; });
@@ -407,7 +477,9 @@
     sten: { pal: { l: '#9a948a', g: '#7a766c', d: '#4a4640' },
       rows: ['..lll..', '.lggll.', 'lggglgg', 'gggggdd', '.ddddd.'] },
     aeg: { pal: { e: '#e8dcc4', E: '#fffaf0', h: '#c8a84a', H: '#9a7e34' },
-      rows: ['.e...e...e.', 'eEe.eEe.eEe', 'eee.eee.eee', 'hhhhhhhhhhh', '.H.HH.H.HH.'] }
+      rows: ['.e...e...e.', 'eEe.eEe.eEe', 'eee.eee.eee', 'hhhhhhhhhhh', '.H.HH.H.HH.'] },
+    traad: { pal: { c: '#a8a4b0', d: '#6a6674' },
+      rows: ['.cccc.', 'c....c', 'c.dd.c', 'c.dd.c', 'c....c', '.cccc.'] }
   };
   function drawIcon(c, id, x, y) {
     const I = ICONS[id];
@@ -599,25 +671,62 @@
       // An NPC answers what Johannes carries or has done first (react), then
       // introduces themself (dialog), says goodbye once the chapter's
       // puzzles are solved (after), and otherwise makes small talk (chatter).
+      // A crowd NPC has only bark lines (§29); an exposition NPC leaves after
+      // their first dialog (§89); a vouched-for NPC greets by held item (§85).
       const npc = s.npc, H = game.heard;
       const allDone = Object.keys(ch.puzzles || {}).every(k => game.puzzleDone[k]);
       const done = () => { game.acting = false; checkGoal(); };
-      const ri = pendingReact(npc);
+      const ri = pendingReact(npc, s);
       if (ri >= 0) {
         const r = npc.react[ri];
         H[npc.id + '#' + ri] = true;
+        if (r.bark_only) {
+          // a single-fire world reaction: a bark over the yard, no dialog (§105)
+          showToast((r.who || npc.name).toUpperCase() + ': ' + [].concat(r.lines).join(' '), 3800);
+          game.acting = false;
+          checkGoal();
+          return;
+        }
         say(r.who || npc.name, r.lines || ['…'], () => runActions((r.actions || []).slice(), 0));
         return;
       }
       let lines;
-      if (!H[npc.id]) { H[npc.id] = true; lines = npc.dialog || ['…']; }
-      else if (allDone && npc.after && npc.after.length && !H[npc.id + '#after']) { H[npc.id + '#after'] = true; lines = npc.after; }
+      const first = !H[npc.id];
+      if (first) {
+        H[npc.id] = true;
+        // journal: people met get a portrait silhouette + one line (§136)
+        if (!save.met) save.met = {};
+        const mk = ch.id + ':' + npc.id;
+        if (!save.met[mk]) {
+          save.met[mk] = { name: npc.name, look: npc.look || {}, line: (npc.dialog && npc.dialog[0]) || ([].concat(npc.bark || [''])[0]) || '', ch: ch.id, place: ch.place };
+          persist();
+        }
+        if (npc.greeting_by_item && has(npc.greeting_by_item.item)) {
+          lines = [].concat(npc.greeting_by_item.lines || [], npc.dialog || []);
+        } else lines = npc.dialog || null;
+        if (lines == null) {
+          // a bark-only crowd: one line, turns away — real dialogue is found
+          // by examining things, not by talking (§29)
+          const n = game.chat[npc.id + '#bark'] || 0;
+          game.chat[npc.id + '#bark'] = n + 1;
+          const bark = [].concat(npc.bark || ['…']);
+          say(npc.name, [bark[n % bark.length]], done);
+          return;
+        }
+      } else if (allDone && npc.after && npc.after.length && !H[npc.id + '#after']) { H[npc.id + '#after'] = true; lines = npc.after; }
       else if (npc.chatter && npc.chatter.length) {
         const n = game.chat[npc.id] || 0;
         game.chat[npc.id] = n + 1;
         lines = [].concat(npc.chatter[n % npc.chatter.length]);
       } else lines = (allDone && npc.after && npc.after.length) ? npc.after : (npc.dialog || ['…']);
-      say(npc.name, lines, done);
+      say(npc.name, lines, () => {
+        if (first && npc.leave_after) {
+          // the exposition NPC moves on once their context is delivered (§89)
+          game.spots = game.spots.filter(x => x !== s);
+          showToast(tr('npcLeft'), 1800);
+        }
+        done();
+      });
     } else if (s.type === 'final') {
       const need = (ch.final.requires || []).filter(k => !game.puzzleDone[k] && !game.seen[k] && !game.heard[k]);
       if (need.length) { say('Johannes', ch.final.lockedSay || [tr('defaultLocked')], () => { game.acting = false; }); return; }
@@ -625,6 +734,26 @@
     } else {
       const S = spotState(s);
       game.seen[s.id + ':' + S.i] = true;
+      // a collectible: found, counted, kept — no function, pure reward (§131)
+      if ((S.st && S.st.collectible) || s.hs.collectible) {
+        if (!save.collectibles) save.collectibles = {};
+        const cl = save.collectibles[ch.id] || (save.collectibles[ch.id] = []);
+        if (cl.indexOf(s.id) < 0) {
+          cl.push(s.id);
+          persist();
+          showToast(tr('collectToast', { n: cl.length }), 2400);
+        }
+      }
+      // a deep examine: three stages of looking, then the prop is known (§133)
+      const stages = (S.st && S.st.look_stages) || s.hs.look_stages;
+      if (stages && stages.length) {
+        const st = game.seen[s.id + '#stage'] || 0;
+        if (st < stages.length) {
+          game.seen[s.id + '#stage'] = st + 1;
+          say('Johannes', [].concat(stages[st]), () => { game.acting = false; checkGoal(); });
+          return;
+        }
+      }
       const acts = S.st.actions || [];
       if (!acts.length) { game.acting = false; return; }
       runActions(acts.slice(), 0);
@@ -658,7 +787,12 @@
     return true;
   }
   const FADE = 0.22;  // seconds to black, then the same back in
-  function gotoScene(id, x) { if (game && !game.fade && sceneOf(id)) game.fade = { t: 0, id, x, swapped: false }; }
+  function gotoScene(id, x) {
+    if (game && !game.fade && sceneOf(id)) {
+      game.fade = { t: 0, id, x, swapped: false };
+      if (game.stuck) game.stuck.trans++;   // wander counting for the hint system
+    }
+  }
   function updateFade(dt) {
     const f = game.fade;
     if (!f) return;
@@ -723,6 +857,16 @@
       if (s.type !== 'npc') continue;
       const a = s.actor;
       a.talk = !!(dlg && dlg.who === a.n.name);
+      // follows Johannes while a specific object is carried (§100)
+      if (a.n.follow_if_item && has(a.n.follow_if_item) && !dlg) {
+        if (Math.abs(p.x - a.x) > 26) {
+          a.target = clamp(p.x - Math.sign(p.x - a.x) * 20, 24, game.ww - 24);
+        } else {
+          a.target = null; a.moving = false;
+          a.until = Math.max(a.until, T + 1.2);
+          if (Math.abs(p.x - a.x) > 1) a.face = p.x > a.x ? 1 : -1;
+        }
+      }
       if (a.talk || Math.abs(p.x - a.x) < 34) {
         // stop for Johannes and look at him
         a.moving = false; a.anim = null; a.walkDist = 0;
@@ -886,6 +1030,28 @@
     updateFade(dt);
     const p = game.player;
     if (game.goalPending && !(toast && T <= toastUntil) && !dlg && !pz) { showToast(tr('goalToast', { goal: game.goalPending }), 3200); game.goalPending = ''; }
+    // Hint escalation (§114–119): quiet nudges that never punish — a bystander
+    // line first, an explicit hint much later, and a wander note. All timers
+    // pause whenever anything else is happening; progress resets everything.
+    if (game.stuck) {
+      const calm = !dlg && !pz && !journalOpen && !menuOpen && !game.fade && !game.climb && !game.acting;
+      if (calm) game.stuck.idle += dt;
+      const hint = game.ch.hint || {};
+      const nudgeS = hint.nudge_s != null ? hint.nudge_s : 90;
+      const helpS = hint.help_s != null ? hint.help_s : 180;
+      if (calm && !game.stuck.fired.nudge && game.stuck.idle >= nudgeS) {
+        game.stuck.fired.nudge = true; game.stuck.idle = 0;
+        if (hint.nudge && hint.nudge.length) say('Johannes', hint.nudge.slice());
+        else showToast(tr('hintNudge'), 3200);
+      } else if (calm && !game.stuck.fired.help && game.stuck.idle >= helpS) {
+        game.stuck.fired.help = true; game.stuck.idle = 0;
+        say('Johannes', (hint.help && hint.help.length ? hint.help : [tr('hintHelp')]).slice());
+      }
+      if (game.stuck.trans >= 40 && !game.stuck.fired.wander) {
+        game.stuck.fired.wander = true;
+        showToast(tr('hintWander'), 3400);
+      }
+    }
     for (const f of game.fx) f.t += dt;
     game.fx = game.fx.filter(f => f.t < f.dur);
     const cl = game.climb;
@@ -981,7 +1147,7 @@
         const id = inv[i], x = sx0 + i * (sw + 2), z = iconSize(id);
         ctx.fillStyle = '#000'; ctx.fillRect(x - 1, gy - 1, sw + 2, bh + 2);
         ctx.fillStyle = '#16141f'; ctx.fillRect(x, gy, sw, bh);
-        ctx.fillStyle = i === inv.length - 1 && T < toastUntil && /^I LOMMEN/.test(toast) ? '#c9a227' : '#3a3450';
+        ctx.fillStyle = game.worn && game.worn.indexOf(id) >= 0 ? '#5a7a4a' : (i === inv.length - 1 && T < toastUntil && /^I LOMMEN/.test(toast) ? '#c9a227' : '#3a3450');
         ctx.fillRect(x, gy, sw, 1); ctx.fillRect(x, gy + bh - 1, sw, 1); ctx.fillRect(x, gy, 1, bh); ctx.fillRect(x + sw - 1, gy, 1, bh);
         drawIcon(ctx, id, x + Math.floor((sw - z.w) / 2), gy + Math.floor((bh - z.h) / 2));
         buttons.push({ x, y: gy, w: sw, h: bh, fn: (function (id) { return function () { lookAt(id); }; })(id) });
@@ -1187,8 +1353,24 @@
       const z = iconSize(D.icon), fl = D.flutter ? Math.round(Math.sin(T * 2.3 + s.x) * 0.8) : 0;
       drawIcon(ctx, D.icon, Math.round(s.x - cam + (D.dx || 0) - z.w / 2), wl + levelDy(s.level) + (D.dy || 0) - z.h + fl);
     }
-    for (const f of game.fx) {   // a sheet of paper carried off by the wind
-      const u = f.t / f.dur, e = u * u * (3 - 2 * u);
+    for (const f of game.fx) {   // world effects: a paper in the wind, a bell ring, a splash
+      const u = f.t / f.dur;
+      if (f.kind === 'ring') {
+        ctx.strokeStyle = 'rgba(244,214,124,' + (0.8 * (1 - u)).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(Math.round(f.x - cam), wl - 14, 4 + u * 26, 0, Math.PI * 2);
+        ctx.stroke();
+        continue;
+      }
+      if (f.kind === 'splash') {
+        ctx.fillStyle = 'rgba(200,225,245,' + (0.7 * (1 - u)).toFixed(3) + ')';
+        for (let i = 0; i < 5; i++) {
+          const a2 = Math.PI + (i / 4) * Math.PI;
+          ctx.fillRect(Math.round(f.x - cam + Math.cos(a2) * (3 + u * 10)), Math.round(wl - 2 - Math.sin(a2) * (2 + u * 7) - u * 6), 1, 2);
+        }
+        continue;
+      }
+      const e = u * u * (3 - 2 * u);
       const fx = f.x0 + (f.x1 - f.x0) * e - cam, fy = wl + f.y0 + (f.y1 - f.y0) * e - Math.sin(Math.PI * u) * 26 + Math.sin(u * 22) * 3;
       const flip = Math.floor(f.t * 9) % 3;
       ctx.fillStyle = '#ece4cc';
@@ -1215,17 +1397,19 @@
       drawSpriteMap(johannes.frames[frame], johannes.colors, frame, px, py, flip);
     }
     if (RM.fx[room]) RM.fx[room](ctx, V);
-    // markers: gold = clue or person, pale blue = something to look at, arrow = a door
+    drawAtmosphere(ctx, V);   // diegetic weather / time-of-day tint (WP-6)
+    // markers: gold = clue or person, pale blue = something to look at, arrow = a door;
+    // hidden exits and secrets carry no marker at all — proximity is the reveal (§134)
     if (calm) {
       for (const s of game.spots) {
         const sx = Math.round(s.x - cam);
-        if (sx < -10 || sx > WW + 10 || !spotShown(s) || s.kind === 'secret' || spotDone(s)) continue;
+        if (sx < -10 || sx > WW + 10 || !spotShown(s) || s.kind === 'secret' || s.kind === 'hidden' || spotDone(s)) continue;
         const my = wl - 31 + levelDy(s.level) + Math.round(Math.sin(T * 3 + s.x) * 1.5);
         if (s.kind === 'door') {
           ctx.fillStyle = '#000'; ctx.fillRect(sx - 3, my - 2, 7, 5);
           ctx.fillStyle = '#e8e0d0';
           ctx.fillRect(sx, my - 1, 1, 1); ctx.fillRect(sx - 1, my, 3, 1); ctx.fillRect(sx - 2, my + 1, 5, 1); ctx.fillRect(sx, my + 2, 1, 2);
-        } else diamond(sx, my, 2, s.kind === 'ambience' ? '#a8c8e8' : '#e8b84a');
+        } else diamond(sx, my, 2, (s.kind === 'ambience' || s.kind === 'vista' || s.kind === 'overhear') ? '#a8c8e8' : '#e8b84a');
       }
     }
     ctx = gctx;
@@ -1275,11 +1459,35 @@
 
   function spotDone(s) {
     if (s.type === 'final' || s.kind === 'door') return false;
-    if (s.type === 'npc') return !!game.heard[s.id] && pendingReact(s.npc) < 0;
+    if (s.type === 'npc') return !!game.heard[s.id] && pendingReact(s.npc, s) < 0;
     const S = spotState(s);
     const pzA = (S.st.actions || []).find(a => a.puzzle);
     if (pzA) return !!game.puzzleDone[pzA.puzzle];
     return !!game.seen[s.id + ':' + S.i];
+  }
+
+  /* ================= atmosphere (WP-6) ================= */
+  // The diegetic clock and sky get one visual preset each, chosen by the
+  // chapter's clock.styles / weather.styles. Set only by story actions.
+  function drawAtmosphere(ctx, V) {
+    if (!game) return;
+    const ws = (game.ch.weather && game.ch.weather.styles) || {};
+    const ts = (game.ch.clock && game.ch.clock.styles) || {};
+    const st = ws[game.weather] || ts[game.tod] || null;
+    if (!st) return;
+    if (st.kind === 'tint' && st.color) { ctx.fillStyle = st.color; ctx.fillRect(0, 0, V.w, V.h); }
+    else if (st.kind === 'rain') {
+      if (st.color) { ctx.fillStyle = st.color; ctx.fillRect(0, 0, V.w, V.h); }
+      ctx.fillStyle = 'rgba(205,225,255,0.30)';
+      const span = V.w + 60;
+      for (let i = 0; i < 30; i++) {
+        const sp = 120 + noise(i * 3.1) * 90;
+        let x = (noise(i * 7.7 + Math.floor(V.t * 2)) * span - V.cam * 0.4 + V.t * 14) % span;
+        if (x < 0) x += span;
+        const y = (noise(i * 11.3) * V.h + V.t * sp) % V.h;
+        ctx.fillRect(Math.round(x), Math.round(y), 1, 5);
+      }
+    }
   }
 
   function drawDialog() {
@@ -1547,6 +1755,15 @@
   }
 
   /* ================= journal draw ================= */
+  // Note styling per fact class (§147): documented / interpreted / open
+  // question are visually distinct and never merged.
+  function noteColor(s) {
+    const t = String(s);
+    if (t.indexOf('ÅBENT') === 0 || t.indexOf('ÅBEN') === 0) return '#e8a08a';
+    if (t.indexOf('DOKUMENTERET') >= 0 || t.indexOf('[SØGEPLAN') === 0) return '#c9a227';
+    if (t.indexOf('FORTOLKNING') === 0 || t.indexOf('FAMILIEOPLYSNING') === 0) return '#a8c8e8';
+    return '#c8c0a8';
+  }
   function drawJournal() {
     const pw = LOGW - 20, px = 10, py = 20, ph = Math.min(LOGH - py - 8, 560);
     panel(px, py, pw, ph, '#14121e');
@@ -1554,21 +1771,67 @@
     buttons = [];
     const tabY = py + 18;
     const keep = [tr('buttonKeep', { name: KNAP.name })].concat(save.items.map(i => i.name));
-    const t1 = button(px + 8, tabY, 90, 12, tr('itemsTab'), journalTab === 0);
-    buttons.push({ x: px + 8, y: tabY, w: 90, h: 12, fn: () => { journalTab = 0; } });
-    const t2 = button(px + 102, tabY, 70, 12, tr('notesTab'), journalTab === 1);
-    buttons.push({ x: px + 102, y: tabY, w: 70, h: 12, fn: () => { journalTab = 1; } });
-    const closeB = button(px + pw - 42, tabY, 34, 12, tr('close'), false);
+    button(px + 8, tabY, 76, 12, tr('itemsTab'), journalTab === 0);
+    buttons.push({ x: px + 8, y: tabY, w: 76, h: 12, fn: () => { journalTab = 0; } });
+    button(px + 88, tabY, 58, 12, tr('notesTab'), journalTab === 1);
+    buttons.push({ x: px + 88, y: tabY, w: 58, h: 12, fn: () => { journalTab = 1; } });
+    button(px + 150, tabY, 58, 12, tr('meetsTab'), journalTab === 2);
+    buttons.push({ x: px + 150, y: tabY, w: 58, h: 12, fn: () => { journalTab = 2; } });
+    button(px + pw - 42, tabY, 34, 12, tr('close'), false);
     buttons.push({ x: px + pw - 42, y: tabY, w: 34, h: 12, fn: () => { journalOpen = false; } });
     let yy = tabY + 18;
-    const list = journalTab === 0 ? keep : save.notes;
-    if (!list.length) text(journalTab === 0 ? tr('noItems') : tr('noNotes'), px + 12, yy + 4, FONT_BODY, '#6a6478');
-    const maxRows = Math.floor((py + ph - yy - 8) / 12);
-    const rows = list.slice(-maxRows);
-    for (const item of rows) {
-      const lines = wrap('• ' + item, pw - 24, FONT_SMALL).slice(0, 2);
-      for (const l of lines) { text(l, px + 10, yy, FONT_SMALL, '#c8c0a8'); yy += 11; }
-      yy += 2;
+    const bottom = py + ph - 10;
+    if (journalTab === 0) {
+      // the pocket: what Johannes carries right now, each with where it was
+      // found (§46, §146); keepsakes below; collectibles counted (§131)
+      let any = false;
+      if (game) {
+        for (const id of game.inv) {
+          const d = itemDef(id);
+          const label = d.name + (d.found_at ? ' — ' + d.found_at : '');
+          for (const l of wrap('• ' + label, pw - 24, FONT_SMALL).slice(0, 2)) { text(l, px + 10, yy, FONT_SMALL, '#f2ead4'); yy += 11; }
+          yy += 2; any = true;
+        }
+        const col = (save.collectibles || {})[game.ch.id];
+        if (col && col.length) { text(tr('collectCount', { n: col.length }), px + 10, yy, FONT_SMALL, '#a8c8e8'); yy += 14; any = true; }
+        if (any) yy += 4;
+      }
+      if (!any && !keep.length) text(tr('noItems'), px + 12, yy + 4, FONT_BODY, '#6a6478');
+      for (const item of keep.slice(-Math.max(0, Math.floor((bottom - yy) / 13)))) {
+        for (const l of wrap('• ' + item, pw - 24, FONT_SMALL).slice(0, 2)) { text(l, px + 10, yy, FONT_SMALL, '#c8c0a8'); yy += 11; }
+        yy += 2;
+      }
+    } else if (journalTab === 1) {
+      // unfinished business in Johannes' own voice (§119), then the notes,
+      // each styled by its fact class
+      const goal = game ? objectiveText() : '';
+      if (goal) {
+        for (const l of wrap('▸ ' + goal, pw - 24, FONT_SMALL).slice(0, 2)) { text(l, px + 10, yy, FONT_SMALL, '#f4d67c'); yy += 11; }
+        yy += 4;
+      }
+      const list = save.notes.slice(-Math.max(0, Math.floor((bottom - yy) / 13)));
+      if (!list.length && !goal) text(tr('noNotes'), px + 12, yy + 4, FONT_BODY, '#6a6478');
+      for (const item of list) {
+        const c = noteColor(item);
+        for (const l of wrap('• ' + item, pw - 24, FONT_SMALL).slice(0, 2)) { text(l, px + 10, yy, FONT_SMALL, c); yy += 11; }
+        yy += 2;
+      }
+    } else {
+      // people met (§136): a colour swatch from their look, their name, one line
+      const all = Object.values(save.met || {});
+      const list = game ? all.filter(m => m.ch === game.ch.id) : all;
+      if (!list.length) text(tr('noMeets'), px + 12, yy + 4, FONT_BODY, '#6a6478');
+      for (const m of list.slice(-Math.max(0, Math.floor((bottom - yy) / 16)))) {
+        ctx.fillStyle = '#000'; ctx.fillRect(px + 10, yy - 1, 9, 14);
+        ctx.fillStyle = m.look.hair || '#3a2c20'; ctx.fillRect(px + 11, yy, 7, 5);
+        ctx.fillStyle = m.look.cloth || '#5a5a6a'; ctx.fillRect(px + 11, yy + 5, 7, 6);
+        text(m.name, px + 24, yy, FONT_SMALL, '#f2ead4');
+        yy += 9;
+        if (m.line) {
+          for (const l of wrap(m.line, pw - 44, FONT_SMALL).slice(0, 1)) { text(l, px + 24, yy, FONT_SMALL, '#8a8298'); yy += 10; }
+        }
+        yy += 4;
+      }
     }
   }
 
@@ -1621,6 +1884,10 @@
     toast: () => (toast && T <= toastUntil ? toast : ''),
     inv: () => (game ? ['knap'].concat(game.inv) : []),
     flags: () => (game ? Object.keys(game.flags) : []),
+    worn: () => (game ? game.worn.slice() : []),
+    state: () => (game ? { tod: game.tod, weather: game.weather, worn: game.worn.slice(), stuck: game.stuck } : null),
+    collect: () => save.collectibles || {},
+    meets: () => Object.keys(save.met || {}),
     give: (id) => game && give(id),
     flag: (f) => { if (game) game.flags[f] = true; },
     level: () => (game ? { lvl: game.player.lvl, y: Math.round(game.player.y), climbing: !!game.climb } : null),

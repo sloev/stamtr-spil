@@ -104,6 +104,28 @@ that uncertainty rather than inventing a resolution.
       "after": [
         "Du fandt sporet og lod spørgsmålet stå åbent. Det er det sværeste — og det mest rigtige."
       ],
+      "chatter": [
+        [
+          "Grønne lamper — ikke for hyggens skyld. De skærer det gule ud af lyset, så papiret ikke ældes af varmen."
+        ],
+        [
+          "Vi glatter aldrig en side ud med hænderne. Fingre har fugt, og fugt har mening."
+        ],
+        [
+          "Du leder som en, der har lovet nogen noget. Det er den bedste måde at lede på."
+        ]
+      ],
+      "react": [
+        {
+          "if": {
+            "flag": "hylden-set"
+          },
+          "lines": [
+            "Godt, at du tog trappen. Øverste hylde er også arkiv — bare længere væk fra dagens lys."
+          ],
+          "bark_only": true
+        }
+      ],
       "routine": [
         {
           "anim": "write",
@@ -151,6 +173,65 @@ that uncertainty rather than inventing a resolution.
   ],
   "hotspots": [
     {
+      "id": "step-stool",
+      "x": 310,
+      "label": "Trin-trappen",
+      "prompt": "Klatr op ad trin-trappen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "En trin-trappe på hjul, skubbet lidt til side. Arkivets egen genvej til himlen."
+            ]
+          }
+        },
+        {
+          "climb": "trappe",
+          "x": 308
+        }
+      ]
+    },
+    {
+      "id": "top-shelf",
+      "x": 306,
+      "level": "trappe",
+      "kind": "clue",
+      "label": "Øverste hylde",
+      "prompt": "Læs hyldeskiltet øverst",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Hyldeskiltet øverst: AA-SG. Aabenraa-Sønderborg Amt — det nye amtsnavn efter 1. april 1932.",
+              "Og ved siden af: SO-NB. Sønderborg Amt, som det hed før. To skilte, samme gang. Én sag, måske to steder."
+            ]
+          }
+        },
+        {
+          "note": "[FORTOLKNING] Hyldeskiltene afspejler amtsdelingen i rækkerne: Sønderborg Amt (før 1.4.1932) og Aabenraa-Sønderborg Amt (fra 1.4.1932) — amtsdelingen er dokumenteret; selve gangens opstilling er spillets illustration."
+        },
+        {
+          "flag": "hylden-set"
+        }
+      ]
+    },
+    {
+      "id": "stool-down",
+      "x": 306,
+      "level": "trappe",
+      "kind": "door",
+      "label": "Gulvet",
+      "prompt": "Klatr ned",
+      "actions": [
+        {
+          "climb": "ground",
+          "x": 308
+        }
+      ]
+    },
+    {
       "id": "shelves",
       "x": 280,
       "label": "Reolerne",
@@ -172,17 +253,77 @@ that uncertainty rather than inventing a resolution.
       "x": 430,
       "label": "Skuffene",
       "prompt": "Søg i skuffene",
+      "when": [
+        {
+          "if": {
+            "unsolved": "archive",
+            "noflag": "laest-hoejt"
+          },
+          "prompt": "Læs søgeplanen højt for Berit",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Berit krydser armene. 'Før du rører skuffene: læs mig planen op. Hvert trin skal kunne begrundes — hørt med ørerne.'",
+                  "Jeg læser højt: 'Landsarkivet. Registeret til alimentationsjournalen. Journalen. Sagen. Begge amtsdelinger.'",
+                  "'Godt,' siger Berit. 'Nu lyder ruten som noget, du kan stå inde for.'"
+                ]
+              }
+            },
+            {
+              "flag": "laest-hoejt"
+            }
+          ]
+        },
+        {
+          "if": {
+            "unsolved": "archive"
+          },
+          "prompt": "Søg i skuffene",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Berit vender sig mod skuffevæggen og nikker. 'Nu må du gerne spørge skufferne.'"
+                ]
+              }
+            },
+            {
+              "puzzle": "archive"
+            }
+          ]
+        }
+      ],
       "actions": [
         {
           "say": {
             "who": "Johannes",
             "lines": [
-              "Berit vender sig mod skuffevæggen. 'Vis mig ruten,' siger hun. 'Hvert trin skal kunne begrundes.'"
+              "Skuffene er stille nu. Ruten er gået. Spørgsmålet bor stadig åbent."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-lamp",
+      "x": 70,
+      "kind": "clue",
+      "label": "Den grønne lampe",
+      "prompt": "Bøj lampen hen over bordet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Jeg bøjer lampens grønne skærm hen over bordet. Lyset bliver gammeldags og solidt — som en hånd, der holder om papiret."
             ]
           }
         },
         {
-          "puzzle": "archive"
+          "flag": "lampe-taendt"
         }
       ]
     },
@@ -191,13 +332,127 @@ that uncertainty rather than inventing a resolution.
       "x": 90,
       "label": "Læsebordet",
       "prompt": "Undersøg læsebordet",
+      "when": [
+        {
+          "if": {
+            "flag": "lampe-taendt",
+            "noflag": "plan-skitsset"
+          },
+          "prompt": "Læs skitsen i lampens lys",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Under beretningen ligger en blyantsskitse i Berits håndskrift: en pil fra LANDSARKIV til REGISTER, fra REGISTER til JOURNAL, fra JOURNAL til SAG.",
+                  "Ved SAG har hun skrevet — og siden streget over: 'endnu ikke registreret'. Streget er kraftigt. Hun har skrevet det til sig selv først."
+                ]
+              }
+            },
+            {
+              "note": "[FORTOLKNING] Berits blyantsskitse viser ruten: landsarkiv → register til alimentationsjournalen → journalen → sagen. Ved sagen står 'endnu ikke registreret' — skrevet og bevidst streget over af arkivaren selv."
+            },
+            {
+              "flag": "plan-skitsset"
+            }
+          ]
+        },
+        {
+          "if": {
+            "noflag": "lampe-taendt"
+          },
+          "prompt": "Undersøg læsebordet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
+                  "Nedenunder ligger noget smallere — men lampens lys når ikke helt ned i hjørnet. Jeg vil se det i skarp lampe."
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "actions": [
         {
           "say": {
             "who": "Johannes",
             "lines": [
-              "Den grønne lampe varmer papiret. Jeg lægger bedstemors beretning op til side: familieoplysning. Arkivet har ingen stemme her endnu.",
-              "Jeg vil så gerne have et svar. Berit ser det. 'Ønske er ikke en kilde,' siger hun mildt."
+              "Skitse, streget linje, stjernemærke i margen. Berit har tegnet ruten, før jeg spurgte."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "card-catalog",
+      "x": 200,
+      "kind": "ambience",
+      "label": "Katalogskabet",
+      "prompt": "Se på katalogskabet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Hundrede små skuffer med messingskilt: efternavn, efternavn, efternavn. Der er en skuffe til Gedde — jeg kigger alligevel ikke nu.",
+              "Kataloget er en løgnagtig ting: det ligner et svar, men det er kun et kort over, hvor svarene bor."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "copy-machine",
+      "x": 360,
+      "kind": "ambience",
+      "label": "Kopimaskinen",
+      "prompt": "Se på kopimaskinen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "En kopimaskine med en seddel: 'Venligst én kopi ad gangen — også når historien haster.'",
+              "Prisen er skrevet i hånden: 2 kr. per kopi. Nogen har regnet på det."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-label",
+      "x": 344,
+      "kind": "hidden",
+      "label": "Et gammelt hyldeskilt",
+      "prompt": "Se bag kopimaskinen",
+      "collectible": true,
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Bag kopimaskinen hænger et gammelt hyldeskilt i perforeret karton: 'FORSADET — 1949'. Hullet i kassen passer til en krog, der ikke findes mere.",
+              "Jeg beholder det i lommen — et lille bevis på, at selv arkiver flytter rundt på sandet."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-room-window",
+      "x": 560,
+      "kind": "ambience",
+      "label": "Vinduet",
+      "prompt": "Se ud af vinduet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Ude på plænen står en cykel i stativet og venter. Hvorhen? Nogen forsker også i deres egen eftermiddag."
             ]
           }
         }
@@ -214,13 +469,29 @@ that uncertainty rather than inventing a resolution.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Kasser med påskriften 'AFLEVERET'. Et helt sogns papirer, der venter på et nummer i systemet."
+              "Kasser med påskriften 'AFLEVERET'. Et helt sogns papirer, der venter på et nummer i systemet.",
+              "Øverst på én kasse: en blyantsseddel. 'HASTER IKKE — MEN GLEMMES IKKE.'"
             ]
           }
         }
       ]
     }
   ],
+  "levels": {
+    "trappe": {
+      "dy": -30,
+      "min": 284,
+      "max": 336
+    }
+  },
+  "hint": {
+    "nudge": [
+      "Trin-trappen ved reolerne og den grønne lampe har mere at sige end deres størrelse antyder."
+    ],
+    "help": [
+      "Klatr op ad trin-trappen, bøj lampen hen over bordet — og læs søgeplanen højt for Berit, før du må røre skuffene."
+    ]
+  },
   "puzzles": {
     "archive": {
       "type": "route",
