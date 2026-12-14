@@ -282,6 +282,7 @@
       // WP-6 diegetic clock & weather (set only by story actions, never a timer)
       // and WP-7 hint bookkeeping (idle time, scene transitions, fired hints).
       worn: [], tod: (ch.clock && ch.clock.start) || null, weather: (ch.weather && ch.weather.start) || null,
+      uses: {},
       stuck: { idle: 0, trans: 0, fired: {} }
     };
     enterScene('main', 48);
@@ -343,6 +344,28 @@
     }
     else if (a.set_tod) { game.tod = a.set_tod; next(); }
     else if (a.set_weather) { game.weather = a.set_weather; next(); }
+    else if (a.use_up) {
+      // an item that wears out: uses ticks down each time the world spends
+      // it, consumed_on_use empties it at once — the pocket never carries
+      // dead weight (§47)
+      const id = typeof a.use_up === 'string' ? a.use_up : a.use_up.item;
+      if (has(id)) {
+        const d = itemDef(id);
+        if (d.consumed_on_use) {
+          game.inv = game.inv.filter(x => x !== id);
+          showToast(tr('spentToast', { item: d.name }), 2200);
+        } else {
+          const left = (game.uses[id] != null ? game.uses[id] : (d.uses || 1)) - 1;
+          game.uses[id] = left;
+          if (left <= 0) {
+            game.inv = game.inv.filter(x => x !== id);
+            showToast(tr('spentToast', { item: d.name }), 2200);
+          } else showToast(tr('usesLeft', { item: d.name, n: left }), 2200);
+        }
+        resetStuck();
+      }
+      next();
+    }
     else if (a.noise) {
       // A diegetic sound event: one hear-handler in the scene answers it once,
       // spoken as an overheard line; its own actions may chain on (a flag, an fx).
@@ -688,6 +711,21 @@
           return;
         }
         say(r.who || npc.name, r.lines || ['…'], () => runActions((r.actions || []).slice(), 0));
+        return;
+      }
+      // Refusals teach (§36): carrying something addressed to someone else,
+      // the wrong listener says so — the item stays in the pocket until it
+      // reaches the person it is meant for.
+      const wrongId = game.inv.find(id => {
+        const g = itemDef(id).give_only_to;
+        if (!g) return false;
+        const to = typeof g === 'string' ? g : g.npc;
+        return to && to !== npc.id;
+      });
+      if (wrongId) {
+        const d = itemDef(wrongId);
+        const lines = d.give_only_to.lines ? [].concat(d.give_only_to.lines) : [tr('refuseItem', { item: d.name })];
+        say(npc.name, lines, done);
         return;
       }
       let lines;
@@ -1788,7 +1826,10 @@
       if (game) {
         for (const id of game.inv) {
           const d = itemDef(id);
-          const label = d.name + (d.found_at ? ' — ' + d.found_at : '');
+          let label = d.name + (d.found_at ? ' — ' + d.found_at : '');
+          if ((game.worn || []).indexOf(id) >= 0) label += ' · ' + tr('wornTag');
+          else if (d.wearable) label += ' · ' + tr('wearableTag');
+          if (d.uses > 1) { const left = game.uses[id] != null ? game.uses[id] : d.uses; label += ' · ' + tr('usesCount', { n: left }); }
           for (const l of wrap('• ' + label, pw - 24, FONT_SMALL).slice(0, 2)) { text(l, px + 10, yy, FONT_SMALL, '#f2ead4'); yy += 11; }
           yy += 2; any = true;
         }

@@ -40,7 +40,7 @@ EXTERIOR_ROOMS = {"farm", "street", "coast", "lango", "nordenbro", "dalsgaard"}
 ALLOWED_CRITTERS = {"hen", "cat", "dog", "horse", "cow", "sheep", "goose"}
 ALLOWED_SPOT_KINDS = {"clue", "ambience", "door", "secret", "vista", "hidden", "overhear"}   # secret/hidden: no marker
 ACTION_KEYS = {"say", "puzzle", "note", "goto", "give", "take", "flag", "climb", "fx",
-               "wear", "unwear", "hand_over", "set_tod", "set_weather", "noise"}
+               "wear", "unwear", "hand_over", "set_tod", "set_weather", "noise", "use_up"}
 COND_KEYS = {"has", "lacks", "flag", "noflag", "solved", "unsolved", "met",
              "worn", "not_worn", "tod", "weather", "present", "absent", "witness",
              "scene", "not_scene", "empty_hands"}
@@ -269,6 +269,10 @@ def parse_chapter(path: Path) -> dict:
                         flags_set.add(ho["flag"])
             if "set_tod" in a and (tods is None or a["set_tod"] not in tods):
                 fail(f"{where}: '{owner}' set_tod '{a['set_tod']}' is not in the chapter's clock.tods")
+            if "use_up" in a:
+                uid = a["use_up"] if isinstance(a["use_up"], str) else (a["use_up"] or {}).get("item") if isinstance(a["use_up"], dict) else None
+                if not isinstance(uid, str) or uid not in items:
+                    fail(f"{where}: '{owner}' use_up must name an item from the chapter's 'items'")
             if "set_weather" in a and (wx_states is None or a["set_weather"] not in wx_states):
                 fail(f"{where}: '{owner}' set_weather '{a['set_weather']}' is not in the chapter's weather.states")
             if "noise" in a:
@@ -400,11 +404,20 @@ def parse_chapter(path: Path) -> dict:
                 if "flag" in R:
                     flags_set.add(R["flag"])
         if "give_only_to" in it:
-            for nid in it["give_only_to"]:
-                if nid not in npc_ids:
-                    fail(f"{name}: item '{iid}' give_only_to names unknown npc '{nid}'")
+            g = it["give_only_to"]
+            if isinstance(g, dict) and set(g) - {"npc", "lines"}:
+                fail(f"{name}: item '{iid}' give_only_to may only use npc/lines")
+            to = g if isinstance(g, str) else (g or {}).get("npc") if isinstance(g, dict) else None
+            if not isinstance(to, str) or not to or to not in npc_ids:
+                fail(f"{name}: item '{iid}' give_only_to must name a known npc (string or {{npc, lines}})")
+            if isinstance(g, dict) and "lines" in g and (not isinstance(g["lines"], list) or not all(isinstance(x, str) and x for x in g["lines"])):
+                fail(f"{name}: item '{iid}' give_only_to lines must be a list of lines")
         if "wearable" in it and it["wearable"] is not True:
             fail(f"{name}: item '{iid}' wearable must be true")
+        if "uses" in it and (not isinstance(it["uses"], int) or isinstance(it["uses"], bool) or it["uses"] < 1):
+            fail(f"{name}: item '{iid}' uses must be an integer >= 1")
+        if "consumed_on_use" in it and it["consumed_on_use"] is not True:
+            fail(f"{name}: item '{iid}' consumed_on_use must be true")
     for iid in items:
         if iid not in gives and iid not in combine_results:
             fail(f"{name}: item '{iid}' is never given to Johannes")
