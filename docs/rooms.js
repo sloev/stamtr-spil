@@ -580,10 +580,11 @@
       for (let r = 0; r < (w >> 1) + 2; r++) band(ctx, cx - r - 1, dy - (w >> 1) - 2 + r, (r + 1) * 2, 1, r === 0 || r === (w >> 1) + 1 ? R.d : (R.snow && r < 3 ? '#e4e6ee' : R.c));
     }
   }
-  function house(ctx, V, wx, P) {
-    const x = Math.round(wx - V.cam), wl = V.wl, W = P.w, H = P.h;
-    const lw = P.lean ? P.lean.w : 0;
+  function house(ctx, V, wx, P0) {
+    const x = Math.round(wx - V.cam), wl = V.wl, W = P0.w, H = P0.h;
+    const lw = P0.lean ? P0.lean.w : 0;
     if (x - lw - 40 > V.w || x + W + lw + 40 < 0) return;
+    const LT0 = lightOf(V), P = LT0 ? rampHouse(P0, LT0) : P0;
     const wallY = wl - H, seed = wx * 0.37, R = P.roof, RH = R.h;
     const full = (W >> 1) + (R.over != null ? R.over : 6), cx = x + (W >> 1);
     const yTop = wallY - RH + (R.sink != null ? R.sink : 2);
@@ -651,7 +652,73 @@
     });
     if (P.front) P.front(ctx, V, x, wallY, wl, yTop);
     yardBits(ctx, V, gx0, gx1, wl, P.yard || {}, seed);
+    if (!V.noSnow && (R.snow || (P.yard && P.yard.snow))) settleSnow(ctx, V, wx, P0);
     if (LT) { lightPass(ctx, V); V.lit = null; }
+  }
+
+  /* In a lit scene a material's dark and light tones are steps on its own
+     ramp (toward the scene's shadow and light colours) instead of the
+     hand-picked ones, so every building shares one shading logic. */
+  const RAMPED = new WeakMap();
+  function tone(c, LT, step) {
+    if (!c || c[0] !== '#' || c.length !== 7) return c;
+    return hexLerp(c, step < 0 ? LT.shadow : LT.light, Math.min(0.9, Math.abs(step) * LIGHT_STEP * (LT.str || 1)));
+  }
+  function rampMat(M, LT, keepD) {
+    if (!M || !M.c) return M;
+    const o = Object.assign({}, M);
+    if (!keepD) o.d = tone(M.c, LT, -1);
+    o.l = tone(M.c, LT, 1);
+    return o;
+  }
+  function rampHouse(P, LT) {
+    let byLight = RAMPED.get(P);
+    if (!byLight) { byLight = new Map(); RAMPED.set(P, byLight); }
+    let Q = byLight.get(LT);
+    if (Q) return Q;
+    Q = Object.assign({}, P);
+    Q.wall = rampMat(P.wall, LT);
+    Q.roof = Object.assign(rampMat(P.roof, LT), P.roof.ridge ? { ridge: tone(P.roof.c, LT, -2) } : {});
+    if (P.chim) Q.chim = P.chim.map((c) => rampMat(c, LT));
+    if (P.dormers) Q.dormers = P.dormers.map((D) => D.wall ? Object.assign({}, D, { wall: rampMat(D.wall, LT) }) : D);
+    if (P.lean && P.lean.roof) Q.lean = Object.assign({}, P.lean, { roof: rampMat(P.lean.roof, LT), wall: rampMat(P.lean.wall, LT) });
+    byLight.set(LT, Q);
+    return Q;
+  }
+
+  /* Snow settles on every edge that faces up: ridges, chimney caps, dormers,
+     lean-tos, barrels and benches. The building is drawn once, unlit, on a
+     clear canvas; wherever it has a pixel with nothing above it, snow lies,
+     two pixels deep where the surface runs flat. Cached per building. */
+  const SNOWTOPS = new Map();
+  let snowCv = null;
+  function settleSnow(ctx, V, wx, P) {
+    const key = P;
+    let tops = SNOWTOPS.get(key);
+    if (!tops || tops.wl !== V.wl) {
+      const M = 50, Wd = P.w + (P.lean ? P.lean.w : 0) * 2 + M * 2, Hd = V.wl + 4;
+      if (!snowCv) snowCv = document.createElement('canvas');
+      snowCv.width = Wd; snowCv.height = Hd;
+      const c2 = snowCv.getContext('2d', { willReadFrequently: true });
+      const V2 = Object.assign({}, V, { cam: wx - M - (P.lean ? P.lean.w : 0), w: Wd, h: Hd, chapterId: '', noSnow: true, t: 0, lit: null });
+      house(c2, V2, wx, Object.assign({}, P, { lit: false, smoke: false, yard: Object.assign({}, P.yard, { snow: false, g1: '#000000', g2: '#000000' }) }));
+      const d = c2.getImageData(0, 0, Wd, Hd).data, A = (x, y) => y >= 0 && d[(y * Wd + x) * 4 + 3] > 200;
+      const list = [];
+      for (let y = 1; y < V.wl - 1; y++) for (let x = 1; x < Wd - 1; x++) {
+        if (!A(x, y) || A(x, y - 1)) continue;
+        const flat = A(x - 1, y) && !A(x - 1, y - 1) && A(x + 1, y) && !A(x + 1, y - 1);
+        list.push(x - M - (P.lean ? P.lean.w : 0), y, flat ? 2 : 1);
+      }
+      tops = { wl: V.wl, list };
+      SNOWTOPS.set(key, tops);
+    }
+    const ox = Math.round(wx - V.cam), L = tops.list;
+    for (let i = 0; i < L.length; i += 3) {
+      const x = ox + L[i], y = L[i + 1];
+      if (x < -1 || x > V.w) continue;
+      band(ctx, x, y - 1, 1, 1, '#f2f4fa');
+      band(ctx, x, y, 1, L[i + 2], L[i + 2] > 1 ? '#e2e6f0' : '#d4d8e6');
+    }
   }
   // The outline facing the light catches it; the far edge falls into shade.
   function rimRow(V, LT, x0, x1, y, h) {
@@ -1335,6 +1402,26 @@
       const c = cx + sd * 2, d = cx + sd * (half + len - 3);
       if ((d - c) * sd > 0) lightSpan(V, wl - 2, Math.min(c, d), Math.max(c, d), -1);
     }
+    lightPass(ctx, V); V.lit = null;
+  }
+  // A figure catches the light on the side it comes from (and on top when the
+  // sun is high) and falls into shade on the far edge. d: RGBA of the figure
+  // alone, W×H, placed at screen X, Y.
+  function litFigure(ctx, V, X, Y, W, H, d) {
+    const LT = lightOf(V);
+    if (!LT) return;
+    LT.ops = LT.ops || []; LT.ops.length = 0; V.lit = LT;
+    const side = Math.round(Math.abs(LT.v[0]) * 2.4), from = LT.v[0] < 0 ? -1 : 1, top = LT.v[1] > 0.75;
+    const A = (x, y) => d[(y * W + x) * 4 + 3] > 128;
+    for (let y = 0; y < H; y++) {
+      let a = -1, b = -1;
+      for (let x = 0; x < W; x++) if (A(x, y)) { if (a < 0) a = x; b = x; }
+      if (a < 0) continue;
+      const near = from < 0 ? a : b, far = from < 0 ? b : a;
+      if (side) lightSpan(V, Y + y, X + near, X + near + 1, side);
+      if (far !== near) lightSpan(V, Y + y, X + far, X + far + 1, -1);
+    }
+    if (top) for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (A(x, y)) { lightSpan(V, Y + y, X + x, X + x + 1, 1); break; }
     lightPass(ctx, V); V.lit = null;
   }
   function critterSize(type) {
@@ -3255,5 +3342,5 @@
     band(ctx, 0, V.wl - 8, V.w, 2, '#17101c');
   }
 
-  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
+  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, litFigure: litFigure, lightOf: lightOf, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
 })();

@@ -262,9 +262,20 @@ one direction, round to a few steps, and keep edges pixel-exact.
   writes a colour and a greyscale contact sheet plus a colour count. Use the
   greyscale sheet to check that buildings and people read without colour.
 
-Still open: the hand-picked `d`/`l` tones in building configs could become
-ramp steps; snow could settle on upward faces (sills, ledges) from the light's
-`y`; NPC and Johannes sprites are not lit, only shadowed.
+- **Ramp tones [FIXED].** In a lit scene `rampHouse()` replaces each
+  material's hand-picked dark and light tone (walls, roofs, ridges,
+  chimneys, dormer walls, lean-tos) with steps on its own ramp: one step
+  toward the scene's shadow colour for `d`, one toward its light for `l`,
+  two down for a ridge. Unlit scenes keep the configs as written.
+- **Settling snow [FIXED].** Snowy buildings (`roof.snow` or `yard.snow`)
+  get snow on every edge with nothing above it: ridges, chimney caps,
+  dormers, lean-tos, barrels and benches; two pixels deep where the surface
+  runs flat. `settleSnow()` finds those edges by drawing the building once,
+  unlit, on a clear canvas, and caches them per building.
+- **Lit figures [FIXED].** Johannes, the NPCs and the animals catch the light
+  on the side it comes from, on their heads when the sun is high, and fall
+  into shade on the far edge (`litFigure()`; the engine's `drawLit()` draws
+  each figure once more on a scratch canvas to learn its outline).
 
 ## Rules this work follows
 
