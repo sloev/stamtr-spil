@@ -142,7 +142,8 @@ has not been read as an image. All of it stays uafklaret in the research.
     "[DOKUMENTERET] Moderen Frederikke Christiane Fischer døde 28.2.1787 i Fredrikstad; farens anden vielse med hendes søster Øllegaard Sophie Fischer 15.12.1789 (DBL, H.C. Gedde). Derfor er fødselsåret 1788 umuligt — Anker 1885 og Norske Slægter 1912 er uforenelige med dokumenteret moderskab (claim ove-samuel-gedde-1788-excluded-by-maternal-chronology).",
     "[FORTOLKNING] Fødselsdatoen står ikke i dåbsindførslen. 28. maj 1778 (nekrologen 1843, s. 24–25; Liebe/Borgstrøm) passer med en dåb ca. en uge senere; Harbou 1897's 28. februar er nu usandsynlig. Konflikten registreres som kildekonflikt — den slettes ikke stille (claim fredrikstad-1778-ove-samuel-gedde-daab).",
     "[DOKUMENTERET] Moderens egen dåb: Toten ministerialbok 1734–1751, døpte 1745, s. 207: «Döbt d. 4 Nov Lieut. Fischers D[atter] Friderica Christiana» — fadder «Fru Major Heusner» (Anna Sophie Gedde, gift med oberst C. F. Heusner 1740). Moderens navn Øllegaar Sophie står i margen; hendes fødenavn står IKKE i indførslen (claim fischer-gedde-toten-1745-hirsch).",
-    "[FORTOLKNING] «Frue Majorinne Fischer» og «Fröken Fischer» ved dåben 1778 er sandsynligvis moderens mor og en ugift søster; søsteren kan være Øllegaard, farens senere anden hustru. Blyantsnoten i Hirsch (Anna Sophie Gedde som datter af Frederik Wilhelm Gedde) er en arbejdshypotese — ikke dokumenteret slægtskab."
+    "[FORTOLKNING] «Frue Majorinne Fischer» og «Fröken Fischer» ved dåben 1778 er sandsynligvis moderens mor og en ugift søster; søsteren kan være Øllegaard, farens senere anden hustru. Blyantsnoten i Hirsch (Anna Sophie Gedde som datter af Frederik Wilhelm Gedde) er en arbejdshypotese — ikke dokumenteret slægtskab.",
+    "[FORTOLKNING] Reolens tre-leds kode, oplæsningen til Berit, den pressede ahorn og de fire stakke/porte er scenesat gameplay — arkivfakta (uddraget, kronologien, tryktraditionerne, side 440, fadderækken, Toten-sporet) er uforandrede. Ordre-gåden er konverteret til verden: modalbelastningen falder fra tre til to formelle gåder (route + match), og sporets rækkefølge (uddrag → tryk → kronologi → original) læses nu i rummet."
   ],
   "npcs": [
     {
@@ -166,6 +167,27 @@ has not been read as an image. All of it stays uafklaret in the research.
         { "anim": "write", "t": 4, "face": -1 },
         { "walk": 170 },
         { "wait": 3 }
+      ],
+      "react": [
+        {
+          "if": {
+            "flag": "side440-laest",
+            "noflag": "side440-fremlagt"
+          },
+          "lines": [
+            "Johannes læser indførslen højt — ord for ord, med tvivlstegnene intakte: «d. 4 … Kaldet Ove Samuel.»",
+            "Berit lytter uden at røre papiret. 'Originalen taler, når den læses højt. Citatet er modtaget — nu kan kilderne matches.'"
+          ],
+          "actions": [
+            {
+              "flag": "side440-fremlagt"
+            }
+          ]
+        }
+      ],
+      "chatter": [
+        "Folioreolens kode? Tre led: uddraget, kronologien, traditionerne. Kildekritik er husets kodeord — tre stemmer før døren går op.",
+        "Læs originalindførslen højt, når du har den. Uddrag blev lavet af mennesker; originalen er bogens egen stemme."
       ]
     }
   ],
@@ -178,6 +200,24 @@ has not been read as an image. All of it stays uafklaret in the research.
   ],
   "hotspots": [
     {
+      "id": "laesepulten",
+      "x": 100,
+      "kind": "ambience",
+      "label": "Læsepulten ved vinduet",
+      "prompt": "Se på læsepulten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "En hældende pult med to clips og en kæde — til de bind, der ikke må forlade bordet.",
+              "Kæden er kort. Bøgerne herinde er lange — det er hele forskellen."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "udtraeket",
       "x": 120,
       "label": "Uddraget, der tog fejl",
@@ -188,36 +228,100 @@ has not been read as an image. All of it stays uafklaret in the research.
             "who": "Johannes",
             "lines": [
               "«Ove Samuel er ikke blandt børnene i Fredrikstad.» Én linje, der har sendt forskningen på afveje — fordi den byggede på et udtræk.",
-              "Et registerudtræk er det, nogen har skrevet ned fra et register. Originalen er selve bogen. I dag kan forskellen aflæses."
+              "Et registerudtræk er det, nogen har skrevet ned fra et register. Originalen er selve bogen. I dag kan forskellen aflæses.",
+              "Én stemme til reolens kode: uddraget er nu talt."
             ]
           }
         },
         {
           "note": "[FORTOLKNING] Det tidligere notat byggede på et registerudtræk og er nu afkræftet af originalministerialbogen (claim fredrikstad-1778-ove-samuel-gedde-daab)."
+        },
+        {
+          "flag": "token-udtraek"
+        }
+      ]
+    },
+    {
+      "id": "reglerne",
+      "x": 185,
+      "kind": "ambience",
+      "label": "Læsesalens regler",
+      "prompt": "Læs husets regler",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Regel 7: Blyanter tilladt. Regel 8: Blyanter skal kunne tilgives deres tandslid.",
+              "Regel 9, undertiden understreget: «Uddrag er ikke originaler.» Husets vigtigste regel står som nummer ni."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trykhaelderne",
+      "x": 230,
+      "label": "Trykhæderne",
+      "prompt": "Læs de trykte traditioner",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Nekrologen 1843 (s. 24–25): født 28. maj 1778. Anker 1885 og Norske Slægter 1912: født 28. maj 1788. Trykket slutter sig til årstal — og de to traditioner er uenige med hundrede år.",
+              "1788-traditionen er mere end forkert: moderen døde 28. februar 1787. Trykhæder beviser traditioner — ikke fødsler.",
+              "Én stemme til reolens kode: traditionerne er nu talt."
+            ]
+          }
+        },
+        {
+          "flag": "token-tradition"
         }
       ]
     },
     {
       "id": "kronologien",
-      "x": 240,
+      "x": 275,
       "label": "Moderens kronologi",
-      "prompt": "Sortér sporets rækkefølge",
+      "prompt": "Gennemgå kronologien",
       "actions": [
         {
           "say": {
             "who": "Johannes",
             "lines": [
               "Moderen døde 28. februar 1787. Faren giftede sig igen 15. december 1789 — med hendes søster.",
-              "Prøv at sætte et barn i 1788 ind i den kronologi. Det passer ikke. Uanset hvad trykket siger."
+              "Prøv at sætte et barn i 1788 ind i den kronologi. Det passer ikke. Uanset hvad trykket siger.",
+              "Én stemme til reolens kode: kronologien er nu talt."
             ]
           }
         },
-        { "puzzle": "sporets-raekkefoelge" }
+        {
+          "flag": "token-kronologi"
+        }
+      ]
+    },
+    {
+      "id": "samlingens-hylder",
+      "x": 320,
+      "kind": "ambience",
+      "label": "Samlingens hylder",
+      "prompt": "Se på samlingens hylder",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Ministerialbøger i stramme rækker: Fredrikstad, Fredrikshald, Fredrikstad landsogn. Tre hundrede år af navne, skrevet med samme rolige hånd.",
+              "Hylderne viser, hvad samlingen har. Søgningen viser, hvad den kan bevise. To forskellige ting."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "arkivsogningen",
-      "x": 360,
+      "x": 365,
       "label": "Arkivsøgningen",
       "prompt": "Søg i Digitalarkivet",
       "actions": [
@@ -225,17 +329,41 @@ has not been read as an image. All of it stays uafklaret in the research.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Fredrikstad prestekontor. Ministerialbok 1750–1804. Hvilken årgang? Hvilket billede?",
-              "Søgningen skal føres derhen, hvor indførslen står — ikke derhen, hvor traditionen troede, den var."
+              "Reolen med ministerialbøgerne er låst for bestilling — husets kode er et tre-leds kodeord, sagent fra kilderne selv.",
+              "«Uddrag — kronologi — tradition»: tre stemmer skal talle, før døren går op. Læs uddraget, kronologien og trykhæderne."
             ]
           }
-        },
-        { "puzzle": "arkivsogningen" }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": [
+              "token-udtraek",
+              "token-kronologi",
+              "token-tradition"
+            ]
+          },
+          "prompt": "Søg i Digitalarkivet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Reolens kode er talt: uddraget, kronologien, traditionerne. Døren til folioreolen glider op.",
+                  "Fredrikstad prestekontor. Ministerialbok 1750–1804. Hvilken årgang? Hvilket billede?",
+                  "Søgningen skal føres derhen, hvor indførslen står — ikke derhen, hvor traditionen troede, den var."
+                ]
+              }
+            },
+            { "puzzle": "arkivsogningen" }
+          ]
+        }
       ]
     },
     {
       "id": "ministerialbogen",
-      "x": 470,
+      "x": 415,
       "label": "Indførslen på side 440",
       "prompt": "Aflæs dåbsindførslen",
       "actions": [
@@ -243,17 +371,110 @@ has not been read as an image. All of it stays uafklaret in the research.
           "say": {
             "who": "Johannes",
             "lines": [
-              "«d. 4 Döbt hr Major Hans Christopher Geddes og Fruees Fridricha Christiana Ge[ddes] — F[ødte] B[arn]: Kaldet Ove Samuel.»",
-              "Fire kilder, fire synsvinkler. Hver kilde beviser noget forskelligt — og noget forskelligt usikkert."
+              "Folioreolen er lukket — og indførslen på side 440 venter derinde, i årgangsbinderne.",
+              "Husets kode er et tre-leds kodeord: «uddrag — kronologi — tradition». Læs de tre stemmer først."
             ]
           }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": "side440-fremlagt"
+          },
+          "prompt": "Match kilderne",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "«d. 4 Döbt hr Major Hans Christopher Geddes og Fruees Fridricha Christiana Ge[ddes] — F[ødte] B[arn]: Kaldet Ove Samuel.»",
+                  "Fire kilder, fire synsvinkler. Hver kilde beviser noget forskelligt — og noget forskelligt usikkert."
+                ]
+              }
+            },
+            { "puzzle": "kilderne" }
+          ]
         },
-        { "puzzle": "kilderne" }
+        {
+          "if": {
+            "flag": "side440-laest"
+          },
+          "prompt": "Læs indførslen højt",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Indførslen står åben foran mig. Berit venter ved sit bord — og kildekritik er socialt: citatet tælles først, når det er læst højt."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "solved": "arkivsogningen"
+          },
+          "prompt": "Aflæs dåbsindførslen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Bilde 231, trykt side 440: «d. 4 Döbt hr Major Hans Christopher Geddes og Fruees Fridricha Christiana Ge[ddes] — F[ødte] B[arn]: Kaldet Ove Samuel.»",
+                  "Dagstallet læst som 4; 14 kan ikke udelukkes (foregående indførsel 15. maj, næste 17. juni). Moderens efternavn er afkortet: «Ge…».",
+                  "Jeg skriver afskriften — diplomatisk, med tvivlstegnene intakte. Den skal læses højt for Berit, før nogen accepterer den."
+                ]
+              }
+            },
+            {
+              "flag": "side440-laest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kortreolen",
+      "x": 460,
+      "kind": "ambience",
+      "label": "Kortreolen",
+      "prompt": "Se på kortreolen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Et gammelt stik over Fredrikstad: voldene, elven, kirkens tårn.",
+              "Kortet viser, hvor byen stod — dåbsindførslen viser, hvem der blev døbt i den. To forskellige ting, begge vigtige."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hyldehullet",
+      "x": 500,
+      "kind": "hidden",
+      "collectible": true,
+      "label": "I hyldehullet mellem årgangene",
+      "prompt": "Se i hyldehullet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Mellem 1777- og 1779-bindene, i et hul bag ryggene: et presset ahornblad, brunt og skørt — en tidligere læser har lagt det her som bogmærke.",
+              "Jeg lader det ligge, hvor det bor. Nogen har ventet her på samme side som mig. Nogle ting tælles uden at flytte."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "fadderraekken",
-      "x": 545,
+      "x": 540,
       "label": "Fadderækken",
       "prompt": "Læs fadderækken",
       "actions": [
@@ -375,31 +596,6 @@ has not been read as an image. All of it stays uafklaret in the research.
       "note": "[DOKUMENTERET] Søgerute: Fredrikstad prestekontor, Ministerialbok nr. 2 (1750–1804), døpte 1778, trykt s. 440, Digitalarkivet kb 7448, bilde 231 (claim fredrikstad-1778-ove-samuel-gedde-daab).",
       "successWho": "Johannes"
     },
-    "sporets-raekkefoelge": {
-      "type": "order",
-      "title": "Sådan blev 1788 afkræftet",
-      "brief": "Læg forskningens spor i rækkefølge — fra notatet til originalen.",
-      "wrongFeedback": "Rækkefølgen passer ikke. Følg sporet: notat, tryk, kronologi, original.",
-      "rounds": [
-        {
-          "prompt": "Fra det gamle notat til dåben i originalen.",
-          "cards": [
-            { "id": "s1", "label": "Registerudtrækket: «ikke blandt børnene i Fredrikstad»" },
-            { "id": "s2", "label": "Trykte traditioner: nekrolog 1843 siger 1778; Anker 1885 og Steffens 1912 siger 1788" },
-            { "id": "s3", "label": "Kronologien: moderen død 28.2.1787, far gift igen 15.12.1789 — 1788 umulig" },
-            { "id": "s4", "label": "Originalministerialbogen: dåb læst i juni 1778, forældrene dokumenteret" }
-          ],
-          "solution": ["s1", "s2", "s3", "s4"],
-          "wrongFeedback": "Tjek sporet igen: uddrag → trykte årstal → moderens kronologi → original."
-        }
-      ],
-      "success": [
-        "Uddraget tog fejl. De trykte kilder var uenige. Kronologien udelukkede 1788. Og originalbogen lukkede sagen om ÅRSTALLET.",
-        "Kun datoen venter stadig på sin kilde."
-      ],
-      "note": "[DOKUMENTERET] Sporet ifølge forskningsnoterne fredrikstad-1778-ove-samuel-gedde-daab og ove-samuel-gedde-1788-excluded-by-maternal-chronology: udtræk → trykte 1778/1788-konflikter → moderens kronologi → dåb dokumenteret juni 1778.",
-      "successWho": "Johannes"
-    },
     "kilderne": {
       "type": "match",
       "title": "Hver kilde beviser hver sit",
@@ -431,7 +627,7 @@ has not been read as an image. All of it stays uafklaret in the research.
   "final": {
     "x": 585,
     "label": "Udgangen",
-    "requires": ["arkivsogningen", "sporets-raekkefoelge", "kilderne"],
+    "requires": ["arkivsogningen", "kilderne"],
     "lockedSay": [
       "Berit lægger blyanten ned. 'Originalen først,' siger hun. 'Året er på plads — resten venter på sin kilde.'"
     ],
@@ -439,6 +635,14 @@ has not been read as an image. All of it stays uafklaret in the research.
       "Uddraget sagde nej. Originalen siger ja: Ove Samuel Gedde, døbt i Fredrikstad i juni 1778, søn af major Hans Christopher Gedde og Frederikke Christiana Fischer.",
       "Årstallet er nu dokumenteret. Datoen forbliver afledt — 28. maj mod 28. februar, med konflikten bevaret.",
       "Og fadderækken? Den dokumenterer et netværk. Slægtskab er en anden opgave — med andre kilder."
+    ]
+  },
+  "hint": {
+    "nudge": [
+      "Reolens kode har tre led, og originalen skal læses højt: uddraget, kronologien og traditionerne åbner folioreolen — så står Berit klar til at lytte."
+    ],
+    "help": [
+      "Læs uddraget, kronologien og trykhæderne (tre stemmer), så åbner arkivsøgningen; følg rutens serie → årgang → billede, aflæs side 440, og læs indførslen højt for Berit — først så kan kilderne matches. Ahornbladet i hyldehullet tæller, men ændrer intet."
     ]
   },
   "critters": [

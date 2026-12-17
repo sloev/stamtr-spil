@@ -6365,7 +6365,7 @@ window.SPOR_CHAPTERS = [
   "place": "Arkivet",
   "date": "nutiden — kilder 1249–1897",
   "room": "archive",
-  "worldWidth": 580,
+  "worldWidth": 640,
   "objective": "Match dokumenterne med det, de faktisk beviser — og find loftet over slægtens dybeste gren.",
   "intro": [
    "Tilbage i læsesalen. Samme grønne lampevarme, samme duft af gammelt papir. Denne gang hedder sagen: von Kleist — træets dybeste gren.",
@@ -6388,7 +6388,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Huset von Kleist første omtale 1289 (Klest de Densin og broderen Prissebur) — i en omstridt formulering. Conradus og Bertoldus Clest nævnes som brødre 1249, igen 1254 og 1269; deres forbindelse til Muttrin-linjen er ikke påvist. 1364: Prissebur kaldet Klest von Muttrin (teksten bygger på senere afskrifter). Lensbrev 13.4.1477: Pribbeslaw af Muttrin som far til Reimer og Bartes; senere slægtsgenealogi siger Hans af Tychow. Begge traditioner gengives; den samtidige 1477-tekst vejer tungest. Familieoptegnelse ca. 1555–1560, udvidet 1576; de mellemliggende led er ikke alle uafhængigt dokumenteret.",
    "[FORTOLKNING] Middelalderloftet: Harbous linje for den danske Muttrin-gren stopper i praksis ved 1500-tallet (Veit/Joachim i Köslin, Christian III's tjeneste 1546, Gross Dubberow 1577). Ingen original indførsel i sporet er endnu afskrevet — Vor Frelsers 1705-dåb, Rendsburg 1743, vielsen 1770 og Ove Samuels dåb mangler alle i original.",
    "[FAMILIEOPLYSNING] Plejeforholdet på Herlufmagle: Paula Mathilde Christle Gedde voksede op hos mosteren Christine Sophie von Kleist og præsten dr.theol. Edvard Snedorph Hammer. Sønnens mellemnavn — Edvard Hammer Gedde — ærer plejefaderen. Registreret som husstands-/plejeforhold, ikke biologisk forældreskab.",
-   "[DOKUMENTERET] Adelsslægten Gjedde (Torstein Lauridsen 1455 → Ove Gjedde 1594–1660 → mandslinjen uddød 1848) er en anden slægt end den borgerlige officersfamilie Gedde. Danmarks Adels Aarbog 1894, s. 123: påstanden om, at ritmester Christian Giedde var Ove Gjeddes brodersøn, var 'absolut urigtig'; Store norske leksikon advarer om, at den nulevende norske Gedde-slægt sandsynligvis ikke hører til den uddøde adelsslægt."
+   "[DOKUMENTERET] Adelsslægten Gjedde (Torstein Lauridsen 1455 → Ove Gjedde 1594–1660 → mandslinjen uddød 1848) er en anden slægt end den borgerlige officersfamilie Gedde. Danmarks Adels Aarbog 1894, s. 123: påstanden om, at ritmester Christian Giedde var Ove Gjeddes brodersøn, var 'absolut urigtig'; Store norske leksikon advarer om, at den nulevende norske Gedde-slægt sandsynligvis ikke hører til den uddøde adelsslægt.",
+   "[FORTOLKNING] Læselampen, hyldespalten, bindetråden, låsearmen, planken og nøglen er scenesat gameplay for at gøre kildekritikken til noget, man gør med hænderne — ikke dokumenterede hændelser i Rigsarkivet. Den fejlplacerede Muttrin-protokol er en scenesat anomali. Alle dokumenterede fakta (1289/1249-omtalerne, lensbrevet 1477, vielsesbroen, plejeforholdet, Adelsårbogen) er uforandrede."
   ],
   "npcs": [
    {
@@ -6432,6 +6433,10 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ],
+    "chatter": [
+     "Muttrin-stakken er de blødere bind — nogen har slået dem op tit. Eftertragtelse sætter spor, også i papir.",
+     "Lampen? Tænd den bare. Middelalder læses bedst i varmt lys — og under kerneskuddet af en god blyant."
     ]
    }
   ],
@@ -6458,6 +6463,44 @@ window.SPOR_CHAPTERS = [
    }
   ],
   "hotspots": [
+   {
+    "id": "laese-lampen",
+    "x": 90,
+    "label": "Læse lampen",
+    "prompt": "Tænd lampen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Grøn lampeskærm, gammel afbryder — læsesalens faste inventar. Jeg skruer op for spolen.",
+        "Lys på bordet. Middelalderen lader sig ikke aflæse i skyggen — og lensbrevet ligger i den mørkeste krog."
+       ]
+      }
+     },
+     {
+      "flag": "lampe-taendt"
+     }
+    ]
+   },
+   {
+    "id": "kortskabet",
+    "x": 180,
+    "kind": "ambience",
+    "label": "Kortskabet",
+    "prompt": "Se i kortskabet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Pommern-kort i tre generationers folder — hvergeneration har foldet dem forkert på sin egen måde.",
+        "Kort viser, hvor godserne lå. De beviser ikke, hvem der arvede dem. Det er den skelnen, dagen handler om."
+       ]
+      }
+     }
+    ]
+   },
    {
     "id": "urkunde-1289",
     "x": 140,
@@ -6486,14 +6529,30 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "Lensbrevet af 13. april 1477 navngiver Pribbeslaw af Muttrin som far til Reimer og Bartes.",
-        "Den senere slægtsgenealogi siger: Hans af Tychow. To traditioner, to fædre. Den samtidige tekst vejer tungest — men begge får lov at stå, begge er en reel del af slægtens genealogi.",
-        "Og en familieoptegnelse fra ca. 1555–1560, udvidet i 1576, førte Muttrin-linjen tilbage til Prissebur. De mellemliggende led er ikke alle uafhængigt dokumenteret."
+        "Bredt ud i skyggen ved protokolkassen: pergament, en linje got-minuskler — og blyantsstreger, der flyder sammen uden lys.",
+        "Det er 1477-papiret. Jeg kan ikke aflæse det herfra. Lampen på læsebordet er eneste egne udstyr, læsesalen tillader."
        ]
       }
-     },
+     }
+    ],
+    "when": [
      {
-      "puzzle": "hvad-beviser-hvad"
+      "if": {
+       "flag": "lampe-taendt"
+      },
+      "prompt": "Læs lensbrevet i lampelys",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Lensbrevet af 13. april 1477 navngiver Pribbeslaw af Muttrin som far til Reimer og Bartes.",
+          "Den senere slægtsgenealogi siger: Hans af Tychow. To traditioner, to fædre. Den samtidige tekst vejer tungest — men begge får lov at stå, begge er en reel del af slægtens genealogi.",
+          "Og en familieoptegnelse fra ca. 1555–1560, udvidet i 1576, førte Muttrin-linjen tilbage til Prissebur. De mellemliggende led er ikke alle uafhængigt dokumenteret."
+         ]
+        }
+       }
+      ]
      }
     ]
    },
@@ -6515,6 +6574,24 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[DOKUMENTERET] Vielsesbroen (Harbou 1897): Frederikke Louise Dorthea von Kleist gift 24.6.1806 med Ove Samuel Gedde; søsteren Juliane gift 25.2.1811 med Nicolai Wilhelm Gedde. Sekundær genealogi — ikke afskrevne kirkebøger."
+     }
+    ]
+   },
+   {
+    "id": "laesebordet",
+    "x": 255,
+    "kind": "ambience",
+    "label": "Læsebordet ved vinduesrækken",
+    "prompt": "Se på læsebordet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tre blyanter på bordet — alle tyggede i den samme ende. Arkivets faste fauna.",
+        "En lappel: «bestilt, ikke afhentet». Nogen kom nær på sagen her og lod den ligge. Sådan går det ofte til."
+       ]
+      }
      }
     ]
    },
@@ -6541,7 +6618,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "gjedde-hyllen",
-    "x": 480,
+    "x": 495,
     "kind": "ambience",
     "label": "Gjedde/Gedde-hyllen",
     "prompt": "Se på hyllen med Gjedde-og-Gedde-bøgerne",
@@ -6551,7 +6628,9 @@ window.SPOR_CHAPTERS = [
        "who": "Johannes",
        "lines": [
         "To bøger side om side: 'Gjedde — slekt', adelsslægten 1455–1848. Og officersfamilien Gedde. Næsten ens navne, to familier.",
-        "Adelsårbogen 1894 kaldte en antagelse om brodersønsskab 'absolut urigtig'. Kapitel syv var tilbageholdende — her er reglen skrevet med blæk."
+        "Adelsårbogen 1894 kaldte en antagelse om brodersønsskab 'absolut urigtig'. Kapitel syv var tilbageholdende — her er reglen skrevet med blæk.",
+        "Og et tredje bind, der ikke hører hjemme: en Muttrin-protokol, fejlplaceret mellem dem. Fejlplaceringer i et arkiv er sjældent tilfældige — nogen har stået her og søgt.",
+        "Bag det skæve bind: en spalt i hylden. Noget tyndt glimter derinde."
        ]
       }
      }
@@ -6559,20 +6638,186 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "skuffen",
-    "x": 420,
-    "label": "Skuffene",
+    "x": 425,
+    "label": "Sammenligningsfolioet",
     "prompt": "Søg i skuffene",
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Berit vender sig mod skuffevæggen. 'Hvert dokument beviser noget bestemt,' siger hun. 'Find ud af hvad — før du skriver det ned.'"
+        "Skuffen med sammenligningsfolioet er låst — nøglehullet sidder i forsiden, og nøglen venter et andet sted.",
+        "Berit: 'Folioet udlånes med nøgle — og nøglen ligger, hvor de gamle protokoller bor.'"
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "folio-aabent"
+      },
+      "prompt": "Sæt dokumenterne sammen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Folioet på bordet: 1289-omtalen, lensbrevet og Harbou 1897 side om side. Tre papirer, tre påstande.",
+          "Berit vender sig mod skuffevæggen. 'Hvert dokument beviser noget bestemt,' siger hun. 'Find ud af hvad — før du skriver det ned.'"
+         ]
+        }
+       },
+       {
+        "puzzle": "hvad-beviser-hvad"
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "noeglen"
+      },
+      "prompt": "Lås folio-skuffen op",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Nøglen bider i den gamle låge. Skuffen glider ud: sammenligningsfolioet — de tre dokumenter, dagens sag handler om.",
+          "Folioet lægges frem. Nu kan sagen matches — med lys, med blyant, med ro."
+         ]
+        }
+       },
+       {
+        "use_up": "noeglen"
+       },
+       {
+        "flag": "folio-aabent"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "folio-skabet",
+    "x": 460,
+    "label": "Folio-skabet",
+    "prompt": "Undersøg folio-skabet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skabet med de gamle protokoller er låst fra den forkerte side: låsearmen sidder bag hyldespalten, hvor fingrene ikke når.",
+        "Gennem spalten ses armen — tyndt jern, håndtaget vendt indad. En hånd når der ikke. Noget tyndt og bøjeligt kunne."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "has": "bindtraad"
+      },
+      "prompt": "Hæk armen med bindetråden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bindetråden glider gennem spalten, bøjes om håndtaget og trækker. Armen slipper med et klik, som kun gamle skabe kan klinge.",
+          "Skabet er åbent — og armen ligger løsnet i min hånd: solidt jern, kroget i den ene ende. Et stykke husets værktøj, der faldt af."
+         ]
+        }
+       },
+       {
+        "use_up": "bindtraad"
+       },
+       {
+        "give": "laasearm"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hyldespalten",
+    "x": 530,
+    "kind": "hidden",
+    "label": "I hyldespalten",
+    "prompt": "Nå ind i hyldespalten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Mellem årgangsbinderne: et brugt stykke bindetråd, gråt og bøjet af brug. Læsesalens skjulte værktøj — arkivet har sine faste lækager.",
+        "Jeg ruller den sammen og lægger den i lommen. Noget her skal hækkes ud fra den forkerte side."
        ]
       }
      },
      {
-      "puzzle": "hvad-beviser-hvad"
+      "give": "bindtraad"
+     }
+    ]
+   },
+   {
+    "id": "kasse-planke",
+    "x": 565,
+    "label": "Protokolkassen",
+    "prompt": "Undersøg protokolkassen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kassen med de ældste protokoller er sømmet til med en planke — arkivets måde at sige 'tålmodighed' på.",
+        "Bare hænder rækker ikke. Noget med kant og vægt skulle kunne vride den af."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "has": "laasearm"
+      },
+      "prompt": "Vrid planken af med armen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Armen under plankens kant, et tryk — og sømmene giver efter, én efter én.",
+          "Bag planken, på en søm: skuffenøglen til sammenligningsfolioet. Kæden slutter her — plank, nøgle, folio."
+         ]
+        }
+       },
+       {
+        "use_up": "laasearm"
+       },
+       {
+        "give": "noeglen"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "protokol-stakken",
+    "x": 600,
+    "kind": "ambience",
+    "label": "Muttrin-stakken",
+    "prompt": "Se på Muttrin-stakken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Journaler fra Muttrin, bind efter bind — rygge bløde af tommelfingre. Nogen har slået dem op tit og længe.",
+        "Første bind begynder i 1477-traditionen; de ældste omtaler bor andre steder. Eftertragtelse sætter spor — også i papir."
+       ]
+      }
      }
     ]
    }
@@ -6633,8 +6878,42 @@ window.SPOR_CHAPTERS = [
     "successWho": "Johannes"
    }
   },
+  "items": {
+   "bindtraad": {
+    "name": "Bindetråden",
+    "desc": [
+     "Et brugt stykke bindetråd fra hyldespalten — gråt, bøjet, åbenbart glemt af nogen med samme idé som mig.",
+     "Tyndt nok til en spalt, stærkt nok til et håndtag. Læsesalens uofficielle standardudstyr."
+    ],
+    "found_at": "Hyldespalten ved Gjedde/Gedde-hyllen"
+   },
+   "laasearm": {
+    "name": "Låsearmen af jern",
+    "desc": [
+     "Låsearmen fra folio-skabets bagside, løsnet med bindetråden. Kroget i den ene ende — og uventet velegnet som vridjern.",
+     "Den har åbnet ting fra den forkerte side i årtier. Nu gør den det én gang til, på den rigtige."
+    ],
+    "found_at": "Folio-skabets bagside"
+   },
+   "noeglen": {
+    "name": "Skuffenøglen",
+    "desc": [
+     "Skuffenøglen til sammenligningsfolioet, fundet bag den sømmede planke på protokolkassen.",
+     "Plank, nøgle, folio — kæden, som arkivet kræver den."
+    ],
+    "found_at": "Bag planken på protokolkassen"
+   }
+  },
+  "hint": {
+   "nudge": [
+    "Lys først, så spalten: lampen tænder lensbrevet — og Gjedde/Gedde-hyllens fejlplacerede bind peger på værktøjet til skabet med den forkerte lås."
+   ],
+   "help": [
+    "Tænd læselampen, før du læser lensbrevet. Bindetråden ligger i hyldespalten bag det fejlplacerede Muttrin-bind; den hækker låsearmen ud af folio-skabet, armen vrier planken af protokolkassen, og nøglen bag planken låser sammenligningsfolioet op. Først så kan dokumenterne matches."
+   ]
+  },
   "final": {
-   "x": 560,
+   "x": 630,
    "label": "Udgangen",
    "requires": [
     "hvad-beviser-hvad"
@@ -8360,8 +8639,7 @@ window.SPOR_CHAPTERS = [
   "objective": "Før linjen fra admiral Niels Juel ned til Sophie Rosenkrantz — og adskil de dokumenterede led fra slutningerne.",
   "intro": [
    "Læsesalen igen. Berit har lagt en ny stak frem: Dansk Biografisk Leksikon, Harbou 1897, Holbek — og en pjece om Krag og Rosenkrantz.",
-   "Kapitel ni fulgte von Kleist-linjen på fædrene side i Pommern. Denne gang er det Sophie Rosenkrantz selv — gift 1741 med Christian Adam von Kleist og oldemor til Frederikke Louise Dorthea von Kleist, der blev bruden i kapitel ni.",
-   "Hendes mor hed Krag. Hendes mormor hed Juel. Og hendes oldefar, siger leksikonet, var admiral Niels Juel — sejrherren fra Køge Bugt 1677. Hvert led skal nu have sit mærke: kilde eller slutning."
+   "Denne gang er det Sophie Rosenkrantz selv — gift 1741 med Christian Adam von Kleist og oldemor til Frederikke Louise Dorthea von Kleist, bruden fra kapitel ni. Hendes mor hed Krag, hendes mormor Juel — og hvert led skal have sit mærke: kilde eller slutning."
   ],
   "epilogue": [
    "Linjen står: Niels Juel giftede sig 1661 med Margrethe Ulfeldt; admiralens 'ældste Datter' Sophie Juel gift 1682 med Niels Krag; deres datter Frederikke Louise Krag gift 1719 med Christian Rosenkrantz til Skovsbo; deres datter Sophie Rosenkrantz gift 1741 med Christian Adam von Kleist.",
@@ -8380,7 +8658,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Fadersiden: Jens Rosenkrantz var søn af Jørgen Rosenkrantz til Kjeldgaard, som var søn af Holger Rosenkrantz (1574–1642), 'den lærde', rigsråd og teolog — gift 1598 med Sophie Brahe (DBL XIV, s. 250 og 256). Jørgen Rosenkrantz (1523–96): forældreløs i Lübeck 1525, studerede i Wittenberg, stille vielse 1559 (Christian III netop død). Otte Holgersen Rosenkrantz: Christian II's långiver, Frederik I's mand fra 1523, død i Lübeck 1525 sammen med hustruen efter kamp mod Søren Norby.",
    "[DOKUMENTERET] Stjernefamilien: Sophie Brahe (gift 1598 med Holger den lærde) var datter af Axel Brahe, søn af Otte Brahe til Knudstrup — astronomen Tycho Brahe var hendes farbror. Beate Bille er udtrykkeligt Axel Brahes moder: DBL nævner Tyge, Steen og Axel som hendes sønner; hun var hofmesterinde hos dronning Sophie og støttede visesamleren Anders Sørensen Vedel (DBL II, s. 211 og 597). Mette Gjøes far er den ældre Falk Gjøe (d. 1554) — rettelse ifølge forskningen.",
    "[FORTOLKNING] Markerede slutninger (moderen er farens eneste kendte hustru i fødselsåret): Christian Rosenkrantz → Dorthe Friis (Holbek siger det direkte); Jens → Christence Juel; Niels Krag → Anne Rosenkrantz (understøttet af morbroderen Oluf); Sophie Juel → Margrethe Ulfeldt; Jørgen → Sophie Brahe. Holger til Glimminge som Annes far: markeret 'sandsynlig'. Dorthe Friis' moder (Anne Sehested eller Anna Maria von Offenberg): ukendt — intet led indsat.",
-   "[FORTOLKNING] Fødselsårskonflikten: Harbou 1897 giver Sophie Rosenkrantz 1714, men forældrene blev først gift 1719; Holbek giver 1724, hvilket passer med dødsalderen 46 år i 1770; Axel Scheels artikel giver også 1724–70. Personposten står på 'ca. 1724', indtil dåben er set."
+   "[FORTOLKNING] Fødselsårskonflikten: Harbou 1897 giver Sophie Rosenkrantz 1714, men forældrene blev først gift 1719; Holbek giver 1724, hvilket passer med dødsalderen 46 år i 1770; Axel Scheels artikel giver også 1724–70. Personposten står på 'ca. 1724', indtil dåben er set.",
+   "[FORTOLKNING] Højhylden, trampestigen, arbejdsskabets ranglen, den tillokkende bog og kobberstikket er scenesat gameplay — slægtsbogens placering på højhylden er spillets ramme, ikke bibliotekets katalog. Den tillokkende bog er en scenesat fælde (§16/§20): den bedste tekst på den afviste rute. Alle dokumenterede fakta (DBL-citaterne, slutningsmarkeringerne, fødselsårskonflikten) er uforandrede."
   ],
   "npcs": [
    {
@@ -8423,6 +8702,21 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ],
+    "react": [
+     {
+      "if": {
+       "flag": "stigen-staaer"
+      },
+      "bark_only": true,
+      "lines": [
+       "Berit, uden at kigge op fra sit notat: 'Sådan — stigen står. Pas på bindingsværket; den har stået bag kassen siden læsesalen fik nye hylder.'"
+      ]
+     }
+    ],
+    "chatter": [
+     "Højhylden? Ja — slægtsbogen bor deroppe, hvor kun stigen og lampen når. Arkivet deler ikke sin geometri ud gratis.",
+     "Lukket skab, åben hylde, mørk ryg: tre låse — og ingen af dem er af jern."
     ]
    }
   ],
@@ -8450,8 +8744,28 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "laese-lampen",
+    "x": 80,
+    "label": "Læselampen",
+    "prompt": "Tænd lampen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Den grønne lampeskærm varmer læsebordet. Jeg skruer op — og vinkler skærmen, så lyset også når højhylden bag døren.",
+        "Lys ændrer, hvad man kan se. I arkivet er det en metodologisk erklæring, ikke et billede."
+       ]
+      }
+     },
+     {
+      "flag": "lampe-taendt"
+     }
+    ]
+   },
+   {
     "id": "admiralhylden",
-    "x": 210,
+    "x": 215,
     "label": "Admiralhylden — Niels Juel og Ulfeldt",
     "prompt": "Læs admiralhylden",
     "actions": [
@@ -8470,8 +8784,110 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "hoejskabet",
+    "x": 265,
+    "label": "Højhylden med slægtsbogen",
+    "prompt": "Nå op til højhylden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Højhylden løber op over døren. Én ryg stikker frem: slægtsbogen — men fra gulvet aflæses intet, og i skyggen kan ryggen alligevel ikke læses.",
+        "To betingelser: noget at stå på — og lys."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": [
+        "stigen-staaer",
+        "lampe-taendt"
+       ]
+      },
+      "prompt": "Aflæs slægtsbogens ryg",
+      "collectible": true,
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Fra stigen, med lampen vinklet ind: 'Gedde — Kleist — Rosenkrantz — Krag — Juel. Personalhistorisk Tidsskrift 1882.' Ryggen navngiver hele linjen, admiralen inkluderet.",
+          "Bogen tages ned med to hænder. 1882-redegørelsen ligger nu åben på bordet — med sin egen kildeliste og sine egne afvisninger."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] PHT 1882 (1. række, 3. bind, s. 170–174) — trykt stamtavle over officersfamilien Gedde/Gjedde med kildefortegnelse; den afviser Hofmans rute og Benzons forbindelse. Placeringen på højhylden er spillets ramme."
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "stigen-staaer"
+      },
+      "prompt": "Se efter ryggen fra stigen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Fra stigen kan jeg nå hylden — men ryggen står i skygge bag bindingsværket. Guldtryk uden lys er bare gætterier.",
+          "Lampen. Den skal vinkles ind over hylden."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "trampestigen"
+      },
+      "prompt": "Sæt trampestigen op",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Trampestigen udspændes under højhylden — tremmerne tåler en arkivars vægt, siger båndmærket.",
+          "Stigen står. Hylden er en meter tættere — men stadig i skygge."
+         ]
+        }
+       },
+       {
+        "use_up": "trampestigen"
+       },
+       {
+        "flag": "stigen-staaer"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "giedde-bogen",
+    "x": 310,
+    "kind": "ambience",
+    "label": "Den tillokkende bog",
+    "prompt": "Se på den tykke bind på bordenden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "«Hofmans Stamtavler, anden del» — trykt 1869, aldrig udlånt, ryggen stryget blank af én generation af våbengreb. Løfteservlet i halvtreds år.",
+        "Og det er hele fælden: bogen løfter sig selv frem og hævder ruten gennem kancelliråd Knud til Vadskærgaard — admiralsønnen. Ruten, som 1882-redegørelsen afviste.",
+        "Den mest indbydende tekst i rummet står på den mest afviste rute. Blyanten husker det."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "stjernerne",
-    "x": 340,
+    "x": 355,
     "label": "Stjernerne — Brahe og Bille",
     "prompt": "Åbn stjernemappen",
     "actions": [
@@ -8490,8 +8906,129 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "laaste-skabet",
+    "x": 395,
+    "label": "Berits arbejdsskab",
+    "prompt": "Prøv arbejdsskabet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Berits arbejdsskab er lukket. I glasruderne står DBL-bindene i rækkefølge — og en seddel: 'nøgle hos arkivaren'.",
+        "Nøglen er ikke problemet. Ranglen er."
+       ]
+      }
+     },
+     {
+      "flag": "skab-1"
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": [
+        "skab-3",
+        "stigen-staaer",
+        "lampe-taendt"
+       ]
+      },
+      "prompt": "Få skabet låst op",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Berit kommer med nøglen. 'Ranglen står: stigen op, lampen tændt — og DBL-bindene på bordet. Match dem med ro.'",
+          "Bindene lægges frem: citater, slutninger, hypoteser — statuslisten venter."
+         ]
+        }
+       },
+       {
+        "flag": "skab-laast-op"
+       },
+       {
+        "puzzle": "slutning-eller-kilde"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "skab-3"
+      },
+      "prompt": "Prøv arbejdsskabet",
+      "actions": [
+       {
+        "say": {
+         "who": "Berit",
+         "lines": [
+          "'Stigen og lampen, Johannes — så låser jeg op. Ranglen er den samme for alle.'"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "skab-2"
+      },
+      "prompt": "Prøv arbejdsskabet",
+      "actions": [
+       {
+        "say": {
+         "who": "Berit",
+         "lines": [
+          "'Næste betingelse: lys. Slægtsbogens ryg står i skyggen, til lampen er tændt.'"
+         ]
+        }
+       },
+       {
+        "flag": "skab-3"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "skab-1"
+      },
+      "prompt": "Prøv arbejdsskabet",
+      "actions": [
+       {
+        "say": {
+         "who": "Berit",
+         "lines": [
+          "'Ikke endnu — højhylden kræver stigen, og stigen står bag protokolkassen.'"
+         ]
+        }
+       },
+       {
+        "flag": "skab-2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kobberstikket",
+    "x": 445,
+    "kind": "ambience",
+    "label": "Kobberstikket af admiralen",
+    "prompt": "Se på kobberstikket",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gravuren: Niels Juel med byen Køge i baggrunden og bølger, kunstneren tog sig friheder med.",
+        "Papiret retter, hvad stikket pyntede: 1677 var et alvorligt år. Slægtskab gennem stik — nej. Gennem DBL-bindene — ja, med mærker."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "slutningslisten",
-    "x": 470,
+    "x": 480,
     "label": "Slutningslisten",
     "prompt": "Gennemgå slutningslisten",
     "actions": [
@@ -8500,12 +9037,10 @@ window.SPOR_CHAPTERS = [
        "who": "Johannes",
        "lines": [
         "Fem moderled er slutninger: Dorthe Friis, Christence Juel, Anne Rosenkrantz, Margrethe Ulfeldt som Sophie Juels moder, Sophie Brahe som Jørgens hustru. I alle tilfælde: moderen er farens eneste kendte hustru i fødselsåret.",
-        "Holger til Glimminge som Annes far er markeret 'sandsynlig'. Dorthe Friis' moder er ukendt — intet led er indsat. Sådan ser ærlig slægtsforskning ud: med blyant, ikke med pen."
+        "Holger til Glimminge som Annes far er markeret 'sandsynlig'. Dorthe Friis' moder er ukendt — intet led er indsat. Sådan ser ærlig slægtsforskning ud: med blyant, ikke med pen.",
+        "DBL-bindene bor i Berits arbejdsskab. Statusmatchet venter der — når skabet åbner."
        ]
       }
-     },
-     {
-      "puzzle": "slutning-eller-kilde"
      }
     ]
    },
@@ -8530,8 +9065,46 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "trampe-stigen",
+    "x": 515,
+    "label": "Trampestigen bag kassen",
+    "prompt": "Se bag kassen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bag protokolkassen: en trampestige med båndmærke — læsesalens trangste inventar. Den står her, fordi ingen har lagt den tilbage endnu.",
+        "Jeg låner den. Læsesalen har en geometri: alt, hvad der er oppe, kræver noget at stå på."
+       ]
+      }
+     },
+     {
+      "give": "trampestigen"
+     }
+    ]
+   },
+   {
+    "id": "avisstakken",
+    "x": 545,
+    "kind": "ambience",
+    "label": "Avisstakken ved kassen",
+    "prompt": "Se i avisstakken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Årgange af ugeblade og en udskåret avis fra 1934 — og en indholdsfortegnelse over en PHT-årgang, foldet som bogmærke.",
+        "Nogen læste her før mig og glemte at lægge tilbage. Arkivet er fuldt af sporefterladte — jeg efterlader stakken, som den står."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "hoftets-papirer",
-    "x": 550,
+    "x": 570,
     "kind": "ambience",
     "label": "Hoffets papirer",
     "prompt": "Se på hoffets papirer",
@@ -8659,6 +9232,24 @@ window.SPOR_CHAPTERS = [
    "say": [
     "Fra Køge Bugt 1677 til vielsen i 1741: en admiral, en gehejmeråd, en gehejmerådskone og en brud. Slægten møder hoffet gennem Beate Bille og stjernerne gennem Brahe-familien — dokumenteret så langt, blyanten rækker.",
     "Kapitel ni viste slægtens dybeste gren. I dag viste den, hvor grenen møder hoffet og stjernerne — og hvor mærkene 'slutning' og 'sandsynlig' venter på kirkebøger. Adel er ikke kronen. Det er papirer, der når himlen."
+   ]
+  },
+  "items": {
+   "trampestigen": {
+    "name": "Trampestigen",
+    "desc": [
+     "Læsesalens trampestige med båndmærke — tremmerne tåler en arkivars vægt, og nogen har sikkert brugt den til netop højhylden.",
+     "Alt, hvad der er oppe, kræver noget at stå på. Læsesalens geometri, regel ét."
+    ],
+    "found_at": "Bag protokolkassen"
+   }
+  },
+  "hint": {
+   "nudge": [
+    "Tre låse og ingen af dem af jern: stigen bag kassen, lampen på bordet — og Berits ranglen, som nævner hvad der mangler hver gang."
+   ],
+   "help": [
+    "Tag trampestigen bag protokolkassen og sæt den under højhylden; tænd læselampen og aflæs slægtsbogens ryg i lys. Berits arbejdsskab åbner først efter tre forsøg — ranglen navngiver hver betingelse — og når stigen står og lampen er tændt. DBL-matchet bor i skabet."
    ]
   },
   "critters": [
@@ -10566,7 +11157,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Moderen Frederikke Christiane Fischer døde 28.2.1787 i Fredrikstad; farens anden vielse med hendes søster Øllegaard Sophie Fischer 15.12.1789 (DBL, H.C. Gedde). Derfor er fødselsåret 1788 umuligt — Anker 1885 og Norske Slægter 1912 er uforenelige med dokumenteret moderskab (claim ove-samuel-gedde-1788-excluded-by-maternal-chronology).",
    "[FORTOLKNING] Fødselsdatoen står ikke i dåbsindførslen. 28. maj 1778 (nekrologen 1843, s. 24–25; Liebe/Borgstrøm) passer med en dåb ca. en uge senere; Harbou 1897's 28. februar er nu usandsynlig. Konflikten registreres som kildekonflikt — den slettes ikke stille (claim fredrikstad-1778-ove-samuel-gedde-daab).",
    "[DOKUMENTERET] Moderens egen dåb: Toten ministerialbok 1734–1751, døpte 1745, s. 207: «Döbt d. 4 Nov Lieut. Fischers D[atter] Friderica Christiana» — fadder «Fru Major Heusner» (Anna Sophie Gedde, gift med oberst C. F. Heusner 1740). Moderens navn Øllegaar Sophie står i margen; hendes fødenavn står IKKE i indførslen (claim fischer-gedde-toten-1745-hirsch).",
-   "[FORTOLKNING] «Frue Majorinne Fischer» og «Fröken Fischer» ved dåben 1778 er sandsynligvis moderens mor og en ugift søster; søsteren kan være Øllegaard, farens senere anden hustru. Blyantsnoten i Hirsch (Anna Sophie Gedde som datter af Frederik Wilhelm Gedde) er en arbejdshypotese — ikke dokumenteret slægtskab."
+   "[FORTOLKNING] «Frue Majorinne Fischer» og «Fröken Fischer» ved dåben 1778 er sandsynligvis moderens mor og en ugift søster; søsteren kan være Øllegaard, farens senere anden hustru. Blyantsnoten i Hirsch (Anna Sophie Gedde som datter af Frederik Wilhelm Gedde) er en arbejdshypotese — ikke dokumenteret slægtskab.",
+   "[FORTOLKNING] Reolens tre-leds kode, oplæsningen til Berit, den pressede ahorn og de fire stakke/porte er scenesat gameplay — arkivfakta (uddraget, kronologien, tryktraditionerne, side 440, fadderækken, Toten-sporet) er uforandrede. Ordre-gåden er konverteret til verden: modalbelastningen falder fra tre til to formelle gåder (route + match), og sporets rækkefølge (uddrag → tryk → kronologi → original) læses nu i rummet."
   ],
   "npcs": [
    {
@@ -10608,6 +11200,27 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ],
+    "react": [
+     {
+      "if": {
+       "flag": "side440-laest",
+       "noflag": "side440-fremlagt"
+      },
+      "lines": [
+       "Johannes læser indførslen højt — ord for ord, med tvivlstegnene intakte: «d. 4 … Kaldet Ove Samuel.»",
+       "Berit lytter uden at røre papiret. 'Originalen taler, når den læses højt. Citatet er modtaget — nu kan kilderne matches.'"
+      ],
+      "actions": [
+       {
+        "flag": "side440-fremlagt"
+       }
+      ]
+     }
+    ],
+    "chatter": [
+     "Folioreolens kode? Tre led: uddraget, kronologien, traditionerne. Kildekritik er husets kodeord — tre stemmer før døren går op.",
+     "Læs originalindførslen højt, når du har den. Uddrag blev lavet af mennesker; originalen er bogens egen stemme."
     ]
    }
   ],
@@ -10635,6 +11248,24 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "laesepulten",
+    "x": 100,
+    "kind": "ambience",
+    "label": "Læsepulten ved vinduet",
+    "prompt": "Se på læsepulten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En hældende pult med to clips og en kæde — til de bind, der ikke må forlade bordet.",
+        "Kæden er kort. Bøgerne herinde er lange — det er hele forskellen."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "udtraeket",
     "x": 120,
     "label": "Uddraget, der tog fejl",
@@ -10645,38 +11276,100 @@ window.SPOR_CHAPTERS = [
        "who": "Johannes",
        "lines": [
         "«Ove Samuel er ikke blandt børnene i Fredrikstad.» Én linje, der har sendt forskningen på afveje — fordi den byggede på et udtræk.",
-        "Et registerudtræk er det, nogen har skrevet ned fra et register. Originalen er selve bogen. I dag kan forskellen aflæses."
+        "Et registerudtræk er det, nogen har skrevet ned fra et register. Originalen er selve bogen. I dag kan forskellen aflæses.",
+        "Én stemme til reolens kode: uddraget er nu talt."
        ]
       }
      },
      {
       "note": "[FORTOLKNING] Det tidligere notat byggede på et registerudtræk og er nu afkræftet af originalministerialbogen (claim fredrikstad-1778-ove-samuel-gedde-daab)."
+     },
+     {
+      "flag": "token-udtraek"
+     }
+    ]
+   },
+   {
+    "id": "reglerne",
+    "x": 185,
+    "kind": "ambience",
+    "label": "Læsesalens regler",
+    "prompt": "Læs husets regler",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Regel 7: Blyanter tilladt. Regel 8: Blyanter skal kunne tilgives deres tandslid.",
+        "Regel 9, undertiden understreget: «Uddrag er ikke originaler.» Husets vigtigste regel står som nummer ni."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "trykhaelderne",
+    "x": 230,
+    "label": "Trykhæderne",
+    "prompt": "Læs de trykte traditioner",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Nekrologen 1843 (s. 24–25): født 28. maj 1778. Anker 1885 og Norske Slægter 1912: født 28. maj 1788. Trykket slutter sig til årstal — og de to traditioner er uenige med hundrede år.",
+        "1788-traditionen er mere end forkert: moderen døde 28. februar 1787. Trykhæder beviser traditioner — ikke fødsler.",
+        "Én stemme til reolens kode: traditionerne er nu talt."
+       ]
+      }
+     },
+     {
+      "flag": "token-tradition"
      }
     ]
    },
    {
     "id": "kronologien",
-    "x": 240,
+    "x": 275,
     "label": "Moderens kronologi",
-    "prompt": "Sortér sporets rækkefølge",
+    "prompt": "Gennemgå kronologien",
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
         "Moderen døde 28. februar 1787. Faren giftede sig igen 15. december 1789 — med hendes søster.",
-        "Prøv at sætte et barn i 1788 ind i den kronologi. Det passer ikke. Uanset hvad trykket siger."
+        "Prøv at sætte et barn i 1788 ind i den kronologi. Det passer ikke. Uanset hvad trykket siger.",
+        "Én stemme til reolens kode: kronologien er nu talt."
        ]
       }
      },
      {
-      "puzzle": "sporets-raekkefoelge"
+      "flag": "token-kronologi"
+     }
+    ]
+   },
+   {
+    "id": "samlingens-hylder",
+    "x": 320,
+    "kind": "ambience",
+    "label": "Samlingens hylder",
+    "prompt": "Se på samlingens hylder",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Ministerialbøger i stramme rækker: Fredrikstad, Fredrikshald, Fredrikstad landsogn. Tre hundrede år af navne, skrevet med samme rolige hånd.",
+        "Hylderne viser, hvad samlingen har. Søgningen viser, hvad den kan bevise. To forskellige ting."
+       ]
+      }
      }
     ]
    },
    {
     "id": "arkivsogningen",
-    "x": 360,
+    "x": 365,
     "label": "Arkivsøgningen",
     "prompt": "Søg i Digitalarkivet",
     "actions": [
@@ -10684,19 +11377,43 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "Fredrikstad prestekontor. Ministerialbok 1750–1804. Hvilken årgang? Hvilket billede?",
-        "Søgningen skal føres derhen, hvor indførslen står — ikke derhen, hvor traditionen troede, den var."
+        "Reolen med ministerialbøgerne er låst for bestilling — husets kode er et tre-leds kodeord, sagent fra kilderne selv.",
+        "«Uddrag — kronologi — tradition»: tre stemmer skal talle, før døren går op. Læs uddraget, kronologien og trykhæderne."
        ]
       }
-     },
+     }
+    ],
+    "when": [
      {
-      "puzzle": "arkivsogningen"
+      "if": {
+       "flag": [
+        "token-udtraek",
+        "token-kronologi",
+        "token-tradition"
+       ]
+      },
+      "prompt": "Søg i Digitalarkivet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Reolens kode er talt: uddraget, kronologien, traditionerne. Døren til folioreolen glider op.",
+          "Fredrikstad prestekontor. Ministerialbok 1750–1804. Hvilken årgang? Hvilket billede?",
+          "Søgningen skal føres derhen, hvor indførslen står — ikke derhen, hvor traditionen troede, den var."
+         ]
+        }
+       },
+       {
+        "puzzle": "arkivsogningen"
+       }
+      ]
      }
     ]
    },
    {
     "id": "ministerialbogen",
-    "x": 470,
+    "x": 415,
     "label": "Indførslen på side 440",
     "prompt": "Aflæs dåbsindførslen",
     "actions": [
@@ -10704,19 +11421,112 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "«d. 4 Döbt hr Major Hans Christopher Geddes og Fruees Fridricha Christiana Ge[ddes] — F[ødte] B[arn]: Kaldet Ove Samuel.»",
-        "Fire kilder, fire synsvinkler. Hver kilde beviser noget forskelligt — og noget forskelligt usikkert."
+        "Folioreolen er lukket — og indførslen på side 440 venter derinde, i årgangsbinderne.",
+        "Husets kode er et tre-leds kodeord: «uddrag — kronologi — tradition». Læs de tre stemmer først."
        ]
       }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "side440-fremlagt"
+      },
+      "prompt": "Match kilderne",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "«d. 4 Döbt hr Major Hans Christopher Geddes og Fruees Fridricha Christiana Ge[ddes] — F[ødte] B[arn]: Kaldet Ove Samuel.»",
+          "Fire kilder, fire synsvinkler. Hver kilde beviser noget forskelligt — og noget forskelligt usikkert."
+         ]
+        }
+       },
+       {
+        "puzzle": "kilderne"
+       }
+      ]
      },
      {
-      "puzzle": "kilderne"
+      "if": {
+       "flag": "side440-laest"
+      },
+      "prompt": "Læs indførslen højt",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Indførslen står åben foran mig. Berit venter ved sit bord — og kildekritik er socialt: citatet tælles først, når det er læst højt."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "solved": "arkivsogningen"
+      },
+      "prompt": "Aflæs dåbsindførslen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bilde 231, trykt side 440: «d. 4 Döbt hr Major Hans Christopher Geddes og Fruees Fridricha Christiana Ge[ddes] — F[ødte] B[arn]: Kaldet Ove Samuel.»",
+          "Dagstallet læst som 4; 14 kan ikke udelukkes (foregående indførsel 15. maj, næste 17. juni). Moderens efternavn er afkortet: «Ge…».",
+          "Jeg skriver afskriften — diplomatisk, med tvivlstegnene intakte. Den skal læses højt for Berit, før nogen accepterer den."
+         ]
+        }
+       },
+       {
+        "flag": "side440-laest"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kortreolen",
+    "x": 460,
+    "kind": "ambience",
+    "label": "Kortreolen",
+    "prompt": "Se på kortreolen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Et gammelt stik over Fredrikstad: voldene, elven, kirkens tårn.",
+        "Kortet viser, hvor byen stod — dåbsindførslen viser, hvem der blev døbt i den. To forskellige ting, begge vigtige."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "hyldehullet",
+    "x": 500,
+    "kind": "hidden",
+    "collectible": true,
+    "label": "I hyldehullet mellem årgangene",
+    "prompt": "Se i hyldehullet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Mellem 1777- og 1779-bindene, i et hul bag ryggene: et presset ahornblad, brunt og skørt — en tidligere læser har lagt det her som bogmærke.",
+        "Jeg lader det ligge, hvor det bor. Nogen har ventet her på samme side som mig. Nogle ting tælles uden at flytte."
+       ]
+      }
      }
     ]
    },
    {
     "id": "fadderraekken",
-    "x": 545,
+    "x": 540,
     "label": "Fadderækken",
     "prompt": "Læs fadderækken",
     "actions": [
@@ -10838,48 +11648,6 @@ window.SPOR_CHAPTERS = [
     "note": "[DOKUMENTERET] Søgerute: Fredrikstad prestekontor, Ministerialbok nr. 2 (1750–1804), døpte 1778, trykt s. 440, Digitalarkivet kb 7448, bilde 231 (claim fredrikstad-1778-ove-samuel-gedde-daab).",
     "successWho": "Johannes"
    },
-   "sporets-raekkefoelge": {
-    "type": "order",
-    "title": "Sådan blev 1788 afkræftet",
-    "brief": "Læg forskningens spor i rækkefølge — fra notatet til originalen.",
-    "wrongFeedback": "Rækkefølgen passer ikke. Følg sporet: notat, tryk, kronologi, original.",
-    "rounds": [
-     {
-      "prompt": "Fra det gamle notat til dåben i originalen.",
-      "cards": [
-       {
-        "id": "s1",
-        "label": "Registerudtrækket: «ikke blandt børnene i Fredrikstad»"
-       },
-       {
-        "id": "s2",
-        "label": "Trykte traditioner: nekrolog 1843 siger 1778; Anker 1885 og Steffens 1912 siger 1788"
-       },
-       {
-        "id": "s3",
-        "label": "Kronologien: moderen død 28.2.1787, far gift igen 15.12.1789 — 1788 umulig"
-       },
-       {
-        "id": "s4",
-        "label": "Originalministerialbogen: dåb læst i juni 1778, forældrene dokumenteret"
-       }
-      ],
-      "solution": [
-       "s1",
-       "s2",
-       "s3",
-       "s4"
-      ],
-      "wrongFeedback": "Tjek sporet igen: uddrag → trykte årstal → moderens kronologi → original."
-     }
-    ],
-    "success": [
-     "Uddraget tog fejl. De trykte kilder var uenige. Kronologien udelukkede 1788. Og originalbogen lukkede sagen om ÅRSTALLET.",
-     "Kun datoen venter stadig på sin kilde."
-    ],
-    "note": "[DOKUMENTERET] Sporet ifølge forskningsnoterne fredrikstad-1778-ove-samuel-gedde-daab og ove-samuel-gedde-1788-excluded-by-maternal-chronology: udtræk → trykte 1778/1788-konflikter → moderens kronologi → dåb dokumenteret juni 1778.",
-    "successWho": "Johannes"
-   },
    "kilderne": {
     "type": "match",
     "title": "Hver kilde beviser hver sit",
@@ -10940,7 +11708,6 @@ window.SPOR_CHAPTERS = [
    "label": "Udgangen",
    "requires": [
     "arkivsogningen",
-    "sporets-raekkefoelge",
     "kilderne"
    ],
    "lockedSay": [
@@ -10950,6 +11717,14 @@ window.SPOR_CHAPTERS = [
     "Uddraget sagde nej. Originalen siger ja: Ove Samuel Gedde, døbt i Fredrikstad i juni 1778, søn af major Hans Christopher Gedde og Frederikke Christiana Fischer.",
     "Årstallet er nu dokumenteret. Datoen forbliver afledt — 28. maj mod 28. februar, med konflikten bevaret.",
     "Og fadderækken? Den dokumenterer et netværk. Slægtskab er en anden opgave — med andre kilder."
+   ]
+  },
+  "hint": {
+   "nudge": [
+    "Reolens kode har tre led, og originalen skal læses højt: uddraget, kronologien og traditionerne åbner folioreolen — så står Berit klar til at lytte."
+   ],
+   "help": [
+    "Læs uddraget, kronologien og trykhæderne (tre stemmer), så åbner arkivsøgningen; følg rutens serie → årgang → billede, aflæs side 440, og læs indførslen højt for Berit — først så kan kilderne matches. Ahornbladet i hyldehullet tæller, men ændrer intet."
    ]
   },
   "critters": [
@@ -11429,7 +12204,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Forskningens vinkel (story navnet-gedde-og-kaptajnen): den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde; Trankebar-forbindelsen (admiral Ove Gjedde, kolonien 1620) behandles som familiefortælling, indtil et bevis dukker op. p216: intet i kilderne om, at Ove Samuel var i Trankebar.",
    "[FORTOLKNING] De tre Knuds skal holdes adskilt: major Knud Gjedde (d. 1658, faldt i Ulfeldt-krigen — brevets forfader); kancelliråd Knud Gjedde til Vadskærgaard (d. 1707, admiralsønnen — Hofmans afviste rute); Knud Giedde i Kancelliets Brevbøger 1657 (officer 1657, major 1659, senere amtmand — brevene navngiver ingen far; mest sandsynlig Oves søn, som arbejdshypotese). Navnesammenfald har gjort fejlslutninger sandsynlige (claim gedde-early-officer-line-and-ove-giedde-dispute).",
    "[DOKUMENTERET] Historisk parallel: H. D. Lind, PHT 1913, s. 59–62 — viceadmiral Frederik Ejler Gedde (1641–1717, Oves søn) blev forvekslet med en yngre Frederik Ejler (Brostrups søn, født ca. 1652); en retsprotokol fra 1683 gentog fejlagtigt den yngre mands faderskab (claim gedde-officer-family-1882-lineage-correction).",
-   "[DOKUMENTERET] Brevjagtens søgerute: Rigsarkivets registratur Generalia in folio (1777–1944), delserie «33 Bertouch, E.A. von», pakker 180–199 (180: nr. 1–20; 181: nr. 21–50; op til nr. 77), styret af papirregistratur s. 340–353 og folioregistratur 112; supplerende: Privatarkiv nr. 5134, Familien Bertouch (1636–1975). Brevet er endnu ikke fundet i nogen af samlingerne."
+   "[DOKUMENTERET] Brevjagtens søgerute: Rigsarkivets registratur Generalia in folio (1777–1944), delserie «33 Bertouch, E.A. von», pakker 180–199 (180: nr. 1–20; 181: nr. 21–50; op til nr. 77), styret af papirregistratur s. 340–353 og folioregistratur 112; supplerende: Privatarkiv nr. 5134, Familien Bertouch (1636–1975). Brevet er endnu ikke fundet i nogen af samlingerne.",
+   "[FORTOLKNING] De to stemmer ved arbejdsbordet er sceneframing — som arkivaren Berit er de fiktive spilfigurer, ikke historiske vidner. Bestillingslappen bag stamtavlen og de fire rumlige decoys er scenesat gameplay. Brevet af 1782 er stadig IKKE fundet — jagtens resultat forbliver et ærligt «endnu ikke». Alle dokumenterede fakta er uforandrede."
   ],
   "npcs": [
    {
@@ -11471,6 +12247,10 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ],
+    "chatter": [
+     "Brevjagt begynder ved bestillingsbordet — og bestillingsbordet begynder med en samtale. Lyt, før du skriver.",
+     "Stamtavler, der viser, hvad de afviser, er de ærligste kilder i huset. 1882-redegørelsen gør begge dele."
     ]
    }
   ],
@@ -11498,6 +12278,24 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "vinduet",
+    "x": 50,
+    "kind": "ambience",
+    "label": "Vinduet mod gården",
+    "prompt": "Se ud af vinduet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Regnen vasker gården. Læsesalens vinduer vender indad i dagen — arkivet vender fortiden ryggen og vender dens papirer frem.",
+        "Ude: nutiden. Inde: 1782, pakket i karton og venter på at blive læst."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "hofmans-tavlen",
     "x": 110,
     "label": "Hofmans stamtavle",
@@ -11515,6 +12313,24 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[DOKUMENTERET] Hofmans rute (kancelliråd Knud til Vadskærgaard) er afvist af redegørelsen i PHT 1882; Benzons forbindelse er afvist som utilstrækkeligt underbygget (claim gedde-officer-family-1882-lineage-correction)."
+     }
+    ]
+   },
+   {
+    "id": "globusen",
+    "x": 160,
+    "kind": "ambience",
+    "label": "Globusen",
+    "prompt": "Se på globusen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En gammel globus med kejserlige navne, der ikke findes længere — og Trankebar, tegnet i en kolonimagtens håb.",
+        "Globusen viser, hvor en koloni var. Ingen kilde viser, at en Gedde var der. Forskellen er hele forskellen."
+       ]
+      }
      }
     ]
    },
@@ -11539,6 +12355,24 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "protokolreolen",
+    "x": 270,
+    "kind": "ambience",
+    "label": "Protokolreolen",
+    "prompt": "Se på protokolreolen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Landstings- og skødeprotokoller i rækkefølge efter årgang — rygge som en kalender, der står op ad væggen.",
+        "Her bor de dokumenter, der kan afgøre, hvem der ejede hvad — når de er læst. Indtil da er de lange, tunge «endnu ikke»."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "kaeden",
     "x": 340,
     "label": "Kæden fra Christian til Ove Samuel",
@@ -11559,8 +12393,26 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "katalogen",
+    "x": 380,
+    "kind": "ambience",
+    "label": "Kortkataloget",
+    "prompt": "Se i kortkataloget",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skuffe A–K, skuffe L–Z — og en skuffefjeder, der siger 'Møn' med et lille skrig, hver gang den åbner.",
+        "Kataloget peger på, hvor papirerne bor. Det beviser intet om, hvad der står i dem. Regel nummer tre, skrevet i jern."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "brevet-1782",
-    "x": 450,
+    "x": 440,
     "label": "Brevet af 17. februar 1782",
     "prompt": "Følg brevjagten",
     "actions": [
@@ -11568,19 +12420,82 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "«33 Bertouch, E.A. von» — Generalia in folio (1777–1944), pakker 180–199. Og til sidst Privatarkiv 5134, Familien Bertouch.",
-        "Registraturen er dokumenteret. Brevet er endnu ikke fundet. Ruten følges — resultatet er et ærligt «endnu ikke»."
+        "Bestillingsbordet er optaget — to stemmer planlægger allerede en tur til Generalia.",
+        "Lyt ved arbejdsbordet, før du bestiller: husets regnearbejde sker i samtaler, ikke i køer."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "brevbog-henvisning"
+      },
+      "prompt": "Følg brevjagten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "«33 Bertouch, E.A. von» — Generalia in folio (1777–1944), pakker 180–199. Og til sidst Privatarkiv 5134, Familien Bertouch.",
+          "Registraturen er dokumenteret. Brevet er endnu ikke fundet. Ruten følges — resultatet er et ærligt «endnu ikke»."
+         ]
+        }
+       },
+       {
+        "puzzle": "brevjagten"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "arbejdsbordet",
+    "x": 490,
+    "kind": "overhear",
+    "label": "Arbejdsbordet ved bestillingen",
+    "prompt": "Lyt ved arbejdsbordet",
+    "actions": [
+     {
+      "say": {
+       "who": "To stemmer ved bordet",
+       "lines": [
+        "«…Bertouch-korrespondancen står i Generalia in folio — delserie 33, pakkerne 180 til 199…»",
+        "«…181 har nummer 21 til 50. Bestil 180 og 181 til læsebordet — og Privatarkiv 5134, hvis det tynder ud…»",
+        "Jeg står ved hylden og lytter, til samtalen er færdig. To arkivarer planlægger en bestilling — og navngiver hylden, jagten skal bruge."
        ]
       }
      },
      {
-      "puzzle": "brevjagten"
+      "flag": "brevbog-henvisning"
+     }
+    ]
+   },
+   {
+    "id": "bag-stamtavlen",
+    "x": 530,
+    "kind": "hidden",
+    "collectible": true,
+    "label": "Bag den ophængte stamtavle",
+    "prompt": "Se bag stamtavlen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bag den indrammede PHT-tavle, mellem ramme og væg: en gulnet bestillingslappel — «Generalia i folio, pk. 180–181» — skrevet af en tidligere læser, aldrig afleveret.",
+        "Nogen har jaget det samme brev og stoppet ved samme pakker. Jeg tager lappen med — ikke som kilde, som spor efter en kollega."
+       ]
+      }
+     },
+     {
+      "give": "bestillingslappen"
      }
     ]
    },
    {
     "id": "forvekslingen",
-    "x": 540,
+    "x": 565,
     "label": "Forvekslingernes register",
     "prompt": "Åbn forvekslingerne",
     "actions": [
@@ -11790,6 +12705,24 @@ window.SPOR_CHAPTERS = [
     "Kæden står i rækkefølge. Versionerne står adskilt: en afvist rute, et citeret brev, en familiefortælling.",
     "Officersslægtens navn ligner adelsslægtens — men navnet er ikke beviset, og admiralen venter stadig på sin kilde.",
     "Kapitlet slutter, hvor forskningen er: med en dokumenteret bestillingsliste og et spørgsmål, der forbliver uafklaret."
+   ]
+  },
+  "items": {
+   "bestillingslappen": {
+    "name": "Bestillingslappen",
+    "desc": [
+     "En gulnet bestillingslappel fra bag den ophængte stamtavle: «Generalia i folio, pk. 180–181» — skrevet af en tidligere læser, aldrig afleveret.",
+     "Den beviser intet — men den viser, at brevjagten er begyndt før mig. Kollegaer efterlader spor, ikke beviser."
+    ],
+    "found_at": "Bag den ophængte stamtavle"
+   }
+  },
+  "hint": {
+   "nudge": [
+    "Lyt, før du bestiller: arbejdsbordets to stemmer navngiver delserien — og bag den ophængte stamtavle gemmer en kollega en bestillingslappel."
+   ],
+   "help": [
+    "Lyt ved arbejdsbordet (to stemmer, en samtale), så åbner brevjagten på brevet af 1782 — ruten går gennem delserien «33 Bertouch», pakker 180 og 181, og til sidst Privatarkiv 5134. Bag den ophængte stamtavle ligger en bestillingslappel, der tæller, men beviser intet."
    ]
   },
   "critters": [
@@ -12937,7 +13870,7 @@ window.SPOR_CHAPTERS = [
   "place": "København — Fredrikstad — Augustenborg (læst i nutiden)",
   "date": "1748–1849 — læst i nutiden",
   "room": "archive",
-  "worldWidth": 600,
+  "worldWidth": 640,
   "objective": "Følg sidegrenens papirspor: udnævnelsen tre dage efter døden, Carolines ægteskab — og den unge frivilliges navn i krigens registre.",
   "intro": [
    "Læsesalen igen. Berit har lagt Liebe og Borgstrøms officersbiografier frem — opslaget «Gedde, Salomon» — og Otto Fr. Arends' trykte stamtavle fra 1934: Slægten Fischer fra Bryrup.",
@@ -12964,7 +13897,8 @@ window.SPOR_CHAPTERS = [
    "[FORTOLKNING] Navnevarianterne bevares som kildeafhængige læsninger: Arends (1934) «Edvard Gedde Victor Fischer», far «Tycho Johan Fischer»; krigergravsoversigten «Eduard Gedde Victor Fischer», far «Johan Tycho Fischer»; GEDCOM-projektet «Wictor Eduart Fischer» med Tycho Johan Fischer og Nicoline Hermine Baggesen. Fødselsdato, mor og familiekontekst peger på én og samme person — men original dåb og militær-/lazaretakter skal kontrollere stavemåde og navneorden (claim salomon-gedde-caroline-fischer-descendants).",
    "[DOKUMENTERET] Arkivruten: Rigsarkivets register over døde i krigen 1848–1850 (Robert Lemming, 1997–1998) er indscannet og kan læses i «Søg i Samlingerne»; lazaretprotokoller under Forsvarets Lægekorps, arkivserien «Lazaretter Treårs-krigen og 1864» (1848–1895), er IKKE skannet og skal bestilles til læsesalen — de kan indeholde enhed, rang, sygdom samt indlæggelses-, udskrivnings- og dødsdatoer.",
    "[FORTOLKNING] Kildekritik: oplysningerne hviler på Arends' trykte stamtavle og sekundære sammenstillinger, ikke alle kontrolleret mod originalkirkebøger eller militære personalakter. Den militære identifikation af Edvard er nu væsentligt stærkere end Arends' korte omtale — men fortsat sekundær. Salomons gravplade nævnes ved Østre Fredrikstad kirkegård (Byleksikonet omtaler lokale efterkommere).",
-   "[DOKUMENTERET] Rammen: dette er en sidegren (Salomon som Hans Christophers yngre broder) — dokumenterer ingen ny direkte forfaderlinje til Lorenz. Arends' forord indrømmer, at han ikke kunne indhente oplysninger om den del af Fischer-slægten, der boede i udlandet — en konkret grund til at søge udvandringskilder, ikke i sig selv bevis for emigration."
+   "[DOKUMENTERET] Rammen: dette er en sidegren (Salomon som Hans Christophers yngre broder) — dokumenterer ingen ny direkte forfaderlinje til Lorenz. Arends' forord indrømmer, at han ikke kunne indhente oplysninger om den del af Fischer-slægten, der boede i udlandet — en konkret grund til at søge udvandringskilder, ikke i sig selv bevis for emigration.",
+   "[FORTOLKNING] Den faste læser og avislæseren er sceneframing (som arkivaren Berit — fiktive spilfigurer, ikke historiske vidner); trådbåndet, protokolskabets arme, protokoltrækkeriet og oplæsningen er scenesat gameplay, og læsesalens telefontid og stempelgåde er arkivdekoys. Alle dokumenterede fakta (udnævnelsen 1809, Carolines data, navnevarianterne, arkivruten) er uforandrede."
   ],
   "npcs": [
    {
@@ -13006,6 +13940,84 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ],
+    "react": [
+     {
+      "if": {
+       "flag": "ordren-laest",
+       "noflag": "ordren-fremlagt"
+      },
+      "lines": [
+       "Johannes læser ordren af 28. januar 1809 højt: «…idet man på dette tidspunkt ikke var vidende om Geddes død.»",
+       "Berit noder. 'En ordre uden adressat, læst højt for et vidne — sådan skal den tælles. Nu tåler rutens kronologi at følge den.'"
+      ],
+      "actions": [
+       {
+        "flag": "ordren-fremlagt"
+       }
+      ]
+     }
+    ],
+    "chatter": [
+     "Salomon-protokollen? Den trækker jeg selv. Registrerede læsere får protokoller; resten får blyanter.",
+     "Ordren af 1809 er husets yndlingseksempel: papirer har deres egen kalender — og nogle gange deres egen fejlmargin."
+    ]
+   },
+   {
+    "id": "laeserenden",
+    "base": "woman",
+    "name": "Den faste læser",
+    "x": 610,
+    "look": {
+     "hair": "#8a8a90",
+     "cloth": "#5a5a6e",
+     "accent": "#c8b898",
+     "boot": "#2a2624",
+     "skin": "#e0b490"
+    },
+    "dialog": [
+     "Den faste læser — det er titlen, personalen kalder mig ved. Jeg har siddet ved vinduet siden registerudtrækkene blev digitaliseret.",
+     "Du er den med rettelserne. 1904 til 1907 — tre år i én linje. Berit har nævnt dig."
+    ],
+    "after": [
+     "Registrerede læsere, påbegyndte bestillinger, tælletavler: læsesalen har sit eget styrelseslag — og det virker med samtaler, ikke med stempler."
+    ],
+    "react": [
+     {
+      "if": {
+       "met": "laeserenden"
+      },
+      "lines": [
+       "Hun lægger avisen ned: 'Johannes, den med register-rettelserne. Berit — han har min anbefaling. Protokoller til ham, når skabet er åbent.'",
+       "Anbefalingen er givet med avisens fulde vægt. I læsesalen er det en valuta."
+      ],
+      "actions": [
+       {
+        "flag": "laeser-vouches"
+       }
+      ]
+     }
+    ],
+    "chatter": [
+     "Anbefalinger cirkulerer her, som papirer gør det — gennem hænder, ikke gennem luften.",
+     "Registrerede læsere først. Resten er kø — og køen er lang."
+    ]
+   },
+   {
+    "id": "avislaeseren",
+    "base": "man",
+    "name": "Avislæseren",
+    "x": 560,
+    "look": {
+     "hair": "#4a3828",
+     "cloth": "#4e5648",
+     "accent": "#38342c",
+     "boot": "#2a2622",
+     "skin": "#d8a880"
+    },
+    "bark": [
+     "'Gamle registre og dags avis — jeg læser begge dele. Man får byen i profil, ikke i konstatering.'",
+     "Han folder avisen på langs, som man folder årtier."
     ]
    }
   ],
@@ -13033,8 +14045,26 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "telefonbogen",
+    "x": 135,
+    "kind": "ambience",
+    "label": "Telefonbogen på hylden",
+    "prompt": "Se i telefonbogen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Telefonbogen, årgang 1902: abonnenter i stramme kolonner — navn, gade, nummer.",
+        "En general uden abonnement står ingen steder i den. Telefonbogen beviser, hvem der havde en telefon — intet andet. Selv kilder med tallene har fejlmarginer."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "udnaevnelsen",
-    "x": 95,
+    "x": 90,
     "label": "Udnævnelsen af 28. januar 1809",
     "prompt": "Læs udnævnelsens forløb",
     "actions": [
@@ -13052,13 +14082,13 @@ window.SPOR_CHAPTERS = [
       "note": "[DOKUMENTERET] Udnævnelsen 28.1.1809, tre dage efter døden 25.1.1809 — uden kendskab til dødsfaldet (Liebe/Borgstrøm; claim salomon-gedde-caroline-fischer-descendants). Status: delvist dokumenteret; ingen kirkebog set."
      },
      {
-      "puzzle": "salomons-forloeb"
+      "flag": "ordren-laest"
      }
     ]
    },
    {
     "id": "broderen",
-    "x": 195,
+    "x": 180,
     "label": "Broderen i officersslægten",
     "prompt": "Sæt Salomon ind i slægten",
     "actions": [
@@ -13078,8 +14108,108 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "protokolskabet",
+    "x": 225,
+    "label": "Protokolskabet",
+    "prompt": "Undersøg protokolskabet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skabet med de militære protokoller er låst fra den forkerte side: låsearmen ses gennem spalten, håndtaget vendt indad.",
+        "En hånd når der ikke. Noget tyndt og bøjeligt kunne — læsesalens uofficielle standardudstyr."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "has": "traadbaand"
+      },
+      "prompt": "Hæk armen med trådbåndet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Trådbåndet glider gennem spalten, bøjes om armen og trækker — skabet slipper med et klik.",
+          "Lågen står på klem. Nu kan Berit trække den protokol, sagens ordner kræver — når hun først ved, hvem jeg er."
+         ]
+        }
+       },
+       {
+        "use_up": "traadbaand"
+       },
+       {
+        "flag": "skabet-haengt-op"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "protokollen",
+    "x": 265,
+    "label": "Salomon-protokollen",
+    "prompt": "Bed om protokollen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skabet er åbent, men protokollen udlånes ikke af sig selv — Berit trækker den, til registrerede læsere.",
+        "Den faste læser ved vinduet har siddet her i årevis. Anbefalinger cirkulerer i denne sal som papirer: gennem hænder."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": [
+        "laeser-vouches",
+        "skabet-haengt-op"
+       ]
+      },
+      "prompt": "Bed om protokollen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Berit kommer med Salomon-protokollen: Liebe/Borgstrøm, opslag «Gedde, Salomon» (trykt s. 309; OCR'en staver «Salonion»).",
+          "Forløbet ligger i opslaget: født 1748, kommandant 1805, død 25.1.1809 — og ordren af 28.1.1809. Læg milepælerne i orden først."
+         ]
+        }
+       },
+       {
+        "puzzle": "salomons-forloeb"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "skabet-haengt-op"
+      },
+      "prompt": "Bed om protokollen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Berit ryster på hovedet: 'Skabet er åbent — men protokollen trækker jeg til registrerede læsere. Den faste læser dér har siddet i rummet i årevis. Brug hendes ord først.'"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "caroline",
-    "x": 300,
+    "x": 305,
     "label": "Caroline og vielsen 1796",
     "prompt": "Følg Carolines spor",
     "actions": [
@@ -13099,8 +14229,29 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "bag-katalogskabet",
+    "x": 345,
+    "kind": "hidden",
+    "label": "Bag kortkataloget",
+    "prompt": "Se bag kortkataloget",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bag kortkataloget, på en søm bag ryggene: et stykke trådbånd, tyndt og bøjet af brug — læsesalens uofficielle standardudstyr, glemt af en forgænger.",
+        "Jeg ruller det sammen. Noget her er låst fra den forkerte side."
+       ]
+      }
+     },
+     {
+      "give": "traadbaand"
+     }
+    ]
+   },
+   {
     "id": "efterslaegten",
-    "x": 405,
+    "x": 385,
     "label": "Fischer-efterslægtens livsforløb",
     "prompt": "Læs børnenes forløb",
     "actions": [
@@ -13120,8 +14271,25 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "stemplerne",
+    "x": 425,
+    "kind": "ambience",
+    "label": "Stempelbakken",
+    "prompt": "Se på stempelbakken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "To stempler: 'MODTAGET' og 'UDFØRT'. Efteråret 1809 brugte dem begge — i den rækkefølge, og i den pågældende afstand."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "navnevarianterne",
-    "x": 495,
+    "x": 465,
     "label": "Tre stavninger, en ung mand",
     "prompt": "Adskil stavningerne",
     "actions": [
@@ -13141,8 +14309,44 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "vinduet",
+    "x": 505,
+    "kind": "ambience",
+    "label": "Vinduet mod kirkegårdsmuren",
+    "prompt": "Se ud af vinduet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Læsesalens vindue vender mod muren og trærne. De døde i registrene bor ikke her — men nogle af deres navne gør.",
+        "Ude er årstallet det samme som inde: 2024, eller når nu er. Papiret ved nærmeste bord er 1809. Læsesalen holder begge dele åbne."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kvitteringsbogen",
+    "x": 545,
+    "kind": "ambience",
+    "label": "Kvitteringsbogen",
+    "prompt": "Se i kvitteringsbogen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bestillinger, kvitteringer, afleveringsstrimler — i en håndskrift, der begynder med pen og ender med blyant.",
+        "Hver læser her har ventet på en pakke en gang. Bogens sidste stræg er klods op ad nutiden. Bestillingssystemet er læsesalens ældste levende kilde."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "krigersporet",
-    "x": 560,
+    "x": 585,
     "label": "Krigersporets arkivrute",
     "prompt": "Følg 1849-sporet",
     "actions": [
@@ -13152,12 +14356,32 @@ window.SPOR_CHAPTERS = [
        "lines": [
         "Den unge frivillige: 1. lette Infanteribataljon, 2. kompagni, overkomplet nr. 83 — begravet fra Augustenborg 24. juni 1849, henvisning Cohen 1849/103.",
         "Første kontrol: Lemmings register over døde i krigen 1848–1850 — indscannet, kan læses i «Søg i Samlingerne» uden bestilling.",
-        "Anden kontrol: lazaretprotokollerne i serien «Lazaretter Treårs-krigen og 1864» — ikke skannet; de bestilles til læsesalen. Enhed, rang, sygdom og datoerne venter derinde."
+        "Anden kontrol: lazaretprotokollerne i serien «Lazaretter Treårs-krigen og 1864» — ikke skannet; de bestilles til læsesalen. Enhed, rang, sygdom og datoerne venter derinde.",
+        "Ruten er klar — men ordren af 1809 skal læses højt først. Rutens kronologi tåler et vidne."
        ]
       }
-     },
+     }
+    ],
+    "when": [
      {
-      "puzzle": "krigersporet"
+      "if": {
+       "flag": "ordren-fremlagt"
+      },
+      "prompt": "Følg 1849-sporet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Ordren er læst højt — rutens kronologi tåler nu sit vidne.",
+          "Krigergravsoversigt → Cohen 1849/103 → Lemmings indscannede register → bestilling af lazaretprotokollerne. Tre trin, en ærlig rækkefølge."
+         ]
+        }
+       },
+       {
+        "puzzle": "krigersporet"
+       }
+      ]
      }
     ]
    }
@@ -13352,6 +14576,24 @@ window.SPOR_CHAPTERS = [
     "En general tre dage efter sin død; en datter, der bar navnet ind i en Fischer-stamtavle; et oldebarn, hvis mellemnavn Gedde døde med ham på et lazaret i 1849.",
     "Sidegrenen er udfoldet — og adskilt: ingen ny direkte forfaderlinje er dokumenteret.",
     "Tre stavninger venter på tre originaler. Kapitlet slutter, hvor forskningen er: med en indscannet registerindgang og en bestillingsliste."
+   ]
+  },
+  "items": {
+   "traadbaand": {
+    "name": "Trådbåndet",
+    "desc": [
+     "Et stykke trådbånd fra bag kortkataloget — tyndt, bøjet af brug og åbenbart glemt af en forgænger med samme idé.",
+     "Noget her er låst fra den forkerte side. Læsesalens uofficielle standardudstyr er, som altid, et skridt foran reglementet."
+    ],
+    "found_at": "Bag kortkataloget"
+   }
+  },
+  "hint": {
+   "nudge": [
+    "Tre låse: protokolskabet (trådbånd bag kortkataloget), Berits protokoltrækkeri (den faste læsers anbefaling) — og ordren, der skal læses højt, før rutens tre trin åbner."
+   ],
+   "help": [
+    "Tal med den faste læser ved vinduet, så hun anbefaler dig; find trådbåndet bag kortkataloget og hæk låsearmen ud af protokolskabet; bed så om Salomon-protokollen og læg forløbet i orden. Læs udnævnelserens ordre højt for Berit — derefter åbner 1849-rutens tre trin."
    ]
   },
   "critters": [

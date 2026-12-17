@@ -133,7 +133,7 @@ stays uafklaret in the research.
   "place": "København — Fredrikstad — Augustenborg (læst i nutiden)",
   "date": "1748–1849 — læst i nutiden",
   "room": "archive",
-  "worldWidth": 600,
+  "worldWidth": 640,
   "objective": "Følg sidegrenens papirspor: udnævnelsen tre dage efter døden, Carolines ægteskab — og den unge frivilliges navn i krigens registre.",
   "intro": [
     "Læsesalen igen. Berit har lagt Liebe og Borgstrøms officersbiografier frem — opslaget «Gedde, Salomon» — og Otto Fr. Arends' trykte stamtavle fra 1934: Slægten Fischer fra Bryrup.",
@@ -157,7 +157,8 @@ stays uafklaret in the research.
     "[FORTOLKNING] Navnevarianterne bevares som kildeafhængige læsninger: Arends (1934) «Edvard Gedde Victor Fischer», far «Tycho Johan Fischer»; krigergravsoversigten «Eduard Gedde Victor Fischer», far «Johan Tycho Fischer»; GEDCOM-projektet «Wictor Eduart Fischer» med Tycho Johan Fischer og Nicoline Hermine Baggesen. Fødselsdato, mor og familiekontekst peger på én og samme person — men original dåb og militær-/lazaretakter skal kontrollere stavemåde og navneorden (claim salomon-gedde-caroline-fischer-descendants).",
     "[DOKUMENTERET] Arkivruten: Rigsarkivets register over døde i krigen 1848–1850 (Robert Lemming, 1997–1998) er indscannet og kan læses i «Søg i Samlingerne»; lazaretprotokoller under Forsvarets Lægekorps, arkivserien «Lazaretter Treårs-krigen og 1864» (1848–1895), er IKKE skannet og skal bestilles til læsesalen — de kan indeholde enhed, rang, sygdom samt indlæggelses-, udskrivnings- og dødsdatoer.",
     "[FORTOLKNING] Kildekritik: oplysningerne hviler på Arends' trykte stamtavle og sekundære sammenstillinger, ikke alle kontrolleret mod originalkirkebøger eller militære personalakter. Den militære identifikation af Edvard er nu væsentligt stærkere end Arends' korte omtale — men fortsat sekundær. Salomons gravplade nævnes ved Østre Fredrikstad kirkegård (Byleksikonet omtaler lokale efterkommere).",
-    "[DOKUMENTERET] Rammen: dette er en sidegren (Salomon som Hans Christophers yngre broder) — dokumenterer ingen ny direkte forfaderlinje til Lorenz. Arends' forord indrømmer, at han ikke kunne indhente oplysninger om den del af Fischer-slægten, der boede i udlandet — en konkret grund til at søge udvandringskilder, ikke i sig selv bevis for emigration."
+    "[DOKUMENTERET] Rammen: dette er en sidegren (Salomon som Hans Christophers yngre broder) — dokumenterer ingen ny direkte forfaderlinje til Lorenz. Arends' forord indrømmer, at han ikke kunne indhente oplysninger om den del af Fischer-slægten, der boede i udlandet — en konkret grund til at søge udvandringskilder, ikke i sig selv bevis for emigration.",
+    "[FORTOLKNING] Den faste læser og avislæseren er sceneframing (som arkivaren Berit — fiktive spilfigurer, ikke historiske vidner); trådbåndet, protokolskabets arme, protokoltrækkeriet og oplæsningen er scenesat gameplay, og læsesalens telefontid og stempelgåde er arkivdekoys. Alle dokumenterede fakta (udnævnelsen 1809, Carolines data, navnevarianterne, arkivruten) er uforandrede."
   ],
   "npcs": [
     {
@@ -181,6 +182,84 @@ stays uafklaret in the research.
         { "anim": "write", "t": 4, "face": -1 },
         { "walk": 170 },
         { "wait": 3 }
+      ],
+      "react": [
+        {
+          "if": {
+            "flag": "ordren-laest",
+            "noflag": "ordren-fremlagt"
+          },
+          "lines": [
+            "Johannes læser ordren af 28. januar 1809 højt: «…idet man på dette tidspunkt ikke var vidende om Geddes død.»",
+            "Berit noder. 'En ordre uden adressat, læst højt for et vidne — sådan skal den tælles. Nu tåler rutens kronologi at følge den.'"
+          ],
+          "actions": [
+            {
+              "flag": "ordren-fremlagt"
+            }
+          ]
+        }
+      ],
+      "chatter": [
+        "Salomon-protokollen? Den trækker jeg selv. Registrerede læsere får protokoller; resten får blyanter.",
+        "Ordren af 1809 er husets yndlingseksempel: papirer har deres egen kalender — og nogle gange deres egen fejlmargin."
+      ]
+    },
+    {
+      "id": "laeserenden",
+      "base": "woman",
+      "name": "Den faste læser",
+      "x": 610,
+      "look": {
+        "hair": "#8a8a90",
+        "cloth": "#5a5a6e",
+        "accent": "#c8b898",
+        "boot": "#2a2624",
+        "skin": "#e0b490"
+      },
+      "dialog": [
+        "Den faste læser — det er titlen, personalen kalder mig ved. Jeg har siddet ved vinduet siden registerudtrækkene blev digitaliseret.",
+        "Du er den med rettelserne. 1904 til 1907 — tre år i én linje. Berit har nævnt dig."
+      ],
+      "after": [
+        "Registrerede læsere, påbegyndte bestillinger, tælletavler: læsesalen har sit eget styrelseslag — og det virker med samtaler, ikke med stempler."
+      ],
+      "react": [
+        {
+          "if": {
+            "met": "laeserenden"
+          },
+          "lines": [
+            "Hun lægger avisen ned: 'Johannes, den med register-rettelserne. Berit — han har min anbefaling. Protokoller til ham, når skabet er åbent.'",
+            "Anbefalingen er givet med avisens fulde vægt. I læsesalen er det en valuta."
+          ],
+          "actions": [
+            {
+              "flag": "laeser-vouches"
+            }
+          ]
+        }
+      ],
+      "chatter": [
+        "Anbefalinger cirkulerer her, som papirer gør det — gennem hænder, ikke gennem luften.",
+        "Registrerede læsere først. Resten er kø — og køen er lang."
+      ]
+    },
+    {
+      "id": "avislaeseren",
+      "base": "man",
+      "name": "Avislæseren",
+      "x": 560,
+      "look": {
+        "hair": "#4a3828",
+        "cloth": "#4e5648",
+        "accent": "#38342c",
+        "boot": "#2a2622",
+        "skin": "#d8a880"
+      },
+      "bark": [
+        "'Gamle registre og dags avis — jeg læser begge dele. Man får byen i profil, ikke i konstatering.'",
+        "Han folder avisen på langs, som man folder årtier."
       ]
     }
   ],
@@ -193,8 +272,26 @@ stays uafklaret in the research.
   ],
   "hotspots": [
     {
+      "id": "telefonbogen",
+      "x": 135,
+      "kind": "ambience",
+      "label": "Telefonbogen på hylden",
+      "prompt": "Se i telefonbogen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Telefonbogen, årgang 1902: abonnenter i stramme kolonner — navn, gade, nummer.",
+              "En general uden abonnement står ingen steder i den. Telefonbogen beviser, hvem der havde en telefon — intet andet. Selv kilder med tallene har fejlmarginer."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "udnaevnelsen",
-      "x": 95,
+      "x": 90,
       "label": "Udnævnelsen af 28. januar 1809",
       "prompt": "Læs udnævnelsens forløb",
       "actions": [
@@ -211,12 +308,14 @@ stays uafklaret in the research.
         {
           "note": "[DOKUMENTERET] Udnævnelsen 28.1.1809, tre dage efter døden 25.1.1809 — uden kendskab til dødsfaldet (Liebe/Borgstrøm; claim salomon-gedde-caroline-fischer-descendants). Status: delvist dokumenteret; ingen kirkebog set."
         },
-        { "puzzle": "salomons-forloeb" }
+        {
+          "flag": "ordren-laest"
+        }
       ]
     },
     {
       "id": "broderen",
-      "x": 195,
+      "x": 180,
       "label": "Broderen i officersslægten",
       "prompt": "Sæt Salomon ind i slægten",
       "actions": [
@@ -236,8 +335,108 @@ stays uafklaret in the research.
       ]
     },
     {
+      "id": "protokolskabet",
+      "x": 225,
+      "label": "Protokolskabet",
+      "prompt": "Undersøg protokolskabet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Skabet med de militære protokoller er låst fra den forkerte side: låsearmen ses gennem spalten, håndtaget vendt indad.",
+              "En hånd når der ikke. Noget tyndt og bøjeligt kunne — læsesalens uofficielle standardudstyr."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "has": "traadbaand"
+          },
+          "prompt": "Hæk armen med trådbåndet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Trådbåndet glider gennem spalten, bøjes om armen og trækker — skabet slipper med et klik.",
+                  "Lågen står på klem. Nu kan Berit trække den protokol, sagens ordner kræver — når hun først ved, hvem jeg er."
+                ]
+              }
+            },
+            {
+              "use_up": "traadbaand"
+            },
+            {
+              "flag": "skabet-haengt-op"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protokollen",
+      "x": 265,
+      "label": "Salomon-protokollen",
+      "prompt": "Bed om protokollen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Skabet er åbent, men protokollen udlånes ikke af sig selv — Berit trækker den, til registrerede læsere.",
+              "Den faste læser ved vinduet har siddet her i årevis. Anbefalinger cirkulerer i denne sal som papirer: gennem hænder."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": [
+              "laeser-vouches",
+              "skabet-haengt-op"
+            ]
+          },
+          "prompt": "Bed om protokollen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Berit kommer med Salomon-protokollen: Liebe/Borgstrøm, opslag «Gedde, Salomon» (trykt s. 309; OCR'en staver «Salonion»).",
+                  "Forløbet ligger i opslaget: født 1748, kommandant 1805, død 25.1.1809 — og ordren af 28.1.1809. Læg milepælerne i orden først."
+                ]
+              }
+            },
+            {
+              "puzzle": "salomons-forloeb"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "skabet-haengt-op"
+          },
+          "prompt": "Bed om protokollen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Berit ryster på hovedet: 'Skabet er åbent — men protokollen trækker jeg til registrerede læsere. Den faste læser dér har siddet i rummet i årevis. Brug hendes ord først.'"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "caroline",
-      "x": 300,
+      "x": 305,
       "label": "Caroline og vielsen 1796",
       "prompt": "Følg Carolines spor",
       "actions": [
@@ -257,8 +456,29 @@ stays uafklaret in the research.
       ]
     },
     {
+      "id": "bag-katalogskabet",
+      "x": 345,
+      "kind": "hidden",
+      "label": "Bag kortkataloget",
+      "prompt": "Se bag kortkataloget",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Bag kortkataloget, på en søm bag ryggene: et stykke trådbånd, tyndt og bøjet af brug — læsesalens uofficielle standardudstyr, glemt af en forgænger.",
+              "Jeg ruller det sammen. Noget her er låst fra den forkerte side."
+            ]
+          }
+        },
+        {
+          "give": "traadbaand"
+        }
+      ]
+    },
+    {
       "id": "efterslaegten",
-      "x": 405,
+      "x": 385,
       "label": "Fischer-efterslægtens livsforløb",
       "prompt": "Læs børnenes forløb",
       "actions": [
@@ -278,8 +498,25 @@ stays uafklaret in the research.
       ]
     },
     {
+      "id": "stemplerne",
+      "x": 425,
+      "kind": "ambience",
+      "label": "Stempelbakken",
+      "prompt": "Se på stempelbakken",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "To stempler: 'MODTAGET' og 'UDFØRT'. Efteråret 1809 brugte dem begge — i den rækkefølge, og i den pågældende afstand."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "navnevarianterne",
-      "x": 495,
+      "x": 465,
       "label": "Tre stavninger, en ung mand",
       "prompt": "Adskil stavningerne",
       "actions": [
@@ -297,8 +534,44 @@ stays uafklaret in the research.
       ]
     },
     {
+      "id": "vinduet",
+      "x": 505,
+      "kind": "ambience",
+      "label": "Vinduet mod kirkegårdsmuren",
+      "prompt": "Se ud af vinduet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Læsesalens vindue vender mod muren og trærne. De døde i registrene bor ikke her — men nogle af deres navne gør.",
+              "Ude er årstallet det samme som inde: 2024, eller når nu er. Papiret ved nærmeste bord er 1809. Læsesalen holder begge dele åbne."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kvitteringsbogen",
+      "x": 545,
+      "kind": "ambience",
+      "label": "Kvitteringsbogen",
+      "prompt": "Se i kvitteringsbogen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Bestillinger, kvitteringer, afleveringsstrimler — i en håndskrift, der begynder med pen og ender med blyant.",
+              "Hver læser her har ventet på en pakke en gang. Bogens sidste stræg er klods op ad nutiden. Bestillingssystemet er læsesalens ældste levende kilde."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "krigersporet",
-      "x": 560,
+      "x": 585,
       "label": "Krigersporets arkivrute",
       "prompt": "Følg 1849-sporet",
       "actions": [
@@ -308,11 +581,31 @@ stays uafklaret in the research.
             "lines": [
               "Den unge frivillige: 1. lette Infanteribataljon, 2. kompagni, overkomplet nr. 83 — begravet fra Augustenborg 24. juni 1849, henvisning Cohen 1849/103.",
               "Første kontrol: Lemmings register over døde i krigen 1848–1850 — indscannet, kan læses i «Søg i Samlingerne» uden bestilling.",
-              "Anden kontrol: lazaretprotokollerne i serien «Lazaretter Treårs-krigen og 1864» — ikke skannet; de bestilles til læsesalen. Enhed, rang, sygdom og datoerne venter derinde."
+              "Anden kontrol: lazaretprotokollerne i serien «Lazaretter Treårs-krigen og 1864» — ikke skannet; de bestilles til læsesalen. Enhed, rang, sygdom og datoerne venter derinde.",
+              "Ruten er klar — men ordren af 1809 skal læses højt først. Rutens kronologi tåler et vidne."
             ]
           }
-        },
-        { "puzzle": "krigersporet" }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": "ordren-fremlagt"
+          },
+          "prompt": "Følg 1849-sporet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Ordren er læst højt — rutens kronologi tåler nu sit vidne.",
+                  "Krigergravsoversigt → Cohen 1849/103 → Lemmings indscannede register → bestilling af lazaretprotokollerne. Tre trin, en ærlig rækkefølge."
+                ]
+              }
+            },
+            { "puzzle": "krigersporet" }
+          ]
+        }
       ]
     }
   ],
@@ -458,6 +751,24 @@ stays uafklaret in the research.
       "En general tre dage efter sin død; en datter, der bar navnet ind i en Fischer-stamtavle; et oldebarn, hvis mellemnavn Gedde døde med ham på et lazaret i 1849.",
       "Sidegrenen er udfoldet — og adskilt: ingen ny direkte forfaderlinje er dokumenteret.",
       "Tre stavninger venter på tre originaler. Kapitlet slutter, hvor forskningen er: med en indscannet registerindgang og en bestillingsliste."
+    ]
+  },
+  "items": {
+    "traadbaand": {
+      "name": "Trådbåndet",
+      "desc": [
+        "Et stykke trådbånd fra bag kortkataloget — tyndt, bøjet af brug og åbenbart glemt af en forgænger med samme idé.",
+        "Noget her er låst fra den forkerte side. Læsesalens uofficielle standardudstyr er, som altid, et skridt foran reglementet."
+      ],
+      "found_at": "Bag kortkataloget"
+    }
+  },
+  "hint": {
+    "nudge": [
+      "Tre låse: protokolskabet (trådbånd bag kortkataloget), Berits protokoltrækkeri (den faste læsers anbefaling) — og ordren, der skal læses højt, før rutens tre trin åbner."
+    ],
+    "help": [
+      "Tal med den faste læser ved vinduet, så hun anbefaler dig; find trådbåndet bag kortkataloget og hæk låsearmen ud af protokolskabet; bed så om Salomon-protokollen og læg forløbet i orden. Læs udnævnelserens ordre højt for Berit — derefter åbner 1849-rutens tre trin."
     ]
   },
   "critters": [
