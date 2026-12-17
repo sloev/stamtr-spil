@@ -29,7 +29,7 @@
   const worldCv = layer('world'), uiCv = layer('ui');
   stage.insertBefore(worldCv, canvas);
   stage.appendChild(uiCv);
-  const wctx = worldCv.getContext('2d');
+  const wctx = worldCv.getContext('2d', { willReadFrequently: true });
   const ui = uiCv.getContext('2d');
   const safeProbe = document.createElement('div');
   safeProbe.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;' +
@@ -1383,6 +1383,13 @@
       const paint = RM.props[pr.type];
       if (paint) paint(ctx, V, pr.x, pr.text);
     }
+    if (RM.footShadows) {   // everyone standing on the ground casts a shadow away from the scene's light
+      const fs = [];
+      for (const c of game.critters) if (!c.dy) { const z = RM.critterSize(c.type); fs.push({ x: c.x - cam, w: z.w, h: z.h }); }
+      for (const s of game.spots) if (s.type === 'npc') fs.push({ x: s.actor.x - cam, w: 8, h: 20 });
+      if (!p.y && !game.climb) fs.push({ x: p.x - cam, w: 8, h: 20 });
+      RM.footShadows(ctx, V, fs);
+    }
     for (const c of game.critters) RM.critter(ctx, c.type, critterFrame(c), c.x - cam, wl - 1 + c.dy, c.face < 0);
     // objects lying in the world: a hotspot's "draw": {"icon", "dx", "dy", "if", "flutter"}
     for (const s of game.spots) {
@@ -1394,10 +1401,14 @@
     for (const f of game.fx) {   // world effects: a paper in the wind, a bell ring, a splash
       const u = f.t / f.dur;
       if (f.kind === 'ring') {
-        ctx.strokeStyle = 'rgba(244,214,124,' + (0.8 * (1 - u)).toFixed(3) + ')';
-        ctx.beginPath();
-        ctx.arc(Math.round(f.x - cam), wl - 14, 4 + u * 26, 0, Math.PI * 2);
-        ctx.stroke();
+        // a ring of whole pixels, fading as it spreads
+        const rr = 4 + u * 26, n = Math.max(12, Math.round(rr * 6)), rx = Math.round(f.x - cam);
+        ctx.fillStyle = 'rgba(244,214,124,' + (0.8 * (1 - u)).toFixed(3) + ')';
+        const done = new Set();
+        for (let i = 0; i < n; i++) {
+          const an = i * Math.PI * 2 / n, qx = Math.round(rx + Math.cos(an) * rr), qy = Math.round(wl - 14 + Math.sin(an) * rr), k = qx * 4096 + qy;
+          if (!done.has(k)) { done.add(k); ctx.fillRect(qx, qy, 1, 1); }
+        }
         continue;
       }
       if (f.kind === 'splash') {

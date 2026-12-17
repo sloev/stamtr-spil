@@ -13,6 +13,130 @@
     return '#' + [r, g, b2].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
   }
 
+  /* ---------- pixel-exact shapes ----------
+     Canvas paths smooth their edges, which leaves in-between colours that no
+     palette has. These fill whole pixels only. */
+  // A filled disc (top: only the upper half, for domes and arches).
+  function disc(ctx, x, y, r, top) {
+    const cx = Math.round(x), cy = Math.round(y), R = Math.max(0, Math.round(r));
+    for (let dy = -R; dy <= (top ? 0 : R); dy++) {
+      const h = Math.floor(Math.sqrt(R * R - dy * dy) + 0.5);
+      ctx.fillRect(cx - h, cy + dy, h * 2 + 1, 1);
+    }
+  }
+  // A filled polygon, scanline by scanline at pixel centres.
+  function polyRows(pts, each) {
+    let y0 = 1e9, y1 = -1e9;
+    for (const q of pts) { y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+    for (let y = Math.floor(y0); y < Math.ceil(y1); y++) {
+      const yc = y + 0.5, xs = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        if ((a[1] <= yc) !== (b[1] <= yc)) xs.push(a[0] + (yc - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+      }
+      xs.sort((m, n) => m - n);
+      for (let i = 0; i + 1 < xs.length; i += 2) {
+        const x0 = Math.round(xs[i]), x1 = Math.round(xs[i + 1]);
+        if (x1 > x0) each(x0, y, x1 - x0);
+      }
+    }
+  }
+  function poly(ctx, pts) { polyRows(pts, (x, y, w) => ctx.fillRect(x, y, w, 1)); }
+  // Clip to a polygon made of whole-pixel rows (caller saves and restores).
+  function clipPoly(ctx, pts) { ctx.beginPath(); polyRows(pts, (x, y, w) => ctx.rect(x, y, w, 1)); ctx.clip(); }
+
+  /* ---------- light: colour ramps and one light direction ----------
+     A chapter can give its scene a light: LOOKS[ch].light =
+       { x, y, z,        direction the light comes FROM (x<0 left, y up, z toward the viewer)
+         shadow, light } the colours a ramp runs toward on its dark and lit ends
+     Every colour then has a six-step ramp: three steps toward the shadow
+     colour (hue-shifted, not grey) and two toward the light colour. Painters
+     record where light falls and where shadows are cast (lightSpan); at the
+     end of a building one pass moves each pixel there along its own ramp, so
+     a shadow keeps the brick or tile pattern under it and every shadow in
+     the scene has the same hue and the same direction. */
+  const LIGHT_STEP = 0.2;
+  // The lights scenes get from their sky unless a look names its own:
+  //   dusk  the low sun on the left of the default farm sunset
+  //   day   a high sun up on the left (daySun draws it there)
+  //   dayR  Dalsgård's high sun on the right
+  //   moon  a weak cool light from above right on night scenes
+  //   grey  overcast: soft light from straight above, faint shadows
+  const LIGHTS = {
+    dusk: { x: -1, y: 0.32, z: 0.55, shadow: '#2a1a40', light: '#ffc478' },
+    day: { x: -0.55, y: 1, z: 0.6, shadow: '#26304c', light: '#fff4d8' },
+    dayR: { x: 0.55, y: 1, z: 0.6, shadow: '#26304c', light: '#fff4d8' },
+    moon: { x: 0.45, y: 0.8, z: 0.6, shadow: '#080c1c', light: '#c8d4ee', str: 0.65 },
+    grey: { x: -0.15, y: 1, z: 0.55, shadow: '#262c3a', light: '#eceef0', str: 0.6 }
+  };
+  const ROOM_LIGHT = { farm: 'dusk', street: 'moon', coast: 'day', lango: 'day', nordenbro: 'grey', dalsgaard: 'dayR' };
+  function lightOf(V) {
+    if (!V.chapterId) return null;   // the title screen keeps its own look
+    const L = LOOKS[V.chapterId] || {}, room = V.roomId || 'farm';
+    if (L.light === false) return null;
+    let S = L.light || (L.day ? (room === 'dalsgaard' ? 'dayR' : 'day') : L.night ? 'moon' : ROOM_LIGHT[room]);
+    if (typeof S === 'string') S = LIGHTS[S];
+    if (!S) return null;
+    if (!S.v) {
+      const n = Math.hypot(S.x, S.y, S.z);
+      S.v = [S.x / n, S.y / n, S.z / n];
+      S.sr = parseInt(S.shadow.slice(1, 3), 16); S.sg = parseInt(S.shadow.slice(3, 5), 16); S.sb = parseInt(S.shadow.slice(5, 7), 16);
+      S.lr = parseInt(S.light.slice(1, 3), 16); S.lg = parseInt(S.light.slice(3, 5), 16); S.lb = parseInt(S.light.slice(5, 7), 16);
+      S.cache = new Map();
+    }
+    return S;
+  }
+  // Ramp step of a surface with normal (nx, ny, nz): 0..5, 3 for a wall
+  // facing us in the default light. Used to pick how far a face moves.
+  function lightStep(LT, nx, ny, nz) {
+    const d = Math.max(0, nx * LT.v[0] + ny * LT.v[1] + nz * LT.v[2]);
+    return Math.max(0, Math.min(5, Math.round((0.25 + 0.75 * d) * 5)));
+  }
+  // Record a horizontal run of pixels to move `amt` steps along their ramps
+  // (negative = into shadow, positive = into light).
+  function lightSpan(V, y, x0, x1, amt) {
+    const LT = V.lit;
+    if (LT && amt && x1 > x0) LT.ops.push(y | 0, Math.round(x0), Math.round(x1), amt);
+  }
+  // A shadow that lands on the roof: only where there is roof at that row.
+  function roofSpan(V, y, x0, x1, amt) {
+    const F = V.lit && V.lit.roof;
+    if (!F || y < F.yTop || y >= F.yTop + F.RH) return;
+    const half = roofHalf(F.shape, y - F.yTop, F.RH, F.full);
+    lightSpan(V, y, Math.max(x0, F.cx - half + 1), Math.min(x1, F.cx + half - 1), amt);
+  }
+  function lightRect(V, x, y, w, h, amt) { for (let r = 0; r < h; r++) lightSpan(V, y + r, x, x + w, amt); }
+  function lightPass(ctx, V) {
+    const LT = V.lit, ops = LT.ops;
+    if (!ops.length) return;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let i = 0; i < ops.length; i += 4) {
+      y0 = Math.min(y0, ops[i]); y1 = Math.max(y1, ops[i] + 1);
+      x0 = Math.min(x0, ops[i + 1]); x1 = Math.max(x1, ops[i + 2]);
+    }
+    x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(V.w, x1); y1 = Math.min(V.h, y1);
+    if (x1 <= x0 || y1 <= y0) return;
+    const W = x1 - x0, img = ctx.getImageData(x0, y0, W, y1 - y0), d = img.data, C = LT.cache;
+    for (let i = 0; i < ops.length; i += 4) {
+      const y = ops[i] - y0, amt = ops[i + 3];
+      if (y < 0 || y >= y1 - y0) continue;
+      const a = Math.max(0, ops[i + 1] - x0), b = Math.min(W, ops[i + 2] - x0);
+      const t = Math.min(0.9, Math.abs(amt) * LIGHT_STEP * (amt > 0 ? 1.1 : 1) * (LT.str || 1));
+      const tr = amt > 0 ? LT.lr : LT.sr, tg = amt > 0 ? LT.lg : LT.sg, tb = amt > 0 ? LT.lb : LT.sb;
+      for (let x = a; x < b; x++) {
+        const k = (y * W + x) * 4, key = (d[k] << 16 | d[k + 1] << 8 | d[k + 2]) * 16 + amt + 8;
+        let v = C.get(key);
+        if (v === undefined) {
+          v = Math.round(d[k] + (tr - d[k]) * t) << 16 | Math.round(d[k + 1] + (tg - d[k + 1]) * t) << 8 | Math.round(d[k + 2] + (tb - d[k + 2]) * t);
+          C.set(key, v);
+        }
+        d[k] = v >> 16; d[k + 1] = (v >> 8) & 255; d[k + 2] = v & 255;
+      }
+    }
+    ctx.putImageData(img, x0, y0);
+    ops.length = 0;
+  }
+
   // Sky as a finely banded pixel gradient (~8px bands) so tall phone screens
   // get a smooth dusk sky instead of six huge stripes.
   function sky(ctx, V, colors) {
@@ -55,15 +179,13 @@
   function hills(ctx, V, color, height, seed, parallax) {
     const off = -V.cam * parallax;
     ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(0, V.h);
-    for (let x = 0; x <= V.w; x += 4) {
+    const pts = [[0, V.h]];
+    for (let x = 0; x <= V.w + 3; x += 4) {
       const wx = x - off;
-      const y = V.horizon - height - Math.round(Math.sin(wx * 0.021 + seed) * 7 + Math.sin(wx * 0.043 + seed * 2) * 4);
-      ctx.lineTo(x, y);
+      pts.push([x, V.horizon - height - Math.round(Math.sin(wx * 0.021 + seed) * 7 + Math.sin(wx * 0.043 + seed * 2) * 4)]);
     }
-    ctx.lineTo(V.w, V.h);
-    ctx.closePath(); ctx.fill();
+    pts.push([V.w + 4, V.h]);
+    poly(ctx, pts);
   }
 
   function ground(ctx, V, top, base, dark, pathColor, pathY) {
@@ -143,7 +265,7 @@
     if (lit) {
       ctx.save(); ctx.globalAlpha = 0.18 + 0.03 * Math.sin(V.t * 1.7);
       ctx.fillStyle = '#f8d878';
-      ctx.beginPath(); ctx.arc(x, wl - 50, 16, 0, Math.PI * 2); ctx.fill();
+      disc(ctx, x, wl - 50, 16);
       ctx.restore();
     }
   }
@@ -281,7 +403,13 @@
     }
     if (o.arch) { band(ctx, x, y - 3, w, 3, f); band(ctx, x + 1, y - 4, w - 2, 1, f); band(ctx, x + 1, y - 2, w - 2, 2, glass); }
     band(ctx, x - 1, y - 1, w + 2, h + 2, f);
-    band(ctx, x - 2, y - 2, w + 4, 1, '#00000030');   // the reveal: a frame sunk into the wall
+    const LT = V.lit;
+    if (!LT) band(ctx, x - 2, y - 2, w + 4, 1, '#00000030');   // the reveal: a frame sunk into the wall
+    else {   // the jamb on the light's side shades the frame and glass
+      const [ox, oy] = castOff(LT, 1.5), sw = Math.min(3, Math.abs(ox)), amt = lit ? -1 : -2;
+      if (ox > 0) lightRect(V, x - 1, y - 1, sw, h + 2, amt); else if (ox < 0) lightRect(V, x + w + 1 - sw, y - 1, sw, h + 2, amt);
+      lightRect(V, x - 1, y - 1, w + 2, Math.max(1, oy), amt);
+    }
     band(ctx, x, y, w, h, glass);
     band(ctx, x, y, w, 1, '#00000055'); band(ctx, x, y, 1, h, '#00000040');
     band(ctx, x + 1, y + 1, Math.max(2, w >> 2), 1, hi); band(ctx, x + 1, y + 2, 1, Math.max(1, (h >> 2) - 1), hi);
@@ -292,7 +420,9 @@
     for (let i = 1; i < cols; i++) band(ctx, x + Math.round(i * w / cols), y, 1, h, f);
     for (let i = 1; i < rows; i++) band(ctx, x, y + Math.round(i * h / rows), w, 1, f);
     if (lit) glow(ctx, x + w / 2, y + h / 2, w + 4, '#ffc870', 0.1);
-    band(ctx, x - 2, y + h + 1, w + 4, 1, o.sill || '#d8d0c0'); band(ctx, x - 2, y + h + 2, w + 4, 1, '#00000040');
+    band(ctx, x - 2, y + h + 1, w + 4, 1, o.sill || '#d8d0c0');
+    if (!LT) band(ctx, x - 2, y + h + 2, w + 4, 1, '#00000040');
+    else { const [ox] = castOff(LT, 1.5); lightRect(V, x - 2 + ox, y + h + 2, w + 4, 1, -2); lightRect(V, x - 2 + ox, y + h + 3, w + 4, 1, -1); lightSpan(V, y + h + 1, ox > 0 ? x - 2 : x + w + 1, ox > 0 ? x - 1 : x + w + 2, 2); }
     if (o.snow) band(ctx, x - 2, y + h + 1, w + 4, 1, '#e4e6ee');
     if (o.pots) for (let c = 1; c < w; c += 4) {   // geraniums on the sill
       band(ctx, x + c, y + h - 2, 2, 2, '#a85a3a'); band(ctx, x + c, y + h - 4, 2, 2, o.pots); band(ctx, x + c + 1, y + h - 5, 1, 1, '#4e7a3a');
@@ -309,6 +439,10 @@
     }
     band(ctx, x - 1, y - 1, w + 2, h + 1, fr);
     band(ctx, x, y, w, h, o.c);
+    if (V.lit && o.kind !== 'gate') {   // the door sits back in its frame
+      const [ox, oy] = castOff(V.lit, 2), sw = Math.min(4, Math.abs(ox));
+      lightRect(V, ox > 0 ? x : x + w - sw, y, sw, h, -2); lightRect(V, x, y, w, Math.max(1, oy), -2);
+    }
     if (o.kind === 'gate') {   // double gate with braces; o.ajar opens the right leaf
       const hw = w >> 1;
       if (o.ajar) { band(ctx, x + hw, y, w - hw, h, '#1a120c'); band(ctx, x + hw, y + h - 4, w - hw, 4, '#2a2016'); }
@@ -356,6 +490,15 @@
     if (o.kind === 'brick') for (let r = 1; r < h + 3; r += 2) band(ctx, x, top + r, w, 1, o.d);
     else band(ctx, x + w - 1, top, 1, h + 3, o.d);
     band(ctx, x - 1, top - 1, w + 2, 2, o.cap || '#2a2420');
+    if (V.lit) {
+      const LT = V.lit, sd = LT.v[0] < 0 ? 1 : -1;
+      lightRect(V, sd > 0 ? x : x + w - 1, top + 1, 1, h + 2, 2); lightRect(V, sd > 0 ? x + w - 1 : x, top + 1, 1, h + 2, -2);
+      const len = Math.min(18, Math.round(h * Math.abs(LT.v[0]) / (LT.v[1] + LT.v[2])));
+      for (let j = 0; j < 5; j++) {
+        const a = sd > 0 ? x + w : x - len + j * 2, b = sd > 0 ? x + w + len - j * 2 : x;
+        roofSpan(V, base - 1 + j, a, b, -2);
+      }
+    }
     if (lit) {
       ctx.save();
       for (let i = 0; i < 3; i++) {
@@ -411,6 +554,7 @@
       for (let r = 0; r < (w >> 1) + 2; r++) band(ctx, cx - r - 1, top - (w >> 1) - 2 + r, (r + 1) * 2, 1, r < 2 ? (D.edge || R.d) : (D.gable || (D.wall || P.wall).c));
       for (let r = 0; r < (w >> 1) + 2; r++) { band(ctx, cx - r - 2, top - (w >> 1) - 2 + r, 2, 1, D.edge || R.d); band(ctx, cx + r, top - (w >> 1) - 2 + r, 2, 1, D.edge || R.d); }
       houseWindow(ctx, V, cx - 5, top + 4, 10, 9, { frame: P.winStyle.frame, lit: P.lit, cols: 2, rows: 2 });
+      if (V.lit) dormerShade(V, cx, w, top - (w >> 1) - 2, wallY);
       if (D.vent) { band(ctx, cx - 1, top - 5, 3, 2, '#1a120c'); }
     } else if (D.kind === 'eyebrow') {
       const wy = yTop + Math.round(R.h * 0.45);
@@ -426,6 +570,7 @@
       band(ctx, dx + 2, top + h - 4, w - 4, 2, '#c8a84a');
       for (let r = 0; r < (w >> 1) + 3; r++) band(ctx, cx - r - 1, top - (w >> 1) - 3 + r, (r + 1) * 2, 1, r < 2 ? R.ridge || R.d : R.c);
       band(ctx, cx - 1, top - 4, 2, 2, '#3a2a1c'); band(ctx, cx, top - 3, 9, 2, '#4a3a2a');
+      if (V.lit) dormerShade(V, cx, w, top - (w >> 1) - 3, wallY);
       const sw = Math.round(Math.sin(V.t * 0.8) * 1);
       band(ctx, cx + 8 + sw, top - 1, 1, h, '#a8946a'); band(ctx, cx + 7 + sw, top + h - 1, 3, 2, '#5a5a62');
     } else {   // box
@@ -445,8 +590,22 @@
     if (P.behind) P.behind(ctx, V, x, wallY, wl, yTop);
     const gx0 = x - (P.lean && P.lean.side === 'L' ? lw : 0) - 3, gx1 = x + W + (P.lean && P.lean.side === 'R' ? lw : 0) + 3;
     band(ctx, gx0, wl, gx1 - gx0, 1, '#00000048'); band(ctx, gx0 + 3, wl + 1, gx1 - gx0 - 6, 1, '#00000028');
+    const LT = lightOf(V);
+    if (LT) {
+      LT.ops = LT.ops || []; LT.ops.length = 0; V.lit = LT;
+      LT.roof = { cx, yTop, RH, full, shape: R.shape === 'gableEnd' ? 'gable' : R.shape };
+      // the building's shadow on the ground, falling away from the light
+      // and back into the field: a wedge that shortens as it recedes
+      const sd = LT.v[0] < 0 ? 1 : -1, foot = sd > 0 ? gx1 - 3 : gx0 + 3;
+      const len = Math.max(8, Math.min(48, Math.round((H + RH) * Math.abs(LT.v[0]) / (Math.abs(LT.v[0]) + LT.v[1] * 2))));
+      for (let j = 0; j < 6; j++) {
+        const a = foot + sd * j * 2, b = foot + sd * (len - j * 6);
+        if ((b - a) * sd > 0) lightSpan(V, wl - 1 - j, Math.min(a, b), Math.max(a, b), j < 4 ? -2 : -1);
+      }
+    }
     if (P.lean) leanTo(ctx, V, x, x + W, wl, P.lean, seed);
     paintWall(ctx, V, x, wallY, W, H, P.wall, seed);
+    if (LT) rimRow(V, LT, x, x + W, wallY, H);
     plinth(ctx, V, x - 1, wl, W + 2, P.plinth, seed);
     (P.win || []).forEach((o) => houseWindow(ctx, V, x + o.x, wallY + (o.y != null ? o.y : 7), o.w || 11, o.h || 10, Object.assign({ lit: P.lit }, P.winStyle, o)));
     if (P.door) houseDoor(ctx, V, x + P.door.x, wl - (P.door.sill || 0), Object.assign({ lit: P.lit }, P.door));
@@ -454,11 +613,12 @@
     if (R.shape === 'gableEnd') {
       const e = R.edge || 4;
       ctx.save();
-      ctx.beginPath(); ctx.moveTo(cx, yTop); ctx.lineTo(cx + full, yTop + RH); ctx.lineTo(cx - full, yTop + RH); ctx.closePath(); ctx.clip();
+      clipPoly(ctx, [[cx, yTop], [cx + full, yTop + RH], [cx - full, yTop + RH]]);
       paintWall(ctx, V, cx - full, yTop, full * 2, RH, Object.assign({}, P.gableWall || P.wall, { timber: null, quoins: null, dentil: false }), seed + 1);
       ctx.restore();
       for (let r = 0; r < RH; r++) {
         const half = roofHalf('gable', r, RH, full), y = yTop + r;
+        if (LT) rimRow(V, LT, cx - half, cx + half, y);
         roofRow(ctx, V, R, cx - half, y, Math.min(e + 1, half), r, RH, seed);
         roofRow(ctx, V, R, cx + half - Math.min(e + 1, half), y, Math.min(e + 1, half), r, RH, seed + 9);
         if (r < 3) roofRow(ctx, V, R, cx - half, y, half * 2, r, RH, seed);
@@ -470,13 +630,17 @@
       for (let r = 0; r < RH; r++) {
         const half = roofHalf(R.shape, r, RH, full);
         roofRow(ctx, V, R, cx - half, yTop + r, half * 2, r, RH, seed);
+        if (LT) rimRow(V, LT, cx - half, cx + half, yTop + r);
       }
       if (R.kind === 'thatch' && R.pegs !== false) {   // kragtræer: crossed pegs along the ridge
         const top = roofHalf(R.shape, 0, RH, full);
         for (let c = -top + 4; c < top - 4; c += 6) { band(ctx, cx + c, yTop - 2, 1, 1, R.ridge); band(ctx, cx + c + 2, yTop - 2, 1, 1, R.ridge); band(ctx, cx + c + 1, yTop - 1, 1, 1, R.ridge); }
       }
       band(ctx, x, yTop + RH, W, 1, R.d);   // shadow under the eaves
-      band(ctx, x, yTop + RH + 1, W, 2, '#00000030'); band(ctx, x, yTop + RH + 3, W, 1, '#00000018');
+      if (LT) {   // the eaves cast it down the wall: deeper the higher the light
+        const sh = Math.max(2, Math.min(6, Math.round(5 * LT.v[1] / LT.v[2])));
+        lightRect(V, x, yTop + RH + 1, W, sh, -2); lightRect(V, x, yTop + RH + 1 + sh, W, 1, -1);
+      } else { band(ctx, x, yTop + RH + 1, W, 2, '#00000030'); band(ctx, x, yTop + RH + 3, W, 1, '#00000018'); }
     }
     (P.dormers || []).forEach((D) => dormer(ctx, V, x, wallY, yTop, P, D, seed));
     (P.chim || []).forEach((c, i) => {
@@ -487,6 +651,17 @@
     });
     if (P.front) P.front(ctx, V, x, wallY, wl, yTop);
     yardBits(ctx, V, gx0, gx1, wl, P.yard || {}, seed);
+    if (LT) { lightPass(ctx, V); V.lit = null; }
+  }
+  // The outline facing the light catches it; the far edge falls into shade.
+  function rimRow(V, LT, x0, x1, y, h) {
+    const lit = LT.v[0] < 0 ? x0 : x1 - 1, dark = LT.v[0] < 0 ? x1 - 1 : x0;
+    for (let r = 0; r < (h || 1); r++) { lightSpan(V, y + r, lit, lit + 1, 2); lightSpan(V, y + r, dark, dark + 1, -1); }
+  }
+  // A shadow cast by something standing `depth` px out from a surface: how far
+  // it lands to the side (signed) and below.
+  function castOff(LT, depth) {
+    return [Math.round(-LT.v[0] / LT.v[2] * depth), Math.round(LT.v[1] / LT.v[2] * depth)];
   }
   // Weeds, tufts and small stones where the walls meet the ground.
   function yardBits(ctx, V, x0, x1, wl, Y, seed) {
@@ -970,7 +1145,7 @@
       if (x < -12 || x > V.w + 12) continue;
       band(ctx, x, y - 3, 1, 3, c2);
       ctx.fillStyle = n > 0.5 ? c1 : c2;
-      ctx.beginPath(); ctx.arc(x, y - 3 - r, r, 0, Math.PI * 2); ctx.fill();
+      disc(ctx, x, y - 3 - r, r);
     }
   }
 
@@ -1019,13 +1194,13 @@
       band(ctx, px - 14, wl - 8, 2, 8, '#4a3a28');
       band(ctx, px + 12, wl - 8, 2, 8, '#4a3a28');
       ctx.fillStyle = '#3a3226';
-      ctx.beginPath(); ctx.arc(px - 10, wl - 4, 5, 0, Math.PI * 2); ctx.fill();
+      disc(ctx, px - 10, wl - 4, 5);
       ctx.fillStyle = '#5a4a34';
-      ctx.beginPath(); ctx.arc(px - 10, wl - 4, 2, 0, Math.PI * 2); ctx.fill();
+      disc(ctx, px - 10, wl - 4, 2);
       ctx.fillStyle = '#3a3226';
-      ctx.beginPath(); ctx.arc(px + 11, wl - 4, 5, 0, Math.PI * 2); ctx.fill();
+      disc(ctx, px + 11, wl - 4, 5);
       ctx.fillStyle = '#5a4a34';
-      ctx.beginPath(); ctx.arc(px + 11, wl - 4, 2, 0, Math.PI * 2); ctx.fill();
+      disc(ctx, px + 11, wl - 4, 2);
     },
     table(ctx, V, x) {
       const px = Math.round(x - V.cam), wl = V.wl;
@@ -1076,7 +1251,7 @@
       band(ctx, px - 3, wl - 19, 6, 6, '#3e7a52');
       ctx.save(); ctx.globalAlpha = 0.16 + 0.02 * Math.sin(V.t * 2.2);
       ctx.fillStyle = '#8ae0a8';
-      ctx.beginPath(); ctx.arc(px, wl - 12, 13, 0, Math.PI * 2); ctx.fill();
+      disc(ctx, px, wl - 12, 13);
       ctx.restore();
     },
     drawers(ctx, V, x) {
@@ -1111,7 +1286,7 @@
       band(ctx, px + 2, wl - 34, 8, 2, '#4a3a2a'); band(ctx, px - 8, wl - 30, 7, 2, '#4a3a2a');
       const sway = Math.round(Math.sin(V.t * 0.8 + x) * 1);
       [[0, -52, 14, '#3e5a36'], [-10, -44, 10, '#3e5a36'], [11, -44, 10, '#3e5a36'], [-4, -56, 9, '#5e7a4a'], [6, -48, 8, '#5e7a4a']].forEach(([ox, oy, r, c]) => {
-        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(px + ox + sway, wl + oy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = c; disc(ctx, px + ox + sway, wl + oy, r);
       });
       for (let k = 0; k < 10; k++) band(ctx, px - 14 + Math.floor(V.noise(k * 4.1 + x) * 28) + sway, wl - 64 + Math.floor(V.noise(k * 2.3 + x) * 22), 2, 1, '#7a9a5a');
     },
@@ -1125,7 +1300,7 @@
       const px = Math.round(x - V.cam), wl = V.wl;
       c1 = c1 || '#3e5a36'; c2 = c2 || '#5e7a4a';
       ctx.fillStyle = c1;
-      ctx.beginPath(); ctx.arc(px, wl - 4, 7, Math.PI, 0); ctx.fill();
+      disc(ctx, px, wl - 4, 7, true);
       ctx.fillStyle = c2;
       ctx.fillRect(px - 4, wl - 8, 3, 3); ctx.fillRect(px + 2, wl - 6, 2, 2);
     }
@@ -1137,6 +1312,50 @@
      pass, so St. Croix reads tropical, Kimberley reads like diggings and
      Copenhagen 1807 reads like a bombarded night city. Entries without a
      chapter keep the painter's own default (Nybøl, Egernsund, Snogbæk...). */
+  // The high sun of a day scene, up on the left where the day light comes from.
+  function daySun(ctx, V, force) {
+    const L = LOOKS[V.chapterId] || {};
+    if ((!L.day && !force) || L.noSun || (!force && !L.sky)) return;   // a day look on the default dusk sky keeps that sky as it is
+    const x = Math.round(V.w * 0.16 - V.cam * 0.03), y = Math.round(V.horizon * 0.24);
+    ctx.save(); ctx.globalAlpha = 0.28; ctx.fillStyle = L.sunGlow || '#fff4c8'; disc(ctx, x, y, 11); ctx.restore();
+    ctx.fillStyle = L.sun || '#fffaf0'; disc(ctx, x, y, 6);
+  }
+  // Ground shadows for the people and animals: a dark spot under the feet and
+  // a short shadow trailing away from the light. list: [{x, w, h}] in screen x.
+  function footShadows(ctx, V, list) {
+    const LT = lightOf(V);
+    if (!LT || !list.length) return;
+    LT.ops = LT.ops || []; LT.ops.length = 0; V.lit = LT;
+    const sd = LT.v[0] < 0 ? 1 : -1, k = Math.abs(LT.v[0]) / (LT.v[1] + LT.v[2]), wl = V.wl;
+    for (const f of list) {
+      const cx = Math.round(f.x), half = f.w >> 1, len = Math.max(1, Math.min(18, Math.round(f.h * k * 0.6)));
+      lightSpan(V, wl, cx - half + 1, cx + half, -1);
+      const a = cx, b = cx + sd * (half + len);
+      lightSpan(V, wl - 1, Math.min(a, b), Math.max(a, b), -2);
+      const c = cx + sd * 2, d = cx + sd * (half + len - 3);
+      if ((d - c) * sd > 0) lightSpan(V, wl - 2, Math.min(c, d), Math.max(c, d), -1);
+    }
+    lightPass(ctx, V); V.lit = null;
+  }
+  function critterSize(type) {
+    const C = CRIT[type];
+    if (!C) return { w: 8, h: 6 };
+    const rows = C.frames[Object.keys(C.frames)[0]];
+    return { w: rows[0].length, h: rows.length };
+  }
+  // A dormer stands out of the roof: its ridge runs back from the top of its
+  // gable into the main roof, so its shadow is a wedge that starts at that
+  // point and widens down to the eaves, beside the dormer's far side.
+  function dormerShade(V, cx, w, y0, y1) {
+    const LT = V.lit, sd = LT.v[0] < 0 ? 1 : -1;
+    const k = Math.abs(LT.v[0]) / (LT.v[1] + LT.v[2]), hw = (w >> 1) + 2;
+    for (let y = y0; y < y1; y++) {
+      const r = y - y0, edge = Math.min(r + 1, hw), len = Math.min(16, Math.round(r * k * 0.8));
+      if (len <= 0) continue;
+      const a = cx + sd * edge, b = a + sd * len;
+      roofSpan(V, y, Math.min(a, b), Math.max(a, b), -2);
+    }
+  }
   const LOOKS = {
     ch08: { // Vosnæsgaard 1792: manor fields behind a stone gate avenue
       day: true, ground: ['#8a7a4e', '#7a6c42', '#5e5232'], path: '#a89870',
@@ -1756,15 +1975,16 @@
     farm: function (ctx, V) {
       const L = LOOKS[V.chapterId] || {};
       sky(ctx, V, L.sky || ['#241a38', '#3c2350', '#6b2f4a', '#a8453f', '#d87a4a', '#f2b25c']);
+      daySun(ctx, V);
       if (!L.day && !L.night) stars(ctx, V, 40, 11, Math.floor(V.horizon * 0.55), '#e8d8c0', true);
       clouds(ctx, V, 21, Math.floor(V.horizon * 0.2), Math.floor(V.horizon * 0.75), L.cloud || '#4a2c50', 0.15, L.day ? 0.8 : 0.55);
       if (!L.day && !L.night) {
         // low sun
         const sunX = Math.round(80 - V.cam * 0.2), sunY = V.horizon - 10;
         ctx.fillStyle = '#ffdf8a';
-        ctx.beginPath(); ctx.arc(sunX, sunY, 12, 0, Math.PI * 2); ctx.fill();
+        disc(ctx, sunX, sunY, 12);
         ctx.save(); ctx.globalAlpha = 0.25;
-        ctx.beginPath(); ctx.arc(sunX, sunY, 20, 0, Math.PI * 2); ctx.fill();
+        disc(ctx, sunX, sunY, 20);
         ctx.restore();
       }
       const hc = L.hillC || '#3a2438';
@@ -1792,6 +2012,7 @@
     street: function (ctx, V) {
       const L = LOOKS[V.chapterId] || {};
       sky(ctx, V, L.sky || ['#10182e', '#1c2642', '#334066', '#5a5a7e', '#9a6a7e', '#d88a7a']);
+      daySun(ctx, V);
       if (!L.noStars) stars(ctx, V, 34, 17, Math.floor(V.horizon * 0.5), '#c8d0e8', true);
       // sea sliver
       if (L.sea) { band(ctx, 0, V.horizon - 2, V.w, 4, L.seaC || '#2a3a5a'); band(ctx, 0, V.horizon - 2, V.w, 1, L.seaHi || '#4a6a8a'); }
@@ -1817,6 +2038,7 @@
     coast: function (ctx, V) {
       const L = LOOKS[V.chapterId] || {};
       sky(ctx, V, L.sky || ['#3a6a9a', '#5585ac', '#7aa3c0', '#9cbcd0', '#c2d8e0']);
+      daySun(ctx, V);
       clouds(ctx, V, 45, Math.floor(V.horizon * 0.2), Math.floor(V.horizon * 0.7), L.cloud || '#e8f0f4', 0.1, 0.8);
       // sea
       band(ctx, 0, V.horizon - 8, V.w, 10, L.seaC || '#3a6a8a');
@@ -1846,6 +2068,7 @@
     // causeway running from the shore across the nor to Langeland.
     lango: function (ctx, V) {
       sky(ctx, V, ['#6e8eac', '#8aa6be', '#a8bed0', '#c6d4dc', '#dfe4e0']);
+      daySun(ctx, V, true);
       clouds(ctx, V, 52, Math.floor(V.horizon * 0.15), Math.floor(V.horizon * 0.7), '#f4f6f4', 0.1, 0.75);
       // Langeland's far shore with Kædeby's trees
       hills(ctx, V, '#5e7a62', 3, 4, 0.25);
@@ -1915,8 +2138,8 @@
       clouds(ctx, V, 33, Math.floor(V.horizon * 0.15), Math.floor(V.horizon * 0.6), '#fafaf4', 0.12, 0.85);
       const sunX = Math.round(V.w * 0.8 - V.cam * 0.05);
       ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#fff4c8';
-      ctx.beginPath(); ctx.arc(sunX, Math.round(V.horizon * 0.3), 16, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.arc(sunX, Math.round(V.horizon * 0.3), 8, 0, Math.PI * 2); ctx.fill();
+      disc(ctx, sunX, Math.round(V.horizon * 0.3), 16); ctx.restore();
+      ctx.fillStyle = '#fffaf0'; disc(ctx, sunX, Math.round(V.horizon * 0.3), 8);
       // the fjord with the wooded shore beyond
       hills(ctx, V, '#5e7a6a', 8, 5, 0.2);
       band(ctx, 0, V.horizon - 6, V.w, 8, '#4a80a6');
@@ -1963,10 +2186,8 @@
         // shaft of light falling to the floor
         ctx.save(); ctx.globalAlpha = 0.10;
         ctx.fillStyle = '#e8dcb8';
-        ctx.beginPath();
-        ctx.moveTo(winX + 4, winY + 36); ctx.lineTo(winX + 42, winY + 36);
-        ctx.lineTo(winX + 62, V.wl); ctx.lineTo(winX - 6, V.wl);
-        ctx.closePath(); ctx.fill(); ctx.restore();
+        poly(ctx, [[winX + 4, winY + 36], [winX + 42, winY + 36], [winX + 62, V.wl], [winX - 6, V.wl]]);
+        ctx.restore();
       }
       // shelf rows (binders) on back wall — three cases with varied spines
       const shX = Math.round(220 - V.cam);
@@ -2055,7 +2276,7 @@
   function mod(a, m) { return ((a % m) + m) % m; }
   function glow(ctx, x, y, r, color, a) {
     ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = color;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    disc(ctx, x, y, r); ctx.restore();
   }
   function flicker(V, seed) { return 0.5 + 0.5 * Math.sin(V.t * 9 + seed) * Math.sin(V.t * 5.3 + seed * 2); }
 
@@ -2110,7 +2331,7 @@
     band(ctx, x, wl - 30, 18, 30, light);
     band(ctx, x, wl - 8, 18, 8, '#00000033');
     ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = light;
-    ctx.beginPath(); ctx.moveTo(x, wl); ctx.lineTo(x + 18, wl); ctx.lineTo(x + 30, V.h); ctx.lineTo(x - 6, V.h); ctx.fill();
+    poly(ctx, [[x, wl], [x + 18, wl], [x + 30, V.h], [x - 6, V.h]]);
     ctx.restore();
   }
   function windowAt(ctx, V, wx, y, w, h, kind) {
@@ -2155,7 +2376,7 @@
     band(ctx, x - 3, y + h + 2, w + 6, 2, '#5a4434');
     if (kind === 'sea' || kind === 'summer' || kind === 'grey' || kind === 'louvred') {   // daylight falling into the room
       ctx.save(); ctx.globalAlpha = kind === 'grey' ? 0.05 : 0.08; ctx.fillStyle = '#fff4d0';
-      ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w + 22, V.wl); ctx.lineTo(x + 14, V.wl); ctx.fill();
+      poly(ctx, [[x, y + h], [x + w, y + h], [x + w + 22, V.wl], [x + 14, V.wl]]);
       ctx.restore();
     }
   }
@@ -2346,7 +2567,7 @@
       band(ctx, px, wl - 30, 1, 30, '#8a6a44'); band(ctx, px - 2, wl - 33, 5, 1, '#8a8a90');
       band(ctx, px - 2, wl - 36, 1, 3, '#8a8a90'); band(ctx, px, wl - 36, 1, 3, '#8a8a90'); band(ctx, px + 2, wl - 36, 1, 3, '#8a8a90');
       const hx = X(V, 285);
-      ctx.fillStyle = '#c8a84a'; ctx.beginPath(); ctx.arc(hx, wl, 13, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#c8a84a'; disc(ctx, hx, wl, 13, true);
       band(ctx, hx - 6, wl - 9, 2, 1, '#e0c060'); band(ctx, hx + 3, wl - 6, 2, 1, '#e0c060');
       band(ctx, X(V, 150), wl - 34, 1, 2, '#d8d0c0'); band(ctx, X(V, 150) - 1, wl - 32, 3, 3, '#e8e0d0');
       roomEnds(ctx, V);
@@ -2543,8 +2764,8 @@
           const an = a + i * Math.PI / 3;
           for (let r = 2; r < 9; r += 2) ctx.fillRect(Math.round(wx + Math.cos(an) * r), Math.round(wl - 20 + Math.sin(an) * r), 1, 1);
         }
-        ctx.strokeStyle = '#7a5638'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(wx + 0.5, wl - 19.5, 9, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#7a5638';
+        for (let i = 0; i < 56; i++) { const an = i * Math.PI / 28; ctx.fillRect(Math.round(wx + Math.cos(an) * 9), Math.round(wl - 20 + Math.sin(an) * 9), 1, 1); }
         band(ctx, wx - 1, wl - 21, 3, 3, '#4a3020');
         band(ctx, wx - 12, wl - 8, 26, 3, '#6a4a30'); band(ctx, wx - 10, wl - 5, 2, 5, '#4a3020'); band(ctx, wx + 10, wl - 5, 2, 5, '#4a3020');
         band(ctx, wx + 10, wl - 18, 2, 10, '#6a4a30'); band(ctx, wx + 9, wl - 21, 4, 4, '#e8e0cc');
@@ -3017,9 +3238,9 @@
     stars(ctx, V, 70, 5, Math.floor(V.horizon), '#e8e0d0', false);
     const sunX = Math.round(V.w * 0.62), sunY = V.horizon - 6;
     ctx.fillStyle = '#ffdf8a';
-    ctx.beginPath(); ctx.arc(sunX, sunY, 14, 0, Math.PI * 2); ctx.fill();
+    disc(ctx, sunX, sunY, 14);
     ctx.save(); ctx.globalAlpha = 0.22;
-    ctx.beginPath(); ctx.arc(sunX, sunY, 24, 0, Math.PI * 2); ctx.fill();
+    disc(ctx, sunX, sunY, 24);
     ctx.restore();
     hills(ctx, V, '#2e1c34', 14, 3, 0.12);
     hills(ctx, V, '#241528', 8, 8, 0.2);
@@ -3034,5 +3255,5 @@
     band(ctx, 0, V.wl - 8, V.w, 2, '#17101c');
   }
 
-  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
+  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
 })();
