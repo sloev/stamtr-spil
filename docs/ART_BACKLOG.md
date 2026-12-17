@@ -131,7 +131,7 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
    pipeline, zip + contact sheet) stays as-is; wiring the 9 documented
    bases into the runtime is a separate integration task with its own
    pivot/baseline verification.
-6. **Sun position coherence.** The default sunset scenes put the sun at a
+6. **[FIXED, see "Light" below] Sun position coherence.** The default sunset scenes put the sun at a
    fixed screen x regardless of cam; themed day scenes have no sun disc.
    A per-look sun/moon position would stabilise lighting direction.
 
@@ -228,6 +228,43 @@ smoke test over all themed chapter ids at two camera positions.
   coast look (sea, `galeas`, `bareTrees`, `hawthorn`). A timber-houses coast
   building config (`tonsbergTrek`) is proposed for a later pass — the chapter
   ships with the coast default until then.
+
+## Light: one direction per scene, colour ramps, pixel-clean edges [FIXED]
+
+Came out of reviewing Jonas Hietala's "Pixel art for an incompetent artist"
+(Dec 2026) and its Hacker News thread: build art from geometry, light it from
+one direction, round to a few steps, and keep edges pixel-exact.
+
+- **Light per scene** (`LIGHTS`, `ROOM_LIGHT`, `lightOf` in `rooms.js`). Every
+  outdoor scene gets a light from its sky: `dusk` (the low sun on the left of
+  the farm sunset), `day` (a high sun up on the left), `dayR` (Dalsgård's sun
+  on the right), `moon` (weak, cool, night scenes), `grey` (Nordenbro's
+  overcast). A look can name a preset or its own `{x, y, z, shadow, light,
+  str}`, or turn it off with `light: false`. The title screen is unlit.
+- **Colour ramps.** Each colour moves along a ramp toward the scene's shadow
+  colour (hue-shifted, never grey) or its light colour. `house()` records
+  where light falls (`lightSpan`, `roofSpan`) and one pass per building
+  (`lightPass`) moves those pixels, so a shadow keeps the brick or tile under
+  it. Cast shadows: eaves on the wall, window and door reveals, sills,
+  chimneys and dormers on the roof (a dormer's shadow starts at the top of
+  its gable and widens toward the eaves), the building on the ground. The
+  sunward outline catches a rim, the far one falls into shade.
+- **Day sun.** `daySun()` draws the sun where day light comes from, on looks
+  with their own sky (`noSun: true` opts out).
+- **Feet.** People and animals cast a short ground shadow away from the light
+  (`footShadows`, called by the engine before it draws them).
+- **Pixel-exact shapes.** `disc`, `poly`, `clipPoly` replace canvas arcs and
+  paths (suns, glows, hills, gable walls, light shafts, the clock ring, the
+  bell-ring effect), which used to smooth their edges into off-palette
+  in-between colours. Colours per main scene fell by roughly a third to a
+  half (e.g. ch01 492→282, ch06 513→222, ch23 570→270).
+- **Art check.** `tools/art_check.js` renders every chapter's main scene and
+  writes a colour and a greyscale contact sheet plus a colour count. Use the
+  greyscale sheet to check that buildings and people read without colour.
+
+Still open: the hand-picked `d`/`l` tones in building configs could become
+ramp steps; snow could settle on upward faces (sills, ledges) from the light's
+`y`; NPC and Johannes sprites are not lit, only shadowed.
 
 ## Rules this work follows
 
