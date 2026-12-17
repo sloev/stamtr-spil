@@ -114,7 +114,7 @@ remains open in this chapter.
   "place": "Arkivet",
   "date": "nutiden — kilder 1249–1897",
   "room": "archive",
-  "worldWidth": 580,
+  "worldWidth": 640,
   "objective": "Match dokumenterne med det, de faktisk beviser — og find loftet over slægtens dybeste gren.",
   "intro": [
     "Tilbage i læsesalen. Samme grønne lampevarme, samme duft af gammelt papir. Denne gang hedder sagen: von Kleist — træets dybeste gren.",
@@ -137,7 +137,8 @@ remains open in this chapter.
     "[DOKUMENTERET] Huset von Kleist første omtale 1289 (Klest de Densin og broderen Prissebur) — i en omstridt formulering. Conradus og Bertoldus Clest nævnes som brødre 1249, igen 1254 og 1269; deres forbindelse til Muttrin-linjen er ikke påvist. 1364: Prissebur kaldet Klest von Muttrin (teksten bygger på senere afskrifter). Lensbrev 13.4.1477: Pribbeslaw af Muttrin som far til Reimer og Bartes; senere slægtsgenealogi siger Hans af Tychow. Begge traditioner gengives; den samtidige 1477-tekst vejer tungest. Familieoptegnelse ca. 1555–1560, udvidet 1576; de mellemliggende led er ikke alle uafhængigt dokumenteret.",
     "[FORTOLKNING] Middelalderloftet: Harbous linje for den danske Muttrin-gren stopper i praksis ved 1500-tallet (Veit/Joachim i Köslin, Christian III's tjeneste 1546, Gross Dubberow 1577). Ingen original indførsel i sporet er endnu afskrevet — Vor Frelsers 1705-dåb, Rendsburg 1743, vielsen 1770 og Ove Samuels dåb mangler alle i original.",
     "[FAMILIEOPLYSNING] Plejeforholdet på Herlufmagle: Paula Mathilde Christle Gedde voksede op hos mosteren Christine Sophie von Kleist og præsten dr.theol. Edvard Snedorph Hammer. Sønnens mellemnavn — Edvard Hammer Gedde — ærer plejefaderen. Registreret som husstands-/plejeforhold, ikke biologisk forældreskab.",
-    "[DOKUMENTERET] Adelsslægten Gjedde (Torstein Lauridsen 1455 → Ove Gjedde 1594–1660 → mandslinjen uddød 1848) er en anden slægt end den borgerlige officersfamilie Gedde. Danmarks Adels Aarbog 1894, s. 123: påstanden om, at ritmester Christian Giedde var Ove Gjeddes brodersøn, var 'absolut urigtig'; Store norske leksikon advarer om, at den nulevende norske Gedde-slægt sandsynligvis ikke hører til den uddøde adelsslægt."
+    "[DOKUMENTERET] Adelsslægten Gjedde (Torstein Lauridsen 1455 → Ove Gjedde 1594–1660 → mandslinjen uddød 1848) er en anden slægt end den borgerlige officersfamilie Gedde. Danmarks Adels Aarbog 1894, s. 123: påstanden om, at ritmester Christian Giedde var Ove Gjeddes brodersøn, var 'absolut urigtig'; Store norske leksikon advarer om, at den nulevende norske Gedde-slægt sandsynligvis ikke hører til den uddøde adelsslægt.",
+    "[FORTOLKNING] Læselampen, hyldespalten, bindetråden, låsearmen, planken og nøglen er scenesat gameplay for at gøre kildekritikken til noget, man gør med hænderne — ikke dokumenterede hændelser i Rigsarkivet. Den fejlplacerede Muttrin-protokol er en scenesat anomali. Alle dokumenterede fakta (1289/1249-omtalerne, lensbrevet 1477, vielsesbroen, plejeforholdet, Adelsårbogen) er uforandrede."
   ],
   "npcs": [
     {
@@ -181,6 +182,10 @@ remains open in this chapter.
         {
           "wait": 3
         }
+      ],
+      "chatter": [
+        "Muttrin-stakken er de blødere bind — nogen har slået dem op tit. Eftertragtelse sætter spor, også i papir.",
+        "Lampen? Tænd den bare. Middelalder læses bedst i varmt lys — og under kerneskuddet af en god blyant."
       ]
     }
   ],
@@ -207,6 +212,44 @@ remains open in this chapter.
     }
   ],
   "hotspots": [
+    {
+      "id": "laese-lampen",
+      "x": 90,
+      "label": "Læse lampen",
+      "prompt": "Tænd lampen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Grøn lampeskærm, gammel afbryder — læsesalens faste inventar. Jeg skruer op for spolen.",
+              "Lys på bordet. Middelalderen lader sig ikke aflæse i skyggen — og lensbrevet ligger i den mørkeste krog."
+            ]
+          }
+        },
+        {
+          "flag": "lampe-taendt"
+        }
+      ]
+    },
+    {
+      "id": "kortskabet",
+      "x": 180,
+      "kind": "ambience",
+      "label": "Kortskabet",
+      "prompt": "Se i kortskabet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Pommern-kort i tre generationers folder — hvergeneration har foldet dem forkert på sin egen måde.",
+              "Kort viser, hvor godserne lå. De beviser ikke, hvem der arvede dem. Det er den skelnen, dagen handler om."
+            ]
+          }
+        }
+      ]
+    },
     {
       "id": "urkunde-1289",
       "x": 140,
@@ -235,14 +278,30 @@ remains open in this chapter.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Lensbrevet af 13. april 1477 navngiver Pribbeslaw af Muttrin som far til Reimer og Bartes.",
-              "Den senere slægtsgenealogi siger: Hans af Tychow. To traditioner, to fædre. Den samtidige tekst vejer tungest — men begge får lov at stå, begge er en reel del af slægtens genealogi.",
-              "Og en familieoptegnelse fra ca. 1555–1560, udvidet i 1576, førte Muttrin-linjen tilbage til Prissebur. De mellemliggende led er ikke alle uafhængigt dokumenteret."
+              "Bredt ud i skyggen ved protokolkassen: pergament, en linje got-minuskler — og blyantsstreger, der flyder sammen uden lys.",
+              "Det er 1477-papiret. Jeg kan ikke aflæse det herfra. Lampen på læsebordet er eneste egne udstyr, læsesalen tillader."
             ]
           }
-        },
+        }
+      ],
+      "when": [
         {
-          "puzzle": "hvad-beviser-hvad"
+          "if": {
+            "flag": "lampe-taendt"
+          },
+          "prompt": "Læs lensbrevet i lampelys",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Lensbrevet af 13. april 1477 navngiver Pribbeslaw af Muttrin som far til Reimer og Bartes.",
+                  "Den senere slægtsgenealogi siger: Hans af Tychow. To traditioner, to fædre. Den samtidige tekst vejer tungest — men begge får lov at stå, begge er en reel del af slægtens genealogi.",
+                  "Og en familieoptegnelse fra ca. 1555–1560, udvidet i 1576, førte Muttrin-linjen tilbage til Prissebur. De mellemliggende led er ikke alle uafhængigt dokumenteret."
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -264,6 +323,24 @@ remains open in this chapter.
         },
         {
           "note": "[DOKUMENTERET] Vielsesbroen (Harbou 1897): Frederikke Louise Dorthea von Kleist gift 24.6.1806 med Ove Samuel Gedde; søsteren Juliane gift 25.2.1811 med Nicolai Wilhelm Gedde. Sekundær genealogi — ikke afskrevne kirkebøger."
+        }
+      ]
+    },
+    {
+      "id": "laesebordet",
+      "x": 255,
+      "kind": "ambience",
+      "label": "Læsebordet ved vinduesrækken",
+      "prompt": "Se på læsebordet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Tre blyanter på bordet — alle tyggede i den samme ende. Arkivets faste fauna.",
+              "En lappel: «bestilt, ikke afhentet». Nogen kom nær på sagen her og lod den ligge. Sådan går det ofte til."
+            ]
+          }
         }
       ]
     },
@@ -290,7 +367,7 @@ remains open in this chapter.
     },
     {
       "id": "gjedde-hyllen",
-      "x": 480,
+      "x": 495,
       "kind": "ambience",
       "label": "Gjedde/Gedde-hyllen",
       "prompt": "Se på hyllen med Gjedde-og-Gedde-bøgerne",
@@ -300,7 +377,9 @@ remains open in this chapter.
             "who": "Johannes",
             "lines": [
               "To bøger side om side: 'Gjedde — slekt', adelsslægten 1455–1848. Og officersfamilien Gedde. Næsten ens navne, to familier.",
-              "Adelsårbogen 1894 kaldte en antagelse om brodersønsskab 'absolut urigtig'. Kapitel syv var tilbageholdende — her er reglen skrevet med blæk."
+              "Adelsårbogen 1894 kaldte en antagelse om brodersønsskab 'absolut urigtig'. Kapitel syv var tilbageholdende — her er reglen skrevet med blæk.",
+              "Og et tredje bind, der ikke hører hjemme: en Muttrin-protokol, fejlplaceret mellem dem. Fejlplaceringer i et arkiv er sjældent tilfældige — nogen har stået her og søgt.",
+              "Bag det skæve bind: en spalt i hylden. Noget tyndt glimter derinde."
             ]
           }
         }
@@ -308,20 +387,186 @@ remains open in this chapter.
     },
     {
       "id": "skuffen",
-      "x": 420,
-      "label": "Skuffene",
+      "x": 425,
+      "label": "Sammenligningsfolioet",
       "prompt": "Søg i skuffene",
       "actions": [
         {
           "say": {
             "who": "Johannes",
             "lines": [
-              "Berit vender sig mod skuffevæggen. 'Hvert dokument beviser noget bestemt,' siger hun. 'Find ud af hvad — før du skriver det ned.'"
+              "Skuffen med sammenligningsfolioet er låst — nøglehullet sidder i forsiden, og nøglen venter et andet sted.",
+              "Berit: 'Folioet udlånes med nøgle — og nøglen ligger, hvor de gamle protokoller bor.'"
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": "folio-aabent"
+          },
+          "prompt": "Sæt dokumenterne sammen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Folioet på bordet: 1289-omtalen, lensbrevet og Harbou 1897 side om side. Tre papirer, tre påstande.",
+                  "Berit vender sig mod skuffevæggen. 'Hvert dokument beviser noget bestemt,' siger hun. 'Find ud af hvad — før du skriver det ned.'"
+                ]
+              }
+            },
+            {
+              "puzzle": "hvad-beviser-hvad"
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "noeglen"
+          },
+          "prompt": "Lås folio-skuffen op",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Nøglen bider i den gamle låge. Skuffen glider ud: sammenligningsfolioet — de tre dokumenter, dagens sag handler om.",
+                  "Folioet lægges frem. Nu kan sagen matches — med lys, med blyant, med ro."
+                ]
+              }
+            },
+            {
+              "use_up": "noeglen"
+            },
+            {
+              "flag": "folio-aabent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "folio-skabet",
+      "x": 460,
+      "label": "Folio-skabet",
+      "prompt": "Undersøg folio-skabet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Skabet med de gamle protokoller er låst fra den forkerte side: låsearmen sidder bag hyldespalten, hvor fingrene ikke når.",
+              "Gennem spalten ses armen — tyndt jern, håndtaget vendt indad. En hånd når der ikke. Noget tyndt og bøjeligt kunne."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "has": "bindtraad"
+          },
+          "prompt": "Hæk armen med bindetråden",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Bindetråden glider gennem spalten, bøjes om håndtaget og trækker. Armen slipper med et klik, som kun gamle skabe kan klinge.",
+                  "Skabet er åbent — og armen ligger løsnet i min hånd: solidt jern, kroget i den ene ende. Et stykke husets værktøj, der faldt af."
+                ]
+              }
+            },
+            {
+              "use_up": "bindtraad"
+            },
+            {
+              "give": "laasearm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyldespalten",
+      "x": 530,
+      "kind": "hidden",
+      "label": "I hyldespalten",
+      "prompt": "Nå ind i hyldespalten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Mellem årgangsbinderne: et brugt stykke bindetråd, gråt og bøjet af brug. Læsesalens skjulte værktøj — arkivet har sine faste lækager.",
+              "Jeg ruller den sammen og lægger den i lommen. Noget her skal hækkes ud fra den forkerte side."
             ]
           }
         },
         {
-          "puzzle": "hvad-beviser-hvad"
+          "give": "bindtraad"
+        }
+      ]
+    },
+    {
+      "id": "kasse-planke",
+      "x": 565,
+      "label": "Protokolkassen",
+      "prompt": "Undersøg protokolkassen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kassen med de ældste protokoller er sømmet til med en planke — arkivets måde at sige 'tålmodighed' på.",
+              "Bare hænder rækker ikke. Noget med kant og vægt skulle kunne vride den af."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "has": "laasearm"
+          },
+          "prompt": "Vrid planken af med armen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Armen under plankens kant, et tryk — og sømmene giver efter, én efter én.",
+                  "Bag planken, på en søm: skuffenøglen til sammenligningsfolioet. Kæden slutter her — plank, nøgle, folio."
+                ]
+              }
+            },
+            {
+              "use_up": "laasearm"
+            },
+            {
+              "give": "noeglen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protokol-stakken",
+      "x": 600,
+      "kind": "ambience",
+      "label": "Muttrin-stakken",
+      "prompt": "Se på Muttrin-stakken",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Journaler fra Muttrin, bind efter bind — rygge bløde af tommelfingre. Nogen har slået dem op tit og længe.",
+              "Første bind begynder i 1477-traditionen; de ældste omtaler bor andre steder. Eftertragtelse sætter spor — også i papir."
+            ]
+          }
         }
       ]
     }
@@ -382,8 +627,42 @@ remains open in this chapter.
       "successWho": "Johannes"
     }
   },
+  "items": {
+    "bindtraad": {
+      "name": "Bindetråden",
+      "desc": [
+        "Et brugt stykke bindetråd fra hyldespalten — gråt, bøjet, åbenbart glemt af nogen med samme idé som mig.",
+        "Tyndt nok til en spalt, stærkt nok til et håndtag. Læsesalens uofficielle standardudstyr."
+      ],
+      "found_at": "Hyldespalten ved Gjedde/Gedde-hyllen"
+    },
+    "laasearm": {
+      "name": "Låsearmen af jern",
+      "desc": [
+        "Låsearmen fra folio-skabets bagside, løsnet med bindetråden. Kroget i den ene ende — og uventet velegnet som vridjern.",
+        "Den har åbnet ting fra den forkerte side i årtier. Nu gør den det én gang til, på den rigtige."
+      ],
+      "found_at": "Folio-skabets bagside"
+    },
+    "noeglen": {
+      "name": "Skuffenøglen",
+      "desc": [
+        "Skuffenøglen til sammenligningsfolioet, fundet bag den sømmede planke på protokolkassen.",
+        "Plank, nøgle, folio — kæden, som arkivet kræver den."
+      ],
+      "found_at": "Bag planken på protokolkassen"
+    }
+  },
+  "hint": {
+    "nudge": [
+      "Lys først, så spalten: lampen tænder lensbrevet — og Gjedde/Gedde-hyllens fejlplacerede bind peger på værktøjet til skabet med den forkerte lås."
+    ],
+    "help": [
+      "Tænd læselampen, før du læser lensbrevet. Bindetråden ligger i hyldespalten bag det fejlplacerede Muttrin-bind; den hækker låsearmen ud af folio-skabet, armen vrier planken af protokolkassen, og nøglen bag planken låser sammenligningsfolioet op. Først så kan dokumenterne matches."
+    ]
+  },
   "final": {
-    "x": 560,
+    "x": 630,
     "label": "Udgangen",
     "requires": [
       "hvad-beviser-hvad"

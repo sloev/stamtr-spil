@@ -116,8 +116,7 @@ Offenberg) remains uafklaret — no edge is inserted for her.
   "objective": "Før linjen fra admiral Niels Juel ned til Sophie Rosenkrantz — og adskil de dokumenterede led fra slutningerne.",
   "intro": [
     "Læsesalen igen. Berit har lagt en ny stak frem: Dansk Biografisk Leksikon, Harbou 1897, Holbek — og en pjece om Krag og Rosenkrantz.",
-    "Kapitel ni fulgte von Kleist-linjen på fædrene side i Pommern. Denne gang er det Sophie Rosenkrantz selv — gift 1741 med Christian Adam von Kleist og oldemor til Frederikke Louise Dorthea von Kleist, der blev bruden i kapitel ni.",
-    "Hendes mor hed Krag. Hendes mormor hed Juel. Og hendes oldefar, siger leksikonet, var admiral Niels Juel — sejrherren fra Køge Bugt 1677. Hvert led skal nu have sit mærke: kilde eller slutning."
+    "Denne gang er det Sophie Rosenkrantz selv — gift 1741 med Christian Adam von Kleist og oldemor til Frederikke Louise Dorthea von Kleist, bruden fra kapitel ni. Hendes mor hed Krag, hendes mormor Juel — og hvert led skal have sit mærke: kilde eller slutning."
   ],
   "epilogue": [
     "Linjen står: Niels Juel giftede sig 1661 med Margrethe Ulfeldt; admiralens 'ældste Datter' Sophie Juel gift 1682 med Niels Krag; deres datter Frederikke Louise Krag gift 1719 med Christian Rosenkrantz til Skovsbo; deres datter Sophie Rosenkrantz gift 1741 med Christian Adam von Kleist.",
@@ -136,7 +135,8 @@ Offenberg) remains uafklaret — no edge is inserted for her.
     "[DOKUMENTERET] Fadersiden: Jens Rosenkrantz var søn af Jørgen Rosenkrantz til Kjeldgaard, som var søn af Holger Rosenkrantz (1574–1642), 'den lærde', rigsråd og teolog — gift 1598 med Sophie Brahe (DBL XIV, s. 250 og 256). Jørgen Rosenkrantz (1523–96): forældreløs i Lübeck 1525, studerede i Wittenberg, stille vielse 1559 (Christian III netop død). Otte Holgersen Rosenkrantz: Christian II's långiver, Frederik I's mand fra 1523, død i Lübeck 1525 sammen med hustruen efter kamp mod Søren Norby.",
     "[DOKUMENTERET] Stjernefamilien: Sophie Brahe (gift 1598 med Holger den lærde) var datter af Axel Brahe, søn af Otte Brahe til Knudstrup — astronomen Tycho Brahe var hendes farbror. Beate Bille er udtrykkeligt Axel Brahes moder: DBL nævner Tyge, Steen og Axel som hendes sønner; hun var hofmesterinde hos dronning Sophie og støttede visesamleren Anders Sørensen Vedel (DBL II, s. 211 og 597). Mette Gjøes far er den ældre Falk Gjøe (d. 1554) — rettelse ifølge forskningen.",
     "[FORTOLKNING] Markerede slutninger (moderen er farens eneste kendte hustru i fødselsåret): Christian Rosenkrantz → Dorthe Friis (Holbek siger det direkte); Jens → Christence Juel; Niels Krag → Anne Rosenkrantz (understøttet af morbroderen Oluf); Sophie Juel → Margrethe Ulfeldt; Jørgen → Sophie Brahe. Holger til Glimminge som Annes far: markeret 'sandsynlig'. Dorthe Friis' moder (Anne Sehested eller Anna Maria von Offenberg): ukendt — intet led indsat.",
-    "[FORTOLKNING] Fødselsårskonflikten: Harbou 1897 giver Sophie Rosenkrantz 1714, men forældrene blev først gift 1719; Holbek giver 1724, hvilket passer med dødsalderen 46 år i 1770; Axel Scheels artikel giver også 1724–70. Personposten står på 'ca. 1724', indtil dåben er set."
+    "[FORTOLKNING] Fødselsårskonflikten: Harbou 1897 giver Sophie Rosenkrantz 1714, men forældrene blev først gift 1719; Holbek giver 1724, hvilket passer med dødsalderen 46 år i 1770; Axel Scheels artikel giver også 1724–70. Personposten står på 'ca. 1724', indtil dåben er set.",
+    "[FORTOLKNING] Højhylden, trampestigen, arbejdsskabets ranglen, den tillokkende bog og kobberstikket er scenesat gameplay — slægtsbogens placering på højhylden er spillets ramme, ikke bibliotekets katalog. Den tillokkende bog er en scenesat fælde (§16/§20): den bedste tekst på den afviste rute. Alle dokumenterede fakta (DBL-citaterne, slutningsmarkeringerne, fødselsårskonflikten) er uforandrede."
   ],
   "npcs": [
     {
@@ -179,6 +179,21 @@ Offenberg) remains uafklaret — no edge is inserted for her.
         {
           "wait": 3
         }
+      ],
+      "react": [
+        {
+          "if": {
+            "flag": "stigen-staaer"
+          },
+          "bark_only": true,
+          "lines": [
+            "Berit, uden at kigge op fra sit notat: 'Sådan — stigen står. Pas på bindingsværket; den har stået bag kassen siden læsesalen fik nye hylder.'"
+          ]
+        }
+      ],
+      "chatter": [
+        "Højhylden? Ja — slægtsbogen bor deroppe, hvor kun stigen og lampen når. Arkivet deler ikke sin geometri ud gratis.",
+        "Lukket skab, åben hylde, mørk ryg: tre låse — og ingen af dem er af jern."
       ]
     }
   ],
@@ -206,8 +221,28 @@ Offenberg) remains uafklaret — no edge is inserted for her.
   ],
   "hotspots": [
     {
+      "id": "laese-lampen",
+      "x": 80,
+      "label": "Læselampen",
+      "prompt": "Tænd lampen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Den grønne lampeskærm varmer læsebordet. Jeg skruer op — og vinkler skærmen, så lyset også når højhylden bag døren.",
+              "Lys ændrer, hvad man kan se. I arkivet er det en metodologisk erklæring, ikke et billede."
+            ]
+          }
+        },
+        {
+          "flag": "lampe-taendt"
+        }
+      ]
+    },
+    {
       "id": "admiralhylden",
-      "x": 210,
+      "x": 215,
       "label": "Admiralhylden — Niels Juel og Ulfeldt",
       "prompt": "Læs admiralhylden",
       "actions": [
@@ -226,8 +261,110 @@ Offenberg) remains uafklaret — no edge is inserted for her.
       ]
     },
     {
+      "id": "hoejskabet",
+      "x": 265,
+      "label": "Højhylden med slægtsbogen",
+      "prompt": "Nå op til højhylden",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Højhylden løber op over døren. Én ryg stikker frem: slægtsbogen — men fra gulvet aflæses intet, og i skyggen kan ryggen alligevel ikke læses.",
+              "To betingelser: noget at stå på — og lys."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": [
+              "stigen-staaer",
+              "lampe-taendt"
+            ]
+          },
+          "prompt": "Aflæs slægtsbogens ryg",
+          "collectible": true,
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Fra stigen, med lampen vinklet ind: 'Gedde — Kleist — Rosenkrantz — Krag — Juel. Personalhistorisk Tidsskrift 1882.' Ryggen navngiver hele linjen, admiralen inkluderet.",
+                  "Bogen tages ned med to hænder. 1882-redegørelsen ligger nu åben på bordet — med sin egen kildeliste og sine egne afvisninger."
+                ]
+              }
+            },
+            {
+              "note": "[DOKUMENTERET] PHT 1882 (1. række, 3. bind, s. 170–174) — trykt stamtavle over officersfamilien Gedde/Gjedde med kildefortegnelse; den afviser Hofmans rute og Benzons forbindelse. Placeringen på højhylden er spillets ramme."
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "stigen-staaer"
+          },
+          "prompt": "Se efter ryggen fra stigen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Fra stigen kan jeg nå hylden — men ryggen står i skygge bag bindingsværket. Guldtryk uden lys er bare gætterier.",
+                  "Lampen. Den skal vinkles ind over hylden."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "trampestigen"
+          },
+          "prompt": "Sæt trampestigen op",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Trampestigen udspændes under højhylden — tremmerne tåler en arkivars vægt, siger båndmærket.",
+                  "Stigen står. Hylden er en meter tættere — men stadig i skygge."
+                ]
+              }
+            },
+            {
+              "use_up": "trampestigen"
+            },
+            {
+              "flag": "stigen-staaer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "giedde-bogen",
+      "x": 310,
+      "kind": "ambience",
+      "label": "Den tillokkende bog",
+      "prompt": "Se på den tykke bind på bordenden",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "«Hofmans Stamtavler, anden del» — trykt 1869, aldrig udlånt, ryggen stryget blank af én generation af våbengreb. Løfteservlet i halvtreds år.",
+              "Og det er hele fælden: bogen løfter sig selv frem og hævder ruten gennem kancelliråd Knud til Vadskærgaard — admiralsønnen. Ruten, som 1882-redegørelsen afviste.",
+              "Den mest indbydende tekst i rummet står på den mest afviste rute. Blyanten husker det."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "stjernerne",
-      "x": 340,
+      "x": 355,
       "label": "Stjernerne — Brahe og Bille",
       "prompt": "Åbn stjernemappen",
       "actions": [
@@ -246,8 +383,129 @@ Offenberg) remains uafklaret — no edge is inserted for her.
       ]
     },
     {
+      "id": "laaste-skabet",
+      "x": 395,
+      "label": "Berits arbejdsskab",
+      "prompt": "Prøv arbejdsskabet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Berits arbejdsskab er lukket. I glasruderne står DBL-bindene i rækkefølge — og en seddel: 'nøgle hos arkivaren'.",
+              "Nøglen er ikke problemet. Ranglen er."
+            ]
+          }
+        },
+        {
+          "flag": "skab-1"
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": [
+              "skab-3",
+              "stigen-staaer",
+              "lampe-taendt"
+            ]
+          },
+          "prompt": "Få skabet låst op",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Berit kommer med nøglen. 'Ranglen står: stigen op, lampen tændt — og DBL-bindene på bordet. Match dem med ro.'",
+                  "Bindene lægges frem: citater, slutninger, hypoteser — statuslisten venter."
+                ]
+              }
+            },
+            {
+              "flag": "skab-laast-op"
+            },
+            {
+              "puzzle": "slutning-eller-kilde"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "skab-3"
+          },
+          "prompt": "Prøv arbejdsskabet",
+          "actions": [
+            {
+              "say": {
+                "who": "Berit",
+                "lines": [
+                  "'Stigen og lampen, Johannes — så låser jeg op. Ranglen er den samme for alle.'"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "skab-2"
+          },
+          "prompt": "Prøv arbejdsskabet",
+          "actions": [
+            {
+              "say": {
+                "who": "Berit",
+                "lines": [
+                  "'Næste betingelse: lys. Slægtsbogens ryg står i skyggen, til lampen er tændt.'"
+                ]
+              }
+            },
+            {
+              "flag": "skab-3"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "skab-1"
+          },
+          "prompt": "Prøv arbejdsskabet",
+          "actions": [
+            {
+              "say": {
+                "who": "Berit",
+                "lines": [
+                  "'Ikke endnu — højhylden kræver stigen, og stigen står bag protokolkassen.'"
+                ]
+              }
+            },
+            {
+              "flag": "skab-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kobberstikket",
+      "x": 445,
+      "kind": "ambience",
+      "label": "Kobberstikket af admiralen",
+      "prompt": "Se på kobberstikket",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Gravuren: Niels Juel med byen Køge i baggrunden og bølger, kunstneren tog sig friheder med.",
+              "Papiret retter, hvad stikket pyntede: 1677 var et alvorligt år. Slægtskab gennem stik — nej. Gennem DBL-bindene — ja, med mærker."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "slutningslisten",
-      "x": 470,
+      "x": 480,
       "label": "Slutningslisten",
       "prompt": "Gennemgå slutningslisten",
       "actions": [
@@ -256,12 +514,10 @@ Offenberg) remains uafklaret — no edge is inserted for her.
             "who": "Johannes",
             "lines": [
               "Fem moderled er slutninger: Dorthe Friis, Christence Juel, Anne Rosenkrantz, Margrethe Ulfeldt som Sophie Juels moder, Sophie Brahe som Jørgens hustru. I alle tilfælde: moderen er farens eneste kendte hustru i fødselsåret.",
-              "Holger til Glimminge som Annes far er markeret 'sandsynlig'. Dorthe Friis' moder er ukendt — intet led er indsat. Sådan ser ærlig slægtsforskning ud: med blyant, ikke med pen."
+              "Holger til Glimminge som Annes far er markeret 'sandsynlig'. Dorthe Friis' moder er ukendt — intet led er indsat. Sådan ser ærlig slægtsforskning ud: med blyant, ikke med pen.",
+              "DBL-bindene bor i Berits arbejdsskab. Statusmatchet venter der — når skabet åbner."
             ]
           }
-        },
-        {
-          "puzzle": "slutning-eller-kilde"
         }
       ]
     },
@@ -286,8 +542,46 @@ Offenberg) remains uafklaret — no edge is inserted for her.
       ]
     },
     {
+      "id": "trampe-stigen",
+      "x": 515,
+      "label": "Trampestigen bag kassen",
+      "prompt": "Se bag kassen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Bag protokolkassen: en trampestige med båndmærke — læsesalens trangste inventar. Den står her, fordi ingen har lagt den tilbage endnu.",
+              "Jeg låner den. Læsesalen har en geometri: alt, hvad der er oppe, kræver noget at stå på."
+            ]
+          }
+        },
+        {
+          "give": "trampestigen"
+        }
+      ]
+    },
+    {
+      "id": "avisstakken",
+      "x": 545,
+      "kind": "ambience",
+      "label": "Avisstakken ved kassen",
+      "prompt": "Se i avisstakken",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Årgange af ugeblade og en udskåret avis fra 1934 — og en indholdsfortegnelse over en PHT-årgang, foldet som bogmærke.",
+              "Nogen læste her før mig og glemte at lægge tilbage. Arkivet er fuldt af sporefterladte — jeg efterlader stakken, som den står."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "hoftets-papirer",
-      "x": 550,
+      "x": 570,
       "kind": "ambience",
       "label": "Hoffets papirer",
       "prompt": "Se på hoffets papirer",
@@ -415,6 +709,24 @@ Offenberg) remains uafklaret — no edge is inserted for her.
     "say": [
       "Fra Køge Bugt 1677 til vielsen i 1741: en admiral, en gehejmeråd, en gehejmerådskone og en brud. Slægten møder hoffet gennem Beate Bille og stjernerne gennem Brahe-familien — dokumenteret så langt, blyanten rækker.",
       "Kapitel ni viste slægtens dybeste gren. I dag viste den, hvor grenen møder hoffet og stjernerne — og hvor mærkene 'slutning' og 'sandsynlig' venter på kirkebøger. Adel er ikke kronen. Det er papirer, der når himlen."
+    ]
+  },
+  "items": {
+    "trampestigen": {
+      "name": "Trampestigen",
+      "desc": [
+        "Læsesalens trampestige med båndmærke — tremmerne tåler en arkivars vægt, og nogen har sikkert brugt den til netop højhylden.",
+        "Alt, hvad der er oppe, kræver noget at stå på. Læsesalens geometri, regel ét."
+      ],
+      "found_at": "Bag protokolkassen"
+    }
+  },
+  "hint": {
+    "nudge": [
+      "Tre låse og ingen af dem af jern: stigen bag kassen, lampen på bordet — og Berits ranglen, som nævner hvad der mangler hver gang."
+    ],
+    "help": [
+      "Tag trampestigen bag protokolkassen og sæt den under højhylden; tænd læselampen og aflæs slægtsbogens ryg i lys. Berits arbejdsskab åbner først efter tre forsøg — ranglen navngiver hver betingelse — og når stigen står og lampen er tændt. DBL-matchet bor i skabet."
     ]
   },
   "critters": [

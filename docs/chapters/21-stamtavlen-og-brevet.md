@@ -144,7 +144,8 @@ of it stays uafklaret in the research.
     "[DOKUMENTERET] Forskningens vinkel (story navnet-gedde-og-kaptajnen): den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde; Trankebar-forbindelsen (admiral Ove Gjedde, kolonien 1620) behandles som familiefortælling, indtil et bevis dukker op. p216: intet i kilderne om, at Ove Samuel var i Trankebar.",
     "[FORTOLKNING] De tre Knuds skal holdes adskilt: major Knud Gjedde (d. 1658, faldt i Ulfeldt-krigen — brevets forfader); kancelliråd Knud Gjedde til Vadskærgaard (d. 1707, admiralsønnen — Hofmans afviste rute); Knud Giedde i Kancelliets Brevbøger 1657 (officer 1657, major 1659, senere amtmand — brevene navngiver ingen far; mest sandsynlig Oves søn, som arbejdshypotese). Navnesammenfald har gjort fejlslutninger sandsynlige (claim gedde-early-officer-line-and-ove-giedde-dispute).",
     "[DOKUMENTERET] Historisk parallel: H. D. Lind, PHT 1913, s. 59–62 — viceadmiral Frederik Ejler Gedde (1641–1717, Oves søn) blev forvekslet med en yngre Frederik Ejler (Brostrups søn, født ca. 1652); en retsprotokol fra 1683 gentog fejlagtigt den yngre mands faderskab (claim gedde-officer-family-1882-lineage-correction).",
-    "[DOKUMENTERET] Brevjagtens søgerute: Rigsarkivets registratur Generalia in folio (1777–1944), delserie «33 Bertouch, E.A. von», pakker 180–199 (180: nr. 1–20; 181: nr. 21–50; op til nr. 77), styret af papirregistratur s. 340–353 og folioregistratur 112; supplerende: Privatarkiv nr. 5134, Familien Bertouch (1636–1975). Brevet er endnu ikke fundet i nogen af samlingerne."
+    "[DOKUMENTERET] Brevjagtens søgerute: Rigsarkivets registratur Generalia in folio (1777–1944), delserie «33 Bertouch, E.A. von», pakker 180–199 (180: nr. 1–20; 181: nr. 21–50; op til nr. 77), styret af papirregistratur s. 340–353 og folioregistratur 112; supplerende: Privatarkiv nr. 5134, Familien Bertouch (1636–1975). Brevet er endnu ikke fundet i nogen af samlingerne.",
+    "[FORTOLKNING] De to stemmer ved arbejdsbordet er sceneframing — som arkivaren Berit er de fiktive spilfigurer, ikke historiske vidner. Bestillingslappen bag stamtavlen og de fire rumlige decoys er scenesat gameplay. Brevet af 1782 er stadig IKKE fundet — jagtens resultat forbliver et ærligt «endnu ikke». Alle dokumenterede fakta er uforandrede."
   ],
   "npcs": [
     {
@@ -168,6 +169,10 @@ of it stays uafklaret in the research.
         { "anim": "write", "t": 4, "face": -1 },
         { "walk": 170 },
         { "wait": 3 }
+      ],
+      "chatter": [
+        "Brevjagt begynder ved bestillingsbordet — og bestillingsbordet begynder med en samtale. Lyt, før du skriver.",
+        "Stamtavler, der viser, hvad de afviser, er de ærligste kilder i huset. 1882-redegørelsen gør begge dele."
       ]
     }
   ],
@@ -179,6 +184,24 @@ of it stays uafklaret in the research.
     { "type": "table", "x": 555 }
   ],
   "hotspots": [
+    {
+      "id": "vinduet",
+      "x": 50,
+      "kind": "ambience",
+      "label": "Vinduet mod gården",
+      "prompt": "Se ud af vinduet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Regnen vasker gården. Læsesalens vinduer vender indad i dagen — arkivet vender fortiden ryggen og vender dens papirer frem.",
+              "Ude: nutiden. Inde: 1782, pakket i karton og venter på at blive læst."
+            ]
+          }
+        }
+      ]
+    },
     {
       "id": "hofmans-tavlen",
       "x": 110,
@@ -201,6 +224,24 @@ of it stays uafklaret in the research.
       ]
     },
     {
+      "id": "globusen",
+      "x": 160,
+      "kind": "ambience",
+      "label": "Globusen",
+      "prompt": "Se på globusen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "En gammel globus med kejserlige navne, der ikke findes længere — og Trankebar, tegnet i en kolonimagtens håb.",
+              "Globusen viser, hvor en koloni var. Ingen kilde viser, at en Gedde var der. Forskellen er hele forskellen."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "tre-udsigter",
       "x": 220,
       "label": "Tre versioner, tre statusser",
@@ -216,6 +257,24 @@ of it stays uafklaret in the research.
           }
         },
         { "puzzle": "tre-udsigter" }
+      ]
+    },
+    {
+      "id": "protokolreolen",
+      "x": 270,
+      "kind": "ambience",
+      "label": "Protokolreolen",
+      "prompt": "Se på protokolreolen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Landstings- og skødeprotokoller i rækkefølge efter årgang — rygge som en kalender, der står op ad væggen.",
+              "Her bor de dokumenter, der kan afgøre, hvem der ejede hvad — når de er læst. Indtil da er de lange, tunge «endnu ikke»."
+            ]
+          }
+        }
       ]
     },
     {
@@ -237,8 +296,26 @@ of it stays uafklaret in the research.
       ]
     },
     {
+      "id": "katalogen",
+      "x": 380,
+      "kind": "ambience",
+      "label": "Kortkataloget",
+      "prompt": "Se i kortkataloget",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Skuffe A–K, skuffe L–Z — og en skuffefjeder, der siger 'Møn' med et lille skrig, hver gang den åbner.",
+              "Kataloget peger på, hvor papirerne bor. Det beviser intet om, hvad der står i dem. Regel nummer tre, skrevet i jern."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "brevet-1782",
-      "x": 450,
+      "x": 440,
       "label": "Brevet af 17. februar 1782",
       "prompt": "Følg brevjagten",
       "actions": [
@@ -246,17 +323,80 @@ of it stays uafklaret in the research.
           "say": {
             "who": "Johannes",
             "lines": [
-              "«33 Bertouch, E.A. von» — Generalia in folio (1777–1944), pakker 180–199. Og til sidst Privatarkiv 5134, Familien Bertouch.",
-              "Registraturen er dokumenteret. Brevet er endnu ikke fundet. Ruten følges — resultatet er et ærligt «endnu ikke»."
+              "Bestillingsbordet er optaget — to stemmer planlægger allerede en tur til Generalia.",
+              "Lyt ved arbejdsbordet, før du bestiller: husets regnearbejde sker i samtaler, ikke i køer."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": "brevbog-henvisning"
+          },
+          "prompt": "Følg brevjagten",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "«33 Bertouch, E.A. von» — Generalia in folio (1777–1944), pakker 180–199. Og til sidst Privatarkiv 5134, Familien Bertouch.",
+                  "Registraturen er dokumenteret. Brevet er endnu ikke fundet. Ruten følges — resultatet er et ærligt «endnu ikke»."
+                ]
+              }
+            },
+            { "puzzle": "brevjagten" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbejdsbordet",
+      "x": 490,
+      "kind": "overhear",
+      "label": "Arbejdsbordet ved bestillingen",
+      "prompt": "Lyt ved arbejdsbordet",
+      "actions": [
+        {
+          "say": {
+            "who": "To stemmer ved bordet",
+            "lines": [
+              "«…Bertouch-korrespondancen står i Generalia in folio — delserie 33, pakkerne 180 til 199…»",
+              "«…181 har nummer 21 til 50. Bestil 180 og 181 til læsebordet — og Privatarkiv 5134, hvis det tynder ud…»",
+              "Jeg står ved hylden og lytter, til samtalen er færdig. To arkivarer planlægger en bestilling — og navngiver hylden, jagten skal bruge."
             ]
           }
         },
-        { "puzzle": "brevjagten" }
+        {
+          "flag": "brevbog-henvisning"
+        }
+      ]
+    },
+    {
+      "id": "bag-stamtavlen",
+      "x": 530,
+      "kind": "hidden",
+      "collectible": true,
+      "label": "Bag den ophængte stamtavle",
+      "prompt": "Se bag stamtavlen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Bag den indrammede PHT-tavle, mellem ramme og væg: en gulnet bestillingslappel — «Generalia i folio, pk. 180–181» — skrevet af en tidligere læser, aldrig afleveret.",
+              "Nogen har jaget det samme brev og stoppet ved samme pakker. Jeg tager lappen med — ikke som kilde, som spor efter en kollega."
+            ]
+          }
+        },
+        {
+          "give": "bestillingslappen"
+        }
       ]
     },
     {
       "id": "forvekslingen",
-      "x": 540,
+      "x": 565,
       "label": "Forvekslingernes register",
       "prompt": "Åbn forvekslingerne",
       "actions": [
@@ -418,6 +558,24 @@ of it stays uafklaret in the research.
       "Kæden står i rækkefølge. Versionerne står adskilt: en afvist rute, et citeret brev, en familiefortælling.",
       "Officersslægtens navn ligner adelsslægtens — men navnet er ikke beviset, og admiralen venter stadig på sin kilde.",
       "Kapitlet slutter, hvor forskningen er: med en dokumenteret bestillingsliste og et spørgsmål, der forbliver uafklaret."
+    ]
+  },
+  "items": {
+    "bestillingslappen": {
+      "name": "Bestillingslappen",
+      "desc": [
+        "En gulnet bestillingslappel fra bag den ophængte stamtavle: «Generalia i folio, pk. 180–181» — skrevet af en tidligere læser, aldrig afleveret.",
+        "Den beviser intet — men den viser, at brevjagten er begyndt før mig. Kollegaer efterlader spor, ikke beviser."
+      ],
+      "found_at": "Bag den ophængte stamtavle"
+    }
+  },
+  "hint": {
+    "nudge": [
+      "Lyt, før du bestiller: arbejdsbordets to stemmer navngiver delserien — og bag den ophængte stamtavle gemmer en kollega en bestillingslappel."
+    ],
+    "help": [
+      "Lyt ved arbejdsbordet (to stemmer, en samtale), så åbner brevjagten på brevet af 1782 — ruten går gennem delserien «33 Bertouch», pakker 180 og 181, og til sidst Privatarkiv 5134. Bag den ophængte stamtavle ligger en bestillingslappel, der tæller, men beviser intet."
     ]
   },
   "critters": [
