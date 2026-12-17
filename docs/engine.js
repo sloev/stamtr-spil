@@ -29,7 +29,7 @@
   const worldCv = layer('world'), uiCv = layer('ui');
   stage.insertBefore(worldCv, canvas);
   stage.appendChild(uiCv);
-  const wctx = worldCv.getContext('2d');
+  const wctx = worldCv.getContext('2d', { willReadFrequently: true });
   const ui = uiCv.getContext('2d');
   const safeProbe = document.createElement('div');
   safeProbe.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;' +

@@ -13,6 +13,80 @@
     return '#' + [r, g, b2].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
   }
 
+  /* ---------- light: colour ramps and one light direction ----------
+     A chapter can give its scene a light: LOOKS[ch].light =
+       { x, y, z,        direction the light comes FROM (x<0 left, y up, z toward the viewer)
+         shadow, light } the colours a ramp runs toward on its dark and lit ends
+     Every colour then has a six-step ramp: three steps toward the shadow
+     colour (hue-shifted, not grey) and two toward the light colour. Painters
+     record where light falls and where shadows are cast (lightSpan); at the
+     end of a building one pass moves each pixel there along its own ramp, so
+     a shadow keeps the brick or tile pattern under it and every shadow in
+     the scene has the same hue and the same direction. */
+  const LIGHT_STEP = 0.2;
+  function lightOf(V) {
+    const S = (LOOKS[V.chapterId] || {}).light;
+    if (!S) return null;
+    if (!S.v) {
+      const n = Math.hypot(S.x, S.y, S.z);
+      S.v = [S.x / n, S.y / n, S.z / n];
+      S.sr = parseInt(S.shadow.slice(1, 3), 16); S.sg = parseInt(S.shadow.slice(3, 5), 16); S.sb = parseInt(S.shadow.slice(5, 7), 16);
+      S.lr = parseInt(S.light.slice(1, 3), 16); S.lg = parseInt(S.light.slice(3, 5), 16); S.lb = parseInt(S.light.slice(5, 7), 16);
+      S.cache = new Map();
+    }
+    return S;
+  }
+  // Ramp step of a surface with normal (nx, ny, nz): 0..5, 3 for a wall
+  // facing us in the default light. Used to pick how far a face moves.
+  function lightStep(LT, nx, ny, nz) {
+    const d = Math.max(0, nx * LT.v[0] + ny * LT.v[1] + nz * LT.v[2]);
+    return Math.max(0, Math.min(5, Math.round((0.25 + 0.75 * d) * 5)));
+  }
+  // Record a horizontal run of pixels to move `amt` steps along their ramps
+  // (negative = into shadow, positive = into light).
+  function lightSpan(V, y, x0, x1, amt) {
+    const LT = V.lit;
+    if (LT && amt && x1 > x0) LT.ops.push(y | 0, Math.round(x0), Math.round(x1), amt);
+  }
+  // A shadow that lands on the roof: only where there is roof at that row.
+  function roofSpan(V, y, x0, x1, amt) {
+    const F = V.lit && V.lit.roof;
+    if (!F || y < F.yTop || y >= F.yTop + F.RH) return;
+    const half = roofHalf(F.shape, y - F.yTop, F.RH, F.full);
+    lightSpan(V, y, Math.max(x0, F.cx - half + 1), Math.min(x1, F.cx + half - 1), amt);
+  }
+  function lightRect(V, x, y, w, h, amt) { for (let r = 0; r < h; r++) lightSpan(V, y + r, x, x + w, amt); }
+  function lightPass(ctx, V) {
+    const LT = V.lit, ops = LT.ops;
+    if (!ops.length) return;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let i = 0; i < ops.length; i += 4) {
+      y0 = Math.min(y0, ops[i]); y1 = Math.max(y1, ops[i] + 1);
+      x0 = Math.min(x0, ops[i + 1]); x1 = Math.max(x1, ops[i + 2]);
+    }
+    x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(V.w, x1); y1 = Math.min(V.h, y1);
+    if (x1 <= x0 || y1 <= y0) return;
+    const W = x1 - x0, img = ctx.getImageData(x0, y0, W, y1 - y0), d = img.data, C = LT.cache;
+    for (let i = 0; i < ops.length; i += 4) {
+      const y = ops[i] - y0, amt = ops[i + 3];
+      if (y < 0 || y >= y1 - y0) continue;
+      const a = Math.max(0, ops[i + 1] - x0), b = Math.min(W, ops[i + 2] - x0);
+      const t = Math.min(0.9, Math.abs(amt) * LIGHT_STEP * (amt > 0 ? 1.1 : 1));
+      const tr = amt > 0 ? LT.lr : LT.sr, tg = amt > 0 ? LT.lg : LT.sg, tb = amt > 0 ? LT.lb : LT.sb;
+      for (let x = a; x < b; x++) {
+        const k = (y * W + x) * 4, key = (d[k] << 16 | d[k + 1] << 8 | d[k + 2]) * 16 + amt + 8;
+        let v = C.get(key);
+        if (v === undefined) {
+          v = Math.round(d[k] + (tr - d[k]) * t) << 16 | Math.round(d[k + 1] + (tg - d[k + 1]) * t) << 8 | Math.round(d[k + 2] + (tb - d[k + 2]) * t);
+          C.set(key, v);
+        }
+        d[k] = v >> 16; d[k + 1] = (v >> 8) & 255; d[k + 2] = v & 255;
+      }
+    }
+    ctx.putImageData(img, x0, y0);
+    ops.length = 0;
+  }
+
   // Sky as a finely banded pixel gradient (~8px bands) so tall phone screens
   // get a smooth dusk sky instead of six huge stripes.
   function sky(ctx, V, colors) {
@@ -281,7 +355,13 @@
     }
     if (o.arch) { band(ctx, x, y - 3, w, 3, f); band(ctx, x + 1, y - 4, w - 2, 1, f); band(ctx, x + 1, y - 2, w - 2, 2, glass); }
     band(ctx, x - 1, y - 1, w + 2, h + 2, f);
-    band(ctx, x - 2, y - 2, w + 4, 1, '#00000030');   // the reveal: a frame sunk into the wall
+    const LT = V.lit;
+    if (!LT) band(ctx, x - 2, y - 2, w + 4, 1, '#00000030');   // the reveal: a frame sunk into the wall
+    else {   // the jamb on the light's side shades the frame and glass
+      const [ox, oy] = castOff(LT, 1.5), sw = Math.min(3, Math.abs(ox)), amt = lit ? -1 : -2;
+      if (ox > 0) lightRect(V, x - 1, y - 1, sw, h + 2, amt); else if (ox < 0) lightRect(V, x + w + 1 - sw, y - 1, sw, h + 2, amt);
+      lightRect(V, x - 1, y - 1, w + 2, Math.max(1, oy), amt);
+    }
     band(ctx, x, y, w, h, glass);
     band(ctx, x, y, w, 1, '#00000055'); band(ctx, x, y, 1, h, '#00000040');
     band(ctx, x + 1, y + 1, Math.max(2, w >> 2), 1, hi); band(ctx, x + 1, y + 2, 1, Math.max(1, (h >> 2) - 1), hi);
@@ -292,7 +372,9 @@
     for (let i = 1; i < cols; i++) band(ctx, x + Math.round(i * w / cols), y, 1, h, f);
     for (let i = 1; i < rows; i++) band(ctx, x, y + Math.round(i * h / rows), w, 1, f);
     if (lit) glow(ctx, x + w / 2, y + h / 2, w + 4, '#ffc870', 0.1);
-    band(ctx, x - 2, y + h + 1, w + 4, 1, o.sill || '#d8d0c0'); band(ctx, x - 2, y + h + 2, w + 4, 1, '#00000040');
+    band(ctx, x - 2, y + h + 1, w + 4, 1, o.sill || '#d8d0c0');
+    if (!LT) band(ctx, x - 2, y + h + 2, w + 4, 1, '#00000040');
+    else { const [ox] = castOff(LT, 1.5); lightRect(V, x - 2 + ox, y + h + 2, w + 4, 1, -2); lightRect(V, x - 2 + ox, y + h + 3, w + 4, 1, -1); lightSpan(V, y + h + 1, ox > 0 ? x - 2 : x + w + 1, ox > 0 ? x - 1 : x + w + 2, 2); }
     if (o.snow) band(ctx, x - 2, y + h + 1, w + 4, 1, '#e4e6ee');
     if (o.pots) for (let c = 1; c < w; c += 4) {   // geraniums on the sill
       band(ctx, x + c, y + h - 2, 2, 2, '#a85a3a'); band(ctx, x + c, y + h - 4, 2, 2, o.pots); band(ctx, x + c + 1, y + h - 5, 1, 1, '#4e7a3a');
@@ -309,6 +391,10 @@
     }
     band(ctx, x - 1, y - 1, w + 2, h + 1, fr);
     band(ctx, x, y, w, h, o.c);
+    if (V.lit && o.kind !== 'gate') {   // the door sits back in its frame
+      const [ox, oy] = castOff(V.lit, 2), sw = Math.min(4, Math.abs(ox));
+      lightRect(V, ox > 0 ? x : x + w - sw, y, sw, h, -2); lightRect(V, x, y, w, Math.max(1, oy), -2);
+    }
     if (o.kind === 'gate') {   // double gate with braces; o.ajar opens the right leaf
       const hw = w >> 1;
       if (o.ajar) { band(ctx, x + hw, y, w - hw, h, '#1a120c'); band(ctx, x + hw, y + h - 4, w - hw, 4, '#2a2016'); }
@@ -356,6 +442,15 @@
     if (o.kind === 'brick') for (let r = 1; r < h + 3; r += 2) band(ctx, x, top + r, w, 1, o.d);
     else band(ctx, x + w - 1, top, 1, h + 3, o.d);
     band(ctx, x - 1, top - 1, w + 2, 2, o.cap || '#2a2420');
+    if (V.lit) {
+      const LT = V.lit, sd = LT.v[0] < 0 ? 1 : -1;
+      lightRect(V, sd > 0 ? x : x + w - 1, top + 1, 1, h + 2, 2); lightRect(V, sd > 0 ? x + w - 1 : x, top + 1, 1, h + 2, -2);
+      const len = Math.min(18, Math.round(h * Math.abs(LT.v[0]) / (LT.v[1] + LT.v[2])));
+      for (let j = 0; j < 5; j++) {
+        const a = sd > 0 ? x + w : x - len + j * 2, b = sd > 0 ? x + w + len - j * 2 : x;
+        roofSpan(V, base - 1 + j, a, b, -2);
+      }
+    }
     if (lit) {
       ctx.save();
       for (let i = 0; i < 3; i++) {
@@ -411,6 +506,7 @@
       for (let r = 0; r < (w >> 1) + 2; r++) band(ctx, cx - r - 1, top - (w >> 1) - 2 + r, (r + 1) * 2, 1, r < 2 ? (D.edge || R.d) : (D.gable || (D.wall || P.wall).c));
       for (let r = 0; r < (w >> 1) + 2; r++) { band(ctx, cx - r - 2, top - (w >> 1) - 2 + r, 2, 1, D.edge || R.d); band(ctx, cx + r, top - (w >> 1) - 2 + r, 2, 1, D.edge || R.d); }
       houseWindow(ctx, V, cx - 5, top + 4, 10, 9, { frame: P.winStyle.frame, lit: P.lit, cols: 2, rows: 2 });
+      if (V.lit) dormerShade(V, cx, w, top - (w >> 1) - 2, wallY);
       if (D.vent) { band(ctx, cx - 1, top - 5, 3, 2, '#1a120c'); }
     } else if (D.kind === 'eyebrow') {
       const wy = yTop + Math.round(R.h * 0.45);
@@ -426,6 +522,7 @@
       band(ctx, dx + 2, top + h - 4, w - 4, 2, '#c8a84a');
       for (let r = 0; r < (w >> 1) + 3; r++) band(ctx, cx - r - 1, top - (w >> 1) - 3 + r, (r + 1) * 2, 1, r < 2 ? R.ridge || R.d : R.c);
       band(ctx, cx - 1, top - 4, 2, 2, '#3a2a1c'); band(ctx, cx, top - 3, 9, 2, '#4a3a2a');
+      if (V.lit) dormerShade(V, cx, w, top - (w >> 1) - 3, wallY);
       const sw = Math.round(Math.sin(V.t * 0.8) * 1);
       band(ctx, cx + 8 + sw, top - 1, 1, h, '#a8946a'); band(ctx, cx + 7 + sw, top + h - 1, 3, 2, '#5a5a62');
     } else {   // box
@@ -445,8 +542,22 @@
     if (P.behind) P.behind(ctx, V, x, wallY, wl, yTop);
     const gx0 = x - (P.lean && P.lean.side === 'L' ? lw : 0) - 3, gx1 = x + W + (P.lean && P.lean.side === 'R' ? lw : 0) + 3;
     band(ctx, gx0, wl, gx1 - gx0, 1, '#00000048'); band(ctx, gx0 + 3, wl + 1, gx1 - gx0 - 6, 1, '#00000028');
+    const LT = lightOf(V);
+    if (LT) {
+      LT.ops = LT.ops || []; LT.ops.length = 0; V.lit = LT;
+      LT.roof = { cx, yTop, RH, full, shape: R.shape === 'gableEnd' ? 'gable' : R.shape };
+      // the building's shadow on the ground, falling away from the light
+      // and back into the field: a wedge that shortens as it recedes
+      const sd = LT.v[0] < 0 ? 1 : -1, foot = sd > 0 ? gx1 - 3 : gx0 + 3;
+      const len = Math.max(8, Math.min(48, Math.round((H + RH) * Math.abs(LT.v[0]) / (Math.abs(LT.v[0]) + LT.v[1] * 2))));
+      for (let j = 0; j < 6; j++) {
+        const a = foot + sd * j * 2, b = foot + sd * (len - j * 6);
+        if ((b - a) * sd > 0) lightSpan(V, wl - 1 - j, Math.min(a, b), Math.max(a, b), j < 4 ? -2 : -1);
+      }
+    }
     if (P.lean) leanTo(ctx, V, x, x + W, wl, P.lean, seed);
     paintWall(ctx, V, x, wallY, W, H, P.wall, seed);
+    if (LT) rimRow(V, LT, x, x + W, wallY, H);
     plinth(ctx, V, x - 1, wl, W + 2, P.plinth, seed);
     (P.win || []).forEach((o) => houseWindow(ctx, V, x + o.x, wallY + (o.y != null ? o.y : 7), o.w || 11, o.h || 10, Object.assign({ lit: P.lit }, P.winStyle, o)));
     if (P.door) houseDoor(ctx, V, x + P.door.x, wl - (P.door.sill || 0), Object.assign({ lit: P.lit }, P.door));
@@ -459,6 +570,7 @@
       ctx.restore();
       for (let r = 0; r < RH; r++) {
         const half = roofHalf('gable', r, RH, full), y = yTop + r;
+        if (LT) rimRow(V, LT, cx - half, cx + half, y);
         roofRow(ctx, V, R, cx - half, y, Math.min(e + 1, half), r, RH, seed);
         roofRow(ctx, V, R, cx + half - Math.min(e + 1, half), y, Math.min(e + 1, half), r, RH, seed + 9);
         if (r < 3) roofRow(ctx, V, R, cx - half, y, half * 2, r, RH, seed);
@@ -470,13 +582,17 @@
       for (let r = 0; r < RH; r++) {
         const half = roofHalf(R.shape, r, RH, full);
         roofRow(ctx, V, R, cx - half, yTop + r, half * 2, r, RH, seed);
+        if (LT) rimRow(V, LT, cx - half, cx + half, yTop + r);
       }
       if (R.kind === 'thatch' && R.pegs !== false) {   // kragtræer: crossed pegs along the ridge
         const top = roofHalf(R.shape, 0, RH, full);
         for (let c = -top + 4; c < top - 4; c += 6) { band(ctx, cx + c, yTop - 2, 1, 1, R.ridge); band(ctx, cx + c + 2, yTop - 2, 1, 1, R.ridge); band(ctx, cx + c + 1, yTop - 1, 1, 1, R.ridge); }
       }
       band(ctx, x, yTop + RH, W, 1, R.d);   // shadow under the eaves
-      band(ctx, x, yTop + RH + 1, W, 2, '#00000030'); band(ctx, x, yTop + RH + 3, W, 1, '#00000018');
+      if (LT) {   // the eaves cast it down the wall: deeper the higher the light
+        const sh = Math.max(2, Math.min(6, Math.round(5 * LT.v[1] / LT.v[2])));
+        lightRect(V, x, yTop + RH + 1, W, sh, -2); lightRect(V, x, yTop + RH + 1 + sh, W, 1, -1);
+      } else { band(ctx, x, yTop + RH + 1, W, 2, '#00000030'); band(ctx, x, yTop + RH + 3, W, 1, '#00000018'); }
     }
     (P.dormers || []).forEach((D) => dormer(ctx, V, x, wallY, yTop, P, D, seed));
     (P.chim || []).forEach((c, i) => {
@@ -487,6 +603,17 @@
     });
     if (P.front) P.front(ctx, V, x, wallY, wl, yTop);
     yardBits(ctx, V, gx0, gx1, wl, P.yard || {}, seed);
+    if (LT) { lightPass(ctx, V); V.lit = null; }
+  }
+  // The outline facing the light catches it; the far edge falls into shade.
+  function rimRow(V, LT, x0, x1, y, h) {
+    const lit = LT.v[0] < 0 ? x0 : x1 - 1, dark = LT.v[0] < 0 ? x1 - 1 : x0;
+    for (let r = 0; r < (h || 1); r++) { lightSpan(V, y + r, lit, lit + 1, 2); lightSpan(V, y + r, dark, dark + 1, -1); }
+  }
+  // A shadow cast by something standing `depth` px out from a surface: how far
+  // it lands to the side (signed) and below.
+  function castOff(LT, depth) {
+    return [Math.round(-LT.v[0] / LT.v[2] * depth), Math.round(LT.v[1] / LT.v[2] * depth)];
   }
   // Weeds, tufts and small stones where the walls meet the ground.
   function yardBits(ctx, V, x0, x1, wl, Y, seed) {
@@ -1137,7 +1264,18 @@
      pass, so St. Croix reads tropical, Kimberley reads like diggings and
      Copenhagen 1807 reads like a bombarded night city. Entries without a
      chapter keep the painter's own default (Nybøl, Egernsund, Snogbæk...). */
+  // A dormer stands out of the roof: its far side sits in shade and it throws
+  // a shadow across the roof beside it.
+  function dormerShade(V, cx, w, y0, y1) {
+    const LT = V.lit, sd = LT.v[0] < 0 ? 1 : -1, len = Math.min(14, Math.round(w * 0.6));
+    for (let y = y0 + 2; y < y1; y++) {
+      const e = cx + sd * ((w >> 1) + 2), k = Math.max(0, y - y0 - 6);
+      roofSpan(V, y, sd > 0 ? e : e - len + k, sd > 0 ? e + len - k : e, -2);
+    }
+  }
   const LOOKS = {
+    ch01: { // Nybøl 1930: a low summer sun setting on the left, warm light, violet shade
+      light: { x: -1, y: 0.32, z: 0.55, shadow: '#2a1a40', light: '#ffc478' } },
     ch08: { // Vosnæsgaard 1792: manor fields behind a stone gate avenue
       day: true, ground: ['#8a7a4e', '#7a6c42', '#5e5232'], path: '#a89870',
       hillC: '#5e6a48', marks: ['manorFar', 'stoneGate'],
