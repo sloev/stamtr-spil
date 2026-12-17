@@ -1383,7 +1383,7 @@
     // e.g. the ladder Johannes carried off.
     const hide = {};
     for (const k in (game.sc.hide || {})) if (cond(game.sc.hide[k])) hide[k] = true;
-    return { w: WW, h: WH, wl, horizon: Math.max(14, wl - 78), cam: Math.round(game.cam), ww: game.ww, t: T, noise, hide,
+    return { w: WW, h: WH, wl, horizon: Math.max(14, wl - 78), cam: Math.round(game.cam), ww: game.ww, t: T, noise, hide, lamps: [],
              chapterId: game.ch ? game.ch.id : '', roomId: (game.sc && game.sc.room) || '' };
   }
   function drawPlay() {
@@ -1464,6 +1464,7 @@
     drawLit(V, px, py, Math.max(12, AT.fw || 12), Math.max(20, AT.fh || 20), (ax, ay) => {
       if (!drawAtlasFrame(frame, ax, ay, flip)) drawSpriteMap(johannes.frames[frame], johannes.colors, frame, ax, ay, flip);
     });
+    if (RM.lampPass) RM.lampPass(ctx, V);   // lamps and lit windows light the ground and passers-by
     if (RM.fx[room]) RM.fx[room](ctx, V);
     drawAtmosphere(ctx, V);   // diegetic weather / time-of-day tint (WP-6)
     // markers: gold = clue or person, pale blue = something to look at, arrow = a door;

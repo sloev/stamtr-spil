@@ -277,6 +277,20 @@ one direction, round to a few steps, and keep edges pixel-exact.
   into shade on the far edge (`litFigure()`; the engine's `drawLit()` draws
   each figure once more on a scratch canvas to learn its outline).
 
+## Lamps at dusk and night, indoor fix, ch08 sky [FIXED]
+
+- **Lamp light.** Lit gas lamps, door lamps and lit windows register in
+  `V.lamps`; after the figures are drawn `lampPass()` warms what is under
+  them in two stepped rings: a halo round the flame, a pool on the ground
+  that also lights the legs of anyone in it, and a thin spill in front of
+  lit windows. Only in `dusk` (weaker) and `moon` light.
+- **Indoors.** `lightOf()` now lights only the outdoor rooms in
+  `ROOM_LIGHT`; before this, interiors of day and night chapters picked up
+  sun or moon shadows on their figures.
+- **ch08** (Vosnæsgaard, a day look) had no sky of its own and showed the
+  farm sunset; it now has a day sky, so its sun is drawn and matches its
+  light.
+
 ## Rules this work follows
 
 - Meaningful detail only: shape recognition, material definition, depth,
