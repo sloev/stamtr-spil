@@ -4046,7 +4046,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Dåb Magleby 1877: Christen Henriksen Jørgensen født 3.11.1877 i Søndenbro; far: Lars Thomsen Larsen (18 år); mor: 'Marthe Jørgensen' — ingen ægtemand i indførslen (Link-Lives).",
    "[DOKUMENTERET] FT 1880 og 1890: Kresten som plejebarn ('andet') hos Jørgen Christensen og Karen Andersen; konfirmation 1893 og vielse 26.7.1907 nævner begge Lars Thomsen Larsen som far.",
    "[DOKUMENTERET] Magleby dødsregister: Lars Larsen, husfæster i Framose, død 24. april 1907 (Link-Lives; Dødsliste Sydlangeland 1900–1970). Korrigerer slægtswebstedets 1904. Tællingerne viser, at familien forblev på Sydlangeland — Bornholm-sporet i et kommercielt træ er forkert.",
-   "[FORTOLKNING] To kandidater til Krestens mor: (A) Marthe Christine Jørgensen, f. 1837 Tryggelev, gift 1861 med Thomas Rasmussen Jespersen, levede til 1921; (B) Marthe Jørgensen, f. 1852, datter af Jørgen Christensen og Karen Andersen, død 27.8.1878. Fosterfamilien peger mod B — ikke bevis. Kresten står ikke på anetavlen; felterne er delvist dækket af en blækplet."
+   "[FORTOLKNING] To kandidater til Krestens mor: (A) Marthe Christine Jørgensen, f. 1837 Tryggelev, gift 1861 med Thomas Rasmussen Jespersen, levede til 1921; (B) Marthe Jørgensen, f. 1852, datter af Jørgen Christensen og Karen Andersen, død 27.8.1878. Fosterfamilien peger mod B — ikke bevis. Kresten står ikke på anetavlen; felterne er delvist dækket af en blækplet.",
+   "[FORTOLKNING] Bytteluppen med husnummer-skiltet og stigekrogen, hønse-ærendet, loftscenen og vantecollectiblen er scenesat gameplay for at vise husmandsøkonomien — ikke dokumenterede hændelser for Fredmose. Alle dokumenterede fakta (dåb, tællinger, dødsdato, de to Marther) er uforandrede."
   ],
   "npcs": [
    {
@@ -4076,7 +4077,7 @@ window.SPOR_CHAPTERS = [
       "face": 1
      },
      {
-      "walk": 124
+      "walk": 196
      },
      {
       "wait": 2
@@ -4088,6 +4089,104 @@ window.SPOR_CHAPTERS = [
       "face": -1,
       "t": 2
      }
+    ],
+    "react": [
+     {
+      "if": {
+       "met": "kresten"
+      },
+      "lines": [
+       "Kresten vender sig mod Johannes: 'Du kommer fra registrene, kan jeg høre. Godt — men vent lidt: hønene skal først have mad, og Hansine venter på sit husnummer. Så skal vi tale kilder.'",
+       "'Husmands-papirer rejser sjældent alene. Skiltet går til Hansine, krogen går til mig — og begge dele gennem din lomme. Men jeg giver intet til nogen, du ikke har mødt.'"
+      ],
+      "actions": [
+       {
+        "flag": "moedt-kresten"
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "honsemad"
+      },
+      "lines": [
+       "Kresten tager sækken med et smil: 'Hønene først, så taler vi 1877. Døren er fri — går du i hus, så se også op ad lugen.'",
+       "Han bærer sækken ud over gårdspladsen, og husmandshuset står åbent for første gang i dag."
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "honsemad",
+         "to": "kresten",
+         "flag": "hende-foet"
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "stige-krog"
+      },
+      "lines": [
+       "Krogen! Kresten holder den op mod tagfoden, som en mand der har ventet på netop det stykke jern.",
+       "'Stigen op, lugen åben. Kom du op og se, hvad et husmandsloft husker. Og Hansine — hun har mit husnummer, tak for byttet.'"
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "stige-krog",
+         "to": "kresten",
+         "flag": "krog-fremmet"
+        }
+       },
+       {
+        "flag": "stige-rejst"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": [
+        "moedt-kresten",
+        "moedt-hansine"
+       ],
+       "noflag": "skilt-givet"
+      },
+      "lines": [
+       "'Hansine har set dig — godt. Så kan du bære skiltet over. Husmands-papirer rejser sjældent alene: skiltet til hende, krogen til mig, og begge dele gennem din lomme.'",
+       "Han giver dig husnummer-skiltet. Det er tungere, end emaile har ret til at være."
+      ],
+      "actions": [
+       {
+        "give": "husnummer-skilt"
+       },
+       {
+        "flag": "skilt-givet"
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "dabsafskrift",
+       "noflag": "kresten-laest"
+      },
+      "lines": [
+       "Kresten læser hørt og langsomt: 'Christen Henriksen Jørgensen... far: Lars Thomsen Larsen, atten år. Mor: Marthe Jørgensen. Ingen mand ved hendes side.'",
+       "'Min konfirmation i 1893 og min vielse i 1907 — begge nævner Lars Thomsen Larsen som far. Bær afskriften videre til Hansine; hendes familiesedler skal have den.'"
+      ],
+      "actions": [
+       {
+        "flag": "kresten-laest"
+       },
+       {
+        "note": "[DOKUMENTERET] Krestens konfirmation (1893) og vielse (26.7.1907) nævner begge Lars Thomsen Larsen som far (Link-Lives; Magleby konfirmations- og vielsesregistre)."
+       }
+      ]
+     }
+    ],
+    "chatter": [
+     "To Marther i sognet, og dåbsindførslen nævner kun én af dem ved navn. Resten er vægtning — ikke bevis.",
+     "Husmænd efterlader tællinger og kirkebøger. Det er ikke meget — men det er ikke ingenting."
     ]
    },
    {
@@ -4128,6 +4227,112 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ],
+    "react": [
+     {
+      "if": {
+       "met": "hansine"
+      },
+      "lines": [
+       "Hansine smiler til Johannes: 'Kresten taler om dig. Kom igen, når I to har talt — husmands-papirer bytter ejere gennem hænder, ikke gennem luften.'"
+      ],
+      "actions": [
+       {
+        "flag": "moedt-hansine"
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "husnummer-skilt"
+      },
+      "lines": [
+       "Hansine sætter skiltet på sin husstandsliste og streger til: 'Nordenbro — endnu en adresse i orden. Tællingerne elsker adresse; kirkebøgerne elsker navne.'",
+       "'Her — krogen til Kresten. Sig ham, at loftet ikke bliver yngre.'"
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "husnummer-skilt",
+         "to": "hansine",
+         "flag": "skilt-fremmet",
+         "note": "[FORTOLKNING] Husnummer-skiltet og bytteluppen mellem Kresten og Hansine er scenesat husmands-økonomi til spillets byttemekanik — ikke dokumenteret for Fredmose."
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": [
+        "moedt-hansine",
+        "moedt-kresten"
+       ],
+       "noflag": "krog-givet"
+      },
+      "lines": [
+       "'Kresten har set dig — fint. Så kender vi begge din lomme. Her er stigekrogen: op ad husets gavlvæg, til lugen under stråtaget.'",
+       "Krogen er kold og ærlig. Husmands-jern holder husmands-løfter."
+      ],
+      "actions": [
+       {
+        "give": "stige-krog"
+       },
+       {
+        "flag": "krog-givet"
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "dabsafskrift",
+       "flag": "kresten-laest"
+      },
+      "lines": [
+       "Hansine folder afskriften ind mellem familiesedlerne: 'Der står kun Marthe Jørgensen. To Marther i sognet — og du vælger ikke. Godt. En lommebog, der gætter, er en lommebog, der taber.'",
+       "'Afskriften bor her nu. Familien husker med papir — som de fleste husmandsfolk gjorde.'"
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "dabsafskrift",
+         "to": "hansine",
+         "flag": "afskrift-fremme",
+         "note": "[DOKUMENTERET] Afskrift af dåbsindførslen Magleby 1877 (Christen Henriksen Jørgensen, f. 3.11.1877 Søndenbro; far Lars Thomsen Larsen; mor 'Marthe Jørgensen') opbevares nu i Hansines familiesedler."
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "dabsafskrift",
+       "noflag": "kresten-laest"
+      },
+      "repeat": true,
+      "lines": [
+       "'Afskriften? Lad Kresten se den først — konfirmationen og vielsen står i hans linje. Siden kommer den i mine sedler.'"
+      ]
+     }
+    ],
+    "chatter": [
+     "Vi blev boende på Sydlangeland, år efter år. Tællingerne vinder over slægtswebsteder — hver gang.",
+     "Kirkebøgerne husker os alle, dag for dag. Det er mere, end de fleste stene gør."
+    ]
+   },
+   {
+    "id": "nabodrengen",
+    "base": "man",
+    "name": "Nabodrengen",
+    "x": 95,
+    "look": {
+     "hair": "#6a4a2c",
+     "cloth": "#4e5648",
+     "accent": "#38342c",
+     "boot": "#2a2622",
+     "skin": "#d8a880"
+    },
+    "bark": [
+     "Stigen har manglet sin krog siden foråret! Kresten kan ikke op — lugen har hul til krogen, og krogen bor i Hansines hus.",
+     "Mor siger, alt på Fredmose står i en bog et sted. Selv hønene, tror jeg."
     ]
    }
   ],
@@ -4192,6 +4397,18 @@ window.SPOR_CHAPTERS = [
         "Plejefamilien i tællingerne er netop Jørgen Christensen og Karen Andersen — forældrene til én af de to Marther. Peger det? Ja. Beviser det? Nej."
        ]
       }
+     },
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Jeg skriver en afskrift til familien. Én linje, to forældre — og en mor uden mand ved sin side.",
+        "Afskriften skal i rækkefølge: først til Kresten, som selv står i den — siden til Hansines familiesedler."
+       ]
+      }
+     },
+     {
+      "give": "dabsafskrift"
      }
     ]
    },
@@ -4213,7 +4430,8 @@ window.SPOR_CHAPTERS = [
      {
       "note": "[FORTOLKNING] Anetavlen nævner ikke Kresten; skemaets felt er delvist dækket af en blækplet. En ufuldstændig kilde er også en kilde."
      }
-    ]
+    ],
+    "kind": "ambience"
    },
    {
     "id": "fredmose",
@@ -4230,7 +4448,8 @@ window.SPOR_CHAPTERS = [
        ]
       }
      }
-    ]
+    ],
+    "kind": "ambience"
    },
    {
     "id": "door-huset",
@@ -4242,6 +4461,122 @@ window.SPOR_CHAPTERS = [
      {
       "goto": "huset",
       "x": 40
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "noflag": "hende-foet"
+      },
+      "prompt": "Gå ind i huset",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kresten står i døren og fortæller om tællingerne, år efter år. Døren er fri, når han er.",
+          "Hønene ved hønsegården bøvser — en sæk hønsemad kunne flytte ham ud på gårdspladsen."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "honsegaarden",
+    "x": 310,
+    "kind": "ambience",
+    "label": "Hønsegården",
+    "prompt": "Se til hønene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hønene tripper ved tråden — foderstanden er tom, og nogen har smækket sækken på længen.",
+        "Jeg tager sækken med. Husmændenes dage styres af sådan nogen ting: hønene først, arkivet siden."
+       ]
+      }
+     },
+     {
+      "give": "honsemad"
+     }
+    ]
+   },
+   {
+    "id": "loftet",
+    "x": 228,
+    "kind": "vista",
+    "label": "Lugen op til loftet",
+    "prompt": "Se op ad lugen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Under stråtaget en mørk luge med hængsel og hul til en krog, der mangler. Loftet gemmer på, hvad et lille hus ikke har gulvplads til.",
+        "Stigen ligger på længen ved væggen — den mangler sin krog, før nogen kommer op."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "stige-rejst"
+      },
+      "prompt": "Klatre op på loftet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Stigen står. Krogen bider under tagfoden, og trinene tager min vægt som om de har gjort det i årtier."
+         ]
+        }
+       },
+       {
+        "goto": "loft",
+        "x": 40
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "magleby-kirken",
+    "x": 145,
+    "kind": "ambience",
+    "label": "Magleby Kirke",
+    "prompt": "Se mod kirken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tårnet derude hører til Magleby Kirke: her blev Kresten døbt i 1877, her blev Lars og Hansine gift i 1881, og fra præstekontoret kommer dødslisten med 1907.",
+        "En kirke er husmændenes arkivbygning — alt det, de ejede af papir, bor i dens bøger."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "soendenbro",
+    "x": 585,
+    "kind": "ambience",
+    "label": "Søndenbro",
+    "prompt": "Se mod Søndenbro",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Markvejen peger mod Søndenbro, hvor Kresten blev født den 3. november 1877. Fødestedet står i indførslen — huset står i landskabet.",
+        "Én linje i en kirkebog og en plet på et kort. Det er ofte alt, en begyndelse har tilbage."
+       ]
+      }
      }
     ]
    }
@@ -4393,7 +4728,171 @@ window.SPOR_CHAPTERS = [
       ]
      }
     ]
+   },
+   "loft": {
+    "title": "Loftet ved Fredmose",
+    "room": "barn",
+    "worldWidth": 280,
+    "critters": [
+     {
+      "type": "hen",
+      "x": 250,
+      "range": 8
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "loft-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Stigen",
+      "prompt": "Klatre ned",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 228
+       }
+      ]
+     },
+     {
+      "id": "loft-uld",
+      "x": 90,
+      "kind": "ambience",
+      "label": "Ulden",
+      "prompt": "Se på uldbunken",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bunter af kartet uld, mærket med husholdningens egne krydser. Garn bliver til af sådan noget, om vinteren.",
+          "Rokken står dernede; arbejdet gemmes heroppe. Et husmandsloft er husets andet rum."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "loft-kister",
+      "x": 150,
+      "kind": "ambience",
+      "label": "Kisterne",
+      "prompt": "Se på kisterne",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "To malede kister og en kasse af ukendt træ. Papirer, lærred, børnetøj — det, en familie ikke kan give afkald på og ikke kan stille frem.",
+          "Familiesedler som Hansines bor i sådan nogen kister. Det er husmændenes arkivbygning."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "loft-lys",
+      "x": 210,
+      "kind": "vista",
+      "label": "Udsigten under taget",
+      "prompt": "Se ud gennem hanebjælkerne",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Gennem sprækkerne: Nordenbros tage, Magleby-kirkens tårn i det fjerne, markerne mod Søndenbro.",
+          "Fra et husmandsloft ser sognet lille ud — og alligevel rummer det hele linjen."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "loft-vanten",
+      "x": 120,
+      "kind": "hidden",
+      "collectible": true,
+      "label": "En strikket vante",
+      "prompt": "Se bag uldbunken",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bag ulden ligger én strikket vante, alene, i en børnestørrelse. Nogen har gemt den, hvor støvet er tyndest.",
+          "Jeg lader den ligge, hvor den bor — men jeg husker den. Nogle ting tælles uden at flytte."
+         ]
+        }
+       }
+      ]
+     }
+    ]
    }
+  },
+  "items": {
+   "husnummer-skilt": {
+    "name": "Husnummer-skiltet",
+    "desc": [
+     "Et emailleret nummerskilt i Krestens lomme: Nordenbro-huset, Hansine har brug for det til sit regnskab.",
+     "'Bær det til Hansine,' siger Kresten. 'Men jeg giver det ikke til nogen, jeg ikke har mødt.'"
+    ],
+    "found_at": "Fra Kresten, Fredmose-pladsen",
+    "give_only_to": {
+     "npc": "hansine",
+     "lines": [
+      "Skiltet er skrevet til Hansines husstandsliste — Kresten bytter ikke med andre end hende."
+     ]
+    }
+   },
+   "stige-krog": {
+    "name": "Stigekrogen",
+    "desc": [
+     "En jernkrog, der binder stigen fast under tagfoden. Hansine opbevarer den; Kresten mangler den, før han kan komme op på loftet.",
+     "'Og sig Kresten, at krogen ikke går begge veje til hende — den går én vej, op ad stigen.'"
+    ],
+    "found_at": "Fra Hansine, Fredmose-pladsen",
+    "give_only_to": {
+     "npc": "kresten",
+     "lines": [
+      "Krogen binder Krestens stige — Hansine giver den ikke til nogen andre."
+     ]
+    }
+   },
+   "dabsafskrift": {
+    "name": "Afskrift af dåbsindførslen 1877",
+    "desc": [
+     "Min håndskrevne afskrift: Christen Henriksen Jørgensen, født 3.11.1877 i Søndenbro; far Lars Thomsen Larsen (18 år); mor 'Marthe Jørgensen' — ingen mand nævnt ved hendes side.",
+     "Skal vises til begge husstande, i rækkefølge: først Kresten, siden Hansine."
+    ],
+    "found_at": "Kirkebogen 1877, min afskrift",
+    "give_only_to": {
+     "npc": "hansine",
+     "lines": [
+      "Afskriften hører i Hansines familiesedler — Kresten bytter ikke i andres papirer."
+     ]
+    }
+   },
+   "honsemad": {
+    "name": "Sækken med hønsemad",
+    "desc": [
+     "En lille sæk fra hønsegården. Kresten har stået i døren alt for længe — hønene venter, og døren med dem."
+    ],
+    "found_at": "Hønsegården ved Fredmose"
+   }
+  },
+  "landmarks": [
+   "fredmose",
+   "magleby-kirken",
+   "soendenbro"
+  ],
+  "hint": {
+   "nudge": [
+    "To husmænd har brug for hinandens ting: skiltet og krogen skifter ejer gennem din lomme — men først skal begge kende dig."
+   ],
+   "help": [
+    "Tal med både Kresten og Hansine, før nogen giver noget. Skiltet går til Hansine, krogen til Kresten — så står stigen op. Døren til huset åbner, når hønene er fødet; dåbsafskriften læses af Kresten før Hansine tager imod den."
+   ]
   }
  },
  {
@@ -4428,7 +4927,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Ove Gedde (f. 31.3.1877): skyllet over bord som jungmand fra skoleskibet 'Georg Stage' i 1894 (slægtsopgørelsen; Link-Lives).",
    "[DOKUMENTERET] Emil Ludvig Eduard Gedde (f. 15.11.1875, Tyrstinggaard; Danske Landbrugskandidater 1918 nr. 274 og 1944 s. 75): 'Eduard Gedde' underskriver meddelelse fra Slob Experimental Station, St. Croix, april 1918 (The Herald); plantageejer i Eldorado, Misiones, fra 1923; Ridder af Dannebrog 2.5.1953; død 19.7.1954. USA's officielle stationsrapporter 1918/1920 navngiver Longfield Smith som agronomist in charge — Geddes præcise rolle er uafklaret.",
    "[FORTOLKNING] Identitetskonflikt: familiens slægtsopgørelse skriver 'Emil Ludvig Edvard Gedde' (f. 1876, d. 1951, udvandret 1922); de trykte kilder skriver 'Emil Ludvig Eduard Gedde' (f. 1875, d. 1954, Argentina fra 1923). Forskningen vurderer dem som meget sandsynligt samme person — men kirkebogens fødselsindførsel og en argentinsk dødsakt mangler stadig, så familiedatoerne beholdes uændret.",
-   "[FAMILIEOPLYSNING] Trankebar-forbindelsen: admiral Ove Gjedde grundlagde kolonien 1620 og bar et næsten enslydende navn — men ingen kilde viser, at han hører til slægten. Den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde. Nærmeste dokumenterede kaptajn: Ove Samuel Gedde (1778–1843), Kronens Regiment, Helsingør."
+   "[FAMILIEOPLYSNING] Trankebar-forbindelsen: admiral Ove Gjedde grundlagde kolonien 1620 og bar et næsten enslydende navn — men ingen kilde viser, at han hører til slægten. Den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde. Nærmeste dokumenterede kaptajn: Ove Samuel Gedde (1778–1843), Kronens Regiment, Helsingør.",
+   "[FORTOLKNING] Børnecrowden bærer arbejdstitler (to piger, den mindste osv.) i stedet for navne: de yngste søskendes navne er skjulte i forskningen af hensyn til privatlivet, og ingen navne opfindes. Legetøj, sko, kagedaasen og den lille ledsager er sceneset ramme — slægtsopgørelsen, fotografiet og navnespørgsmålet er uforandrede kilder."
   ],
   "npcs": [
    {
@@ -4469,6 +4969,26 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 2
      }
+    ],
+    "react": [
+     {
+      "if": {
+       "met": "paula"
+      },
+      "lines": [
+       "'Far — Johannes er fra arkivet. Jeg har set hans lommebog; kilderne fører hans pennestrøg, ikke hans gæt.'",
+       "Paula vender sig mod sin far og gør, hvad en datter kan: hun lægger sit ord for dig. Edvard Hammer Gedde tager imod ord — han beder bare om beviser bagefter."
+      ],
+      "actions": [
+       {
+        "flag": "laue-stoetter"
+       }
+      ]
+     }
+    ],
+    "chatter": [
+     "Født i Tamdrup i 1880, nummer otte af tolv. Familien kalder mig Laue — navne er ting, man arver og ændrer.",
+     "Fotografiet tog femogtyve år at samle: ni måneder, tolv børn, ét kamera."
     ]
    },
    {
@@ -4510,6 +5030,89 @@ window.SPOR_CHAPTERS = [
       "face": -1,
       "t": 3
      }
+    ],
+    "react": [
+     {
+      "if": {
+       "noflag": "laue-stoetter"
+      },
+      "repeat": true,
+      "lines": [
+       "Edvard Hammer Gedde løfter en hånd, ikke fjendtlig — bare en mand der styrer sin stue. 'Fremmede på min sølvbryllupsdag får ord gennem mit eget hus. Snak med Laue først; hun kender både dig og mig.'"
+      ]
+     }
+    ],
+    "chatter": [
+     "Mellemnavnet Hammer fik jeg efter sognepræsten i Herlufmagle, min fars plejefar. Navne rejser på måder, man ikke altid vælger.",
+     "Et navn er et navn. Slægten er, hvad dokumenterne viser. Jeg beder om beviset — først."
+    ]
+   },
+   {
+    "id": "pigerne",
+    "base": "woman",
+    "name": "To piger med fletninger",
+    "x": 250,
+    "look": {
+     "hair": "#5a3a24",
+     "cloth": "#7a6a5a",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "bark": [
+     "'Vi skal stå i midten på billedet — mor har målt med sin hånd, hvor!'",
+     "De to piger øver stive rygge og griner ad deres egne sko."
+    ]
+   },
+   {
+    "id": "drengen-med-skibet",
+    "base": "man",
+    "name": "Drengen med træskibet",
+    "x": 330,
+    "look": {
+     "hair": "#4a3828",
+     "cloth": "#4e5648",
+     "accent": "#2e5a3c",
+     "boot": "#2a2622",
+     "skin": "#d8a880"
+    },
+    "bark": [
+     "'Mit skib sejler til Shanghai. Olafs skib sejlede rigtigt — det siger far, når han tror, vi sover.'",
+     "Han sejler træskibet over en brik af gårdspladsen."
+    ]
+   },
+   {
+    "id": "pigen-ved-broenden",
+    "base": "woman",
+    "name": "Pigen ved brønden",
+    "x": 385,
+    "look": {
+     "hair": "#6a4a2c",
+     "cloth": "#6e5560",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "bark": [
+     "'Tolv står vi på billedet. Eller elleve og en, der er våd — bedstemor tæller altid i alt for mange.'",
+     "Hun skifter vægt fra fod til fod og venter på, at noget begynder."
+    ]
+   },
+   {
+    "id": "drengen-i-jakken",
+    "base": "man",
+    "name": "En dreng i stiv jakke",
+    "x": 515,
+    "look": {
+     "hair": "#3a2e24",
+     "cloth": "#3c4048",
+     "accent": "#5a4a3a",
+     "boot": "#22242a",
+     "skin": "#d8b090"
+    },
+    "bark": [
+     "'Man SKAL stå stille i dag. Ove Frederik siger, fotografi er militærtjeneste for arme.'",
+     "Han står stille så rigtigt, at det næsten gør ondt."
     ]
    }
   ],
@@ -4551,14 +5154,26 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "Et fotografi fra 1895: alle tolv børn af Edvard Hammer Gedde og Mathilde Ludvigsen, samlet til sølvbryllupet.",
-        "Femogtyve år, tolv børn, ét kamera. Hvis et dokument kan holde en hel familie i ét halvt minut, er det sådan et billede."
+        "Nu har jeg set ansigter, aldre og navnet på støtten. Tilbage er spørgsmålet: hvilken skæbne hører til hvilket navn?",
+        "Slægtsopgørelsen siger ét — prøver du selv at holde brødrene fra hinanden?"
        ]
       }
      },
      {
       "puzzle": "soeskende"
      }
+    ],
+    "collectible": true,
+    "look_stages": [
+     [
+      "Tolv ansigter, stive som blyantsstreger. Femogtyve år med børnefødsler kigger ind i kameraet på én gang."
+     ],
+     [
+      "Aldrene står som en trappe: de ældste i voksnes sko, de yngste på arme eller krage. Én af pladserne er tom i fotografiet — sådan holder familien Ove med, også i 1895."
+     ],
+     [
+      "Og på papstøttens kant, i jævn håndskrift: 'Familien Gedde, 1895'. Et navn på en papkant — kildens mindste, men dens tydeligste ejerskilt."
+     ]
     ]
    },
    {
@@ -4613,7 +5228,8 @@ window.SPOR_CHAPTERS = [
        ]
       }
      }
-    ]
+    ],
+    "kind": "ambience"
    },
    {
     "id": "door-stuen",
@@ -4625,6 +5241,42 @@ window.SPOR_CHAPTERS = [
      {
       "goto": "stuen",
       "x": 40
+     }
+    ]
+   },
+   {
+    "id": "laehegnene",
+    "x": 90,
+    "kind": "ambience",
+    "label": "Læhegnene",
+    "prompt": "Se på læhegnene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bøge og tjørn i række efter række — gården ligger lavt, og vinden har ingen discipel herude.",
+        "Et læhegn er gårdens første dokument: det viser, hvad vejret slås med, længe før nogen skriver noget."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "markvejen",
+    "x": 610,
+    "kind": "ambience",
+    "label": "Markvejen mod Rinkenæs",
+    "prompt": "Se ad markvejen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Støvet hvirvler af en kørende vogn mod Rinkenæs by. En sølvbryllupsdag bringer altid nogen ad denne vej.",
+        "Tolv børn, hjemme og ude — vejen husker hver enkelt, tror jeg."
+       ]
+      }
      }
     ]
    }
@@ -4779,6 +5431,9 @@ window.SPOR_CHAPTERS = [
           "Bordet er spillets illustration. Fotografiet er det, der er bevaret."
          ]
         }
+       },
+       {
+        "give": "kagedaasen"
        }
       ]
      },
@@ -4815,9 +5470,88 @@ window.SPOR_CHAPTERS = [
         }
        }
       ]
+     },
+     {
+      "id": "legetoejet",
+      "x": 85,
+      "kind": "ambience",
+      "label": "Legetøjet under bordenden",
+      "prompt": "Se på legetøjet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Tre træskibe med sejl af lærred, en hel regimenter af udstikkede soldater, og en hoppe med én malede manke.",
+          "Én af drengene i billedet sejler rigtigt senere — Olaf, til Shanghai. Én går militærvejen. Legetøjet er spillets illustration; skæbnerne står i slægtsopgørelsen."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "barneskoene",
+      "x": 250,
+      "kind": "ambience",
+      "label": "Skoene i rækken",
+      "prompt": "Se på børneskoene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Tolv par sko i rækkefølge efter størrelse — fra voksnes læder til et par, der ikke er større end en håndflade.",
+          "Størrelsestrappen er familiens ældste måleenhed. Navne tøver; sko gør ikke."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "npcs": [
+     {
+      "id": "den-mindste",
+      "base": "man",
+      "name": "Den mindste",
+      "x": 130,
+      "look": {
+       "hair": "#6a4a2c",
+       "cloth": "#5e5a4a",
+       "accent": "#38342c",
+       "boot": "#2a2622",
+       "skin": "#e0b090"
+      },
+      "follow_if_item": "kagedaasen",
+      "bark": [
+       "'Du har daasen! Jeg lugter låget fra gårdspladsen — deler vi, deler vi rigtigt?'",
+       "Små fødder tørne rundt, når daasen skifter lomme."
+      ]
      }
     ]
    }
+  },
+  "items": {
+   "kagedaasen": {
+    "name": "Kagedaasen",
+    "desc": [
+     "En blikdåse med låg, halvtom efter sølvbryllupets morgen. En af de mindste har fulgt duften ind i stuen.",
+     "Når daasen er i min lomme, har jeg selskab — små fødder følger kager, ikke dokumenter."
+    ],
+    "found_at": "Festbordet, Dalsgård"
+   }
+  },
+  "landmarks": [
+   "dalsgaard",
+   "laehegnene",
+   "markvejen"
+  ],
+  "hint": {
+   "nudge": [
+    "Børnene taler ikke forskning. Prøv legetøjet, skoene og fotografiet i stedet — og få Laue til at lægge sit ord for dig."
+   ],
+   "help": [
+    "Paula lægger sit ord for dig efter jeres første samtale; så åbner Edvard sig. Fotografiet tager tre blikke — ansigter, aldre, navnet på papstøtten. Kagedaasen på festbordet giver dig den mindste som følgesvend."
+   ]
   }
  },
  {
@@ -4849,7 +5583,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Jochum (Joachim) Gaardsted: f. 23.9.1792 på Vosnæsgaard, døbt 2.10.1792 i Skødstrup Kirke (kirkebog 1780–1809, s. 75, BSID 736476, billede 43). Indførslen navngiver 'Hr. Forpagter Gaardsted paa Vosnæsgaard' og hustru Kirstine Marie Jørgensdatter; faddere bl.a. majorinde Weinegel, generalinde Trampe, major Folsch i Aarhus og Sehested i Fredericia. Siden gårdmand og sognefoged i Tirstrup; død dér 18.6.1865.",
    "[DOKUMENTERET] Bogensholm: Trap 4 (1925) og Trap 5 angiver salg 1796 for 10.000 rigsdaler (Frederik Christian Rosenkrantz → Claus Gaardsted); Trap 3 angiver 1797. Kancellipromemoria 6.8.1803 (Kongelige Rescripter 1803–1804, s. 252): Claus ejer og beboer sædegården. Claus døde 1811; enken solgte gården på auktion samme år for 31.000 rigsdaler (Trap 4: J.J. Wiid).",
    "[FORTOLKNING] Arkivvejen: ifølge Rigsarkivets vejledning blev sædegårdes skøder før 1805 tinglæst på landstinget — Viborg Landsting er derfor første arkivvej (skøde-/panteprotokol 1624–1805 med navneregistre). Selve indførslen er ikke læst endnu; 1803-promemoriaen beviser ejerskab i 1803, ikke købsdatoen.",
-   "[FAMILIEOPLYSNING] To håndskrevne familietavler fører Gaardsted/Andersen-grenen gennem Djursland (Tirstrup, Rosmus, Fuglslev, Tved, Vistoft) og Jørgensen/Larsson-grenen mellem Sjælland og Skåne. De gengives som familiekilde — ikke som registerbevis."
+   "[FAMILIEOPLYSNING] To håndskrevne familietavler fører Gaardsted/Andersen-grenen gennem Djursland (Tirstrup, Rosmus, Fuglslev, Tved, Vistoft) og Jørgensen/Larsson-grenen mellem Sjælland og Skåne. De gengives som familiekilde — ikke som registerbevis.",
+   "[FORTOLKNING] De tre research-afskrifter, overleveringen af dem, Claus' patrulje, brøndemnet, dørskubet og spisekammeret er scenesat gameplay — spisekammeret er et almindeligt rum i denne wave (view_only er en phase-3 motorfunktion og er ikke bygget endnu). Dokumenterede fakta (skifte 1787, dåb 1792, Trap-konflikten, 1803-promemoriaet, auktionen 1811) er uforandrede."
   ],
   "npcs": [
    {
@@ -4885,12 +5620,89 @@ window.SPOR_CHAPTERS = [
       "face": -1
      },
      {
+      "walk": 300
+     },
+     {
+      "anim": "work",
+      "t": 3,
+      "face": 1
+     },
+     {
       "walk": 440
      },
      {
       "face": 1,
       "t": 2
      }
+    ],
+    "react": [
+     {
+      "if": {
+       "met": "claus"
+      },
+      "lines": [
+       "Claus vender sig mod Johannes: 'Fra arkivet, siger du — godt. Jeg holder ikke papirer ude af huset. Kirsten! Johannes fra slægtsforskningen — han taler med dig også.'",
+       "'Kom, jeg går min runde; følg med til brønden, hvis du har noget imellem. Og bær gerne papirer — huset lever af, hvad det bliver vist.'"
+      ],
+      "actions": [
+       {
+        "flag": "claus-introduceret"
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "forpagt-afskrift"
+      },
+      "lines": [
+       "Claus læser sin egen titel som en mand læser et vejrvarsel: 'Hr. Forpagter Gaardsted paa Vosnæsgaard. Det står korrekt. Og lavværgen i skiftet 1787 — det var min søsters sag, ikke min.'",
+       "'Afskriften bliver her, i mine papirer. Så ved huset, hvad det er — og hvad det ikke er.'"
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "forpagt-afskrift",
+         "to": "claus",
+         "flag": "forpagt-fremme",
+         "note": "[DOKUMENTERET] Claus Gaardsted: forpagter af Vosnæsgaard (efter 1784); skifteuddrag Rolsøgård gods 14.5.1787, fol. 39 — lavværge for søsteren Karen Christensdatter. Fødested og forældre ukendte. (Link-Lives; Dansk Slægtsforskning G302)"
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "koeb-notits",
+       "flag": "forpagt-fremme"
+      },
+      "lines": [
+       "Claus læser købsnotitsen to gange. 'Bogensholm? Jeg driver Vosnæsgaard. Trap-bøgerne skriver om et år, jeg ikke har set — 1796 eller 1797, og protokollen fra 1803 siger ejer.'",
+       "'To år uenige, et skøde der ikke er læst. Så skriver vi ca. — og Viborg Landsting får det sidste ord. Det er skødet, der skriver. Ikke mig.' Notitsen bliver i hans mappe."
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "koeb-notits",
+         "to": "claus",
+         "flag": "koeb-fremme",
+         "note": "[FORTOLKNING] Bogensholm-købet: Trap 4/5 siger 1796 (10.000 rigsdaler, Rosenkrantz → Gaardsted); Trap 3 siger 1797; kancellipromemoria 6.8.1803 bekræfter Claus som ejer og beboer — ikke købsdatoen. Viborg Landsting (skøde-/panteprotokol 1624–1805) er den dokumenterede første arkivvej."
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "koeb-notits",
+       "noflag": "forpagt-fremme"
+      },
+      "repeat": true,
+      "lines": [
+       "'Købsnotitsen? Først det, jeg står i — forpagtningen. Bær forpagt-afskriften til mig, så tal vi om skødeår bagefter.'"
+      ]
+     }
+    ],
+    "chatter": [
+     "At drive og at have er to forskellige gårde. Jeg bor på den ene — den anden bor i protokollerne.",
+     "En generalinde som fadder til en forpagters søn: det ses i husstanden, og det ses i kirken."
     ]
    },
    {
@@ -4932,6 +5744,51 @@ window.SPOR_CHAPTERS = [
       "face": -1,
       "t": 2
      }
+    ],
+    "react": [
+     {
+      "if": {
+       "noflag": "claus-introduceret"
+      },
+      "repeat": true,
+      "lines": [
+       "Kirsten Marie Jørgensdatter holder regnskabsbogen tæt: 'Fremmede på gården går gennem min mands ord først. Claus er på sin runde — start med ham.'"
+      ]
+     },
+     {
+      "if": {
+       "has": "auktion-afskrift",
+       "flag": "koeb-fremme"
+      },
+      "lines": [
+       "Kirsten læser auktionslinjen uden at ryste på hånden — regnskabsfolk læser alt. 'Enken solgte for 31.000 rigsdaler. Det tal bliver regnet og genskrevet, som det altid bliver.'",
+       "'Afskritten kommer i mine sedler. En husstand husker med hvad den har: manden med titlen, kvinden med tallene.'"
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "auktion-afskrift",
+         "to": "kirsten",
+         "flag": "auktion-fremme",
+         "note": "[DOKUMENTERET] Bogensholm 1811: Claus Gaardsted dør; enken solgte gården på auktion samme år for 31.000 rigsdaler (Trap 4: køber J.J. Wiid)."
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "auktion-afskrift",
+       "noflag": "koeb-fremme"
+      },
+      "repeat": true,
+      "lines": [
+       "'Auktionsnotitsen? Den slags kommer i mine sedler til sidst. Claus skal have købsnotitsen først — året 1796 eller 1797 er hans sag først, min bagefter.'"
+      ]
+     }
+    ],
+    "chatter": [
+     "Jochum blev døbt 2. oktober — født 23. september her på gården. Præsten skriver min mand som forpagter, ikke som ejer.",
+     "Faddere? Majorinde Weinegel, generalinde Trampe, major Folsch, Sehested. Et forpagterpar med sådanne faddere bliver lagt mærke til."
     ]
    }
   ],
@@ -4980,6 +5837,9 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[DOKUMENTERET] Claus Gaardsted: forpagter af Vosnæsgaard (efter 1784; skifteuddrag 14.5.1787 — lavværge for søsteren Karen Christensdatter), siden ejer af Bogensholm. Hans fødested og forældre er ukendte i forskningen."
+     },
+     {
+      "give": "forpagt-afskrift"
      }
     ]
    },
@@ -5021,6 +5881,9 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[FORTOLKNING] Bogensholm: Trap 4/5 siger 1796 (10.000 rigsdaler); Trap 3 siger 1797. Kancellipromemoria 6.8.1803 bekræfter Claus Gaardsted som ejer og beboer — men beviser ikke købsdatoen. Viborg Landstings skøde-/panteprotokol 1624–1805 er den dokumenterede første arkivvej."
+     },
+     {
+      "give": "koeb-notits"
      }
     ]
    },
@@ -5034,6 +5897,117 @@ window.SPOR_CHAPTERS = [
      {
       "goto": "herregarden",
       "x": 40
+     }
+    ]
+   },
+   {
+    "id": "auktionsnotitsen",
+    "x": 525,
+    "kind": "ambience",
+    "label": "Auktionsnotitsen",
+    "prompt": "Se på auktionsnotitsen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Trap 4's linje om 1811: Claus Gaardsted dør, og gården kommer på auktion samme år — 31.000 rigsdaler, køber J.J. Wiid.",
+        "Én linje, der slutter en ejers historie og begynder en enkens. Jeg skriver den afskrift — den hører til husets regnskabsfører."
+       ]
+      }
+     },
+     {
+      "give": "auktion-afskrift"
+     }
+    ]
+   },
+   {
+    "id": "broenden",
+    "x": 380,
+    "kind": "ambience",
+    "label": "Brønden",
+    "prompt": "Se ved brønden",
+    "when": [
+     {
+      "if": {
+       "present": "claus"
+      },
+      "prompt": "Spørg Claus ved brønden",
+      "actions": [
+       {
+        "say": {
+         "who": "Claus",
+         "lines": [
+          "'Ejer og forpagter — spørgsmålet hænger i brøndrepabet, også. Vandet her er gårds vand, uanset hvem der har skødet.'",
+          "'Vi kom her efter 1784, og i 1787 står jeg i min søsters skifte. Før det: ingenting om mig. Et menneske begynder ikke, når papirerne begynder — men papirerne er alt, vi har.'"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Brønden med den krumme repap og spanden i jern. Claus' runde går forbi her — nogle emner tager kun fat, når han står lige her."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "alleen",
+    "x": 70,
+    "kind": "ambience",
+    "label": "Alléen",
+    "prompt": "Se ad alléen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Lindetræer i lige række mod hovedbygningen — herregården annoncerer sig selv, langt før grinden.",
+        "Alléer blev plantet, når status skulle ses fra vejen. Forpagterens hus står i sideleddet: samme træer, kortere vej."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kystlinjen",
+    "x": 245,
+    "kind": "ambience",
+    "label": "Kystlinjen",
+    "prompt": "Se mod kysten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Over markene kaster kystlinjen en blå stribe — vandet mellem Djursland og resten af verden.",
+        "Fra et herregårds vindue ser kysten ud som en ejendom. Fra et forpagterhus som en grænse. Landskabet er det samme; protokollerne er ikke."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "engene",
+    "x": 560,
+    "kind": "ambience",
+    "label": "Engene ved gården",
+    "prompt": "Se over engene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Fugtige enge med bræmmer af slåen. Herinde græsser det, som husstanden tæller i føde- og foderprotokoller.",
+        "En gård er et regnskab i landskabsform — man kan læse den fra begge sider af en dør."
+       ]
+      }
      }
     ]
    }
@@ -5191,9 +6165,197 @@ window.SPOR_CHAPTERS = [
         }
        }
       ]
+     },
+     {
+      "id": "dorskubet",
+      "x": 255,
+      "kind": "ambience",
+      "label": "Urtepotten ved døren",
+      "prompt": "Se på urtepotten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "En stenurtepotte ved døren — nej: bunden er støbejern, kanten slået skæv af ti års dørslag.",
+          "Den lader som den er en potte. Den er et dørskub. Ting bærer de roller, huset giver dem — som titlen på en forpagter."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kammer-dor",
+      "x": 295,
+      "kind": "door",
+      "label": "Spisekammeret",
+      "prompt": "Gå ind i spisekammeret",
+      "actions": [
+       {
+        "goto": "spisekammeret",
+        "x": 40
+       }
+      ]
+     }
+    ]
+   },
+   "spisekammeret": {
+    "title": "Spisekammeret på Vosnæsgaard",
+    "room": "barn",
+    "worldWidth": 260,
+    "critters": [
+     {
+      "type": "cat",
+      "x": 220,
+      "range": 10
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "kammer-dor-tilbage",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Tilbage til hovedbygningen",
+      "actions": [
+       {
+        "goto": "herregarden",
+        "x": 295
+       }
+      ]
+     },
+     {
+      "id": "kammer-hylder",
+      "x": 95,
+      "kind": "ambience",
+      "label": "Hylderne",
+      "prompt": "Se på hylderne",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Rader af potter, skåle og blikbeholdere i orden som en tingestbog. Spisekammeret er husstanden hængt op på vægge.",
+          "Her ses, hvad et forpagterhus bygger sin husholdning på — det første regnskab står i hylderne."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kammer-salt",
+      "x": 160,
+      "kind": "ambience",
+      "label": "Saltkisten",
+      "prompt": "Se på saltkisten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "En lav kiste fyldt med groft salt, skovle derved. Salt er husmødrenes bank — kød og år går igennem den.",
+          "Kirsten fører regnskaber med blyant; huset fører regnskaber med salt."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kammer-luft",
+      "x": 225,
+      "kind": "vista",
+      "label": "Luften under loftet",
+      "prompt": "Se op i kammeret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kølig, tør luft under lavt loft. Ét lille vindue, en plankevæg, og stilhed nok til at tænke i.",
+          "Ikke alle rum skal spørge om noget. Nogle bare sørger for, at man kommer videre med roligt pulslag."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kammer-knop",
+      "x": 130,
+      "kind": "hidden",
+      "collectible": true,
+      "label": "En glasknop",
+      "prompt": "Se bag saltkisten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bag saltkisten, på en søm: en glasknop af skotsk glas, hvid med en grøn stribe. Nogen har gemt det eneste skinnende i et kammer af grøttende ting.",
+          "Jeg lader den hænge. En glasknop er ikke en kilde — men den er en dag."
+         ]
+        }
+       }
+      ]
      }
     ]
    }
+  },
+  "items": {
+   "forpagt-afskrift": {
+    "name": "Forpagt-afskriften",
+    "desc": [
+     "Min afskrift af det, der viser Claus' stilling: kirkebogens titel 'Hr. Forpagter Gaardsted paa Vosnæsgaard' og skifteuddraget fra 1787, hvor han er lavværge for søsteren Karen.",
+     "Skal vises til Claus først — det er ham, titlen handler om."
+    ],
+    "found_at": "Johannes' researchesedler",
+    "give_only_to": {
+     "npc": "claus",
+     "lines": [
+      "Forpagt-afskriften handler om Claus' egen titel — den skal vises til ham først."
+     ]
+    }
+   },
+   "koeb-notits": {
+    "name": "Købsnotitsen",
+    "desc": [
+     "Mine noter om Bogensholm-købet: Trap 4 og 5 siger 1796 (10.000 rigsdaler, Rosenkrantz → Gaardsted), Trap 3 siger 1797, og promemoriaet 6.8.1803 siger ejer og beboer.",
+     "To år uenige og et skøde, der endnu ikke er læst. Notitsen skal til Claus — året er hans sag."
+    ],
+    "found_at": "Johannes' researchesedler",
+    "give_only_to": {
+     "npc": "claus",
+     "lines": [
+      "Købsnotitsen er Claus' sag — men han tager imod den først, når forpagt-afskriften er i hans mappe."
+     ]
+    }
+   },
+   "auktion-afskrift": {
+    "name": "Auktionsafskriften",
+    "desc": [
+     "Min afskrift af Trap 4's linje om 1811: Claus dør, og enken solgte gården på auktion samme år for 31.000 rigsdaler til J.J. Wiid.",
+     "Regnskabssiden af historien — den hører til Kirsten, når købsnotitsen er forbi Claus."
+    ],
+    "found_at": "Johannes' researchesedler",
+    "give_only_to": {
+     "npc": "kirsten",
+     "lines": [
+      "Auktionsafskriften hører i Kirstens regnskabssedler — ikke hos Claus."
+     ]
+    }
+   }
+  },
+  "landmarks": [
+   "alleen",
+   "kystlinjen",
+   "engene"
+  ],
+  "hint": {
+   "nudge": [
+    "Dokumenterne skifter ejer i rækkefølge: forpagt til Claus, købsnotits til Claus, auktion til Kirsten — og Claus går sin runde forbi brønden."
+   ],
+   "help": [
+    "Tal først med Claus, så introducerer han dig til Kirsten. Vis forpagt-afskriften til Claus, siden købsnotitsen til Claus, og auktionsnotitsen til Kirsten. Brønden er stedet, hvor Claus' emner tager fat — spisekammeret er et rum uden spørgsmål."
+   ]
   }
  },
  {

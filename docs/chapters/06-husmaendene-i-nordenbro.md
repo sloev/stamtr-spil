@@ -105,7 +105,8 @@ proof. Kresten's death year and place are also unfound.
     "[DOKUMENTERET] Dåb Magleby 1877: Christen Henriksen Jørgensen født 3.11.1877 i Søndenbro; far: Lars Thomsen Larsen (18 år); mor: 'Marthe Jørgensen' — ingen ægtemand i indførslen (Link-Lives).",
     "[DOKUMENTERET] FT 1880 og 1890: Kresten som plejebarn ('andet') hos Jørgen Christensen og Karen Andersen; konfirmation 1893 og vielse 26.7.1907 nævner begge Lars Thomsen Larsen som far.",
     "[DOKUMENTERET] Magleby dødsregister: Lars Larsen, husfæster i Framose, død 24. april 1907 (Link-Lives; Dødsliste Sydlangeland 1900–1970). Korrigerer slægtswebstedets 1904. Tællingerne viser, at familien forblev på Sydlangeland — Bornholm-sporet i et kommercielt træ er forkert.",
-    "[FORTOLKNING] To kandidater til Krestens mor: (A) Marthe Christine Jørgensen, f. 1837 Tryggelev, gift 1861 med Thomas Rasmussen Jespersen, levede til 1921; (B) Marthe Jørgensen, f. 1852, datter af Jørgen Christensen og Karen Andersen, død 27.8.1878. Fosterfamilien peger mod B — ikke bevis. Kresten står ikke på anetavlen; felterne er delvist dækket af en blækplet."
+    "[FORTOLKNING] To kandidater til Krestens mor: (A) Marthe Christine Jørgensen, f. 1837 Tryggelev, gift 1861 med Thomas Rasmussen Jespersen, levede til 1921; (B) Marthe Jørgensen, f. 1852, datter af Jørgen Christensen og Karen Andersen, død 27.8.1878. Fosterfamilien peger mod B — ikke bevis. Kresten står ikke på anetavlen; felterne er delvist dækket af en blækplet.",
+    "[FORTOLKNING] Bytteluppen med husnummer-skiltet og stigekrogen, hønse-ærendet, loftscenen og vantecollectiblen er scenesat gameplay for at vise husmandsøkonomien — ikke dokumenterede hændelser for Fredmose. Alle dokumenterede fakta (dåb, tællinger, dødsdato, de to Marther) er uforandrede."
   ],
   "npcs": [
     {
@@ -135,7 +136,7 @@ proof. Kresten's death year and place are also unfound.
           "face": 1
         },
         {
-          "walk": 124
+          "walk": 196
         },
         {
           "wait": 2
@@ -147,6 +148,104 @@ proof. Kresten's death year and place are also unfound.
           "face": -1,
           "t": 2
         }
+      ],
+      "react": [
+        {
+          "if": {
+            "met": "kresten"
+          },
+          "lines": [
+            "Kresten vender sig mod Johannes: 'Du kommer fra registrene, kan jeg høre. Godt — men vent lidt: hønene skal først have mad, og Hansine venter på sit husnummer. Så skal vi tale kilder.'",
+            "'Husmands-papirer rejser sjældent alene. Skiltet går til Hansine, krogen går til mig — og begge dele gennem din lomme. Men jeg giver intet til nogen, du ikke har mødt.'"
+          ],
+          "actions": [
+            {
+              "flag": "moedt-kresten"
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "honsemad"
+          },
+          "lines": [
+            "Kresten tager sækken med et smil: 'Hønene først, så taler vi 1877. Døren er fri — går du i hus, så se også op ad lugen.'",
+            "Han bærer sækken ud over gårdspladsen, og husmandshuset står åbent for første gang i dag."
+          ],
+          "actions": [
+            {
+              "hand_over": {
+                "item": "honsemad",
+                "to": "kresten",
+                "flag": "hende-foet"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "stige-krog"
+          },
+          "lines": [
+            "Krogen! Kresten holder den op mod tagfoden, som en mand der har ventet på netop det stykke jern.",
+            "'Stigen op, lugen åben. Kom du op og se, hvad et husmandsloft husker. Og Hansine — hun har mit husnummer, tak for byttet.'"
+          ],
+          "actions": [
+            {
+              "hand_over": {
+                "item": "stige-krog",
+                "to": "kresten",
+                "flag": "krog-fremmet"
+              }
+            },
+            {
+              "flag": "stige-rejst"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": [
+              "moedt-kresten",
+              "moedt-hansine"
+            ],
+            "noflag": "skilt-givet"
+          },
+          "lines": [
+            "'Hansine har set dig — godt. Så kan du bære skiltet over. Husmands-papirer rejser sjældent alene: skiltet til hende, krogen til mig, og begge dele gennem din lomme.'",
+            "Han giver dig husnummer-skiltet. Det er tungere, end emaile har ret til at være."
+          ],
+          "actions": [
+            {
+              "give": "husnummer-skilt"
+            },
+            {
+              "flag": "skilt-givet"
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "dabsafskrift",
+            "noflag": "kresten-laest"
+          },
+          "lines": [
+            "Kresten læser hørt og langsomt: 'Christen Henriksen Jørgensen... far: Lars Thomsen Larsen, atten år. Mor: Marthe Jørgensen. Ingen mand ved hendes side.'",
+            "'Min konfirmation i 1893 og min vielse i 1907 — begge nævner Lars Thomsen Larsen som far. Bær afskriften videre til Hansine; hendes familiesedler skal have den.'"
+          ],
+          "actions": [
+            {
+              "flag": "kresten-laest"
+            },
+            {
+              "note": "[DOKUMENTERET] Krestens konfirmation (1893) og vielse (26.7.1907) nævner begge Lars Thomsen Larsen som far (Link-Lives; Magleby konfirmations- og vielsesregistre)."
+            }
+          ]
+        }
+      ],
+      "chatter": [
+        "To Marther i sognet, og dåbsindførslen nævner kun én af dem ved navn. Resten er vægtning — ikke bevis.",
+        "Husmænd efterlader tællinger og kirkebøger. Det er ikke meget — men det er ikke ingenting."
       ]
     },
     {
@@ -187,6 +286,112 @@ proof. Kresten's death year and place are also unfound.
         {
           "wait": 3
         }
+      ],
+      "react": [
+        {
+          "if": {
+            "met": "hansine"
+          },
+          "lines": [
+            "Hansine smiler til Johannes: 'Kresten taler om dig. Kom igen, når I to har talt — husmands-papirer bytter ejere gennem hænder, ikke gennem luften.'"
+          ],
+          "actions": [
+            {
+              "flag": "moedt-hansine"
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "husnummer-skilt"
+          },
+          "lines": [
+            "Hansine sætter skiltet på sin husstandsliste og streger til: 'Nordenbro — endnu en adresse i orden. Tællingerne elsker adresse; kirkebøgerne elsker navne.'",
+            "'Her — krogen til Kresten. Sig ham, at loftet ikke bliver yngre.'"
+          ],
+          "actions": [
+            {
+              "hand_over": {
+                "item": "husnummer-skilt",
+                "to": "hansine",
+                "flag": "skilt-fremmet",
+                "note": "[FORTOLKNING] Husnummer-skiltet og bytteluppen mellem Kresten og Hansine er scenesat husmands-økonomi til spillets byttemekanik — ikke dokumenteret for Fredmose."
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": [
+              "moedt-hansine",
+              "moedt-kresten"
+            ],
+            "noflag": "krog-givet"
+          },
+          "lines": [
+            "'Kresten har set dig — fint. Så kender vi begge din lomme. Her er stigekrogen: op ad husets gavlvæg, til lugen under stråtaget.'",
+            "Krogen er kold og ærlig. Husmands-jern holder husmands-løfter."
+          ],
+          "actions": [
+            {
+              "give": "stige-krog"
+            },
+            {
+              "flag": "krog-givet"
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "dabsafskrift",
+            "flag": "kresten-laest"
+          },
+          "lines": [
+            "Hansine folder afskriften ind mellem familiesedlerne: 'Der står kun Marthe Jørgensen. To Marther i sognet — og du vælger ikke. Godt. En lommebog, der gætter, er en lommebog, der taber.'",
+            "'Afskriften bor her nu. Familien husker med papir — som de fleste husmandsfolk gjorde.'"
+          ],
+          "actions": [
+            {
+              "hand_over": {
+                "item": "dabsafskrift",
+                "to": "hansine",
+                "flag": "afskrift-fremme",
+                "note": "[DOKUMENTERET] Afskrift af dåbsindførslen Magleby 1877 (Christen Henriksen Jørgensen, f. 3.11.1877 Søndenbro; far Lars Thomsen Larsen; mor 'Marthe Jørgensen') opbevares nu i Hansines familiesedler."
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "dabsafskrift",
+            "noflag": "kresten-laest"
+          },
+          "repeat": true,
+          "lines": [
+            "'Afskriften? Lad Kresten se den først — konfirmationen og vielsen står i hans linje. Siden kommer den i mine sedler.'"
+          ]
+        }
+      ],
+      "chatter": [
+        "Vi blev boende på Sydlangeland, år efter år. Tællingerne vinder over slægtswebsteder — hver gang.",
+        "Kirkebøgerne husker os alle, dag for dag. Det er mere, end de fleste stene gør."
+      ]
+    },
+    {
+      "id": "nabodrengen",
+      "base": "man",
+      "name": "Nabodrengen",
+      "x": 95,
+      "look": {
+        "hair": "#6a4a2c",
+        "cloth": "#4e5648",
+        "accent": "#38342c",
+        "boot": "#2a2622",
+        "skin": "#d8a880"
+      },
+      "bark": [
+        "Stigen har manglet sin krog siden foråret! Kresten kan ikke op — lugen har hul til krogen, og krogen bor i Hansines hus.",
+        "Mor siger, alt på Fredmose står i en bog et sted. Selv hønene, tror jeg."
       ]
     }
   ],
@@ -251,6 +456,18 @@ proof. Kresten's death year and place are also unfound.
               "Plejefamilien i tællingerne er netop Jørgen Christensen og Karen Andersen — forældrene til én af de to Marther. Peger det? Ja. Beviser det? Nej."
             ]
           }
+        },
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Jeg skriver en afskrift til familien. Én linje, to forældre — og en mor uden mand ved sin side.",
+              "Afskriften skal i rækkefølge: først til Kresten, som selv står i den — siden til Hansines familiesedler."
+            ]
+          }
+        },
+        {
+          "give": "dabsafskrift"
         }
       ]
     },
@@ -272,7 +489,8 @@ proof. Kresten's death year and place are also unfound.
         {
           "note": "[FORTOLKNING] Anetavlen nævner ikke Kresten; skemaets felt er delvist dækket af en blækplet. En ufuldstændig kilde er også en kilde."
         }
-      ]
+      ],
+      "kind": "ambience"
     },
     {
       "id": "fredmose",
@@ -289,7 +507,8 @@ proof. Kresten's death year and place are also unfound.
             ]
           }
         }
-      ]
+      ],
+      "kind": "ambience"
     },
     {
       "id": "door-huset",
@@ -301,6 +520,122 @@ proof. Kresten's death year and place are also unfound.
         {
           "goto": "huset",
           "x": 40
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "noflag": "hende-foet"
+          },
+          "prompt": "Gå ind i huset",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kresten står i døren og fortæller om tællingerne, år efter år. Døren er fri, når han er.",
+                  "Hønene ved hønsegården bøvser — en sæk hønsemad kunne flytte ham ud på gårdspladsen."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "honsegaarden",
+      "x": 310,
+      "kind": "ambience",
+      "label": "Hønsegården",
+      "prompt": "Se til hønene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Hønene tripper ved tråden — foderstanden er tom, og nogen har smækket sækken på længen.",
+              "Jeg tager sækken med. Husmændenes dage styres af sådan nogen ting: hønene først, arkivet siden."
+            ]
+          }
+        },
+        {
+          "give": "honsemad"
+        }
+      ]
+    },
+    {
+      "id": "loftet",
+      "x": 228,
+      "kind": "vista",
+      "label": "Lugen op til loftet",
+      "prompt": "Se op ad lugen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Under stråtaget en mørk luge med hængsel og hul til en krog, der mangler. Loftet gemmer på, hvad et lille hus ikke har gulvplads til.",
+              "Stigen ligger på længen ved væggen — den mangler sin krog, før nogen kommer op."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": "stige-rejst"
+          },
+          "prompt": "Klatre op på loftet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Stigen står. Krogen bider under tagfoden, og trinene tager min vægt som om de har gjort det i årtier."
+                ]
+              }
+            },
+            {
+              "goto": "loft",
+              "x": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magleby-kirken",
+      "x": 145,
+      "kind": "ambience",
+      "label": "Magleby Kirke",
+      "prompt": "Se mod kirken",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Tårnet derude hører til Magleby Kirke: her blev Kresten døbt i 1877, her blev Lars og Hansine gift i 1881, og fra præstekontoret kommer dødslisten med 1907.",
+              "En kirke er husmændenes arkivbygning — alt det, de ejede af papir, bor i dens bøger."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "soendenbro",
+      "x": 585,
+      "kind": "ambience",
+      "label": "Søndenbro",
+      "prompt": "Se mod Søndenbro",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Markvejen peger mod Søndenbro, hvor Kresten blev født den 3. november 1877. Fødestedet står i indførslen — huset står i landskabet.",
+              "Én linje i en kirkebog og en plet på et kort. Det er ofte alt, en begyndelse har tilbage."
+            ]
+          }
         }
       ]
     }
@@ -452,7 +787,171 @@ proof. Kresten's death year and place are also unfound.
           ]
         }
       ]
+    },
+    "loft": {
+      "title": "Loftet ved Fredmose",
+      "room": "barn",
+      "worldWidth": 280,
+      "critters": [
+        {
+          "type": "hen",
+          "x": 250,
+          "range": 8
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "loft-door",
+          "x": 30,
+          "kind": "door",
+          "label": "Stigen",
+          "prompt": "Klatre ned",
+          "actions": [
+            {
+              "goto": "main",
+              "x": 228
+            }
+          ]
+        },
+        {
+          "id": "loft-uld",
+          "x": 90,
+          "kind": "ambience",
+          "label": "Ulden",
+          "prompt": "Se på uldbunken",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Bunter af kartet uld, mærket med husholdningens egne krydser. Garn bliver til af sådan noget, om vinteren.",
+                  "Rokken står dernede; arbejdet gemmes heroppe. Et husmandsloft er husets andet rum."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "loft-kister",
+          "x": 150,
+          "kind": "ambience",
+          "label": "Kisterne",
+          "prompt": "Se på kisterne",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "To malede kister og en kasse af ukendt træ. Papirer, lærred, børnetøj — det, en familie ikke kan give afkald på og ikke kan stille frem.",
+                  "Familiesedler som Hansines bor i sådan nogen kister. Det er husmændenes arkivbygning."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "loft-lys",
+          "x": 210,
+          "kind": "vista",
+          "label": "Udsigten under taget",
+          "prompt": "Se ud gennem hanebjælkerne",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Gennem sprækkerne: Nordenbros tage, Magleby-kirkens tårn i det fjerne, markerne mod Søndenbro.",
+                  "Fra et husmandsloft ser sognet lille ud — og alligevel rummer det hele linjen."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "loft-vanten",
+          "x": 120,
+          "kind": "hidden",
+          "collectible": true,
+          "label": "En strikket vante",
+          "prompt": "Se bag uldbunken",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Bag ulden ligger én strikket vante, alene, i en børnestørrelse. Nogen har gemt den, hvor støvet er tyndest.",
+                  "Jeg lader den ligge, hvor den bor — men jeg husker den. Nogle ting tælles uden at flytte."
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
+  },
+  "items": {
+    "husnummer-skilt": {
+      "name": "Husnummer-skiltet",
+      "desc": [
+        "Et emailleret nummerskilt i Krestens lomme: Nordenbro-huset, Hansine har brug for det til sit regnskab.",
+        "'Bær det til Hansine,' siger Kresten. 'Men jeg giver det ikke til nogen, jeg ikke har mødt.'"
+      ],
+      "found_at": "Fra Kresten, Fredmose-pladsen",
+      "give_only_to": {
+        "npc": "hansine",
+        "lines": [
+          "Skiltet er skrevet til Hansines husstandsliste — Kresten bytter ikke med andre end hende."
+        ]
+      }
+    },
+    "stige-krog": {
+      "name": "Stigekrogen",
+      "desc": [
+        "En jernkrog, der binder stigen fast under tagfoden. Hansine opbevarer den; Kresten mangler den, før han kan komme op på loftet.",
+        "'Og sig Kresten, at krogen ikke går begge veje til hende — den går én vej, op ad stigen.'"
+      ],
+      "found_at": "Fra Hansine, Fredmose-pladsen",
+      "give_only_to": {
+        "npc": "kresten",
+        "lines": [
+          "Krogen binder Krestens stige — Hansine giver den ikke til nogen andre."
+        ]
+      }
+    },
+    "dabsafskrift": {
+      "name": "Afskrift af dåbsindførslen 1877",
+      "desc": [
+        "Min håndskrevne afskrift: Christen Henriksen Jørgensen, født 3.11.1877 i Søndenbro; far Lars Thomsen Larsen (18 år); mor 'Marthe Jørgensen' — ingen mand nævnt ved hendes side.",
+        "Skal vises til begge husstande, i rækkefølge: først Kresten, siden Hansine."
+      ],
+      "found_at": "Kirkebogen 1877, min afskrift",
+      "give_only_to": {
+        "npc": "hansine",
+        "lines": [
+          "Afskriften hører i Hansines familiesedler — Kresten bytter ikke i andres papirer."
+        ]
+      }
+    },
+    "honsemad": {
+      "name": "Sækken med hønsemad",
+      "desc": [
+        "En lille sæk fra hønsegården. Kresten har stået i døren alt for længe — hønene venter, og døren med dem."
+      ],
+      "found_at": "Hønsegården ved Fredmose"
+    }
+  },
+  "landmarks": [
+    "fredmose",
+    "magleby-kirken",
+    "soendenbro"
+  ],
+  "hint": {
+    "nudge": [
+      "To husmænd har brug for hinandens ting: skiltet og krogen skifter ejer gennem din lomme — men først skal begge kende dig."
+    ],
+    "help": [
+      "Tal med både Kresten og Hansine, før nogen giver noget. Skiltet går til Hansine, krogen til Kresten — så står stigen op. Døren til huset åbner, når hønene er fødet; dåbsafskriften læses af Kresten før Hansine tager imod den."
+    ]
   }
 }
 ```
