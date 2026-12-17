@@ -1264,13 +1264,17 @@
      pass, so St. Croix reads tropical, Kimberley reads like diggings and
      Copenhagen 1807 reads like a bombarded night city. Entries without a
      chapter keep the painter's own default (Nybøl, Egernsund, Snogbæk...). */
-  // A dormer stands out of the roof: its far side sits in shade and it throws
-  // a shadow across the roof beside it.
+  // A dormer stands out of the roof: its ridge runs back from the top of its
+  // gable into the main roof, so its shadow is a wedge that starts at that
+  // point and widens down to the eaves, beside the dormer's far side.
   function dormerShade(V, cx, w, y0, y1) {
-    const LT = V.lit, sd = LT.v[0] < 0 ? 1 : -1, len = Math.min(14, Math.round(w * 0.6));
-    for (let y = y0 + 2; y < y1; y++) {
-      const e = cx + sd * ((w >> 1) + 2), k = Math.max(0, y - y0 - 6);
-      roofSpan(V, y, sd > 0 ? e : e - len + k, sd > 0 ? e + len - k : e, -2);
+    const LT = V.lit, sd = LT.v[0] < 0 ? 1 : -1;
+    const k = Math.abs(LT.v[0]) / (LT.v[1] + LT.v[2]), hw = (w >> 1) + 2;
+    for (let y = y0; y < y1; y++) {
+      const r = y - y0, edge = Math.min(r + 1, hw), len = Math.min(16, Math.round(r * k * 0.8));
+      if (len <= 0) continue;
+      const a = cx + sd * edge, b = a + sd * len;
+      roofSpan(V, y, Math.min(a, b), Math.max(a, b), -2);
     }
   }
   const LOOKS = {
