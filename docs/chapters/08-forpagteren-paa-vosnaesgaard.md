@@ -126,7 +126,8 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
     "[DOKUMENTERET] Jochum (Joachim) Gaardsted: f. 23.9.1792 på Vosnæsgaard, døbt 2.10.1792 i Skødstrup Kirke (kirkebog 1780–1809, s. 75, BSID 736476, billede 43). Indførslen navngiver 'Hr. Forpagter Gaardsted paa Vosnæsgaard' og hustru Kirstine Marie Jørgensdatter; faddere bl.a. majorinde Weinegel, generalinde Trampe, major Folsch i Aarhus og Sehested i Fredericia. Siden gårdmand og sognefoged i Tirstrup; død dér 18.6.1865.",
     "[DOKUMENTERET] Bogensholm: Trap 4 (1925) og Trap 5 angiver salg 1796 for 10.000 rigsdaler (Frederik Christian Rosenkrantz → Claus Gaardsted); Trap 3 angiver 1797. Kancellipromemoria 6.8.1803 (Kongelige Rescripter 1803–1804, s. 252): Claus ejer og beboer sædegården. Claus døde 1811; enken solgte gården på auktion samme år for 31.000 rigsdaler (Trap 4: J.J. Wiid).",
     "[FORTOLKNING] Arkivvejen: ifølge Rigsarkivets vejledning blev sædegårdes skøder før 1805 tinglæst på landstinget — Viborg Landsting er derfor første arkivvej (skøde-/panteprotokol 1624–1805 med navneregistre). Selve indførslen er ikke læst endnu; 1803-promemoriaen beviser ejerskab i 1803, ikke købsdatoen.",
-    "[FAMILIEOPLYSNING] To håndskrevne familietavler fører Gaardsted/Andersen-grenen gennem Djursland (Tirstrup, Rosmus, Fuglslev, Tved, Vistoft) og Jørgensen/Larsson-grenen mellem Sjælland og Skåne. De gengives som familiekilde — ikke som registerbevis."
+    "[FAMILIEOPLYSNING] To håndskrevne familietavler fører Gaardsted/Andersen-grenen gennem Djursland (Tirstrup, Rosmus, Fuglslev, Tved, Vistoft) og Jørgensen/Larsson-grenen mellem Sjælland og Skåne. De gengives som familiekilde — ikke som registerbevis.",
+    "[FORTOLKNING] De tre research-afskrifter, overleveringen af dem, Claus' patrulje, brøndemnet, dørskubet og spisekammeret er scenesat gameplay — spisekammeret er et almindeligt rum i denne wave (view_only er en phase-3 motorfunktion og er ikke bygget endnu). Dokumenterede fakta (skifte 1787, dåb 1792, Trap-konflikten, 1803-promemoriaet, auktionen 1811) er uforandrede."
   ],
   "npcs": [
     {
@@ -162,12 +163,89 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
           "face": -1
         },
         {
+          "walk": 300
+        },
+        {
+          "anim": "work",
+          "t": 3,
+          "face": 1
+        },
+        {
           "walk": 440
         },
         {
           "face": 1,
           "t": 2
         }
+      ],
+      "react": [
+        {
+          "if": {
+            "met": "claus"
+          },
+          "lines": [
+            "Claus vender sig mod Johannes: 'Fra arkivet, siger du — godt. Jeg holder ikke papirer ude af huset. Kirsten! Johannes fra slægtsforskningen — han taler med dig også.'",
+            "'Kom, jeg går min runde; følg med til brønden, hvis du har noget imellem. Og bær gerne papirer — huset lever af, hvad det bliver vist.'"
+          ],
+          "actions": [
+            {
+              "flag": "claus-introduceret"
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "forpagt-afskrift"
+          },
+          "lines": [
+            "Claus læser sin egen titel som en mand læser et vejrvarsel: 'Hr. Forpagter Gaardsted paa Vosnæsgaard. Det står korrekt. Og lavværgen i skiftet 1787 — det var min søsters sag, ikke min.'",
+            "'Afskriften bliver her, i mine papirer. Så ved huset, hvad det er — og hvad det ikke er.'"
+          ],
+          "actions": [
+            {
+              "hand_over": {
+                "item": "forpagt-afskrift",
+                "to": "claus",
+                "flag": "forpagt-fremme",
+                "note": "[DOKUMENTERET] Claus Gaardsted: forpagter af Vosnæsgaard (efter 1784); skifteuddrag Rolsøgård gods 14.5.1787, fol. 39 — lavværge for søsteren Karen Christensdatter. Fødested og forældre ukendte. (Link-Lives; Dansk Slægtsforskning G302)"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "koeb-notits",
+            "flag": "forpagt-fremme"
+          },
+          "lines": [
+            "Claus læser købsnotitsen to gange. 'Bogensholm? Jeg driver Vosnæsgaard. Trap-bøgerne skriver om et år, jeg ikke har set — 1796 eller 1797, og protokollen fra 1803 siger ejer.'",
+            "'To år uenige, et skøde der ikke er læst. Så skriver vi ca. — og Viborg Landsting får det sidste ord. Det er skødet, der skriver. Ikke mig.' Notitsen bliver i hans mappe."
+          ],
+          "actions": [
+            {
+              "hand_over": {
+                "item": "koeb-notits",
+                "to": "claus",
+                "flag": "koeb-fremme",
+                "note": "[FORTOLKNING] Bogensholm-købet: Trap 4/5 siger 1796 (10.000 rigsdaler, Rosenkrantz → Gaardsted); Trap 3 siger 1797; kancellipromemoria 6.8.1803 bekræfter Claus som ejer og beboer — ikke købsdatoen. Viborg Landsting (skøde-/panteprotokol 1624–1805) er den dokumenterede første arkivvej."
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "koeb-notits",
+            "noflag": "forpagt-fremme"
+          },
+          "repeat": true,
+          "lines": [
+            "'Købsnotitsen? Først det, jeg står i — forpagtningen. Bær forpagt-afskriften til mig, så tal vi om skødeår bagefter.'"
+          ]
+        }
+      ],
+      "chatter": [
+        "At drive og at have er to forskellige gårde. Jeg bor på den ene — den anden bor i protokollerne.",
+        "En generalinde som fadder til en forpagters søn: det ses i husstanden, og det ses i kirken."
       ]
     },
     {
@@ -209,6 +287,51 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
           "face": -1,
           "t": 2
         }
+      ],
+      "react": [
+        {
+          "if": {
+            "noflag": "claus-introduceret"
+          },
+          "repeat": true,
+          "lines": [
+            "Kirsten Marie Jørgensdatter holder regnskabsbogen tæt: 'Fremmede på gården går gennem min mands ord først. Claus er på sin runde — start med ham.'"
+          ]
+        },
+        {
+          "if": {
+            "has": "auktion-afskrift",
+            "flag": "koeb-fremme"
+          },
+          "lines": [
+            "Kirsten læser auktionslinjen uden at ryste på hånden — regnskabsfolk læser alt. 'Enken solgte for 31.000 rigsdaler. Det tal bliver regnet og genskrevet, som det altid bliver.'",
+            "'Afskritten kommer i mine sedler. En husstand husker med hvad den har: manden med titlen, kvinden med tallene.'"
+          ],
+          "actions": [
+            {
+              "hand_over": {
+                "item": "auktion-afskrift",
+                "to": "kirsten",
+                "flag": "auktion-fremme",
+                "note": "[DOKUMENTERET] Bogensholm 1811: Claus Gaardsted dør; enken solgte gården på auktion samme år for 31.000 rigsdaler (Trap 4: køber J.J. Wiid)."
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "auktion-afskrift",
+            "noflag": "koeb-fremme"
+          },
+          "repeat": true,
+          "lines": [
+            "'Auktionsnotitsen? Den slags kommer i mine sedler til sidst. Claus skal have købsnotitsen først — året 1796 eller 1797 er hans sag først, min bagefter.'"
+          ]
+        }
+      ],
+      "chatter": [
+        "Jochum blev døbt 2. oktober — født 23. september her på gården. Præsten skriver min mand som forpagter, ikke som ejer.",
+        "Faddere? Majorinde Weinegel, generalinde Trampe, major Folsch, Sehested. Et forpagterpar med sådanne faddere bliver lagt mærke til."
       ]
     }
   ],
@@ -257,6 +380,9 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
         },
         {
           "note": "[DOKUMENTERET] Claus Gaardsted: forpagter af Vosnæsgaard (efter 1784; skifteuddrag 14.5.1787 — lavværge for søsteren Karen Christensdatter), siden ejer af Bogensholm. Hans fødested og forældre er ukendte i forskningen."
+        },
+        {
+          "give": "forpagt-afskrift"
         }
       ]
     },
@@ -298,6 +424,9 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
         },
         {
           "note": "[FORTOLKNING] Bogensholm: Trap 4/5 siger 1796 (10.000 rigsdaler); Trap 3 siger 1797. Kancellipromemoria 6.8.1803 bekræfter Claus Gaardsted som ejer og beboer — men beviser ikke købsdatoen. Viborg Landstings skøde-/panteprotokol 1624–1805 er den dokumenterede første arkivvej."
+        },
+        {
+          "give": "koeb-notits"
         }
       ]
     },
@@ -311,6 +440,117 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
         {
           "goto": "herregarden",
           "x": 40
+        }
+      ]
+    },
+    {
+      "id": "auktionsnotitsen",
+      "x": 525,
+      "kind": "ambience",
+      "label": "Auktionsnotitsen",
+      "prompt": "Se på auktionsnotitsen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Trap 4's linje om 1811: Claus Gaardsted dør, og gården kommer på auktion samme år — 31.000 rigsdaler, køber J.J. Wiid.",
+              "Én linje, der slutter en ejers historie og begynder en enkens. Jeg skriver den afskrift — den hører til husets regnskabsfører."
+            ]
+          }
+        },
+        {
+          "give": "auktion-afskrift"
+        }
+      ]
+    },
+    {
+      "id": "broenden",
+      "x": 380,
+      "kind": "ambience",
+      "label": "Brønden",
+      "prompt": "Se ved brønden",
+      "when": [
+        {
+          "if": {
+            "present": "claus"
+          },
+          "prompt": "Spørg Claus ved brønden",
+          "actions": [
+            {
+              "say": {
+                "who": "Claus",
+                "lines": [
+                  "'Ejer og forpagter — spørgsmålet hænger i brøndrepabet, også. Vandet her er gårds vand, uanset hvem der har skødet.'",
+                  "'Vi kom her efter 1784, og i 1787 står jeg i min søsters skifte. Før det: ingenting om mig. Et menneske begynder ikke, når papirerne begynder — men papirerne er alt, vi har.'"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Brønden med den krumme repap og spanden i jern. Claus' runde går forbi her — nogle emner tager kun fat, når han står lige her."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "alleen",
+      "x": 70,
+      "kind": "ambience",
+      "label": "Alléen",
+      "prompt": "Se ad alléen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Lindetræer i lige række mod hovedbygningen — herregården annoncerer sig selv, langt før grinden.",
+              "Alléer blev plantet, når status skulle ses fra vejen. Forpagterens hus står i sideleddet: samme træer, kortere vej."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kystlinjen",
+      "x": 245,
+      "kind": "ambience",
+      "label": "Kystlinjen",
+      "prompt": "Se mod kysten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Over markene kaster kystlinjen en blå stribe — vandet mellem Djursland og resten af verden.",
+              "Fra et herregårds vindue ser kysten ud som en ejendom. Fra et forpagterhus som en grænse. Landskabet er det samme; protokollerne er ikke."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "engene",
+      "x": 560,
+      "kind": "ambience",
+      "label": "Engene ved gården",
+      "prompt": "Se over engene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Fugtige enge med bræmmer af slåen. Herinde græsser det, som husstanden tæller i føde- og foderprotokoller.",
+              "En gård er et regnskab i landskabsform — man kan læse den fra begge sider af en dør."
+            ]
+          }
         }
       ]
     }
@@ -468,9 +708,197 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
               }
             }
           ]
+        },
+        {
+          "id": "dorskubet",
+          "x": 255,
+          "kind": "ambience",
+          "label": "Urtepotten ved døren",
+          "prompt": "Se på urtepotten",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "En stenurtepotte ved døren — nej: bunden er støbejern, kanten slået skæv af ti års dørslag.",
+                  "Den lader som den er en potte. Den er et dørskub. Ting bærer de roller, huset giver dem — som titlen på en forpagter."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kammer-dor",
+          "x": 295,
+          "kind": "door",
+          "label": "Spisekammeret",
+          "prompt": "Gå ind i spisekammeret",
+          "actions": [
+            {
+              "goto": "spisekammeret",
+              "x": 40
+            }
+          ]
+        }
+      ]
+    },
+    "spisekammeret": {
+      "title": "Spisekammeret på Vosnæsgaard",
+      "room": "barn",
+      "worldWidth": 260,
+      "critters": [
+        {
+          "type": "cat",
+          "x": 220,
+          "range": 10
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "kammer-dor-tilbage",
+          "x": 30,
+          "kind": "door",
+          "label": "Døren",
+          "prompt": "Tilbage til hovedbygningen",
+          "actions": [
+            {
+              "goto": "herregarden",
+              "x": 295
+            }
+          ]
+        },
+        {
+          "id": "kammer-hylder",
+          "x": 95,
+          "kind": "ambience",
+          "label": "Hylderne",
+          "prompt": "Se på hylderne",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Rader af potter, skåle og blikbeholdere i orden som en tingestbog. Spisekammeret er husstanden hængt op på vægge.",
+                  "Her ses, hvad et forpagterhus bygger sin husholdning på — det første regnskab står i hylderne."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kammer-salt",
+          "x": 160,
+          "kind": "ambience",
+          "label": "Saltkisten",
+          "prompt": "Se på saltkisten",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "En lav kiste fyldt med groft salt, skovle derved. Salt er husmødrenes bank — kød og år går igennem den.",
+                  "Kirsten fører regnskaber med blyant; huset fører regnskaber med salt."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kammer-luft",
+          "x": 225,
+          "kind": "vista",
+          "label": "Luften under loftet",
+          "prompt": "Se op i kammeret",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kølig, tør luft under lavt loft. Ét lille vindue, en plankevæg, og stilhed nok til at tænke i.",
+                  "Ikke alle rum skal spørge om noget. Nogle bare sørger for, at man kommer videre med roligt pulslag."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kammer-knop",
+          "x": 130,
+          "kind": "hidden",
+          "collectible": true,
+          "label": "En glasknop",
+          "prompt": "Se bag saltkisten",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Bag saltkisten, på en søm: en glasknop af skotsk glas, hvid med en grøn stribe. Nogen har gemt det eneste skinnende i et kammer af grøttende ting.",
+                  "Jeg lader den hænge. En glasknop er ikke en kilde — men den er en dag."
+                ]
+              }
+            }
+          ]
         }
       ]
     }
+  },
+  "items": {
+    "forpagt-afskrift": {
+      "name": "Forpagt-afskriften",
+      "desc": [
+        "Min afskrift af det, der viser Claus' stilling: kirkebogens titel 'Hr. Forpagter Gaardsted paa Vosnæsgaard' og skifteuddraget fra 1787, hvor han er lavværge for søsteren Karen.",
+        "Skal vises til Claus først — det er ham, titlen handler om."
+      ],
+      "found_at": "Johannes' researchesedler",
+      "give_only_to": {
+        "npc": "claus",
+        "lines": [
+          "Forpagt-afskriften handler om Claus' egen titel — den skal vises til ham først."
+        ]
+      }
+    },
+    "koeb-notits": {
+      "name": "Købsnotitsen",
+      "desc": [
+        "Mine noter om Bogensholm-købet: Trap 4 og 5 siger 1796 (10.000 rigsdaler, Rosenkrantz → Gaardsted), Trap 3 siger 1797, og promemoriaet 6.8.1803 siger ejer og beboer.",
+        "To år uenige og et skøde, der endnu ikke er læst. Notitsen skal til Claus — året er hans sag."
+      ],
+      "found_at": "Johannes' researchesedler",
+      "give_only_to": {
+        "npc": "claus",
+        "lines": [
+          "Købsnotitsen er Claus' sag — men han tager imod den først, når forpagt-afskriften er i hans mappe."
+        ]
+      }
+    },
+    "auktion-afskrift": {
+      "name": "Auktionsafskriften",
+      "desc": [
+        "Min afskrift af Trap 4's linje om 1811: Claus dør, og enken solgte gården på auktion samme år for 31.000 rigsdaler til J.J. Wiid.",
+        "Regnskabssiden af historien — den hører til Kirsten, når købsnotitsen er forbi Claus."
+      ],
+      "found_at": "Johannes' researchesedler",
+      "give_only_to": {
+        "npc": "kirsten",
+        "lines": [
+          "Auktionsafskriften hører i Kirstens regnskabssedler — ikke hos Claus."
+        ]
+      }
+    }
+  },
+  "landmarks": [
+    "alleen",
+    "kystlinjen",
+    "engene"
+  ],
+  "hint": {
+    "nudge": [
+      "Dokumenterne skifter ejer i rækkefølge: forpagt til Claus, købsnotits til Claus, auktion til Kirsten — og Claus går sin runde forbi brønden."
+    ],
+    "help": [
+      "Tal først med Claus, så introducerer han dig til Kirsten. Vis forpagt-afskriften til Claus, siden købsnotitsen til Claus, og auktionsnotitsen til Kirsten. Brønden er stedet, hvor Claus' emner tager fat — spisekammeret er et rum uden spørgsmål."
+    ]
   }
 }
 ```

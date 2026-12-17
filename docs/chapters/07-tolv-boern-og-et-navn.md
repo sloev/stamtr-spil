@@ -117,7 +117,8 @@ and an Argentine death record.
     "[DOKUMENTERET] Ove Gedde (f. 31.3.1877): skyllet over bord som jungmand fra skoleskibet 'Georg Stage' i 1894 (slægtsopgørelsen; Link-Lives).",
     "[DOKUMENTERET] Emil Ludvig Eduard Gedde (f. 15.11.1875, Tyrstinggaard; Danske Landbrugskandidater 1918 nr. 274 og 1944 s. 75): 'Eduard Gedde' underskriver meddelelse fra Slob Experimental Station, St. Croix, april 1918 (The Herald); plantageejer i Eldorado, Misiones, fra 1923; Ridder af Dannebrog 2.5.1953; død 19.7.1954. USA's officielle stationsrapporter 1918/1920 navngiver Longfield Smith som agronomist in charge — Geddes præcise rolle er uafklaret.",
     "[FORTOLKNING] Identitetskonflikt: familiens slægtsopgørelse skriver 'Emil Ludvig Edvard Gedde' (f. 1876, d. 1951, udvandret 1922); de trykte kilder skriver 'Emil Ludvig Eduard Gedde' (f. 1875, d. 1954, Argentina fra 1923). Forskningen vurderer dem som meget sandsynligt samme person — men kirkebogens fødselsindførsel og en argentinsk dødsakt mangler stadig, så familiedatoerne beholdes uændret.",
-    "[FAMILIEOPLYSNING] Trankebar-forbindelsen: admiral Ove Gjedde grundlagde kolonien 1620 og bar et næsten enslydende navn — men ingen kilde viser, at han hører til slægten. Den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde. Nærmeste dokumenterede kaptajn: Ove Samuel Gedde (1778–1843), Kronens Regiment, Helsingør."
+    "[FAMILIEOPLYSNING] Trankebar-forbindelsen: admiral Ove Gjedde grundlagde kolonien 1620 og bar et næsten enslydende navn — men ingen kilde viser, at han hører til slægten. Den borgerlige officersslægt Gedde regnes for en anden familie end den uddøde adelsslægt Gjedde. Nærmeste dokumenterede kaptajn: Ove Samuel Gedde (1778–1843), Kronens Regiment, Helsingør.",
+    "[FORTOLKNING] Børnecrowden bærer arbejdstitler (to piger, den mindste osv.) i stedet for navne: de yngste søskendes navne er skjulte i forskningen af hensyn til privatlivet, og ingen navne opfindes. Legetøj, sko, kagedaasen og den lille ledsager er sceneset ramme — slægtsopgørelsen, fotografiet og navnespørgsmålet er uforandrede kilder."
   ],
   "npcs": [
     {
@@ -158,6 +159,26 @@ and an Argentine death record.
         {
           "wait": 2
         }
+      ],
+      "react": [
+        {
+          "if": {
+            "met": "paula"
+          },
+          "lines": [
+            "'Far — Johannes er fra arkivet. Jeg har set hans lommebog; kilderne fører hans pennestrøg, ikke hans gæt.'",
+            "Paula vender sig mod sin far og gør, hvad en datter kan: hun lægger sit ord for dig. Edvard Hammer Gedde tager imod ord — han beder bare om beviser bagefter."
+          ],
+          "actions": [
+            {
+              "flag": "laue-stoetter"
+            }
+          ]
+        }
+      ],
+      "chatter": [
+        "Født i Tamdrup i 1880, nummer otte af tolv. Familien kalder mig Laue — navne er ting, man arver og ændrer.",
+        "Fotografiet tog femogtyve år at samle: ni måneder, tolv børn, ét kamera."
       ]
     },
     {
@@ -199,6 +220,89 @@ and an Argentine death record.
           "face": -1,
           "t": 3
         }
+      ],
+      "react": [
+        {
+          "if": {
+            "noflag": "laue-stoetter"
+          },
+          "repeat": true,
+          "lines": [
+            "Edvard Hammer Gedde løfter en hånd, ikke fjendtlig — bare en mand der styrer sin stue. 'Fremmede på min sølvbryllupsdag får ord gennem mit eget hus. Snak med Laue først; hun kender både dig og mig.'"
+          ]
+        }
+      ],
+      "chatter": [
+        "Mellemnavnet Hammer fik jeg efter sognepræsten i Herlufmagle, min fars plejefar. Navne rejser på måder, man ikke altid vælger.",
+        "Et navn er et navn. Slægten er, hvad dokumenterne viser. Jeg beder om beviset — først."
+      ]
+    },
+    {
+      "id": "pigerne",
+      "base": "woman",
+      "name": "To piger med fletninger",
+      "x": 250,
+      "look": {
+        "hair": "#5a3a24",
+        "cloth": "#7a6a5a",
+        "accent": "#d8c8a8",
+        "boot": "#3a2c22",
+        "skin": "#e8b088"
+      },
+      "bark": [
+        "'Vi skal stå i midten på billedet — mor har målt med sin hånd, hvor!'",
+        "De to piger øver stive rygge og griner ad deres egne sko."
+      ]
+    },
+    {
+      "id": "drengen-med-skibet",
+      "base": "man",
+      "name": "Drengen med træskibet",
+      "x": 330,
+      "look": {
+        "hair": "#4a3828",
+        "cloth": "#4e5648",
+        "accent": "#2e5a3c",
+        "boot": "#2a2622",
+        "skin": "#d8a880"
+      },
+      "bark": [
+        "'Mit skib sejler til Shanghai. Olafs skib sejlede rigtigt — det siger far, når han tror, vi sover.'",
+        "Han sejler træskibet over en brik af gårdspladsen."
+      ]
+    },
+    {
+      "id": "pigen-ved-broenden",
+      "base": "woman",
+      "name": "Pigen ved brønden",
+      "x": 385,
+      "look": {
+        "hair": "#6a4a2c",
+        "cloth": "#6e5560",
+        "accent": "#d8c8a8",
+        "boot": "#3a2c22",
+        "skin": "#e8b088"
+      },
+      "bark": [
+        "'Tolv står vi på billedet. Eller elleve og en, der er våd — bedstemor tæller altid i alt for mange.'",
+        "Hun skifter vægt fra fod til fod og venter på, at noget begynder."
+      ]
+    },
+    {
+      "id": "drengen-i-jakken",
+      "base": "man",
+      "name": "En dreng i stiv jakke",
+      "x": 515,
+      "look": {
+        "hair": "#3a2e24",
+        "cloth": "#3c4048",
+        "accent": "#5a4a3a",
+        "boot": "#22242a",
+        "skin": "#d8b090"
+      },
+      "bark": [
+        "'Man SKAL stå stille i dag. Ove Frederik siger, fotografi er militærtjeneste for arme.'",
+        "Han står stille så rigtigt, at det næsten gør ondt."
       ]
     }
   ],
@@ -240,14 +344,26 @@ and an Argentine death record.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Et fotografi fra 1895: alle tolv børn af Edvard Hammer Gedde og Mathilde Ludvigsen, samlet til sølvbryllupet.",
-              "Femogtyve år, tolv børn, ét kamera. Hvis et dokument kan holde en hel familie i ét halvt minut, er det sådan et billede."
+              "Nu har jeg set ansigter, aldre og navnet på støtten. Tilbage er spørgsmålet: hvilken skæbne hører til hvilket navn?",
+              "Slægtsopgørelsen siger ét — prøver du selv at holde brødrene fra hinanden?"
             ]
           }
         },
         {
           "puzzle": "soeskende"
         }
+      ],
+      "collectible": true,
+      "look_stages": [
+        [
+          "Tolv ansigter, stive som blyantsstreger. Femogtyve år med børnefødsler kigger ind i kameraet på én gang."
+        ],
+        [
+          "Aldrene står som en trappe: de ældste i voksnes sko, de yngste på arme eller krage. Én af pladserne er tom i fotografiet — sådan holder familien Ove med, også i 1895."
+        ],
+        [
+          "Og på papstøttens kant, i jævn håndskrift: 'Familien Gedde, 1895'. Et navn på en papkant — kildens mindste, men dens tydeligste ejerskilt."
+        ]
       ]
     },
     {
@@ -302,7 +418,8 @@ and an Argentine death record.
             ]
           }
         }
-      ]
+      ],
+      "kind": "ambience"
     },
     {
       "id": "door-stuen",
@@ -314,6 +431,42 @@ and an Argentine death record.
         {
           "goto": "stuen",
           "x": 40
+        }
+      ]
+    },
+    {
+      "id": "laehegnene",
+      "x": 90,
+      "kind": "ambience",
+      "label": "Læhegnene",
+      "prompt": "Se på læhegnene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Bøge og tjørn i række efter række — gården ligger lavt, og vinden har ingen discipel herude.",
+              "Et læhegn er gårdens første dokument: det viser, hvad vejret slås med, længe før nogen skriver noget."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "markvejen",
+      "x": 610,
+      "kind": "ambience",
+      "label": "Markvejen mod Rinkenæs",
+      "prompt": "Se ad markvejen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Støvet hvirvler af en kørende vogn mod Rinkenæs by. En sølvbryllupsdag bringer altid nogen ad denne vej.",
+              "Tolv børn, hjemme og ude — vejen husker hver enkelt, tror jeg."
+            ]
+          }
         }
       ]
     }
@@ -468,6 +621,9 @@ and an Argentine death record.
                   "Bordet er spillets illustration. Fotografiet er det, der er bevaret."
                 ]
               }
+            },
+            {
+              "give": "kagedaasen"
             }
           ]
         },
@@ -504,9 +660,88 @@ and an Argentine death record.
               }
             }
           ]
+        },
+        {
+          "id": "legetoejet",
+          "x": 85,
+          "kind": "ambience",
+          "label": "Legetøjet under bordenden",
+          "prompt": "Se på legetøjet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Tre træskibe med sejl af lærred, en hel regimenter af udstikkede soldater, og en hoppe med én malede manke.",
+                  "Én af drengene i billedet sejler rigtigt senere — Olaf, til Shanghai. Én går militærvejen. Legetøjet er spillets illustration; skæbnerne står i slægtsopgørelsen."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "barneskoene",
+          "x": 250,
+          "kind": "ambience",
+          "label": "Skoene i rækken",
+          "prompt": "Se på børneskoene",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Tolv par sko i rækkefølge efter størrelse — fra voksnes læder til et par, der ikke er større end en håndflade.",
+                  "Størrelsestrappen er familiens ældste måleenhed. Navne tøver; sko gør ikke."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "id": "den-mindste",
+          "base": "man",
+          "name": "Den mindste",
+          "x": 130,
+          "look": {
+            "hair": "#6a4a2c",
+            "cloth": "#5e5a4a",
+            "accent": "#38342c",
+            "boot": "#2a2622",
+            "skin": "#e0b090"
+          },
+          "follow_if_item": "kagedaasen",
+          "bark": [
+            "'Du har daasen! Jeg lugter låget fra gårdspladsen — deler vi, deler vi rigtigt?'",
+            "Små fødder tørne rundt, når daasen skifter lomme."
+          ]
         }
       ]
     }
+  },
+  "items": {
+    "kagedaasen": {
+      "name": "Kagedaasen",
+      "desc": [
+        "En blikdåse med låg, halvtom efter sølvbryllupets morgen. En af de mindste har fulgt duften ind i stuen.",
+        "Når daasen er i min lomme, har jeg selskab — små fødder følger kager, ikke dokumenter."
+      ],
+      "found_at": "Festbordet, Dalsgård"
+    }
+  },
+  "landmarks": [
+    "dalsgaard",
+    "laehegnene",
+    "markvejen"
+  ],
+  "hint": {
+    "nudge": [
+      "Børnene taler ikke forskning. Prøv legetøjet, skoene og fotografiet i stedet — og få Laue til at lægge sit ord for dig."
+    ],
+    "help": [
+      "Paula lægger sit ord for dig efter jeres første samtale; så åbner Edvard sig. Fotografiet tager tre blikke — ansigter, aldre, navnet på papstøtten. Kagedaasen på festbordet giver dig den mindste som følgesvend."
+    ]
   }
 }
 ```
