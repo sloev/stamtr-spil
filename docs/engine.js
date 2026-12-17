@@ -193,6 +193,21 @@
   }
   const spriteCache = {};
   const johannes = SPR.johannes;
+  // Light a figure: draw it, then draw it again on a scratch canvas to learn
+  // its outline, so the scene's light can catch one side of it (rooms.js).
+  const figCv = document.createElement('canvas'); figCv.width = 64; figCv.height = 64;
+  const fctx = figCv.getContext('2d', { willReadFrequently: true });
+  function drawLit(V, x, y, w, h, draw) {
+    x = Math.round(x); y = Math.round(y);
+    draw(x, y);
+    if (!RM.litFigure || !RM.lightOf(V)) return;
+    const keep = ctx, M = 3;
+    ctx = fctx; fctx.clearRect(0, 0, 64, 64);
+    draw(M, M);
+    ctx = keep;
+    const W = Math.min(64, w + M * 2), H = Math.min(64, h + M * 2);
+    RM.litFigure(ctx, V, x - M, y - M, W, H, fctx.getImageData(0, 0, W, H).data);
+  }
 
   /* ==== character atlas: real sprite sheet (atlas.png + atlas.json) ==== */
   /* The sheet is used when it loads; otherwise rendering falls back to the
@@ -1390,7 +1405,11 @@
       if (!p.y && !game.climb) fs.push({ x: p.x - cam, w: 8, h: 20 });
       RM.footShadows(ctx, V, fs);
     }
-    for (const c of game.critters) RM.critter(ctx, c.type, critterFrame(c), c.x - cam, wl - 1 + c.dy, c.face < 0);
+    for (const c of game.critters) {
+      const z = RM.critterSize ? RM.critterSize(c.type) : { w: 12, h: 12 }, fr = critterFrame(c);
+      drawLit(V, c.x - cam - (z.w >> 1) - 2, wl - 1 + c.dy - z.h - 3, z.w + 4, z.h + 6,
+        (ax, ay) => RM.critter(ctx, c.type, fr, ax + (z.w >> 1) + 2, ay + z.h + 3, c.face < 0));
+    }
     // objects lying in the world: a hotspot's "draw": {"icon", "dx", "dy", "if", "flutter"}
     for (const s of game.spots) {
       const D = s.type === 'spot' && s.hs.draw;
@@ -1431,7 +1450,7 @@
     for (const s of game.spots) {
       if (s.type !== 'npc') continue;
       const a = s.actor, base = SPR.bases[a.n.base] || SPR.bases.man, f = actorFrame(a);
-      drawSpriteMap(base.frames[f], a.cols, f, Math.round(a.x - cam - 6), wl - 20, a.face < 0);
+      drawLit(V, a.x - cam - 6, wl - 20, 12, 20, (ax, ay) => drawSpriteMap(base.frames[f], a.cols, f, ax, ay, a.face < 0));
     }
     // player — sprite-sheet atlas first, compiled pixel maps as fallback
     const IX = johannes.idx || { idle: 0, blink: 6, reach: 5, walk: SPR.johannes.walkFrames };
@@ -1442,9 +1461,9 @@
     else if (p.moving) frame = IX.walk[Math.floor(p.walkDist / WALK_STEP) % IX.walk.length];
     else frame = (Math.sin(T * 1.4) > 0.92) ? IX.blink : IX.idle;
     const px = Math.round(p.x - cam - 6), py = wl - 20 + Math.round(p.y), flip = p.face < 0;
-    if (!drawAtlasFrame(frame, px, py, flip)) {
-      drawSpriteMap(johannes.frames[frame], johannes.colors, frame, px, py, flip);
-    }
+    drawLit(V, px, py, Math.max(12, AT.fw || 12), Math.max(20, AT.fh || 20), (ax, ay) => {
+      if (!drawAtlasFrame(frame, ax, ay, flip)) drawSpriteMap(johannes.frames[frame], johannes.colors, frame, ax, ay, flip);
+    });
     if (RM.fx[room]) RM.fx[room](ctx, V);
     drawAtmosphere(ctx, V);   // diegetic weather / time-of-day tint (WP-6)
     // markers: gold = clue or person, pale blue = something to look at, arrow = a door;
