@@ -116,7 +116,8 @@ him remains uafklaret until the municipal naming decision is found.
   "intro": [
     "Rød jord, høj himmel, brusen fra junglekanten. I 1923 købte en dansk landbrugskandidat jord herude og kaldte sig plantageejer. Byen hedder Eldorado.",
     "Han var ikke alene: sygekassen i 1926, den lutherske menighed i 1931, skolens grundsten i 1932, den danske kirkegård. Én mand, mange tillidsposter — og hver post har sin egen kilde.",
-    "Og et nyt navn dukker op i byens gader og arkiver: Ejler Gedde. Er det en søn? Lommebogen siger: find dokumentet, før du skriver ordet."
+    "Og et nyt navn dukker op i byens gader og arkiver: Ejler Gedde. Er det en søn? Lommebogen siger: find dokumentet, før du skriver ordet.",
+    "Byttehandelen er byens valuta: ekspedienten bytter for selskab, og junglen bytter vejr for tålmodighed."
   ],
   "epilogue": [
     "Milepælerne står nu i orden: plantagen fra 1923, sygekassen, menigheden, skolens grundsten — og til sidst Dannebrogordenen den 2. maj 1953 og dødsnotitsen fra juli 1954.",
@@ -136,7 +137,8 @@ him remains uafklaret until the municipal naming decision is found.
     "[DOKUMENTERET] Ridder af Dannebrog 2.5.1953: 'Gedde, Eduard (R. 2/5 1953), plantageejer. Adr. Eldorado, Misiones, Argentina' (De Kongelige Danske Ridderordener og Medailler, bind III, 1954). Død 19.7.1954: Danske Landbrugskandidater 1955 (s. 90, nr. 711) og Niels Friis' 'Dødsfald i Danmark i Aaret 1954' (1956, s. 14): 'Gedde, Eduard, Plantageejer, Eldorado, Missiones, 19.7.' Dødssted og begravelsessted: ikke dokumenteret.",
     "[DOKUMENTERET] Ejler Gedde i arkiverne: Boletín Oficial nr. 11635 (28.10.2005) — indkaldelse i retssag; Boletín Oficial nr. 15988 (3.11.2023) gengiver Expte. 41717/2021: Ejler Gedde og Andresa Rotela som ægtefæller (første ægteskab), to ejendomme i Eldorado tidligere tilhørende Ejler, successors indkaldes. Indkaldelsen af 'successors' beviser ikke børn.",
     "[FORTOLKNING] Jordregistrene: Gallero (2018) dokumenterer Compañía Colonización y Explotación de Bosques Eldorado's salgsprotokol og lotkartoteker — 1.710 solgte lodder 1919–1969; kommunen beskriver 1925-kortet med 413 lodder og ejerens efternavn. Direkte vej til at teste, om Eduard/Edouard Gedde købte jord — og om Ejlers ejendomme kan føres tilbage til samme lod.",
-    "[FORTOLKNING] Stednavnene: Centro Bíblico Dabar på adressen 'Ejler Gedde 145' (bulletin 2000); Barrio Gedde i lokalpressen (2004). Gadenavnet beviser ikke, hvem den er opkaldt efter — den kommunale navngivningsbeslutning mangler."
+    "[FORTOLKNING] Stednavnene: Centro Bíblico Dabar på adressen 'Ejler Gedde 145' (bulletin 2000); Barrio Gedde i lokalpressen (2004). Gadenavnet beviser ikke, hvem den er opkaldt efter — den kommunale navngivningsbeslutning mangler.",
+    "[FORTOLKNING] Spillets lag er scenesat: almacénen, byttehandelen (stormlygte, kvittering, mate-kande), lyet ved plantagestien, den unge fra lod 12, stormlygten, tukanen ved gaffelen og skybrudssekvensen er gameplay-furniture. Planens one-way-entry (§8) er adapteret: lyet vender først, når regnen slipper — eller når maten er delt, og tukanen ved gaffelen kalder først, efter maten er delt. Alle dokumenterede fakta (grundstenen 1932, CEEL-medlem nr. 64, Dannebrog 2.5.1953, Boletín Official, Galleros jordregistre) er uforandrede."
   ],
   "npcs": [
     {
@@ -179,6 +181,31 @@ him remains uafklaret until the municipal naming decision is found.
         {
           "wait": 3
         }
+      ],
+      "chatter": [
+        "Konto, protokol, medlemskort — en mand med fem roller har fem skuffetyper.",
+        "Dannebroget og grundstenen blev to af de samme hænder. Hver hændelse har sin egen kilde — og sin egen kalender."
+      ],
+      "react": [
+        {
+          "if": {
+            "has": "kvitteringen"
+          },
+          "lines": [
+            "Eduard læser kvitteringen med en bogholders blik: 'Ført på konto — stormlygte, mate, sidst i måneden. Selskabets salgsprotokol er junglejordens sande landkort.'",
+            "'Kvitteringen kommer i mine papirer. En konto er også et dokument — den venter stadig på at blive læst i arkivet.'"
+          ],
+          "actions": [
+            {
+              "hand_over": {
+                "item": "kvitteringen",
+                "to": "eduard",
+                "flag": "kvittering-faert",
+                "note": "[FORTOLKNING] Kvitteringen er scenesat spilgenstand (selskabets kontosystem). Gallero (2018) dokumenterer salgsprotokoller og lotkartoteker for 1.710 lodder 1919–1969 — selve regnskabet er endnu ikke læst."
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -220,6 +247,10 @@ him remains uafklaret until the municipal naming decision is found.
           "face": 1,
           "t": 2
         }
+      ],
+      "chatter": [
+        "Regnen i Misiones kommer som en væg — du hører den, før du ser den. Lyet er ikke luksus; det er geometri.",
+        "Byens navne står i kommunens beslutninger; junglens navne står i dens kald. Begge dele er topografi."
       ]
     }
   ],
@@ -249,6 +280,10 @@ him remains uafklaret until the municipal naming decision is found.
       "type": "sign",
       "x": 630,
       "text": "BARRIO GEDDE"
+    },
+    {
+      "type": "tree",
+      "x": 575
     }
   ],
   "hotspots": [
@@ -313,6 +348,173 @@ him remains uafklaret until the municipal naming decision is found.
       ]
     },
     {
+      "id": "jungle-kanten",
+      "x": 110,
+      "kind": "vista",
+      "label": "Junglekanten",
+      "prompt": "Se mod junglekanten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Junglekanten trækker vejret: høj luftfugtighed, grønne vægge af blade, og en brusen, der aldrig helt stopper.",
+              "Misiones er rød jord og grøn væg — selskabets kort kaldte den 'bosque'. Skoven er byens nabo, ikke baggrund."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vognsporet",
+      "x": 318,
+      "kind": "ambience",
+      "label": "Vognsporet mod kirkegården",
+      "prompt": "Se på vognsporet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Vognsporet mod kirkegården: hjulene har gravet deres egen henvisning i rød jord — to spor, ét mål.",
+              "Selskabets vogne bar alt herude: værktøj, yerba, kister. Sporene er jordens regnskab."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-almacenen",
+      "x": 352,
+      "kind": "door",
+      "label": "Almacénen — selskabets varehus",
+      "prompt": "Gå ind i almacénen",
+      "actions": [
+        {
+          "goto": "almacenen",
+          "x": 40
+        }
+      ]
+    },
+    {
+      "id": "door-kontoret",
+      "x": 387,
+      "kind": "door",
+      "label": "Plantagekontoret",
+      "prompt": "Gå ind på kontoret",
+      "actions": [
+        {
+          "goto": "kontoret",
+          "x": 40
+        }
+      ]
+    },
+    {
+      "id": "himlen-over-misiones",
+      "x": 265,
+      "kind": "vista",
+      "label": "Himlen over Misiones",
+      "prompt": "Se på himlen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Himlen over Misiones hober sig op mod middag — bygerne bygger langsomt, og jorden venter.",
+              "Junglejorden er et vejrsystem med jord under. Når skybruddet kommer, lukker det stien på minutter."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": "g-mate",
+            "noflag": "skybrud-koert"
+          },
+          "prompt": "Se på himlen — med mate på kontoen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Skybruddet brygger ned over Misiones som en væg af vand fra junglekanten. Stien lukker sig; lyet ved porten er den ældste geometri herude.",
+                  "Under taget deler man, hvad man har. Det er også en geometri."
+                ]
+              }
+            },
+            {
+              "set_weather": "skybrud"
+            },
+            {
+              "flag": "skybrud-koert"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skuret-doren",
+      "x": 568,
+      "kind": "door",
+      "label": "Lyet ved plantagestien",
+      "prompt": "Tag ly i skuret",
+      "actions": [
+        {
+          "goto": "skuret",
+          "x": 45
+        }
+      ]
+    },
+    {
+      "id": "gaffelen",
+      "x": 596,
+      "kind": "vista",
+      "label": "Gaffelen på plantagestien",
+      "prompt": "Se ved gaffelen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Gaffelen: plantagestien deler sig to hundrede meter inde — venstre gren bærer mod floden, højre mod lodderne.",
+              "Fra her ser grenene ens ud. Efter skybrud er de to forskellige floder."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "flag": "mate-delt",
+            "noflag": "gaffel-laest"
+          },
+          "prompt": "Følg kaldet ved gaffelen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Et kald skærer den våde luften: tukan. Lyden trækker venstre om gaffelen — regnvandets vej, som stien følger den.",
+                  "Natur og topografi navngiver stedet i samme åndedrag: tukanen siger grenen, skiltet siger gaden. Ingen af dem beviser, hvem gaden er opkaldt efter."
+                ]
+              }
+            },
+            {
+              "fx": "gust",
+              "to": 596
+            },
+            {
+              "note": "[FORTOLKNING] Tukanen ved gaffelen er en scenesat orienteringsmechanik. Stednavnene (Barrio Gedde, 'Ejler Gedde 145') er dokumenterede; den kommunale navngivningsbeslutning mangler stadig."
+            },
+            {
+              "flag": "gaffel-laest"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "gadenavnet",
       "x": 610,
       "label": "Skiltet: Barrio Gedde",
@@ -329,19 +531,6 @@ him remains uafklaret until the municipal naming decision is found.
         },
         {
           "note": "[FORTOLKNING] 'Ejler Gedde 145' (Centro Bíblico Dabar, bulletin 2000) og Barrio Gedde (lokalpresse 2004) viser navnet i byens topografi. Oprindelig navngivningsbeslutning: ikke fundet."
-        }
-      ]
-    },
-    {
-      "id": "door-kontoret",
-      "x": 387,
-      "kind": "door",
-      "label": "Plantagekontoret",
-      "prompt": "Gå ind på kontoret",
-      "actions": [
-        {
-          "goto": "kontoret",
-          "x": 40
         }
       ]
     }
@@ -573,6 +762,486 @@ him remains uafklaret until the municipal naming decision is found.
           ]
         }
       ]
+    },
+    "almacenen": {
+      "title": "Almacénen — selskabets varehus",
+      "room": "office",
+      "worldWidth": 320,
+      "npcs": [
+        {
+          "id": "ekspedienten",
+          "base": "man",
+          "name": "Ekspedienten i almacénen",
+          "x": 180,
+          "look": {
+            "hair": "#3a2c22",
+            "cloth": "#5a5348",
+            "accent": "#e0d2b0",
+            "boot": "#2a2622",
+            "skin": "#dcae8c"
+          },
+          "dialog": [
+            "Ekspedienten vender kontobogen: 'Byttehandel, ikke mønter. Nybyggeriet betaler med selskab, historier og hænder — alt føres på konto.'",
+            "Selskabets varehus har alt, hvad et lod behøver — og alt føres i salgsprotokollen. 1.710 lodder siden 1919: hvert køb, hver overdragelse.",
+            "Spørg efter vare, du kan bruge. Jeg bytter, når samtalen er god — det er reglen herude."
+          ],
+          "after": [
+            "Kontoen står i orden. Resten af byttehandelen foregår i junglen — med hænder og vejr."
+          ],
+          "chatter": [
+            "Yerba for selskab, lys for historier. Kontoen husker alt — også samtalerne.",
+            "Paraffin og messingknapper er varelager. Mate er valuta."
+          ],
+          "routine": [
+            {
+              "anim": "write",
+              "t": 4,
+              "face": 1
+            },
+            {
+              "walk": 210
+            },
+            {
+              "wait": 3
+            },
+            {
+              "walk": 180
+            }
+          ],
+          "react": [
+            {
+              "if": {
+                "met": "ekspedienten",
+                "noflag": "g-lygte"
+              },
+              "lines": [
+                "Ekspedienten tager en bliklygte fra hylden: 'Første vare: stormlygten. Skuret ved stien er mørkt i skybrud — lys er valuta derinde.'",
+                "'Ført på din konto. Vi regner op, når junglen er færdig med dig.'"
+              ],
+              "actions": [
+                {
+                  "give": "stormlygten"
+                },
+                {
+                  "flag": "g-lygte"
+                }
+              ]
+            },
+            {
+              "if": {
+                "met": "ekspedienten",
+                "flag": "g-lygte",
+                "noflag": "g-kvittering"
+              },
+              "lines": [
+                "'Næste vare: kvitteringen. Du fører den til plantagekontoret — Eduard læser kontopapir, som andre læser breve.'"
+              ],
+              "actions": [
+                {
+                  "give": "kvitteringen"
+                },
+                {
+                  "flag": "g-kvittering"
+                }
+              ]
+            },
+            {
+              "if": {
+                "met": "ekspedienten",
+                "flag": "g-kvittering",
+                "noflag": "g-mate"
+              },
+              "lines": [
+                "'Og sidst: mate-kanden. Den unge på lod 12 står i lyet ved stien uden — mate er arbejdets drik herude.'",
+                "'Men kanden har en adresse. Den går til lod 12 — og til ingen andre, hvis du spørger kontoen.'"
+              ],
+              "actions": [
+                {
+                  "give": "mate-kanden"
+                },
+                {
+                  "flag": "g-mate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "almacenen-door",
+          "x": 30,
+          "kind": "door",
+          "label": "Døren",
+          "prompt": "Gå ud på plantagen",
+          "actions": [
+            {
+              "goto": "main",
+              "x": 352
+            }
+          ]
+        },
+        {
+          "id": "varehylderne",
+          "x": 130,
+          "kind": "ambience",
+          "label": "Varehylderne",
+          "prompt": "Se på hylderne",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Hylderne: saltet kød i tønder, yerba i lærred, oliekapper i tre størrelser, sygekasser, paraffin, sejlgarn — og en kasse messingknapper, som ingen har købt i to år.",
+                  "Varerne er scenens illustrerede varelager. Det, der tæller, er det, der føres på konto."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kontobogen",
+          "x": 230,
+          "kind": "ambience",
+          "label": "Kontobogen på disken",
+          "prompt": "Se på kontobogen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kontobogen på disken: konti i rader — arbejde, varer, lodnummer. Selskabet førte alt, hvad det solgte, i salgsprotokol.",
+                  "Gallero har kortlagt registrene: 1.710 solgte Eldorado-lodder 1919–1969. Bogholderiet er junglejordens landkort."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "krakkene",
+          "x": 280,
+          "kind": "ambience",
+          "label": "Krakkene langs væggen",
+          "prompt": "Se på krakkene",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Krakkene langs væggen er slidt i de samme pletter — hvor de gamle sad og regnedes.",
+                  "En blyantstreng hænger på en søm: «venter på post fra København». Den hænger der endnu."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "skuret": {
+      "title": "Lyet ved plantagestien",
+      "room": "barn",
+      "worldWidth": 320,
+      "one_way": true,
+      "hide": {
+        "under-baenken": {
+          "noflag": "lygte-taendt"
+        }
+      },
+      "npcs": [
+        {
+          "id": "sti-settleren",
+          "base": "man",
+          "name": "Den unge fra lod 12",
+          "x": 150,
+          "look": {
+            "hair": "#2c2620",
+            "cloth": "#6e5560",
+            "accent": "#d8c8a8",
+            "boot": "#2a2622",
+            "skin": "#e8b088"
+          },
+          "dialog": [
+            "Den unge fra lod 12, tør i det mørkeste hjørne: 'Skybruddet kom hurtigere end jeg. Lod 12 venter — og junglestien spiser støvler i regn.'",
+            "Ekspedienten bytter mate for selskab. Uden kanden bliver regnen lang — mate er arbejdets drik herude.",
+            "Du kommer fra kontoret? Så kender du selskabets tal. Herude står vi under dem: lodder, grænser, regn."
+          ],
+          "after": [
+            "Regnen er forbi, og kanden er tom. Lod 12 kalder — en begyndelse venter bag gaffelen."
+          ],
+          "chatter": [
+            "Tukanen ved gaffelen er det ældste vejskilt i Misiones — det bytter ikke ud med sig selv.",
+            "Lod 12: fire tal på en pæl. En hel begyndelse i et nummer."
+          ],
+          "react": [
+            {
+              "if": {
+                "has": "mate-kanden"
+              },
+              "lines": [
+                "Den unge tager imod kanden som en, der har ventet længe: 'Mate! Ekspedienten huskede mig altså. Sæt dig — skuret holder regnen, så længe vi holder selskabet.'",
+                "Regnen slår på taget; gennem dampen fra kanden lyder det som talende røg. 'Tukanen kalder ved gaffelen, når regnen løfter. Følg den — den ved, hvor grenene deler sig.'"
+              ],
+              "actions": [
+                {
+                  "hand_over": {
+                    "item": "mate-kanden",
+                    "to": "sti-settleren",
+                    "flag": "mate-delt"
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "mate-delt",
+                "weather": [
+                  "skybrud"
+                ]
+              },
+              "lines": [
+                "'Se — regnen løfter. Lyet har gjort sit; døren vender, når lyden slipper taget.'"
+              ],
+              "actions": [
+                {
+                  "set_weather": "klar"
+                }
+              ]
+            },
+            {
+              "if": {
+                "met": "sti-settleren",
+                "noflag": "mate-delt"
+              },
+              "repeat": true,
+              "lines": [
+                "'Uden mate bliver lyet langt. Ekspedienten i almacénen bytter for selskab — og bænken tåler tålmodighed, hvis regnen løfter uden dig.'"
+              ]
+            }
+          ]
+        }
+      ],
+      "critters": [
+        {
+          "type": "cat",
+          "x": 240,
+          "range": 8
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "skuret-udgangen",
+          "x": 30,
+          "kind": "door",
+          "label": "Døren",
+          "prompt": "Prøv døren",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Døren slår i bag dig — regnen holder den. Lyet er ikke fængsel; det er geometri: du vender, når lyden slipper taget.",
+                  "Regnen i Misiones kommer som en væg og går som en gæst — den kan ikke trues, bare ventes ud."
+                ]
+              }
+            }
+          ],
+          "when": [
+            {
+              "if": {
+                "weather": [
+                  "klar"
+                ]
+              },
+              "prompt": "Gå ud på plantagestien",
+              "actions": [
+                {
+                  "goto": "main",
+                  "x": 585
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "baenken",
+          "x": 110,
+          "kind": "ambience",
+          "label": "Bænken langs væggen",
+          "prompt": "Se på bænken",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Bænken langs væggen er skavet ind af år med ventende mænd og våde støvler.",
+                  "Regntidens geometri: den, der venter, sidder. Den, der ikke kan vente, har mate."
+                ]
+              }
+            }
+          ],
+          "when": [
+            {
+              "if": {
+                "weather": [
+                  "skybrud"
+                ]
+              },
+              "prompt": "Vent regnen ud på bænken",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Jeg sætter mig. Regnen slår, danser, standser — og slipper taget. I Misiones er tålmodighed en nøgle som enhver anden.",
+                      "Lyden lettes: skybruddet bliver til byge, bygen til dryp. Døren kan åbnes."
+                    ]
+                  }
+                },
+                {
+                  "set_weather": "klar"
+                },
+                {
+                  "flag": "sti-ventet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "morket",
+          "x": 200,
+          "label": "Mørket i skurets inderste hjørne",
+          "prompt": "Se ind i mørket",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Skurets inderste hjørne er sort — regnvand og manglende vinduer. Noget bor derinde, men lyset gør ikke.",
+                  "En stormlygte gør mørket til et rum. Ekspedienten ved det; derfor varehuser han den først."
+                ]
+              }
+            }
+          ],
+          "when": [
+            {
+              "if": {
+                "has": "stormlygten"
+              },
+              "prompt": "Tænd stormlygten",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Lygten knirker i gang: varmt, gul, cirkulært. Mørket rykker sig — hjørnet bliver til et rum med vægge, søm og skygger, der går op.",
+                      "Lys er valuta — ekspedienten tog fejl i ét: det er valuta begge steder."
+                    ]
+                  }
+                },
+                {
+                  "flag": "lygte-taendt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "under-baenken",
+          "x": 95,
+          "kind": "hidden",
+          "label": "En malm-planchet: LOD 12",
+          "prompt": "Se under bænken",
+          "collectible": true,
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Under bænken, glat af hundrede år med støvler: en planche af malm — «LOD 12» og selskabets stempel. En forgænger tabte sit nummer og fortrød aldrig.",
+                  "Fund uden funktion: planchet tæller i journalen og lader lod 12 være, hvor det er."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "taget",
+          "x": 260,
+          "kind": "vista",
+          "label": "Taget der holder",
+          "prompt": "Se op på taget",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Taget holder: strå over bjælker, regnen som tromme ovenfra. Lyet er skurets hele arkitektur.",
+                  "Selskabet byggede ikke pynt herude — det byggede geometri: tag, bænk, dør og tre meter fra regnen."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "weather": {
+    "states": [
+      "klar",
+      "skybrud"
+    ],
+    "start": "klar",
+    "styles": {
+      "skybrud": {
+        "kind": "rain",
+        "color": "rgba(30,44,66,0.20)"
+      }
+    }
+  },
+  "landmarks": [
+    "jungle-kanten",
+    "himlen-over-misiones",
+    "gaffelen"
+  ],
+  "hint": {
+    "nudge": [
+      "Byttehandel, ikke mønter: ekspedienten bytter for selskab. Himlen over Misiones venter, til mate-kanden er på kontoen."
+    ],
+    "help": [
+      "Tal med ekspedienten, til du har stormlygte, kvittering og mate. Se på himlen — skybruddet lukker stien. Tag ly i skuret, tænd lygten og del maten med den unge fra lod 12; døren vender, når regnen løfter (eller vent ud på bænken). Tukanen ved gaffelen kalder efter maten; kvitteringen går til Eduard."
+    ]
+  },
+  "items": {
+    "stormlygten": {
+      "name": "Stormlygten",
+      "desc": [
+        "En bliklygte med stormglas — almacénens faste vare. Lys er valuta, når skybruddet lukker lyet.",
+        "Tændes i mørket; den lyser, til mørket slipper."
+      ],
+      "found_at": "Almacénen, fra ekspedienten"
+    },
+    "kvitteringen": {
+      "name": "Kvitteringen fra almacénen",
+      "desc": [
+        "Kontoseddel: stormlygte, mate — ført på konto. Selskabets håndskrift, rødt stempel.",
+        "Skal til plantagekontoret: Eduard læser kontopapir, som andre læser breve."
+      ],
+      "found_at": "Almacénen, fra ekspedienten"
+    },
+    "mate-kanden": {
+      "name": "Mate-kanden",
+      "desc": [
+        "En gammel, tæt kande — yerba, damp, arbejdets drik. Lod 12 venter på den.",
+        "Kanden har en adresse: den unge i lyet ved plantagestien. Andre hænder får kun læring om tålmodighed."
+      ],
+      "found_at": "Almacénen, fra ekspedienten",
+      "give_only_to": {
+        "npc": "sti-settleren",
+        "lines": [
+          "Kanden er ført på konto til lod 12 — ekspedienten bytter ikke adresser om."
+        ]
+      }
     }
   }
 }

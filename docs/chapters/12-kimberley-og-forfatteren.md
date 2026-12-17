@@ -123,7 +123,8 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
     "[FORTOLKNING] Carolines mor: Caroline født 1775 på Fødselsstiftelsen; Liebe/Borgstrøm daterer Salomons ægteskab med Catharina Elisabeth Qvist til 1784; Arends kalder Catharina hans 'senere hustru'. Moderskabet bygger på Arends — dåbsindførslen er ikke set.",
     "[DOKUMENTERET] Krigens sidegren: Edvard Gedde Victor Fischer (1827–1849) — krigergravsoversigten for Augustenborg bekræfter fødselsdato, moder og død 19.6.1849 (uafhængigt af Arends' tekst, men selv sekundær sammenstilling).",
     "[FORTOLKNING] Frankrig-sporet: Maria Wilhelmine Mathilde Fischer (f. 16.4.1831), datter af Leonhard Christian Fischer, opholdt sig mange år i Frankrig og 'rimeligvis døde dér' (Arends, trykt s. 24) — uden by, dato eller originalkilde. Ikke en dokumenteret migrationsrute.",
-    "[FORTOLKNING] Bogens egen advarsel (indledningen, trykt s. 3): Otto Arends fik ikke udtømmende oplysninger om den Fischer-efterslægt, der boede i udlandet. Sekundær genealogi af en efterkommer — både en styrke og en grund til kontrol."
+    "[FORTOLKNING] Bogens egen advarsel (indledningen, trykt s. 3): Otto Arends fik ikke udtømmende oplysninger om den Fischer-efterslægt, der boede i udlandet. Sekundær genealogi af en efterkommer — både en styrke og en grund til kontrol.",
+    "[FORTOLKNING] Skematikken er dobbelt: byen er bogens forestilling (som kapitlet altid har sagt), og flaget «schematic» er nu også pipeline-erklæring — gadebilledet er lavt beboet med vilje. Rygterne fra boghandlerne er opdigtede spilgenstande; prøvelsen af dem (den døde ende og rutebegyndelsen) er gameplay. Billedet af Arends' korrekturblyant på side 23 er scenet. Alle dokumenterede fakta (Arends 1934, trykt s. 22–24, fodnoterne, Carolines moderspørgsmål, Frankrig-sporet, krigsgraven) er uforandrede."
   ],
   "npcs": [
     {
@@ -165,6 +166,66 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
           "face": -1,
           "t": 2
         }
+      ],
+      "chatter": [
+        "En stamtavle med fodnoter kan kontrolleres — det er dens superkraft. Uden fodnoter er den en tale.",
+        "Side 23 er en linje; mine udenlandske grene er en advarsel. Læs begge dele."
+      ],
+      "react": [
+        {
+          "if": {
+            "met": "arends"
+          },
+          "lines": [
+            "Arends vender notesblokken: 'To rygter fra boghandlerne — begge uden fodnoter, begge farlige. Tag dem med ud til minen og prøv dem.'",
+            "'Den ene handler om en Kap-adressebog; den anden om kataloger og protokoller. Se, hvilken der dør — og hvilken der kan begynde en rute.'"
+          ],
+          "actions": [
+            {
+              "give": "boghandler-rygtet"
+            },
+            {
+              "give": "auktions-rygtet"
+            },
+            {
+              "flag": "rumoerer-givet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "den-aeldre-graver",
+      "base": "man",
+      "name": "Den ældre graver ved skrampen",
+      "x": 585,
+      "look": {
+        "hair": "#8a8a90",
+        "cloth": "#5e5348",
+        "accent": "#c9b98a",
+        "boot": "#2a2622",
+        "skin": "#d8b090"
+      },
+      "bark": [
+        "Grus og diamant ser ens ud i første omgang. Forskellen er markedet — og registrene.",
+        "Ingen af os husker navne fra 1800-tallet. Minen husker produktion, ikke folk."
+      ]
+    },
+    {
+      "id": "den-unge-graver",
+      "base": "man",
+      "name": "Den unge graver ved skrampen",
+      "x": 612,
+      "look": {
+        "hair": "#1c1a18",
+        "cloth": "#6a5a46",
+        "accent": "#e0d2b0",
+        "boot": "#2a2622",
+        "skin": "#caa07e"
+      },
+      "bark": [
+        "En forfatter skriver om minen fra 1934? Vi var ikke født — papiret ældes bedre end skovlene.",
+        "Kimberley er stor nok til alle historier; beviset er det, der skræller."
       ]
     }
   ],
@@ -202,42 +263,20 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
   ],
   "hotspots": [
     {
-      "id": "minen",
-      "x": 600,
-      "label": "Diamantminerne ved Kimberley",
-      "prompt": "Se mod minerne",
+      "id": "stoeberi-skorstenen",
+      "x": 100,
+      "kind": "vista",
+      "label": "Skorstenen ved støberiet",
+      "prompt": "Se på skorstenen",
       "actions": [
         {
           "say": {
             "who": "Johannes",
             "lines": [
-              "Her arbejdede Frederik Ernst Fristedt Fischer — ifølge Arends' bog fra 1934. 'Arbejdede i diamantminerne ved Kimberley' — ikke én linje mere om det.",
-              "Ingen afrejsedato, intet skib, ingen ankomst, ingen dødsattest. Gadebilledet her er bogens forestilling, ikke et bevis. Minen er et rapporteret arbejdssted — mærket som netop det."
+              "Skorstenen ved støberiet tegner Kimberley skematisk: røg, galvaniseret blik, støv.",
+              "Byen er bogens forestilling — gengivelsen er dens, ikke himlens. Sådan har kapitlet det altid, og sådan står det i notaen."
             ]
           }
-        },
-        {
-          "puzzle": "ruten-til-kimberley"
-        }
-      ]
-    },
-    {
-      "id": "bogen",
-      "x": 350,
-      "label": "Arends' stamtavle fra 1934",
-      "prompt": "Slå op i bogen",
-      "actions": [
-        {
-          "say": {
-            "who": "Johannes",
-            "lines": [
-              "Side 22–23: Carolines børn — seks sønner og fem døtre, transskriberet fra trykt side 18–24. Den ellevte: en dødfødt søn, begravet 12. februar 1818.",
-              "Fodnoterne peger på navngivne kirkebøger — Fur (dåben 24.11.1846), Garnisons, Trinitatis, Viðareiði og flere. En slægtstavle med fodnoter kan kontrolleres. Det er dens superkraft."
-            ]
-          }
-        },
-        {
-          "puzzle": "fra-generallen-til-forfatteren"
         }
       ]
     },
@@ -262,6 +301,94 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
       ]
     },
     {
+      "id": "varehusets-gavl",
+      "x": 310,
+      "kind": "ambience",
+      "label": "Varehusets gavl",
+      "prompt": "Se på varehusets gavl",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Varehusets gavl mod nord: skematiske gavle med tal fra bogens sider — byen som illustration, ikke som fotografi.",
+              "Ingen butik, ingen kunder; kun bogens egne kriterier. Skematikken er kapitlets form."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bogen",
+      "x": 350,
+      "label": "Arends' stamtavle fra 1934",
+      "prompt": "Slå op i bogen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Side 22–23: Carolines børn — seks sønner og fem døtre, transskriberet fra trykt side 18–24. Den ellevte: en dødfødt søn, begravet 12. februar 1818.",
+              "Fodnoterne peger på navngivne kirkebøger — Fur (dåben 24.11.1846), Garnisons, Trinitatis, Viðareiði og flere. En slægtstavle med fodnoter kan kontrolleres. Det er dens superkraft."
+            ]
+          }
+        },
+        {
+          "puzzle": "fra-generallen-til-forfatteren"
+        }
+      ],
+      "collectible": true,
+      "look_stages": [
+        [
+          "Bindet er sprængt ved side 18: Carolines elleve børn, transskriberet med håndkraft og tålmodighed — seks sønner, fem døtre og en dødfødt søn begravet i februar 1818.",
+          "Papiret er tyndt som løgskal, trykket skævt. 1934 var ikke et rigt år for stamtavler."
+        ],
+        [
+          "Fodnoterne løber i marginalen: Fur, Garnisons, Trinitatis, Viðareiði — navngivne kirkebøger, side op og side ned.",
+          "En slægtstavle med fodnoter kan kontrolleres. Det er dens superkraft — og dens skyldighed."
+        ],
+        [
+          "På side 23: Frederik Ernst Fristedt Fischer, født 1846, døbt på Fuur — og linjen om Kaplandet og Kimberley.",
+          "I marginen, i Arends' egen hånd: «ufuldstændig». Advarslen, der blev til side 3, begyndte her i blyant."
+        ]
+      ]
+    },
+    {
+      "id": "latinskolen",
+      "x": 430,
+      "label": "Odense Latinskole",
+      "prompt": "Tænk på skolebøgerne",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Frederik Ernst Fristedt gik i Odense Latinskole — og opgav studierne, skriver Arends. Derefter Kaplandet.",
+              "Skolen står på bogens s. 23. Alt derefter er bogen. Forskellen på de to udsagn er, at det første kan kontrolleres — vi ved, hvor skolen lå."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gruset-mod-minen",
+      "x": 480,
+      "kind": "vista",
+      "label": "Gruset mod minen",
+      "prompt": "Se på grusvejen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Gruset mod minen er bogens perspektiv: en vej af forventning, tegnet med ordet «arbejdede».",
+              "Rapporterede steder kræver rapporterede veje — indtil dokumenterne sender dem væk."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "frankrig-sporet",
       "x": 110,
       "label": "Frankrig-sporet",
@@ -279,19 +406,86 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
       ]
     },
     {
-      "id": "latinskolen",
-      "x": 430,
-      "label": "Odense Latinskole",
-      "prompt": "Tænk på skolebøgerne",
+      "id": "minen",
+      "x": 600,
+      "label": "Diamantminerne ved Kimberley",
+      "prompt": "Se mod minerne",
       "actions": [
         {
           "say": {
             "who": "Johannes",
             "lines": [
-              "Frederik Ernst Fristedt gik i Odense Latinskole — og opgav studierne, skriver Arends. Derefter Kaplandet.",
-              "Skolen står på bogens s. 23. Alt derefter er bogen. Forskellen på de to udsagn er, at det første kan kontrolleres — vi ved, hvor skolen lå."
+              "Her arbejdede Frederik Ernst Fristedt Fischer — ifølge Arends' bog fra 1934. «Arbejdede i diamantminerne ved Kimberley» — ikke én linje mere om det.",
+              "Ingen afrejsedato, intet skib, ingen ankomst, ingen dødsattest. Gadebilledet her er bogens forestilling, ikke et bevis. Minen er et rapporteret arbejdssted — mærket som netop det."
             ]
           }
+        }
+      ],
+      "when": [
+        {
+          "if": {
+            "has": "boghandler-rygtet"
+          },
+          "prompt": "Prøv boghandler-rygtet mod minen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Rygtet siger: en gammel boghandler i København med en Kap-adressebog, Fischer på en mineliste. Jeg prøver det mod minens skygge — og finder ingenting.",
+                  "Ingen adressebog, ingen mineliste, ingen kilde. Rygtet var efternabel uden fodnote — sådan dør de fleste rygter, og det er også en lærdom."
+                ]
+              }
+            },
+            {
+              "use_up": "boghandler-rygtet"
+            },
+            {
+              "note": "[FORTOLKNING] Boghandler-rygtet er opdigtet spilgenstand: det viser, hvordan rygter uden kilder dør, når de møder et rapporteret sted. Ingen Kap-adressebog er fundet i forskningen."
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": "auktions-rygtet"
+          },
+          "prompt": "Prøv auktions-rygtet mod minen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Rygtet siger: auktionskataloger og protokoller «fulgte ham rundt» — udvandringsprotokoller, passagerlister, Kap-registre.",
+                  "Et rygte med arkivnavne i — ikke et bevis, men en rutebegyndelse. Ruten åbner; den venter på at blive gået."
+                ]
+              }
+            },
+            {
+              "use_up": "auktions-rygtet"
+            },
+            {
+              "flag": "rumoer-taemt"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "rumoer-taemt"
+          },
+          "prompt": "Vælg ruten til beviset",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Ruten står: udvandringsprotokol, passagerliste, Kap-registre. Tre stop, hver med sit dokument — ruter er ikke skibe, men de er et sted at begynde."
+                ]
+              }
+            },
+            {
+              "puzzle": "ruten-til-kimberley"
+            }
+          ]
         }
       ]
     }
@@ -443,6 +637,35 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
       "x": 300,
       "range": 12
     }
-  ]
+  ],
+  "schematic": true,
+  "hint": {
+    "nudge": [
+      "Arends' rygter er valuta med udløbsdato: prøv dem ved minen, før du følger ruten. Og bogen bærer tre blik."
+    ],
+    "help": [
+      "Tal to gange med Arends — han giver to rygter fra boghandlerne. Boghandler-rygtet dør ved minen (lærdommen er pointen); auktions-rygtet åbner ruten. Bogen giver tre blik — og siden ordenen fra generalen til forfatteren."
+    ]
+  },
+  "items": {
+    "boghandler-rygtet": {
+      "name": "Boghandler-rygtet",
+      "desc": [
+        "Arends' første rygte: en gammel boghandler i København skal have haft en Kap-adressebog med Fischer på en mineliste.",
+        "Uden fodnote, uden kilde. Prøv det mod minen — og se, hvad der bliver tilbage."
+      ],
+      "found_at": "Otto Arends' notesblok",
+      "consumed_on_use": true
+    },
+    "auktions-rygtet": {
+      "name": "Auktions-rygtet",
+      "desc": [
+        "Arends' andet rygte: auktionskataloger og protokoller «fulgte ham rundt» — udvandringsprotokoller, passagerlister, Kap-registre.",
+        "Et rygte med arkivnavne i. Ikke et bevis — men måske en rutebegyndelse."
+      ],
+      "found_at": "Otto Arends' notesblok",
+      "consumed_on_use": true
+    }
+  }
 }
 ```

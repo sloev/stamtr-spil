@@ -6946,7 +6946,8 @@ window.SPOR_CHAPTERS = [
   "intro": [
    "En vej mellem sukkermarker, varm vind. Et skilt siger SLOB EXPERIMENTAL STATION. I april 1918 stod der i den lokale avis en underskrift: EDUARD GEDDE.",
    "Slægten rejste også ud i verden. En af brødrene fra kapitel syv drog vestpå — først dansk Vestindien, og fra 1917 amerikansk territorium. Under nyt flag, samme gårde.",
-   "Men hvem var han dér? Lommebogen siger: læs hver kilde for det, den faktisk viser."
+   "Men hvem var han dér? Lommebogen siger: læs hver kilde for det, den faktisk viser.",
+   "Regntiden hænger over King's Quarter. Kilderne tåler både lys og skybrud — og stationens klokke ved, hvornår regnen kommer."
   ],
   "epilogue": [
    "Tre kilder: avisunderskriften fra 1918, de officielle amerikanske rapporter og den danske biografi fra 1944. Sammen siger de: en reel tilknytning til Slob — og ingen bevist ledertitel.",
@@ -6964,7 +6965,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] USDA's officielle kilder: 'Longfield Smith, Ph.D., agronomist in charge, St. Croix' i 1918-oversigten og i årsrapporten for 1920 (følgebrev underskrevet 13.8.1920); årsrapporten for 1923 navngiver John B. Thompson. Entomolog: C. E. Wilson. Gedde står ikke blandt de navngivne fagmedarbejdere.",
    "[DOKUMENTERET] The Herald, torsdag 12.1.1922 (Vol. VII, nr. 55): to sølvgafler tabt på vejen mellem Diamond School og Kingshill — finder bedes kontakte 'MR. GEDDE, Slob Experimental Station'. Avisen 6.2.1922 (Vol. VII, nr. 76) læses 'MR. CEDDE' — OCR-variant, skal kontrolleres mod sidebilledet.",
    "[FORTOLKNING] Vestindien-skiftet: St. Croix var dansk, indtil øerne blev solgt til USA i 1917. Underskriften fra 1918 står altså under amerikansk flag — et år efter overdragelsen. Dansk Klub og Læseforening fandtes stadig i 1925 (St. Croix Avis 6.7.1925: formand Enar Svendsen).",
-   "[DOKUMENTERET] Arkivmålet: Rigsarkivet, serie 904 'Landbrugsforsøgsstationen på Skt. Croix (1907–1917)', én pakke, under Koloniernes Centralbestyrelse, Vestindisk Kontor. Estate-registret skelner mellem Body Slob (King's Quarter K 19 og K 11) og Slob/Chastity Hall (East End EEB 28b, 29a, 37) — stationens præcise lod er ikke endeligt fastlagt."
+   "[DOKUMENTERET] Arkivmålet: Rigsarkivet, serie 904 'Landbrugsforsøgsstationen på Skt. Croix (1907–1917)', én pakke, under Koloniernes Centralbestyrelse, Vestindisk Kontor. Estate-registret skelner mellem Body Slob (King's Quarter K 19 og K 11) og Slob/Chastity Hall (East End EEB 28b, 29a, 37) — stationens præcise lod er ikke endeligt fastlagt.",
+   "[FORTOLKNING] Scenen er sat som spil: regnsekvensen (regnklokken, bygen, cisternens overløb, stenen ved overløbet), pressbrædderne, arbejderne i markerne og Wilsons prøveglas er scenesat gameplay-furniture for at gøre kildelaget håndgribeligt — ikke dokumenterede hændelser på Slob. Regnens tidspunkt er dramatiseret. Alle dokumenterede fakta (Herald-underskriften 1918, USDA-rapporterne, Landbrugskandidaterne, gafle-notitserne 1922, serie 904) er uforandrede."
   ],
   "npcs": [
    {
@@ -7005,6 +7007,21 @@ window.SPOR_CHAPTERS = [
      {
       "face": -1,
       "t": 2
+     }
+    ],
+    "chatter": [
+     "To fødselsdatoer i papirerne og én underskrift i avisen. Forskellen på dem er hele min forskning.",
+     "Markerne herude bærer numre; navnene bor i dokumenterne. Jeg passer det, jeg kan bevise."
+    ],
+    "react": [
+     {
+      "if": {
+       "noflag": "wilson-introducerer"
+      },
+      "repeat": true,
+      "lines": [
+       "Eduard Gedde løfter hånden i kort hilsen: 'Wilson præsenterer folk herude — det er reglen på en station med ét navneskilt. Han står ved pressbrædderne; kom gennem ham.'"
+      ]
      }
     ]
    },
@@ -7048,6 +7065,94 @@ window.SPOR_CHAPTERS = [
       "t": 2,
       "face": 1
      }
+    ],
+    "chatter": [
+     "Insekterne ved mere om vejrlig end almanakken — de går i ly, før første dråbe rammer taget.",
+     "Glasene skal i rækkefølge på pressbrættet — tre, jeg har manglet siden tirsdagen. I lommen bliver de bare glas og røg."
+    ],
+    "react": [
+     {
+      "if": {
+       "met": "wilson"
+      },
+      "lines": [
+       "Wilson tørrer hænderne i kalotten: 'Johannes fra arkivet — så. Eduard står derude ved markerne; jeg har sagt til ham, du kommer. Gå hen til ham.'",
+       "'Han taler kilder bedre end vi taler vejrlig. Men introduktioner går gennem mig — det er reglen på stationen.'"
+      ],
+      "actions": [
+       {
+        "flag": "wilson-introducerer"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "pressbraedder-set"
+      },
+      "lines": [
+       "Wilson kigger op fra brættet: 'Insekterne går i ly før bygen — og bygen er på vej ind over King's Quarter. Se på himlen; klokken venter på signal.'",
+       "'Regnklokken er stationens ældste instrument: én lang slæt, og markerne tømmes.'"
+      ],
+      "actions": []
+     }
+    ],
+    "hear": {
+     "on_noise": "regnklokken",
+     "lines": [
+      "Wilson vender hovedet ved det første slæt: 'Regnklokken! Så er bygen herude om et øjeblik. Cisternen får sin andel — og når den løber over, står stenen ved overløbet fri igen.'"
+     ],
+     "actions": []
+    }
+   },
+   {
+    "id": "kannepigen",
+    "base": "woman",
+    "name": "Kannepigen fra rækkerne",
+    "x": 130,
+    "look": {
+     "hair": "#2c2620",
+     "cloth": "#7a6a4e",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#caa07e"
+    },
+    "bark": [
+     "Kannene skal bindes inden bygen — ellers står vi i det op til knæene.",
+     "Udefra kommer de med bøger og skriver navne op. Herude skriver vi med hænderne."
+    ]
+   },
+   {
+    "id": "markarbejderen",
+    "base": "man",
+    "name": "Markarbejderen",
+    "x": 210,
+    "look": {
+     "hair": "#1c1a18",
+     "cloth": "#5e6156",
+     "accent": "#c9b98a",
+     "boot": "#2a2622",
+     "skin": "#b98a68"
+    },
+    "bark": [
+     "Regnen kommer, når regnklokken lyder. Indtil da: rækkerne skal have deres anden rensning.",
+     "Forsøgsstation — det er bare marker med tal på. Tallet skifter, når Smith skriver under."
+    ]
+   },
+   {
+    "id": "vognmanden",
+    "base": "man",
+    "name": "Vognmanden på landevejen",
+    "x": 460,
+    "look": {
+     "hair": "#3a2c22",
+     "cloth": "#6a5a46",
+     "accent": "#e0d2b0",
+     "boot": "#2a2622",
+     "skin": "#dcae8c"
+    },
+    "bark": [
+     "Kingshill-vejen i regntid er en å. Jeg kører ikke, før hjulene kan ses.",
+     "Sølvgafler på landevejen? Her taber folk værre ting. Avisen husker det hele."
     ]
    }
   ],
@@ -7067,7 +7172,11 @@ window.SPOR_CHAPTERS = [
    },
    {
     "type": "crate",
-    "x": 590
+    "x": 510
+   },
+   {
+    "type": "well",
+    "x": 585
    },
    {
     "type": "sign",
@@ -7076,26 +7185,6 @@ window.SPOR_CHAPTERS = [
    }
   ],
   "hotspots": [
-   {
-    "id": "avisunderskriften",
-    "x": 240,
-    "label": "Avisunderskriften fra april 1918",
-    "prompt": "Læs avisudklippet",
-    "actions": [
-     {
-      "say": {
-       "who": "Johannes",
-       "lines": [
-        "The Herald, udgave nr. 128, sandsynligvis 10. april 1918: færdsel på Slob Experimental Stations marker og markveje er forbudt. Underskrevet: EDUARD GEDDE.",
-        "Ét år efter, at USA overtog øerne i 1917. En samtidig underskrift med reel bemyndigelse — det er stærkere end en senere biografi. Men den siger ikke: leder."
-       ]
-      }
-     },
-     {
-      "puzzle": "kilderne-til-slob"
-     }
-    ]
-   },
    {
     "id": "flaget-1917",
     "x": 140,
@@ -7113,6 +7202,66 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[FORTOLKNING] St. Croix var dansk indtil salget til USA i 1917. The Herald-underskriften fra 1918 viser Eduard Gedde i arbejde under amerikansk flag — efter overdragelsen."
+     }
+    ]
+   },
+   {
+    "id": "avisunderskriften",
+    "x": 240,
+    "label": "Avisunderskriften fra april 1918",
+    "prompt": "Læs avisudklippet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "The Herald, udgave nr. 128, sandsynligvis 10. april 1918: færdsel på Slob Experimental Stations marker og markveje er forbudt. Underskrevet: EDUARD GEDDE.",
+        "Ét år efter, at USA overtog øerne i 1917. En samtidig underskrift med reel bemyndigelse — det er stærkere end en senere biografi. Men den siger ikke: leder."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "stenen-fri"
+      },
+      "prompt": "Læg udklippet ved den frie sten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Stenen står fri: naglehullerne efter tavlen, regnet vasket. Her hang meddelelsen, avisen trykte — nu kan kilderne lægges ved det, de beviser.",
+          "Tre kilder på bordet: underskriften, rapporterne, biografien."
+         ]
+        }
+       },
+       {
+        "puzzle": "kilderne-til-slob"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "byge-skyen",
+    "x": 340,
+    "kind": "vista",
+    "label": "Bygeskyerne over Diamond Estate",
+    "prompt": "Se på himlen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skyerne står i etage over Diamond Estate — regntidens faste inventar.",
+        "Insekterne går i ly før bygen, siger Wilson. Skyerne selv siger det med skygge."
+       ]
+      }
+     },
+     {
+      "flag": "byge-paa-vej"
      }
     ]
    },
@@ -7151,7 +7300,8 @@ window.SPOR_CHAPTERS = [
        ]
       }
      }
-    ]
+    ],
+    "kind": "ambience"
    },
    {
     "id": "door-stationen",
@@ -7163,6 +7313,206 @@ window.SPOR_CHAPTERS = [
      {
       "goto": "stationen",
       "x": 40
+     }
+    ]
+   },
+   {
+    "id": "stationsklokken",
+    "x": 495,
+    "label": "Regnklokken ved kontoret",
+    "prompt": "Se på regnklokken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Én kastaniepost med klokke ved kontorets hjørne: regnklokken. Én lang slæt betyder regn på vej — markerne tømmes, barakkerne fyldes.",
+        "Men ingen slæt uden grund: himlen er klar, og markerne er i gang."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "byge-paa-vej"
+      },
+      "prompt": "Ring regnklokken",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bygen står over Diamond Estate — nu er det klokken tur. Én lang slæt, der bærer over markerne.",
+          "Slået lyder, og luften skifter allerede: første byge rammer tagene, og cisternen begynder at tale."
+         ]
+        }
+       },
+       {
+        "fx": "bell",
+        "to": 495
+       },
+       {
+        "set_weather": "regn"
+       },
+       {
+        "noise": "regnklokken"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pressbraedderne",
+    "x": 530,
+    "kind": "ambience",
+    "label": "Wilsons pressbrædder",
+    "prompt": "Se på pressbrædderne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "To træplancher med skruelås — Wilsons pressbræt. Mellem plancherne: eksemplarer på lag, hvert med et lille etiketpapir.",
+        "Etiketterne er skrevet med blyant: dato, sted, King's Quarter. Selv en bille har en kildehenvisning herude."
+       ]
+      }
+     },
+     {
+      "flag": "pressbraedder-set"
+     }
+    ]
+   },
+   {
+    "id": "cisternen",
+    "x": 585,
+    "kind": "vista",
+    "label": "Cisternen under tagrenden",
+    "prompt": "Se på cisternen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Cisternen under tagrenden: jerntank, trætrappe og overløbet mod stenen. I tørketiden står den lav — overløbet er tørt og støvlagt.",
+        "Regn giver vand; vand giver overløb; overløbet vasker det, der ligger i vejen, frit."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mindetavlen",
+    "x": 602,
+    "label": "Stenen ved cisternen",
+    "prompt": "Se på stenen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Ved cisternens overløb: en lav sten, halvt i tørkejord. Naglehuller i en firkant — en tavle har siddet her. Tørketiden har begravet den til halvdelen."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "weather": [
+        "regn"
+       ]
+      },
+      "prompt": "Se stenen i regnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Regnen gør på få minutter, hvad tørken brugte år på: leret glider af, og stenen står frem.",
+          "Naglehullerne tegner en tavles firkant. Her har meddelelsen om adgangsforbud hangt — den, The Herald trykte i april 1918 med underskriften EDUARD GEDDE."
+         ]
+        }
+       },
+       {
+        "flag": "stenen-fri"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "marken-mod-kingshill",
+    "x": 620,
+    "kind": "vista",
+    "label": "Markerne mod Kingshill",
+    "prompt": "Se mod markerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Rækkerne løber mod Kingshill i lige linjer — forsøgsstationens geometri.",
+        "Ingen af rækkerne bærer navne; rapporterne bærer de navne, der skrev dem. Markerne husker hænderne."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "glas-ved-vognen",
+    "x": 435,
+    "kind": "hidden",
+    "label": "Et prøveglas fra Wilsons række",
+    "prompt": "Se under vognen",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Under vogntræets kant: et prøveglas, tilproppet, med etiket i blyant. Wilsons række er fuld — men et glas er altid på afveje.",
+        "Jeg lægger det i lommen som fund. Det tæller med, og det gør ingenting — det er hele pointen med et fund uden funktion."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "glas-ved-kassen",
+    "x": 505,
+    "kind": "hidden",
+    "label": "Et prøveglas ved kassen",
+    "prompt": "Se bag kassen",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bag kassen står et glas med etiketten «King's Quarter, 1919» — dato taget i eftermiddagslyset. Glas kan stå længe på deres egen hylde.",
+        "Nummer to i lommen. Wilson får dem alle tre, når dagen er omme."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "glas-i-hegnet",
+    "x": 175,
+    "kind": "hidden",
+    "label": "Et prøveglas i hegnet",
+    "prompt": "Se i hegnsgapet",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "I hegnsgapet, skjult af en håndfuld tørre blade: et tredje glas. Hver gang Wilson følger en byge, ruller et glas af brættet.",
+        "Tre glas, ingen funktion, tre fund. Journalen tæller — det er alt, hvad de skal."
+       ]
+      }
      }
     ]
    }
@@ -7234,7 +7584,8 @@ window.SPOR_CHAPTERS = [
    ],
    "say": [
     "En underskrift, to officielle rapporter, en biografi med spørgeskemaer. Slægten i Vestindien står nu i lommebogen — med grænserne tegnet op omkring det, der kan bevises.",
-    "Pakken i Rigsarkivet, serie 904, venter på nogen med tid og tålmodighed. Historier skrives færdige af arkiver, ikke af ønsker."
+    "Pakken i Rigsarkivet, serie 904, venter på nogen med tid og tålmodighed. Historier skrives færdige af arkiver, ikke af ønsker.",
+    "Regnen, klokken og stenen gav sagens papirer et sted at stå. Kilderne står nu i lommebogen — hver med det, den beviser."
    ]
   },
   "critters": [
@@ -7331,6 +7682,32 @@ window.SPOR_CHAPTERS = [
      }
     ]
    }
+  },
+  "weather": {
+   "states": [
+    "klar",
+    "regn"
+   ],
+   "start": "klar",
+   "styles": {
+    "regn": {
+     "kind": "rain",
+     "color": "rgba(40,58,84,0.16)"
+    }
+   }
+  },
+  "landmarks": [
+   "byge-skyen",
+   "cisternen",
+   "marken-mod-kingshill"
+  ],
+  "hint": {
+   "nudge": [
+    "Klokken ringer ikke uden grund: se først på himlen over markerne. Og Wilson præsenterer folk herude — inden Eduard taler."
+   ],
+   "help": [
+    "Tal to gange med Wilson (han introducerer dig til Eduard), se på pressbrædderne og himlen, ring regnklokken — regnen vasker stenen ved cisternen fri, og først så matcher du kilderne. Tre af Wilsons glas ligger skjult: ved vognen, ved kassen og ved hegnet."
+   ]
   }
  },
  {
@@ -7345,7 +7722,8 @@ window.SPOR_CHAPTERS = [
   "intro": [
    "Rød jord, høj himmel, brusen fra junglekanten. I 1923 købte en dansk landbrugskandidat jord herude og kaldte sig plantageejer. Byen hedder Eldorado.",
    "Han var ikke alene: sygekassen i 1926, den lutherske menighed i 1931, skolens grundsten i 1932, den danske kirkegård. Én mand, mange tillidsposter — og hver post har sin egen kilde.",
-   "Og et nyt navn dukker op i byens gader og arkiver: Ejler Gedde. Er det en søn? Lommebogen siger: find dokumentet, før du skriver ordet."
+   "Og et nyt navn dukker op i byens gader og arkiver: Ejler Gedde. Er det en søn? Lommebogen siger: find dokumentet, før du skriver ordet.",
+   "Byttehandelen er byens valuta: ekspedienten bytter for selskab, og junglen bytter vejr for tålmodighed."
   ],
   "epilogue": [
    "Milepælerne står nu i orden: plantagen fra 1923, sygekassen, menigheden, skolens grundsten — og til sidst Dannebrogordenen den 2. maj 1953 og dødsnotitsen fra juli 1954.",
@@ -7365,7 +7743,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Ridder af Dannebrog 2.5.1953: 'Gedde, Eduard (R. 2/5 1953), plantageejer. Adr. Eldorado, Misiones, Argentina' (De Kongelige Danske Ridderordener og Medailler, bind III, 1954). Død 19.7.1954: Danske Landbrugskandidater 1955 (s. 90, nr. 711) og Niels Friis' 'Dødsfald i Danmark i Aaret 1954' (1956, s. 14): 'Gedde, Eduard, Plantageejer, Eldorado, Missiones, 19.7.' Dødssted og begravelsessted: ikke dokumenteret.",
    "[DOKUMENTERET] Ejler Gedde i arkiverne: Boletín Oficial nr. 11635 (28.10.2005) — indkaldelse i retssag; Boletín Oficial nr. 15988 (3.11.2023) gengiver Expte. 41717/2021: Ejler Gedde og Andresa Rotela som ægtefæller (første ægteskab), to ejendomme i Eldorado tidligere tilhørende Ejler, successors indkaldes. Indkaldelsen af 'successors' beviser ikke børn.",
    "[FORTOLKNING] Jordregistrene: Gallero (2018) dokumenterer Compañía Colonización y Explotación de Bosques Eldorado's salgsprotokol og lotkartoteker — 1.710 solgte lodder 1919–1969; kommunen beskriver 1925-kortet med 413 lodder og ejerens efternavn. Direkte vej til at teste, om Eduard/Edouard Gedde købte jord — og om Ejlers ejendomme kan føres tilbage til samme lod.",
-   "[FORTOLKNING] Stednavnene: Centro Bíblico Dabar på adressen 'Ejler Gedde 145' (bulletin 2000); Barrio Gedde i lokalpressen (2004). Gadenavnet beviser ikke, hvem den er opkaldt efter — den kommunale navngivningsbeslutning mangler."
+   "[FORTOLKNING] Stednavnene: Centro Bíblico Dabar på adressen 'Ejler Gedde 145' (bulletin 2000); Barrio Gedde i lokalpressen (2004). Gadenavnet beviser ikke, hvem den er opkaldt efter — den kommunale navngivningsbeslutning mangler.",
+   "[FORTOLKNING] Spillets lag er scenesat: almacénen, byttehandelen (stormlygte, kvittering, mate-kande), lyet ved plantagestien, den unge fra lod 12, stormlygten, tukanen ved gaffelen og skybrudssekvensen er gameplay-furniture. Planens one-way-entry (§8) er adapteret: lyet vender først, når regnen slipper — eller når maten er delt, og tukanen ved gaffelen kalder først, efter maten er delt. Alle dokumenterede fakta (grundstenen 1932, CEEL-medlem nr. 64, Dannebrog 2.5.1953, Boletín Official, Galleros jordregistre) er uforandrede."
   ],
   "npcs": [
    {
@@ -7408,6 +7787,31 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ],
+    "chatter": [
+     "Konto, protokol, medlemskort — en mand med fem roller har fem skuffetyper.",
+     "Dannebroget og grundstenen blev to af de samme hænder. Hver hændelse har sin egen kilde — og sin egen kalender."
+    ],
+    "react": [
+     {
+      "if": {
+       "has": "kvitteringen"
+      },
+      "lines": [
+       "Eduard læser kvitteringen med en bogholders blik: 'Ført på konto — stormlygte, mate, sidst i måneden. Selskabets salgsprotokol er junglejordens sande landkort.'",
+       "'Kvitteringen kommer i mine papirer. En konto er også et dokument — den venter stadig på at blive læst i arkivet.'"
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "kvitteringen",
+         "to": "eduard",
+         "flag": "kvittering-faert",
+         "note": "[FORTOLKNING] Kvitteringen er scenesat spilgenstand (selskabets kontosystem). Gallero (2018) dokumenterer salgsprotokoller og lotkartoteker for 1.710 lodder 1919–1969 — selve regnskabet er endnu ikke læst."
+        }
+       }
+      ]
+     }
     ]
    },
    {
@@ -7449,6 +7853,10 @@ window.SPOR_CHAPTERS = [
       "face": 1,
       "t": 2
      }
+    ],
+    "chatter": [
+     "Regnen i Misiones kommer som en væg — du hører den, før du ser den. Lyet er ikke luksus; det er geometri.",
+     "Byens navne står i kommunens beslutninger; junglens navne står i dens kald. Begge dele er topografi."
     ]
    }
   ],
@@ -7478,6 +7886,10 @@ window.SPOR_CHAPTERS = [
     "type": "sign",
     "x": 630,
     "text": "BARRIO GEDDE"
+   },
+   {
+    "type": "tree",
+    "x": 575
    }
   ],
   "hotspots": [
@@ -7542,6 +7954,173 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "jungle-kanten",
+    "x": 110,
+    "kind": "vista",
+    "label": "Junglekanten",
+    "prompt": "Se mod junglekanten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Junglekanten trækker vejret: høj luftfugtighed, grønne vægge af blade, og en brusen, der aldrig helt stopper.",
+        "Misiones er rød jord og grøn væg — selskabets kort kaldte den 'bosque'. Skoven er byens nabo, ikke baggrund."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vognsporet",
+    "x": 318,
+    "kind": "ambience",
+    "label": "Vognsporet mod kirkegården",
+    "prompt": "Se på vognsporet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vognsporet mod kirkegården: hjulene har gravet deres egen henvisning i rød jord — to spor, ét mål.",
+        "Selskabets vogne bar alt herude: værktøj, yerba, kister. Sporene er jordens regnskab."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "door-almacenen",
+    "x": 352,
+    "kind": "door",
+    "label": "Almacénen — selskabets varehus",
+    "prompt": "Gå ind i almacénen",
+    "actions": [
+     {
+      "goto": "almacenen",
+      "x": 40
+     }
+    ]
+   },
+   {
+    "id": "door-kontoret",
+    "x": 387,
+    "kind": "door",
+    "label": "Plantagekontoret",
+    "prompt": "Gå ind på kontoret",
+    "actions": [
+     {
+      "goto": "kontoret",
+      "x": 40
+     }
+    ]
+   },
+   {
+    "id": "himlen-over-misiones",
+    "x": 265,
+    "kind": "vista",
+    "label": "Himlen over Misiones",
+    "prompt": "Se på himlen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Himlen over Misiones hober sig op mod middag — bygerne bygger langsomt, og jorden venter.",
+        "Junglejorden er et vejrsystem med jord under. Når skybruddet kommer, lukker det stien på minutter."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "g-mate",
+       "noflag": "skybrud-koert"
+      },
+      "prompt": "Se på himlen — med mate på kontoen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skybruddet brygger ned over Misiones som en væg af vand fra junglekanten. Stien lukker sig; lyet ved porten er den ældste geometri herude.",
+          "Under taget deler man, hvad man har. Det er også en geometri."
+         ]
+        }
+       },
+       {
+        "set_weather": "skybrud"
+       },
+       {
+        "flag": "skybrud-koert"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "skuret-doren",
+    "x": 568,
+    "kind": "door",
+    "label": "Lyet ved plantagestien",
+    "prompt": "Tag ly i skuret",
+    "actions": [
+     {
+      "goto": "skuret",
+      "x": 45
+     }
+    ]
+   },
+   {
+    "id": "gaffelen",
+    "x": 596,
+    "kind": "vista",
+    "label": "Gaffelen på plantagestien",
+    "prompt": "Se ved gaffelen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gaffelen: plantagestien deler sig to hundrede meter inde — venstre gren bærer mod floden, højre mod lodderne.",
+        "Fra her ser grenene ens ud. Efter skybrud er de to forskellige floder."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "mate-delt",
+       "noflag": "gaffel-laest"
+      },
+      "prompt": "Følg kaldet ved gaffelen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Et kald skærer den våde luften: tukan. Lyden trækker venstre om gaffelen — regnvandets vej, som stien følger den.",
+          "Natur og topografi navngiver stedet i samme åndedrag: tukanen siger grenen, skiltet siger gaden. Ingen af dem beviser, hvem gaden er opkaldt efter."
+         ]
+        }
+       },
+       {
+        "fx": "gust",
+        "to": 596
+       },
+       {
+        "note": "[FORTOLKNING] Tukanen ved gaffelen er en scenesat orienteringsmechanik. Stednavnene (Barrio Gedde, 'Ejler Gedde 145') er dokumenterede; den kommunale navngivningsbeslutning mangler stadig."
+       },
+       {
+        "flag": "gaffel-laest"
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "gadenavnet",
     "x": 610,
     "label": "Skiltet: Barrio Gedde",
@@ -7558,19 +8137,6 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[FORTOLKNING] 'Ejler Gedde 145' (Centro Bíblico Dabar, bulletin 2000) og Barrio Gedde (lokalpresse 2004) viser navnet i byens topografi. Oprindelig navngivningsbeslutning: ikke fundet."
-     }
-    ]
-   },
-   {
-    "id": "door-kontoret",
-    "x": 387,
-    "kind": "door",
-    "label": "Plantagekontoret",
-    "prompt": "Gå ind på kontoret",
-    "actions": [
-     {
-      "goto": "kontoret",
-      "x": 40
      }
     ]
    }
@@ -7802,6 +8368,486 @@ window.SPOR_CHAPTERS = [
       ]
      }
     ]
+   },
+   "almacenen": {
+    "title": "Almacénen — selskabets varehus",
+    "room": "office",
+    "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "ekspedienten",
+      "base": "man",
+      "name": "Ekspedienten i almacénen",
+      "x": 180,
+      "look": {
+       "hair": "#3a2c22",
+       "cloth": "#5a5348",
+       "accent": "#e0d2b0",
+       "boot": "#2a2622",
+       "skin": "#dcae8c"
+      },
+      "dialog": [
+       "Ekspedienten vender kontobogen: 'Byttehandel, ikke mønter. Nybyggeriet betaler med selskab, historier og hænder — alt føres på konto.'",
+       "Selskabets varehus har alt, hvad et lod behøver — og alt føres i salgsprotokollen. 1.710 lodder siden 1919: hvert køb, hver overdragelse.",
+       "Spørg efter vare, du kan bruge. Jeg bytter, når samtalen er god — det er reglen herude."
+      ],
+      "after": [
+       "Kontoen står i orden. Resten af byttehandelen foregår i junglen — med hænder og vejr."
+      ],
+      "chatter": [
+       "Yerba for selskab, lys for historier. Kontoen husker alt — også samtalerne.",
+       "Paraffin og messingknapper er varelager. Mate er valuta."
+      ],
+      "routine": [
+       {
+        "anim": "write",
+        "t": 4,
+        "face": 1
+       },
+       {
+        "walk": 210
+       },
+       {
+        "wait": 3
+       },
+       {
+        "walk": 180
+       }
+      ],
+      "react": [
+       {
+        "if": {
+         "met": "ekspedienten",
+         "noflag": "g-lygte"
+        },
+        "lines": [
+         "Ekspedienten tager en bliklygte fra hylden: 'Første vare: stormlygten. Skuret ved stien er mørkt i skybrud — lys er valuta derinde.'",
+         "'Ført på din konto. Vi regner op, når junglen er færdig med dig.'"
+        ],
+        "actions": [
+         {
+          "give": "stormlygten"
+         },
+         {
+          "flag": "g-lygte"
+         }
+        ]
+       },
+       {
+        "if": {
+         "met": "ekspedienten",
+         "flag": "g-lygte",
+         "noflag": "g-kvittering"
+        },
+        "lines": [
+         "'Næste vare: kvitteringen. Du fører den til plantagekontoret — Eduard læser kontopapir, som andre læser breve.'"
+        ],
+        "actions": [
+         {
+          "give": "kvitteringen"
+         },
+         {
+          "flag": "g-kvittering"
+         }
+        ]
+       },
+       {
+        "if": {
+         "met": "ekspedienten",
+         "flag": "g-kvittering",
+         "noflag": "g-mate"
+        },
+        "lines": [
+         "'Og sidst: mate-kanden. Den unge på lod 12 står i lyet ved stien uden — mate er arbejdets drik herude.'",
+         "'Men kanden har en adresse. Den går til lod 12 — og til ingen andre, hvis du spørger kontoen.'"
+        ],
+        "actions": [
+         {
+          "give": "mate-kanden"
+         },
+         {
+          "flag": "g-mate"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "almacenen-door",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Gå ud på plantagen",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 352
+       }
+      ]
+     },
+     {
+      "id": "varehylderne",
+      "x": 130,
+      "kind": "ambience",
+      "label": "Varehylderne",
+      "prompt": "Se på hylderne",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Hylderne: saltet kød i tønder, yerba i lærred, oliekapper i tre størrelser, sygekasser, paraffin, sejlgarn — og en kasse messingknapper, som ingen har købt i to år.",
+          "Varerne er scenens illustrerede varelager. Det, der tæller, er det, der føres på konto."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kontobogen",
+      "x": 230,
+      "kind": "ambience",
+      "label": "Kontobogen på disken",
+      "prompt": "Se på kontobogen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kontobogen på disken: konti i rader — arbejde, varer, lodnummer. Selskabet førte alt, hvad det solgte, i salgsprotokol.",
+          "Gallero har kortlagt registrene: 1.710 solgte Eldorado-lodder 1919–1969. Bogholderiet er junglejordens landkort."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "krakkene",
+      "x": 280,
+      "kind": "ambience",
+      "label": "Krakkene langs væggen",
+      "prompt": "Se på krakkene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Krakkene langs væggen er slidt i de samme pletter — hvor de gamle sad og regnedes.",
+          "En blyantstreng hænger på en søm: «venter på post fra København». Den hænger der endnu."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "skuret": {
+    "title": "Lyet ved plantagestien",
+    "room": "barn",
+    "worldWidth": 320,
+    "one_way": true,
+    "hide": {
+     "under-baenken": {
+      "noflag": "lygte-taendt"
+     }
+    },
+    "npcs": [
+     {
+      "id": "sti-settleren",
+      "base": "man",
+      "name": "Den unge fra lod 12",
+      "x": 150,
+      "look": {
+       "hair": "#2c2620",
+       "cloth": "#6e5560",
+       "accent": "#d8c8a8",
+       "boot": "#2a2622",
+       "skin": "#e8b088"
+      },
+      "dialog": [
+       "Den unge fra lod 12, tør i det mørkeste hjørne: 'Skybruddet kom hurtigere end jeg. Lod 12 venter — og junglestien spiser støvler i regn.'",
+       "Ekspedienten bytter mate for selskab. Uden kanden bliver regnen lang — mate er arbejdets drik herude.",
+       "Du kommer fra kontoret? Så kender du selskabets tal. Herude står vi under dem: lodder, grænser, regn."
+      ],
+      "after": [
+       "Regnen er forbi, og kanden er tom. Lod 12 kalder — en begyndelse venter bag gaffelen."
+      ],
+      "chatter": [
+       "Tukanen ved gaffelen er det ældste vejskilt i Misiones — det bytter ikke ud med sig selv.",
+       "Lod 12: fire tal på en pæl. En hel begyndelse i et nummer."
+      ],
+      "react": [
+       {
+        "if": {
+         "has": "mate-kanden"
+        },
+        "lines": [
+         "Den unge tager imod kanden som en, der har ventet længe: 'Mate! Ekspedienten huskede mig altså. Sæt dig — skuret holder regnen, så længe vi holder selskabet.'",
+         "Regnen slår på taget; gennem dampen fra kanden lyder det som talende røg. 'Tukanen kalder ved gaffelen, når regnen løfter. Følg den — den ved, hvor grenene deler sig.'"
+        ],
+        "actions": [
+         {
+          "hand_over": {
+           "item": "mate-kanden",
+           "to": "sti-settleren",
+           "flag": "mate-delt"
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "flag": "mate-delt",
+         "weather": [
+          "skybrud"
+         ]
+        },
+        "lines": [
+         "'Se — regnen løfter. Lyet har gjort sit; døren vender, når lyden slipper taget.'"
+        ],
+        "actions": [
+         {
+          "set_weather": "klar"
+         }
+        ]
+       },
+       {
+        "if": {
+         "met": "sti-settleren",
+         "noflag": "mate-delt"
+        },
+        "repeat": true,
+        "lines": [
+         "'Uden mate bliver lyet langt. Ekspedienten i almacénen bytter for selskab — og bænken tåler tålmodighed, hvis regnen løfter uden dig.'"
+        ]
+       }
+      ]
+     }
+    ],
+    "critters": [
+     {
+      "type": "cat",
+      "x": 240,
+      "range": 8
+     }
+    ],
+    "hotspots": [
+     {
+      "id": "skuret-udgangen",
+      "x": 30,
+      "kind": "door",
+      "label": "Døren",
+      "prompt": "Prøv døren",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Døren slår i bag dig — regnen holder den. Lyet er ikke fængsel; det er geometri: du vender, når lyden slipper taget.",
+          "Regnen i Misiones kommer som en væg og går som en gæst — den kan ikke trues, bare ventes ud."
+         ]
+        }
+       }
+      ],
+      "when": [
+       {
+        "if": {
+         "weather": [
+          "klar"
+         ]
+        },
+        "prompt": "Gå ud på plantagestien",
+        "actions": [
+         {
+          "goto": "main",
+          "x": 585
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "baenken",
+      "x": 110,
+      "kind": "ambience",
+      "label": "Bænken langs væggen",
+      "prompt": "Se på bænken",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bænken langs væggen er skavet ind af år med ventende mænd og våde støvler.",
+          "Regntidens geometri: den, der venter, sidder. Den, der ikke kan vente, har mate."
+         ]
+        }
+       }
+      ],
+      "when": [
+       {
+        "if": {
+         "weather": [
+          "skybrud"
+         ]
+        },
+        "prompt": "Vent regnen ud på bænken",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Jeg sætter mig. Regnen slår, danser, standser — og slipper taget. I Misiones er tålmodighed en nøgle som enhver anden.",
+            "Lyden lettes: skybruddet bliver til byge, bygen til dryp. Døren kan åbnes."
+           ]
+          }
+         },
+         {
+          "set_weather": "klar"
+         },
+         {
+          "flag": "sti-ventet"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "morket",
+      "x": 200,
+      "label": "Mørket i skurets inderste hjørne",
+      "prompt": "Se ind i mørket",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skurets inderste hjørne er sort — regnvand og manglende vinduer. Noget bor derinde, men lyset gør ikke.",
+          "En stormlygte gør mørket til et rum. Ekspedienten ved det; derfor varehuser han den først."
+         ]
+        }
+       }
+      ],
+      "when": [
+       {
+        "if": {
+         "has": "stormlygten"
+        },
+        "prompt": "Tænd stormlygten",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Lygten knirker i gang: varmt, gul, cirkulært. Mørket rykker sig — hjørnet bliver til et rum med vægge, søm og skygger, der går op.",
+            "Lys er valuta — ekspedienten tog fejl i ét: det er valuta begge steder."
+           ]
+          }
+         },
+         {
+          "flag": "lygte-taendt"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "under-baenken",
+      "x": 95,
+      "kind": "hidden",
+      "label": "En malm-planchet: LOD 12",
+      "prompt": "Se under bænken",
+      "collectible": true,
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Under bænken, glat af hundrede år med støvler: en planche af malm — «LOD 12» og selskabets stempel. En forgænger tabte sit nummer og fortrød aldrig.",
+          "Fund uden funktion: planchet tæller i journalen og lader lod 12 være, hvor det er."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "taget",
+      "x": 260,
+      "kind": "vista",
+      "label": "Taget der holder",
+      "prompt": "Se op på taget",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Taget holder: strå over bjælker, regnen som tromme ovenfra. Lyet er skurets hele arkitektur.",
+          "Selskabet byggede ikke pynt herude — det byggede geometri: tag, bænk, dør og tre meter fra regnen."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weather": {
+   "states": [
+    "klar",
+    "skybrud"
+   ],
+   "start": "klar",
+   "styles": {
+    "skybrud": {
+     "kind": "rain",
+     "color": "rgba(30,44,66,0.20)"
+    }
+   }
+  },
+  "landmarks": [
+   "jungle-kanten",
+   "himlen-over-misiones",
+   "gaffelen"
+  ],
+  "hint": {
+   "nudge": [
+    "Byttehandel, ikke mønter: ekspedienten bytter for selskab. Himlen over Misiones venter, til mate-kanden er på kontoen."
+   ],
+   "help": [
+    "Tal med ekspedienten, til du har stormlygte, kvittering og mate. Se på himlen — skybruddet lukker stien. Tag ly i skuret, tænd lygten og del maten med den unge fra lod 12; døren vender, når regnen løfter (eller vent ud på bænken). Tukanen ved gaffelen kalder efter maten; kvitteringen går til Eduard."
+   ]
+  },
+  "items": {
+   "stormlygten": {
+    "name": "Stormlygten",
+    "desc": [
+     "En bliklygte med stormglas — almacénens faste vare. Lys er valuta, når skybruddet lukker lyet.",
+     "Tændes i mørket; den lyser, til mørket slipper."
+    ],
+    "found_at": "Almacénen, fra ekspedienten"
+   },
+   "kvitteringen": {
+    "name": "Kvitteringen fra almacénen",
+    "desc": [
+     "Kontoseddel: stormlygte, mate — ført på konto. Selskabets håndskrift, rødt stempel.",
+     "Skal til plantagekontoret: Eduard læser kontopapir, som andre læser breve."
+    ],
+    "found_at": "Almacénen, fra ekspedienten"
+   },
+   "mate-kanden": {
+    "name": "Mate-kanden",
+    "desc": [
+     "En gammel, tæt kande — yerba, damp, arbejdets drik. Lod 12 venter på den.",
+     "Kanden har en adresse: den unge i lyet ved plantagestien. Andre hænder får kun læring om tålmodighed."
+    ],
+    "found_at": "Almacénen, fra ekspedienten",
+    "give_only_to": {
+     "npc": "sti-settleren",
+     "lines": [
+      "Kanden er ført på konto til lod 12 — ekspedienten bytter ikke adresser om."
+     ]
+    }
    }
   }
  },
@@ -7836,7 +8882,8 @@ window.SPOR_CHAPTERS = [
    "[FORTOLKNING] Carolines mor: Caroline født 1775 på Fødselsstiftelsen; Liebe/Borgstrøm daterer Salomons ægteskab med Catharina Elisabeth Qvist til 1784; Arends kalder Catharina hans 'senere hustru'. Moderskabet bygger på Arends — dåbsindførslen er ikke set.",
    "[DOKUMENTERET] Krigens sidegren: Edvard Gedde Victor Fischer (1827–1849) — krigergravsoversigten for Augustenborg bekræfter fødselsdato, moder og død 19.6.1849 (uafhængigt af Arends' tekst, men selv sekundær sammenstilling).",
    "[FORTOLKNING] Frankrig-sporet: Maria Wilhelmine Mathilde Fischer (f. 16.4.1831), datter af Leonhard Christian Fischer, opholdt sig mange år i Frankrig og 'rimeligvis døde dér' (Arends, trykt s. 24) — uden by, dato eller originalkilde. Ikke en dokumenteret migrationsrute.",
-   "[FORTOLKNING] Bogens egen advarsel (indledningen, trykt s. 3): Otto Arends fik ikke udtømmende oplysninger om den Fischer-efterslægt, der boede i udlandet. Sekundær genealogi af en efterkommer — både en styrke og en grund til kontrol."
+   "[FORTOLKNING] Bogens egen advarsel (indledningen, trykt s. 3): Otto Arends fik ikke udtømmende oplysninger om den Fischer-efterslægt, der boede i udlandet. Sekundær genealogi af en efterkommer — både en styrke og en grund til kontrol.",
+   "[FORTOLKNING] Skematikken er dobbelt: byen er bogens forestilling (som kapitlet altid har sagt), og flaget «schematic» er nu også pipeline-erklæring — gadebilledet er lavt beboet med vilje. Rygterne fra boghandlerne er opdigtede spilgenstande; prøvelsen af dem (den døde ende og rutebegyndelsen) er gameplay. Billedet af Arends' korrekturblyant på side 23 er scenet. Alle dokumenterede fakta (Arends 1934, trykt s. 22–24, fodnoterne, Carolines moderspørgsmål, Frankrig-sporet, krigsgraven) er uforandrede."
   ],
   "npcs": [
    {
@@ -7878,6 +8925,66 @@ window.SPOR_CHAPTERS = [
       "face": -1,
       "t": 2
      }
+    ],
+    "chatter": [
+     "En stamtavle med fodnoter kan kontrolleres — det er dens superkraft. Uden fodnoter er den en tale.",
+     "Side 23 er en linje; mine udenlandske grene er en advarsel. Læs begge dele."
+    ],
+    "react": [
+     {
+      "if": {
+       "met": "arends"
+      },
+      "lines": [
+       "Arends vender notesblokken: 'To rygter fra boghandlerne — begge uden fodnoter, begge farlige. Tag dem med ud til minen og prøv dem.'",
+       "'Den ene handler om en Kap-adressebog; den anden om kataloger og protokoller. Se, hvilken der dør — og hvilken der kan begynde en rute.'"
+      ],
+      "actions": [
+       {
+        "give": "boghandler-rygtet"
+       },
+       {
+        "give": "auktions-rygtet"
+       },
+       {
+        "flag": "rumoerer-givet"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "den-aeldre-graver",
+    "base": "man",
+    "name": "Den ældre graver ved skrampen",
+    "x": 585,
+    "look": {
+     "hair": "#8a8a90",
+     "cloth": "#5e5348",
+     "accent": "#c9b98a",
+     "boot": "#2a2622",
+     "skin": "#d8b090"
+    },
+    "bark": [
+     "Grus og diamant ser ens ud i første omgang. Forskellen er markedet — og registrene.",
+     "Ingen af os husker navne fra 1800-tallet. Minen husker produktion, ikke folk."
+    ]
+   },
+   {
+    "id": "den-unge-graver",
+    "base": "man",
+    "name": "Den unge graver ved skrampen",
+    "x": 612,
+    "look": {
+     "hair": "#1c1a18",
+     "cloth": "#6a5a46",
+     "accent": "#e0d2b0",
+     "boot": "#2a2622",
+     "skin": "#caa07e"
+    },
+    "bark": [
+     "En forfatter skriver om minen fra 1934? Vi var ikke født — papiret ældes bedre end skovlene.",
+     "Kimberley er stor nok til alle historier; beviset er det, der skræller."
     ]
    }
   ],
@@ -7915,42 +9022,20 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
-    "id": "minen",
-    "x": 600,
-    "label": "Diamantminerne ved Kimberley",
-    "prompt": "Se mod minerne",
+    "id": "stoeberi-skorstenen",
+    "x": 100,
+    "kind": "vista",
+    "label": "Skorstenen ved støberiet",
+    "prompt": "Se på skorstenen",
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Her arbejdede Frederik Ernst Fristedt Fischer — ifølge Arends' bog fra 1934. 'Arbejdede i diamantminerne ved Kimberley' — ikke én linje mere om det.",
-        "Ingen afrejsedato, intet skib, ingen ankomst, ingen dødsattest. Gadebilledet her er bogens forestilling, ikke et bevis. Minen er et rapporteret arbejdssted — mærket som netop det."
+        "Skorstenen ved støberiet tegner Kimberley skematisk: røg, galvaniseret blik, støv.",
+        "Byen er bogens forestilling — gengivelsen er dens, ikke himlens. Sådan har kapitlet det altid, og sådan står det i notaen."
        ]
       }
-     },
-     {
-      "puzzle": "ruten-til-kimberley"
-     }
-    ]
-   },
-   {
-    "id": "bogen",
-    "x": 350,
-    "label": "Arends' stamtavle fra 1934",
-    "prompt": "Slå op i bogen",
-    "actions": [
-     {
-      "say": {
-       "who": "Johannes",
-       "lines": [
-        "Side 22–23: Carolines børn — seks sønner og fem døtre, transskriberet fra trykt side 18–24. Den ellevte: en dødfødt søn, begravet 12. februar 1818.",
-        "Fodnoterne peger på navngivne kirkebøger — Fur (dåben 24.11.1846), Garnisons, Trinitatis, Viðareiði og flere. En slægtstavle med fodnoter kan kontrolleres. Det er dens superkraft."
-       ]
-      }
-     },
-     {
-      "puzzle": "fra-generallen-til-forfatteren"
      }
     ]
    },
@@ -7975,6 +9060,94 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "varehusets-gavl",
+    "x": 310,
+    "kind": "ambience",
+    "label": "Varehusets gavl",
+    "prompt": "Se på varehusets gavl",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Varehusets gavl mod nord: skematiske gavle med tal fra bogens sider — byen som illustration, ikke som fotografi.",
+        "Ingen butik, ingen kunder; kun bogens egne kriterier. Skematikken er kapitlets form."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bogen",
+    "x": 350,
+    "label": "Arends' stamtavle fra 1934",
+    "prompt": "Slå op i bogen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Side 22–23: Carolines børn — seks sønner og fem døtre, transskriberet fra trykt side 18–24. Den ellevte: en dødfødt søn, begravet 12. februar 1818.",
+        "Fodnoterne peger på navngivne kirkebøger — Fur (dåben 24.11.1846), Garnisons, Trinitatis, Viðareiði og flere. En slægtstavle med fodnoter kan kontrolleres. Det er dens superkraft."
+       ]
+      }
+     },
+     {
+      "puzzle": "fra-generallen-til-forfatteren"
+     }
+    ],
+    "collectible": true,
+    "look_stages": [
+     [
+      "Bindet er sprængt ved side 18: Carolines elleve børn, transskriberet med håndkraft og tålmodighed — seks sønner, fem døtre og en dødfødt søn begravet i februar 1818.",
+      "Papiret er tyndt som løgskal, trykket skævt. 1934 var ikke et rigt år for stamtavler."
+     ],
+     [
+      "Fodnoterne løber i marginalen: Fur, Garnisons, Trinitatis, Viðareiði — navngivne kirkebøger, side op og side ned.",
+      "En slægtstavle med fodnoter kan kontrolleres. Det er dens superkraft — og dens skyldighed."
+     ],
+     [
+      "På side 23: Frederik Ernst Fristedt Fischer, født 1846, døbt på Fuur — og linjen om Kaplandet og Kimberley.",
+      "I marginen, i Arends' egen hånd: «ufuldstændig». Advarslen, der blev til side 3, begyndte her i blyant."
+     ]
+    ]
+   },
+   {
+    "id": "latinskolen",
+    "x": 430,
+    "label": "Odense Latinskole",
+    "prompt": "Tænk på skolebøgerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Frederik Ernst Fristedt gik i Odense Latinskole — og opgav studierne, skriver Arends. Derefter Kaplandet.",
+        "Skolen står på bogens s. 23. Alt derefter er bogen. Forskellen på de to udsagn er, at det første kan kontrolleres — vi ved, hvor skolen lå."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "gruset-mod-minen",
+    "x": 480,
+    "kind": "vista",
+    "label": "Gruset mod minen",
+    "prompt": "Se på grusvejen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gruset mod minen er bogens perspektiv: en vej af forventning, tegnet med ordet «arbejdede».",
+        "Rapporterede steder kræver rapporterede veje — indtil dokumenterne sender dem væk."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "frankrig-sporet",
     "x": 110,
     "label": "Frankrig-sporet",
@@ -7992,19 +9165,86 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
-    "id": "latinskolen",
-    "x": 430,
-    "label": "Odense Latinskole",
-    "prompt": "Tænk på skolebøgerne",
+    "id": "minen",
+    "x": 600,
+    "label": "Diamantminerne ved Kimberley",
+    "prompt": "Se mod minerne",
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Frederik Ernst Fristedt gik i Odense Latinskole — og opgav studierne, skriver Arends. Derefter Kaplandet.",
-        "Skolen står på bogens s. 23. Alt derefter er bogen. Forskellen på de to udsagn er, at det første kan kontrolleres — vi ved, hvor skolen lå."
+        "Her arbejdede Frederik Ernst Fristedt Fischer — ifølge Arends' bog fra 1934. «Arbejdede i diamantminerne ved Kimberley» — ikke én linje mere om det.",
+        "Ingen afrejsedato, intet skib, ingen ankomst, ingen dødsattest. Gadebilledet her er bogens forestilling, ikke et bevis. Minen er et rapporteret arbejdssted — mærket som netop det."
        ]
       }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "has": "boghandler-rygtet"
+      },
+      "prompt": "Prøv boghandler-rygtet mod minen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Rygtet siger: en gammel boghandler i København med en Kap-adressebog, Fischer på en mineliste. Jeg prøver det mod minens skygge — og finder ingenting.",
+          "Ingen adressebog, ingen mineliste, ingen kilde. Rygtet var efternabel uden fodnote — sådan dør de fleste rygter, og det er også en lærdom."
+         ]
+        }
+       },
+       {
+        "use_up": "boghandler-rygtet"
+       },
+       {
+        "note": "[FORTOLKNING] Boghandler-rygtet er opdigtet spilgenstand: det viser, hvordan rygter uden kilder dør, når de møder et rapporteret sted. Ingen Kap-adressebog er fundet i forskningen."
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "auktions-rygtet"
+      },
+      "prompt": "Prøv auktions-rygtet mod minen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Rygtet siger: auktionskataloger og protokoller «fulgte ham rundt» — udvandringsprotokoller, passagerlister, Kap-registre.",
+          "Et rygte med arkivnavne i — ikke et bevis, men en rutebegyndelse. Ruten åbner; den venter på at blive gået."
+         ]
+        }
+       },
+       {
+        "use_up": "auktions-rygtet"
+       },
+       {
+        "flag": "rumoer-taemt"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "rumoer-taemt"
+      },
+      "prompt": "Vælg ruten til beviset",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Ruten står: udvandringsprotokol, passagerliste, Kap-registre. Tre stop, hver med sit dokument — ruter er ikke skibe, men de er et sted at begynde."
+         ]
+        }
+       },
+       {
+        "puzzle": "ruten-til-kimberley"
+       }
+      ]
      }
     ]
    }
@@ -8156,7 +9396,36 @@ window.SPOR_CHAPTERS = [
     "x": 300,
     "range": 12
    }
-  ]
+  ],
+  "schematic": true,
+  "hint": {
+   "nudge": [
+    "Arends' rygter er valuta med udløbsdato: prøv dem ved minen, før du følger ruten. Og bogen bærer tre blik."
+   ],
+   "help": [
+    "Tal to gange med Arends — han giver to rygter fra boghandlerne. Boghandler-rygtet dør ved minen (lærdommen er pointen); auktions-rygtet åbner ruten. Bogen giver tre blik — og siden ordenen fra generalen til forfatteren."
+   ]
+  },
+  "items": {
+   "boghandler-rygtet": {
+    "name": "Boghandler-rygtet",
+    "desc": [
+     "Arends' første rygte: en gammel boghandler i København skal have haft en Kap-adressebog med Fischer på en mineliste.",
+     "Uden fodnote, uden kilde. Prøv det mod minen — og se, hvad der bliver tilbage."
+    ],
+    "found_at": "Otto Arends' notesblok",
+    "consumed_on_use": true
+   },
+   "auktions-rygtet": {
+    "name": "Auktions-rygtet",
+    "desc": [
+     "Arends' andet rygte: auktionskataloger og protokoller «fulgte ham rundt» — udvandringsprotokoller, passagerlister, Kap-registre.",
+     "Et rygte med arkivnavne i. Ikke et bevis — men måske en rutebegyndelse."
+    ],
+    "found_at": "Otto Arends' notesblok",
+    "consumed_on_use": true
+   }
+  }
  },
  {
   "id": "ch13",
