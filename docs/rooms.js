@@ -63,17 +63,17 @@
   //   moon  a weak cool light from above right on night scenes
   //   grey  overcast: soft light from straight above, faint shadows
   const LIGHTS = {
-    dusk: { x: -1, y: 0.32, z: 0.55, shadow: '#2a1a40', light: '#ffc478' },
+    dusk: { x: -1, y: 0.32, z: 0.55, shadow: '#2a1a40', light: '#ffc478', lamps: 0.6 },
     day: { x: -0.55, y: 1, z: 0.6, shadow: '#26304c', light: '#fff4d8' },
     dayR: { x: 0.55, y: 1, z: 0.6, shadow: '#26304c', light: '#fff4d8' },
-    moon: { x: 0.45, y: 0.8, z: 0.6, shadow: '#080c1c', light: '#c8d4ee', str: 0.65 },
+    moon: { x: 0.45, y: 0.8, z: 0.6, shadow: '#080c1c', light: '#c8d4ee', str: 0.65, lamps: 1 },
     grey: { x: -0.15, y: 1, z: 0.55, shadow: '#262c3a', light: '#eceef0', str: 0.6 }
   };
   const ROOM_LIGHT = { farm: 'dusk', street: 'moon', coast: 'day', lango: 'day', nordenbro: 'grey', dalsgaard: 'dayR' };
   function lightOf(V) {
     if (!V.chapterId) return null;   // the title screen keeps its own look
     const L = LOOKS[V.chapterId] || {}, room = V.roomId || 'farm';
-    if (L.light === false) return null;
+    if (L.light === false || !ROOM_LIGHT[room]) return null;   // indoors the sky's light doesn't reach
     let S = L.light || (L.day ? (room === 'dalsgaard' ? 'dayR' : 'day') : L.night ? 'moon' : ROOM_LIGHT[room]);
     if (typeof S === 'string') S = LIGHTS[S];
     if (!S) return null;
@@ -262,6 +262,7 @@
     band(ctx, x - 2, wl - 48, 6, 3, '#2a2630');
     band(ctx, x - 3, wl - 56, 8, 9, '#2a2630');
     band(ctx, x - 2, wl - 55, 6, 7, lit ? '#f8d878' : '#3a3a48');
+    if (lit && V.lamps) V.lamps.push({ x, y: wl - 51, r: 15, pool: 34 });
     if (lit) {
       ctx.save(); ctx.globalAlpha = 0.18 + 0.03 * Math.sin(V.t * 1.7);
       ctx.fillStyle = '#f8d878';
@@ -420,6 +421,7 @@
     for (let i = 1; i < cols; i++) band(ctx, x + Math.round(i * w / cols), y, 1, h, f);
     for (let i = 1; i < rows; i++) band(ctx, x, y + Math.round(i * h / rows), w, 1, f);
     if (lit) glow(ctx, x + w / 2, y + h / 2, w + 4, '#ffc870', 0.1);
+    if (lit && V.lamps && !V.noSnow) V.lamps.push({ x: x + w / 2, y: y + h / 2, r: 0, pool: w + 6, win: true });
     band(ctx, x - 2, y + h + 1, w + 4, 1, o.sill || '#d8d0c0');
     if (!LT) band(ctx, x - 2, y + h + 2, w + 4, 1, '#00000040');
     else { const [ox] = castOff(LT, 1.5); lightRect(V, x - 2 + ox, y + h + 2, w + 4, 1, -2); lightRect(V, x - 2 + ox, y + h + 3, w + 4, 1, -1); lightSpan(V, y + h + 1, ox > 0 ? x - 2 : x + w + 1, ox > 0 ? x - 1 : x + w + 2, 2); }
@@ -481,7 +483,7 @@
       band(ctx, x - 4, cy - 2, w + 8, 2, o.canopy); band(ctx, x - 3, cy - 3, w + 6, 1, o.canopy);
       band(ctx, x - 3, cy, 1, 3, o.canopy); band(ctx, x + w + 2, cy, 1, 3, o.canopy);
     }
-    if (o.lamp) { band(ctx, x + w + 3, y - 2, 3, 4, '#2a2630'); band(ctx, x + w + 4, y - 1, 1, 2, '#f8d878'); glow(ctx, x + w + 4, y, 10, '#f8d878', 0.18); }
+    if (o.lamp) { band(ctx, x + w + 3, y - 2, 3, 4, '#2a2630'); band(ctx, x + w + 4, y - 1, 1, 2, '#f8d878'); glow(ctx, x + w + 4, y, 10, '#f8d878', 0.18); if (V.lamps) V.lamps.push({ x: x + w + 4, y, r: 9, pool: 20 }); }
   }
   // A chimney standing on the roof at y = base; smoke drifts off it if lit.
   function houseChimney(ctx, V, x, base, h, o, lit, seed) {
@@ -1424,6 +1426,49 @@
     if (top) for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (A(x, y)) { lightSpan(V, Y + y, X + x, X + x + 1, 1); break; }
     lightPass(ctx, V); V.lit = null;
   }
+  /* Lamps, lanterns and lit windows at dusk and at night: the light they give
+     falls on the ground below them and on whoever walks past, in two stepped
+     rings (pixel-art banding, not a smooth gradient). Painters register a
+     lamp in V.lamps; the engine runs this pass after the figures are drawn. */
+  const WARM = [255, 196, 112];
+  function lampPass(ctx, V) {
+    const LT = lightOf(V), list = V.lamps;
+    if (!LT || !LT.lamps || !list || !list.length) return;
+    const wl = V.wl, k = LT.lamps;
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const L of list) {
+      x0 = Math.min(x0, L.x - Math.max(L.r, L.pool)); x1 = Math.max(x1, L.x + Math.max(L.r, L.pool));
+      y0 = Math.min(y0, L.y - L.r, wl - 26); y1 = Math.max(y1, wl + 4);
+    }
+    x0 = Math.max(0, Math.floor(x0)); x1 = Math.min(V.w, Math.ceil(x1)); y0 = Math.max(0, Math.floor(y0)); y1 = Math.min(V.h, Math.ceil(y1));
+    if (x1 <= x0 || y1 <= y0) return;
+    const W = x1 - x0, H = y1 - y0, img = ctx.getImageData(x0, y0, W, H), d = img.data;
+    const step = new Uint8Array(W * H);
+    for (const L of list) {
+      if (L.r) {   // the halo round the flame
+        for (let y = Math.max(0, Math.floor(L.y - L.r - y0)); y < Math.min(H, L.y + L.r - y0); y++)
+          for (let x = Math.max(0, Math.floor(L.x - L.r - x0)); x < Math.min(W, L.x + L.r - x0); x++) {
+            const q = Math.hypot(x + x0 - L.x, y + y0 - L.y) / L.r, s = q < 0.5 ? 2 : q < 1 ? 1 : 0, i = y * W + x;
+            if (s > step[i]) step[i] = s;
+          }
+      }
+      // the pool: on the ground (an ellipse) and up the legs of anyone in it
+      const rx = L.pool, ry = L.win ? 3 : 7, gy = wl + 1, up = L.win ? 10 : 24;
+      for (let y = Math.max(0, gy - up - y0); y < Math.min(H, gy + ry - y0); y++)
+        for (let x = Math.max(0, Math.floor(L.x - rx - x0)); x < Math.min(W, L.x + rx - x0); x++) {
+          const yy = y + y0, dy = yy > gy ? (yy - gy) / ry : (gy - yy) / up, q = Math.hypot((x + x0 - L.x) / rx, dy);
+          const s = q < 0.55 ? (L.win ? 1 : 2) : q < 1 ? 1 : 0, i = y * W + x;
+          if (s > step[i]) step[i] = s;
+        }
+    }
+    for (let i = 0; i < step.length; i++) {
+      const s = step[i];
+      if (!s) continue;
+      const t = s * 0.13 * k, j = i * 4;
+      d[j] = Math.round(d[j] + (WARM[0] - d[j]) * t); d[j + 1] = Math.round(d[j + 1] + (WARM[1] - d[j + 1]) * t); d[j + 2] = Math.round(d[j + 2] + (WARM[2] - d[j + 2]) * t);
+    }
+    ctx.putImageData(img, x0, y0);
+  }
   function critterSize(type) {
     const C = CRIT[type];
     if (!C) return { w: 8, h: 6 };
@@ -1445,7 +1490,7 @@
   }
   const LOOKS = {
     ch08: { // Vosnæsgaard 1792: manor fields behind a stone gate avenue
-      day: true, ground: ['#8a7a4e', '#7a6c42', '#5e5232'], path: '#a89870',
+      day: true, sky: ['#5e86b0', '#7c9ec0', '#a0bcd0', '#c8d8de', '#e8e8dc'], cloud: '#f6f6f0', ground: ['#8a7a4e', '#7a6c42', '#5e5232'], path: '#a89870',
       hillC: '#5e6a48', marks: ['manorFar', 'stoneGate'],
       stueB: 'vosnaesStue', barnB: 'vosnaesBarn' },
     ch03: { // 1932: the three dates fall in spring and summer — no snow
@@ -3342,5 +3387,5 @@
     band(ctx, 0, V.wl - 8, V.w, 2, '#17101c');
   }
 
-  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, litFigure: litFigure, lightOf: lightOf, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
+  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, litFigure: litFigure, lightOf: lightOf, lampPass: lampPass, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
 })();
