@@ -140,18 +140,32 @@
       ui.fillRect(px + 3 * u, y0 - u, 2 * u, u);
     }
   }
+  // Pixel-art frames: a black outline with notched corners, a gold rule
+  // with a darker inner rule, small brass rivets in the corners and a
+  // lit top edge. The text area inside is left untouched for readability.
   function panel(x, y, w, h, bg, border) {
-    ctx.fillStyle = '#000000'; ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
+    const b = border || '#c9a227', dark = border && border !== '#c9a227' ? '#1a1724' : '#6e5a1c';
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(x - 1, y - 2, w + 2, h + 4); ctx.fillRect(x - 2, y - 1, w + 4, h + 2);
     ctx.fillStyle = bg || '#14121e'; ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = border || '#c9a227'; ctx.fillRect(x, y, w, 1); ctx.fillRect(x, y + h - 1, w, 1);
-    ctx.fillRect(x, y, 1, h); ctx.fillRect(x + w - 1, y, 1, h);
-    ctx.fillStyle = '#3a3648'; ctx.fillRect(x + 1, y + 1, w - 2, 1);
+    ctx.fillStyle = b;
+    ctx.fillRect(x + 1, y, w - 2, 1); ctx.fillRect(x + 1, y + h - 1, w - 2, 1);
+    ctx.fillRect(x, y + 1, 1, h - 2); ctx.fillRect(x + w - 1, y + 1, 1, h - 2);
+    ctx.fillStyle = dark;   // inner rule, and the shaded bottom/right of the gold
+    ctx.fillRect(x + 1, y + h - 2, w - 2, 1); ctx.fillRect(x + w - 2, y + 1, 1, h - 2);
+    ctx.fillStyle = '#3a3648'; ctx.fillRect(x + 2, y + 1, w - 4, 1);
+    if (w > 24 && h > 14) {   // corner rivets
+      ctx.fillStyle = b;
+      for (const [cx, cy] of [[x + 3, y + 3], [x + w - 4, y + 3], [x + 3, y + h - 4], [x + w - 4, y + h - 4]]) ctx.fillRect(cx, cy, 1, 1);
+    }
   }
   function button(x, y, w, h, label, active) {
-    ctx.fillStyle = '#000'; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillStyle = '#000'; ctx.fillRect(x, y - 1, w, h + 3); ctx.fillRect(x - 1, y, w + 2, h + 1);
     ctx.fillStyle = active ? '#c9a227' : '#1e1a2e'; ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = active ? '#f4d67c' : '#3a3450'; ctx.fillRect(x, y, w, 1); ctx.fillRect(x, y + h - 1, w, 1);
-    ctx.fillRect(x, y, 1, h); ctx.fillRect(x + w - 1, y, 1, h);
+    ctx.fillStyle = active ? '#f4d67c' : '#3a3450';
+    ctx.fillRect(x + 1, y, w - 2, 1); ctx.fillRect(x, y + 1, 1, h - 2);   // lit top and left
+    ctx.fillStyle = active ? '#8a6a14' : '#2a2640';
+    ctx.fillRect(x + 1, y + h - 1, w - 2, 1); ctx.fillRect(x + w - 1, y + 1, 1, h - 2);   // shaded bottom and right
     text(label, x + w / 2, y + Math.floor(h / 2 - 3), FONT_SMALL, active ? '#241c08' : '#e8dfc8', 'center');
     return { x, y, w, h };
   }
