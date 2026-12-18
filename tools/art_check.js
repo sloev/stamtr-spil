@@ -1,6 +1,8 @@
 /* SPOR art check: renders every chapter's main scene in the real game and
    writes a colour and a greyscale contact sheet, plus a colour-count report.
-   The greyscale sheet is the readability test: buildings, people and doors
+   It also counts, for one frame, how many edge pixels of the people and
+   animals were too close in value to the background (separateFigure in
+   rooms.js corrects those in the game). The greyscale sheet is the readability test: buildings, people and doors
    should still separate from the background with the colour taken away.
 
    Usage (from the repo root, with docs/ served on a port):
@@ -27,10 +29,14 @@ fs.mkdirSync(out, { recursive: true });
   for (let i = 0; i < n; i++) {
     const info = await page.evaluate(async (i) => {
       const ch = SPOR_CHAPTERS.slice().sort((a, b) => (a.order || 0) - (b.order || 0))[i];
+      window.SPOR_SEP = null;
       SPOR_DEBUG.enter(i);
       await new Promise((r) => setTimeout(r, 500));
       SPOR_DEBUG.warp(Math.round((ch.worldWidth || 640) * 0.55));
-      await new Promise((r) => setTimeout(r, 700));
+      await new Promise((r) => setTimeout(r, 600));
+      window.SPOR_SEP = {};   // count figure edges that are close in value to their background, for one frame
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const sep = window.SPOR_SEP; window.SPOR_SEP = null;
       // read the world canvas (the scene without the UI on top)
       const cv = document.getElementById('world');
       const ctx = cv.getContext('2d');
@@ -41,7 +47,7 @@ fs.mkdirSync(out, { recursive: true });
         const l = Math.round(0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]);
         lumMin = Math.min(lumMin, l); lumMax = Math.max(lumMax, l);
       }
-      return { id: ch.id, title: ch.title, room: ch.room, colours: seen.size, lumMin, lumMax, png: cv.toDataURL('image/png'), w: cv.width, h: cv.height };
+      return { id: ch.id, title: ch.title, room: ch.room, colours: seen.size, lowEdge: sep.edges ? Math.round(100 * sep.low / sep.edges) : 0, lumMin, lumMax, png: cv.toDataURL('image/png'), w: cv.width, h: cv.height };
     }, i);
     const file = path.join(out, info.id + '.png');
     fs.writeFileSync(file, Buffer.from(info.png.split(',')[1], 'base64'));
@@ -67,7 +73,7 @@ fs.mkdirSync(out, { recursive: true });
     }, { shots, grey });
     fs.writeFileSync(path.join(out, grey ? 'sheet-grey.png' : 'sheet.png'), Buffer.from(sheet.split(',')[1], 'base64'));
   }
-  const report = shots.map((s) => `${s.id}\t${s.room}\t${s.colours} colours\tluminance ${s.lumMin}-${s.lumMax}\t${s.title}`).join('\n');
+  const report = shots.map((s) => `${s.id}\t${s.room}\t${s.colours} colours\tluminance ${s.lumMin}-${s.lumMax}\tlow-contrast figure edges ${s.lowEdge}% (fixed in game)\t${s.title}`).join('\n');
   fs.writeFileSync(path.join(out, 'report.txt'), report + '\n');
   console.log(report);
   if (errors.length) { console.log('page errors:\n' + errors.join('\n')); process.exitCode = 1; }

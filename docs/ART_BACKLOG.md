@@ -291,6 +291,21 @@ one direction, round to a few steps, and keep edges pixel-exact.
   farm sunset; it now has a day sky, so its sun is drawn and matches its
   light.
 
+## Readability: figures stand apart from the background [FIXED]
+
+Greyscale review of every main scene (tools/art_check.js sheet-grey.png):
+people and animals are small and mid-grey, so in many scenes they melted
+into the ground (worst outdoors: ch05, ch11, ch26, ch27, ch30; the archive
+chapters at ~80 %). `separateFigure()` (rooms.js, called from the engine's
+`drawLit()` for every person and animal) checks each edge pixel of the
+figure against the pixel next to it outside; where they are less than 40
+apart in luminance it pushes the edge pixel away, darker against a light
+background, lighter against a dark one. The sprite keeps its size. The art
+check reports the share of low-contrast edges per chapter before the fix.
+
+Still open: ch13's burnt gables are near-black on a dark ground; the
+buildings of one type could get a distinct roof outline and accent colour.
+
 ## Rules this work follows
 
 - Meaningful detail only: shape recognition, material definition, depth,

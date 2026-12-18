@@ -193,20 +193,22 @@
   }
   const spriteCache = {};
   const johannes = SPR.johannes;
-  // Light a figure: draw it, then draw it again on a scratch canvas to learn
-  // its outline, so the scene's light can catch one side of it (rooms.js).
+  // Draw a figure, then draw it again on a scratch canvas to learn its
+  // outline: its edge is made to stand apart from the background, and the
+  // scene's light catches one side of it (rooms.js).
   const figCv = document.createElement('canvas'); figCv.width = 64; figCv.height = 64;
   const fctx = figCv.getContext('2d', { willReadFrequently: true });
   function drawLit(V, x, y, w, h, draw) {
     x = Math.round(x); y = Math.round(y);
     draw(x, y);
-    if (!RM.litFigure || !RM.lightOf(V)) return;
+    if (!RM.separateFigure) return;
     const keep = ctx, M = 3;
     ctx = fctx; fctx.clearRect(0, 0, 64, 64);
     draw(M, M);
     ctx = keep;
-    const W = Math.min(64, w + M * 2), H = Math.min(64, h + M * 2);
-    RM.litFigure(ctx, V, x - M, y - M, W, H, fctx.getImageData(0, 0, W, H).data);
+    const W = Math.min(64, w + M * 2), H = Math.min(64, h + M * 2), mask = fctx.getImageData(0, 0, W, H).data;
+    RM.separateFigure(ctx, V, x - M, y - M, W, H, mask);   // keep every figure readable against its background
+    if (RM.lightOf(V)) RM.litFigure(ctx, V, x - M, y - M, W, H, mask);
   }
 
   /* ==== character atlas: real sprite sheet (atlas.png + atlas.json) ==== */
