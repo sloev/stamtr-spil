@@ -15,8 +15,8 @@
        #world  the scene, at its own larger integer zoom (WS device px per world px)
        #game   pixel-art UI — panels, buttons, control bar — at SCALE
        #ui     hi-res text layer at device resolution
-     On touch devices the stage is locked to the orientation the player chose;
-     where the OS cannot lock it, the stage itself is rotated 90°. */
+     On touch devices the stage is locked to landscape; where the OS cannot
+     lock it, the stage itself is rotated 90°. */
   const canvas = document.getElementById('game');
   const gctx = canvas.getContext('2d');
   let ctx = gctx;            // current pixel target; the world canvas while the scene is drawn
@@ -36,7 +36,7 @@
     'padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
   document.body.appendChild(safeProbe);
   let SCALE = 1, LOGW = 320, LOGH = 180, CSS_S = 1;
-  let WS = 1, WW = 320, WH = 150, PORTRAIT = false;   // world zoom and world view size (world px)
+  let WS = 1, WW = 320, WH = 150;   // world zoom and world view size (world px)
   let CTRL = 30, SAFE = { l: 0, r: 0, b: 0 };          // control bar height (UI px) incl. safe area
   let ROT = false, OFF_X = 0, OFF_Y = 0;
   function place(cv, w, h) {
@@ -47,8 +47,9 @@
   function resize() {
     const DPR = Math.min(window.devicePixelRatio || 1, 3);
     const iw = window.innerWidth, ih = window.innerHeight;
-    const want = TOUCH ? settings.orient : null;
-    ROT = !!want && (want === 'landscape') !== (iw >= ih);
+    // Landscape only: on touch devices held portrait the stage itself is
+    // rotated 90° where the OS cannot lock the orientation.
+    ROT = TOUCH && iw < ih;
     const sw = ROT ? ih : iw, sh = ROT ? iw : ih;
     stage.style.width = sw + 'px'; stage.style.height = sh + 'px';
     stage.style.transform = ROT ? 'translate(' + iw + 'px,0) rotate(90deg)' : '';
@@ -58,24 +59,23 @@
       : { l: inset('paddingLeft'), r: inset('paddingRight'), b: inset('paddingBottom') };
     const vwD = Math.max(240, Math.round(sw * DPR));
     const vhD = Math.max(180, Math.round(sh * DPR));
-    PORTRAIT = vhD > vwD;
-    SCALE = Math.max(1, Math.min(Math.floor(vwD / (PORTRAIT ? 240 : 320)), Math.floor(vhD / 180)));
+    SCALE = Math.max(1, Math.min(Math.floor(vwD / 320), Math.floor(vhD / 180)));
     LOGW = Math.max(240, Math.floor(vwD / SCALE));
     LOGH = Math.max(180, Math.floor(vhD / SCALE));
     CSS_S = SCALE / DPR;
     SAFE = { l: Math.ceil(ins.l / CSS_S), r: Math.ceil(ins.r / CSS_S), b: Math.ceil(ins.b / CSS_S) };
     CTRL = 30 + SAFE.b;
     // The scene is zoomed in past the UI scale so characters read clearly:
-    // landscape keeps >= 116 world px above the control bar (ground 12 px up,
-    // so a farmhouse with its chimney, ~102 px tall, still fits under the top
-    // bar); portrait aims at ~190 px of width; never narrower than 200 / 180 px.
+    // >= 116 world px above the control bar (ground 12 px up, so a farmhouse
+    // with its chimney, ~102 px tall, still fits under the top bar); never
+    // narrower than 200 px.
     const playDev = (LOGH - CTRL) * SCALE;
-    // Inside a cutaway house, landscape zooms out to >= 134 px so the whole
+    // Inside a cutaway house, the zoom steps out to >= 134 px so the whole
     // house (chimney tops up to 119 px above the floor, floor and
     // foundation 15 px below) fits.
     const cut = game && game.sc && INTERIORS[game.sc.room];
-    WS = Math.max(SCALE, PORTRAIT ? Math.floor(vwD / 190) : Math.floor(playDev / (cut ? 134 : 116)));
-    while (WS > SCALE && vwD / WS < (PORTRAIT ? 180 : 200)) WS--;
+    WS = Math.max(SCALE, Math.floor(playDev / (cut ? 134 : 116)));
+    while (WS > SCALE && vwD / WS < 200) WS--;
     WW = Math.ceil(LOGW * SCALE / WS);
     WH = Math.ceil(playDev / WS);
     OFF_X = Math.max(0, Math.floor((sw - LOGW * CSS_S) / 2));
@@ -280,14 +280,12 @@
   let buttons = [];     // ui buttons for current screen (hit boxes)
   let pointer = { x: -99, y: -99, active: false };
   let menuOpen = false, journalOpen = false, journalTab = 0, resetArmed = false;
-  const SET_KEY = 'spor-settings';   // device settings (orientation), kept apart from the save game
-  let settings = (function () { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })();
-  function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (e) {} }
   const holds = {};   // pointerId -> 'L' | 'R' while a walk button is held down
   function held(d) { for (const k in holds) if (holds[k] === d) return true; return false; }
   let TOUCH = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
-  let NOFS = false;  // ?nofs: never request fullscreen (automated tests)
-  try { const q = new URLSearchParams(location.search); if (q.has('touch')) TOUCH = true; NOFS = q.has('nofs'); } catch (e) {}
+  let NOFS = false;         // ?nofs: never request fullscreen (automated tests)
+  let ALL_OPEN = false;     // ?all_completed: secret test key — every chapter selectable
+  try { const q = new URLSearchParams(location.search); if (q.has('touch')) TOUCH = true; NOFS = q.has('nofs'); ALL_OPEN = q.has('all_completed'); } catch (e) {}
   const WALK_STEP = 5;   // px walked per walk-cycle frame (8 frames = one stride pair)
 
   // T counts seconds; durations are given in milliseconds.
@@ -300,7 +298,7 @@
   function chapterStatus(i) {
     const ch = CHAPTERS[i];
     if (save.done[ch.id]) return 'done';
-    if (i === 0 || save.done[CHAPTERS[i - 1].id]) return 'open';
+    if (ALL_OPEN || i === 0 || save.done[CHAPTERS[i - 1].id]) return 'open';
     return 'locked';
   }
 
@@ -617,24 +615,19 @@
   window.addEventListener('pointercancel', releaseHold);
   window.addEventListener('blur', () => { for (const k in holds) delete holds[k]; for (const k in keys) keys[k] = false; });
 
-  /* ---- fullscreen, always; orientation locked to the player's choice ---- */
+  /* ---- fullscreen, always; landscape only, locked where the OS allows it ---- */
   function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   const CAN_FS = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
   function lockOrientation() {
-    if (!TOUCH || !settings.orient) return;
-    try { const o = screen.orientation; if (o && o.lock) o.lock(settings.orient).catch(() => {}); } catch (e) {}
+    if (!TOUCH) return;
+    try { const o = screen.orientation; if (o && o.lock) o.lock('landscape').catch(() => {}); } catch (e) {}
   }
   function goFullscreen() {
     if (NOFS || isFull() || !CAN_FS) return;
     const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
     try { const pr = req.call(el, { navigationUI: 'hide' }); if (pr && pr.then) pr.then(lockOrientation, () => {}); } catch (e) {}
   }
-  function chooseOrient(o) {
-    settings.orient = o; saveSettings();
-    resize(); lockOrientation();
-    mode = 'select';
-  }
-  function leaveTitle() { mode = (TOUCH && !settings.orient) ? 'orient' : 'select'; }
+  function leaveTitle() { mode = 'select'; }
 
   const keys = {};
   window.addEventListener('keydown', e => {
@@ -655,8 +648,6 @@
       if (k === 'e' || k === 'enter') interactNearest();
     } else if (mode === 'title') {
       leaveTitle();
-    } else if (mode === 'orient') {
-      if (k === 'enter' || k === ' ' || k === 'e') chooseOrient('landscape');
     } else if (mode === 'select') {
       if (k === 'enter' || k === ' ' || k === 'e') {
         let i = CHAPTERS.findIndex((c, j) => chapterStatus(j) === 'open');
@@ -681,7 +672,7 @@
       if (cardReady()) card.onTap();
       return;
     }
-    if (mode === 'select' || mode === 'orient') {
+    if (mode === 'select') {
       const b = hitButton(buttons, x, y);
       if (b && b.fn) b.fn();
       return;
@@ -1029,13 +1020,6 @@
     const mb = [
       { label: tr('resume'), fn: () => { menuOpen = false; card = null; } }
     ];
-    if (TOUCH) {
-      const toP = settings.orient !== 'portrait';
-      mb.push({ label: toP ? tr('toPortrait') : tr('toLandscape'), fn: () => {
-        settings.orient = toP ? 'portrait' : 'landscape'; saveSettings();
-        resize(); lockOrientation(); menuOpen = false; card = null;
-      } });
-    }
     mb.push({ label: tr('toStories'), fn: () => { menuOpen = false; card = null; mode = 'select'; game = null; toast = ''; } });
     mb.push({ label: resetArmed ? tr('resetConfirm') : tr('reset'), fn: () => {
         if (!resetArmed) { resetArmed = true; return; }
@@ -1074,14 +1058,8 @@
   /* ================= layout helpers ================= */
   const INTERIORS = { parlour: 1, barn: 1, birthroom: 1, office: 1, fishhouse: 1, langohouse: 1, husmandshus: 1, storstue: 1 };  // cutaway houses
   function walkline() {
-    // World px. Landscape: the ground sits 12 px above the control bar.
-    // Portrait: outdoors a little below the middle, with the foreground
-    // underneath; a cutaway house (chimney tops up to 119 px above the
-    // floor, foundation 15 px below) is centred in the view.
-    if (!PORTRAIT) return WH - 12;
-    const room = game && game.sc && game.sc.room;
-    if (room === 'archive') return Math.floor(WH * 0.72);
-    return INTERIORS[room] ? Math.floor(WH / 2 + 52) : Math.floor(WH * 0.62);
+    // World px. The ground sits 12 px above the control bar.
+    return WH - 12;
   }
   function titleLine() {
     const base = LOGH - 20;
@@ -1227,28 +1205,6 @@
       setFont(FONT_SMALL);
       if (ui.measureText(hint).width < pr - pl) text(hint, (pl + pr) / 2, gy + 6, FONT_SMALL, '#6a6478', 'center');
     }
-  }
-
-  /* ================= orientation choice (touch, first start) ================= */
-  function drawOrient() {
-    ctx.fillStyle = '#0d0b14'; ctx.fillRect(0, 0, LOGW, LOGH);
-    diamond(Math.round(LOGW / 2), 16, 3, '#c9a227');
-    text(tr('orientTitle'), LOGW / 2, 26, FONT_HEAD, '#f4d67c', 'center');
-    text(tr('orientHint'), LOGW / 2, 40, FONT_SMALL, '#9a92a8', 'center');
-    buttons = [];
-    const bw = Math.min(110, Math.floor((LOGW - 36) / 2)), bh = 92;
-    const y = Math.max(56, Math.round(LOGH / 2 - bh / 2));
-    [['landscape', tr('landscape'), 44, 26], ['portrait', tr('portrait'), 26, 44]].forEach(([o, label, pw, ph], i) => {
-      const x = i === 0 ? Math.round(LOGW / 2 - bw - 6) : Math.round(LOGW / 2 + 6);
-      panel(x, y, bw, bh, '#181426', '#c9a227');
-      const px = Math.round(x + bw / 2 - pw / 2), py = Math.round(y + 8 + (48 - ph) / 2);
-      ctx.fillStyle = '#d8d0c0'; ctx.fillRect(px, py, pw, ph);
-      ctx.fillStyle = '#2a3a5a'; ctx.fillRect(px + 2, py + 2, pw - 4, ph - 4);
-      ctx.fillStyle = '#f4d67c'; ctx.fillRect(px + Math.floor(pw / 2) - 2, py + ph - 8, 4, 4);
-      text(label, x + bw / 2, y + bh - 20, FONT_HEAD, '#f2ead4', 'center');
-      buttons.push({ x, y, w: bw, h: bh, fn: () => chooseOrient(o) });
-    });
-    drawVignette();
   }
 
   /* ================= draw: screens ================= */
@@ -1932,7 +1888,6 @@
     if (mode === 'boot') drawBoot();
     else if (mode === 'title') drawTitle();
     else if (mode === 'select') drawSelect();
-    else if (mode === 'orient') drawOrient();
     else if (mode === 'card' || mode === 'epilogue') drawCard();
     else if (mode === 'play') drawPlay();
     else if (mode === 'ending') drawCard();
@@ -1959,13 +1914,15 @@
     goto: (id, x) => (game ? enterScene(id, x) : false),
     use: () => interactNearest(),
     near: () => { const s = nearestSpot(); return s ? s.id : null; },
-    orient: (o) => chooseOrient(o),
+    // Kept for older test scripts: orientation is always landscape now, so
+    // this only steps past the title screen.
+    orient: () => { if (mode === 'title') leaveTitle(); },
     actors: () => (game ? game.spots.filter(s => s.type === 'npc').map(s => ({ id: s.id, x: Math.round(s.x), face: s.actor.face, moving: s.actor.moving })) : []),
     critters: () => (game ? game.critters.map(c => ({ type: c.type, x: Math.round(c.x) })) : []),
     enter: (i) => { if (CHAPTERS[i]) beginPlay(CHAPTERS[i]); },
     warp: (x) => { if (game) { game.player.x = clamp(x, 24, game.ww - 24); game.player.tx = game.player.x; } },
     atlas: () => ({ ready: AT.ready, n: AT.n, fw: AT.fw, fh: AT.fh }),
-    view: () => ({ w: LOGW, h: LOGH, scale: SCALE, wl: walkline(), touch: TOUCH, ws: WS, ww: WW, wh: WH, ctrl: CTRL, rot: ROT, portrait: PORTRAIT }),
+    view: () => ({ w: LOGW, h: LOGH, scale: SCALE, wl: walkline(), touch: TOUCH, ws: WS, ww: WW, wh: WH, ctrl: CTRL, rot: ROT, portrait: false }),
     spots: () => (game ? game.spots.map(s => ({ id: s.id, type: s.type, kind: s.kind, x: Math.round(s.x), seen: !!game.seen[s.id] })) : []),
     buttons: () => buttons.map(b => ({ x: b.x, y: b.y, w: b.w, h: b.h, hold: b.hold || null })),
     dialog: () => (dlg ? { who: dlg.who, i: dlg.i, n: dlg.lines.length } : null),

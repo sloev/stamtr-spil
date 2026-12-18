@@ -116,6 +116,9 @@ tools/
 ```
 
 - Save: `localStorage` key `spor-adventure-v2` (versioned, no accounts).
-- Scaling: uniform integer device-pixel scale; letterboxed centered canvas;
-  tested at 1280×720, 1920×1080 and 360×800 (portrait).
-- Debug/test hook: `window.SPOR_DEBUG` (mode, dialog index, puzzle state, save).
+- Scaling: uniform integer device-pixel scale; letterboxed centered canvas.
+  Landscape only — on touch devices held portrait (where the OS cannot lock
+  the orientation) the stage itself rotates 90°. Tested at 1280×720 and 1920×1080.
+- Debug/test hooks: query params `?touch` (force touch UI), `?nofs` (never
+  request fullscreen) and the secret `?all_completed` (every chapter selectable,
+  for testing); plus `window.SPOR_DEBUG` (mode, dialog index, puzzle state, save).
