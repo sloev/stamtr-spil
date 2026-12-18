@@ -129,10 +129,11 @@ function tileStove(ctx, V, wx) {
   hear(V, 'stove', wx, 10);
   const x = X(V, wx) - 9, wl = V.wl;
   if (!inView(V, x, 18)) return;
-  band(ctx, x + 6, 6, 6, wl - 50, '#2a2420');
-  band(ctx, x, wl - 46, 18, 46, '#d8d4c4');
-  for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) band(ctx, x + 1 + c * 6, wl - 45 + r * 7, 5, 6, (r + c) & 1 ? '#5a8a7a' : '#6a9a8a');
-  band(ctx, x - 1, wl - 48, 20, 3, '#bab6a6');
+  const sh = Math.min(46, wl - 15), rows = Math.floor((sh - 4) / 7);   // a kakkelovn about 1.4x a person
+  band(ctx, x + 6, 6, 6, wl - sh - 8, '#2a2420');
+  band(ctx, x, wl - sh, 18, sh, '#d8d4c4');
+  for (let r = 0; r < rows; r++) for (let c = 0; c < 3; c++) band(ctx, x + 1 + c * 6, wl - sh + 1 + r * 7, 5, 6, (r + c) & 1 ? '#5a8a7a' : '#6a9a8a');
+  band(ctx, x - 1, wl - sh - 2, 20, 3, '#bab6a6');
   band(ctx, x + 5, wl - 14, 8, 7, '#1a1410');
   const f = flicker(V, 1.3);
   floorLight(ctx, V, x + 9, 22 + Math.round(f * 2), '#f2a03a');
@@ -262,17 +263,17 @@ export const INTERIORS = {
     walls(ctx, V, { wall: '#c8b890', wallD: '#b8a67c', dots: '#9a8a64', beam: '#4a3426', panel: '#6a4a32', panelD: '#4e3624', floor: '#6a4a34', floorD: '#55392a', base: '#3a281c', stripe: 10 });
     const wl = V.wl;
     doorway(ctx, V, 30, '#e89a5a');
-    windowAt(ctx, V, 80, wl - 64, 22, 20, 'dusk');
-    frame(ctx, V, 122, wl - 60, 12, 14, '#4a3a30');
-    band(ctx, X(V, 122) - 2, wl - 56, 4, 5, '#c8a888');
+    windowAt(ctx, V, 80, wl - 36, 22, 20, 'dusk');
+    frame(ctx, V, 122, wl - 32, 12, 14, '#4a3a30');
+    band(ctx, X(V, 122) - 2, wl - 28, 4, 5, '#c8a888');
     tileStove(ctx, V, 160);
     const tx = table(ctx, V, 220, 34, 14);
     band(ctx, tx + 4, wl - 15, 8, 1, '#f0e8d4'); band(ctx, tx + 6, wl - 16, 7, 1, '#e8e0c8');
     oilLamp(ctx, V, tx + 24, wl - 17, 2.2);
     const cx = X(V, 248);
     band(ctx, cx, wl - 22, 2, 22, '#4a3020'); band(ctx, cx, wl - 10, 9, 2, '#6a4630'); band(ctx, cx + 7, wl - 10, 2, 10, '#4a3020');
-    wallClock(ctx, V, 275, wl - 66);
-    plateRack(ctx, V, 104, wl - 72, ['#e8e0d0', '#4a6a9a', '#e8e0d0']);
+    wallClock(ctx, V, 275, wl - 38);
+    plateRack(ctx, V, 104, wl - 40, ['#e8e0d0', '#4a6a9a', '#e8e0d0']);
     roomEnds(ctx, V);
   },
   barn(ctx, V) {
@@ -316,7 +317,7 @@ export const INTERIORS = {
     // washstand with basin and jug
     const wx = table(ctx, V, 78, 18, 16);
     band(ctx, wx + 2, wl - 18, 10, 2, '#e8e8f0'); band(ctx, wx + 12, wl - 23, 4, 7, '#d8e0e8');
-    frame(ctx, V, 78, wl - 52, 10, 14, '#8a98a8');
+    frame(ctx, V, 78, wl - 38, 10, 14, '#8a98a8');
     // bed with a patchwork quilt
     const bx = X(V, 112);
     if (inView(V, bx, 56)) {
@@ -334,11 +335,11 @@ export const INTERIORS = {
       band(ctx, cx + 6, wl - 16 - rock, 3, 6, '#7a5638');
     }
     const hs = X(V, 140);   // a hanging shelf over the bed: a hymn book and a candlestick
-    band(ctx, hs - 10, wl - 52, 20, 2, '#5a3a24'); band(ctx, hs - 9, wl - 50, 1, 3, '#5a3a24'); band(ctx, hs + 8, wl - 50, 1, 3, '#5a3a24');
-    band(ctx, hs - 7, wl - 57, 5, 5, '#3a2a2a'); band(ctx, hs - 7, wl - 57, 5, 1, '#c9a227'); band(ctx, hs + 3, wl - 57, 2, 5, '#f0ece0'); band(ctx, hs + 2, wl - 53, 4, 1, '#c9a227');
+    band(ctx, hs - 10, wl - 36, 20, 2, '#5a3a24'); band(ctx, hs - 9, wl - 34, 1, 3, '#5a3a24'); band(ctx, hs + 8, wl - 34, 1, 3, '#5a3a24');
+    band(ctx, hs - 7, wl - 41, 5, 5, '#3a2a2a'); band(ctx, hs - 7, wl - 41, 5, 1, '#c9a227'); band(ctx, hs + 3, wl - 41, 2, 5, '#f0ece0'); band(ctx, hs + 2, wl - 37, 4, 1, '#c9a227');
     const lx = table(ctx, V, 228, 14, 18);
     oilLamp(ctx, V, lx + 7, wl - 19, 0.7);
-    windowAt(ctx, V, 256, wl - 62, 20, 22, 'snow');
+    windowAt(ctx, V, 256, wl - 34, 20, 22, 'snow');
     ctx.save(); ctx.globalAlpha = 0.07 + 0.02 * flicker(V, 0.7); ctx.fillStyle = '#ffb860'; ctx.fillRect(0, 0, V.w, V.h); ctx.restore();
     roomEnds(ctx, V);
   },
@@ -348,19 +349,19 @@ export const INTERIORS = {
     const wl = V.wl;
     doorway(ctx, V, 30, OL.door || '#5a5a7e');
     ironStove(ctx, V, 72);
-    wallClock(ctx, V, 108, wl - 66);
+    wallClock(ctx, V, 108, wl - 42);
     // wall calendar (or a theme wall-piece in its place)
     const kw = pixelTextWidth('JANUAR') + 6, kx = X(V, 140) - (kw >> 1);
     if (inView(V, kx, kw)) {
       if (OL.board) {   // a cork notice board with pinned papers
-        band(ctx, kx - 2, wl - 66, kw + 4, 30, '#6a4a32');
-        band(ctx, kx, wl - 64, kw, 26, '#a8865e');
-        band(ctx, kx + 2, wl - 60, 10, 8, '#e8e0cc'); band(ctx, kx + 14, wl - 56, 12, 10, '#e2d8c0');
-        band(ctx, kx + 6, wl - 58, 6, 1, '#8a7a5a'); band(ctx, kx + 16, wl - 52, 8, 1, '#8a7a5a');
+        band(ctx, kx - 2, wl - 42, kw + 4, 30, '#6a4a32');
+        band(ctx, kx, wl - 40, kw, 26, '#a8865e');
+        band(ctx, kx + 2, wl - 36, 10, 8, '#e8e0cc'); band(ctx, kx + 14, wl - 32, 12, 10, '#e2d8c0');
+        band(ctx, kx + 6, wl - 34, 6, 1, '#8a7a5a'); band(ctx, kx + 16, wl - 28, 8, 1, '#8a7a5a');
       } else {
-        band(ctx, kx, wl - 64, kw, 26, '#e8e0cc'); band(ctx, kx, wl - 64, kw, 8, '#a83a30');
-        pixelText(ctx, 'JANUAR', kx + 3, wl - 63, '#f4ead4');
-        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) band(ctx, kx + 3 + c * 4, wl - 53 + r * 4, 3, 2, r === 1 && c === 3 ? '#a83a30' : '#8a8274');
+        band(ctx, kx, wl - 40, kw, 26, '#e8e0cc'); band(ctx, kx, wl - 40, kw, 8, '#a83a30');
+        pixelText(ctx, 'JANUAR', kx + 3, wl - 39, '#f4ead4');
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) band(ctx, kx + 3 + c * 4, wl - 29 + r * 4, 3, 2, r === 1 && c === 3 ? '#a83a30' : '#8a8274');
       }
     }
     // standing desk where the register lies open
@@ -379,8 +380,8 @@ export const INTERIORS = {
         band(ctx, dx - 8, wl - 26, 16, 3, '#c8d4dc'); band(ctx, dx - 5, wl - 25, 10, 1, '#4e6a8a');
       }
     }
-    ledgers(ctx, V, 218, wl - 74, 72, 3, 9);
-    windowAt(ctx, V, 300, wl - 64, 20, 22, OL.winKind || 'snow');
+    ledgers(ctx, V, 218, wl - 44, 72, 2, 9);
+    windowAt(ctx, V, 300, wl - 40, 20, 22, OL.winKind || 'snow');
     // ---- signature props per office theme ----
     if (OL.fan) {   // a slow ceiling fan, St. Croix
       const fx = X(V, 200); if (inView(V, fx - 20, 40)) {
@@ -419,10 +420,10 @@ export const INTERIORS = {
     }
     if (OL.mapRack) {   // a tube rack with rolled maps, the drawing office
       const mx = X(V, 260); if (inView(V, mx - 6, 40)) {
-        band(ctx, mx, wl - 52, 3, 52, '#4e3e30'); band(ctx, mx + 28, wl - 52, 3, 52, '#443628');
+        band(ctx, mx, wl - 44, 3, 44, '#4e3e30'); band(ctx, mx + 28, wl - 44, 3, 44, '#443628');
         for (let i = 0; i < 4; i++) {
-          band(ctx, mx + 3, wl - 46 + i * 9, 25, 2, i % 2 ? '#c8d4dc' : '#b8c0cc');
-          band(ctx, mx + 3, wl - 44 + i * 9, 25, 2, i % 2 ? '#a8b4c0' : '#98a4b0');
+          band(ctx, mx + 3, wl - 38 + i * 9, 25, 2, i % 2 ? '#c8d4dc' : '#b8c0cc');
+          band(ctx, mx + 3, wl - 36 + i * 9, 25, 2, i % 2 ? '#a8b4c0' : '#98a4b0');
         }
       }
     }
@@ -433,14 +434,14 @@ export const INTERIORS = {
     walls(ctx, V, { wall: '#e4ddcc', wallD: '#d4ccb8', beam: '#4a3a2c', panel: '#4a6a86', panelD: '#3a5672', floor: '#9a8a6e', floorD: '#86765c', base: '#3a3028', stripe: 14 });
     const wl = V.wl;
     doorway(ctx, V, 30, '#c2d8e0');
-    windowAt(ctx, V, 78, wl - 62, 22, 18, 'sea');
+    windowAt(ctx, V, 78, wl - 36, 22, 18, 'sea');
     // shelf of shallow milk pans, the cream settling
     const sx = X(V, 108);
     if (inView(V, sx, 64)) {
-      band(ctx, sx, wl - 46, 62, 2, '#6a4a32'); band(ctx, sx, wl - 30, 62, 2, '#6a4a32');
+      band(ctx, sx, wl - 38, 62, 2, '#6a4a32'); band(ctx, sx, wl - 22, 62, 2, '#6a4a32');
       for (let i = 0; i < 4; i++) {
-        band(ctx, sx + 2 + i * 15, wl - 50, 13, 4, '#a8b0b8'); band(ctx, sx + 3 + i * 15, wl - 50, 11, 1, '#f4efd8');
-        band(ctx, sx + 3 + i * 15, wl - 34, 11, 4, '#b8a088'); band(ctx, sx + 4 + i * 15, wl - 34, 9, 1, '#d8c0a0');
+        band(ctx, sx + 2 + i * 15, wl - 42, 13, 4, '#a8b0b8'); band(ctx, sx + 3 + i * 15, wl - 42, 11, 1, '#f4efd8');
+        band(ctx, sx + 3 + i * 15, wl - 26, 11, 4, '#b8a088'); band(ctx, sx + 4 + i * 15, wl - 26, 9, 1, '#d8c0a0');
       }
     }
     // butter churn with its dasher going up and down
@@ -456,8 +457,8 @@ export const INTERIORS = {
     band(ctx, tx + 5, wl - 16, 12, 2, '#f0e8d4'); band(ctx, tx + 11, wl - 16, 1, 2, '#6a5a3e');
     band(ctx, tx + 6, wl - 15, 4, 1, '#3a3028'); band(ctx, tx + 20, wl - 18, 3, 4, '#1e1e2a');
     const pr = X(V, 236);   // copper pans hanging over the table
-    band(ctx, pr - 16, wl - 66, 32, 2, '#4a3a2c');
-    [-12, -2, 8].forEach((o, i) => { band(ctx, pr + o + 3, wl - 64, 1, 4, '#3a2a1c'); band(ctx, pr + o, wl - 60 + i, 7 - i, 6 - i, '#b8683a'); band(ctx, pr + o + 1, wl - 59 + i, 2, 2, '#e8a06a'); });
+    band(ctx, pr - 16, wl - 40, 32, 2, '#4a3a2c');
+    [-12, -2, 8].forEach((o, i) => { band(ctx, pr + o + 3, wl - 38, 1, 4, '#3a2a1c'); band(ctx, pr + o, wl - 34 + i, 7 - i, 6 - i, '#b8683a'); band(ctx, pr + o + 1, wl - 33 + i, 2, 2, '#e8a06a'); });
     ironStove(ctx, V, 276);
     roomEnds(ctx, V);
   },
@@ -471,26 +472,26 @@ export const INTERIORS = {
     hear(V, 'fire', 82, 18, 0.7);
     const hx = X(V, 82);
     if (inView(V, hx - 16, 32)) {
-      band(ctx, hx - 14, wl - 54, 28, 8, '#8a5a44'); band(ctx, hx - 10, wl - 70, 20, 16, '#9a6a52');
+      band(ctx, hx - 14, wl - 36, 28, 5, '#8a5a44'); band(ctx, hx - 10, wl - 40, 20, 4, '#9a6a52');
       band(ctx, hx - 14, wl - 14, 28, 14, '#8a5a44');
       for (let r = 0; r < 14; r += 3) band(ctx, hx - 14, wl - 14 + r, 28, 1, '#6a4434');
-      band(ctx, hx - 10, wl - 46, 20, 32, '#1e1612');
+      band(ctx, hx - 10, wl - 31, 20, 17, '#1e1612');
       const f = flicker(V, 2.7);
       band(ctx, hx - 6, wl - 20, 12, 5, f > 0.5 ? '#f2a03a' : '#d86a2a'); band(ctx, hx - 3, wl - 23, 6, 3, '#f8d070');
-      band(ctx, hx, wl - 44, 1, 14, '#2a2420');
+      band(ctx, hx, wl - 31, 1, 1, '#2a2420');
       band(ctx, hx - 5, wl - 30, 11, 7, '#2a2830'); band(ctx, hx - 6, wl - 30, 13, 1, '#3a3840');
       ctx.save(); ctx.globalAlpha = 0.4;
-      band(ctx, hx - 2 + Math.round(Math.sin(V.t * 2)), wl - 36 - (Math.floor(V.t * 3) % 6), 2, 2, '#d8d4cc'); ctx.restore();
+      band(ctx, hx - 2 + Math.round(Math.sin(V.t * 2)), wl - 29 - (Math.floor(V.t * 3) % 3), 2, 2, '#d8d4cc'); ctx.restore();
       glow(ctx, hx, wl - 18, 18 + f * 3, '#f2a03a', 0.14);
       floorLight(ctx, V, hx, 30 + Math.round(f * 3), '#f2a03a');
     }
     // alcove bed behind a checked curtain
     const ax = X(V, 120);
     if (inView(V, ax, 52)) {
-      band(ctx, ax, wl - 50, 50, 50, '#3a2c20'); band(ctx, ax + 3, wl - 46, 44, 30, '#1e1612');
+      band(ctx, ax, wl - 40, 50, 40, '#3a2c20'); band(ctx, ax + 3, wl - 36, 44, 20, '#1e1612');
       band(ctx, ax + 6, wl - 24, 38, 6, '#d8d0bc'); band(ctx, ax + 8, wl - 28, 9, 4, '#ece6d8');
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 9; j++) if ((i + j) & 1) band(ctx, ax + 3 + i * 3, wl - 46 + j * 4, 3, 4, '#5a6a8a');
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 9; j++) if (!((i + j) & 1)) band(ctx, ax + 3 + i * 3, wl - 46 + j * 4, 3, 4, '#c8c0b0');
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) if ((i + j) & 1) band(ctx, ax + 3 + i * 3, wl - 36 + j * 4, 3, 4, '#5a6a8a');
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) if (!((i + j) & 1)) band(ctx, ax + 3 + i * 3, wl - 36 + j * 4, 3, 4, '#c8c0b0');
       band(ctx, ax, wl - 16, 50, 3, '#4a3828');
     }
     // spinning wheel, turning slowly
@@ -508,7 +509,7 @@ export const INTERIORS = {
       band(ctx, wx - 12, wl - 8, 26, 3, '#6a4a30'); band(ctx, wx - 10, wl - 5, 2, 5, '#4a3020'); band(ctx, wx + 10, wl - 5, 2, 5, '#4a3020');
       band(ctx, wx + 10, wl - 18, 2, 10, '#6a4a30'); band(ctx, wx + 9, wl - 21, 4, 4, '#e8e0cc');
     }
-    windowAt(ctx, V, 236, wl - 58, 18, 16, 'grey');
+    windowAt(ctx, V, 236, wl - 34, 18, 16, 'grey');
     roomEnds(ctx, V);
   },
   // Dalsgård: the best room, laid for the silver wedding in summer 1895.
@@ -516,15 +517,15 @@ export const INTERIORS = {
     walls(ctx, V, { wall: '#a8b48c', wallD: '#98a47c', dots: '#c8c890', beam: '#4a3a2c', panel: '#5a4636', panelD: '#44342a', floor: '#7a5a3a', floorD: '#664a30', base: '#3a2a1e', stripe: 10 });
     const wl = V.wl;
     doorway(ctx, V, 30, '#f2e0a0');
-    windowAt(ctx, V, 72, wl - 64, 22, 22, 'summer');
+    windowAt(ctx, V, 72, wl - 36, 22, 22, 'summer');
     // beech-leaf garland along the beam for the silver wedding
     for (let wx = 100; wx < 250; wx += 4) {
       const x = X(V, wx), sag = Math.round(Math.sin((wx - 100) / 150 * Math.PI * 3) * 3 + 3);
       band(ctx, x, 9 + Math.abs(sag), 3, 2, (wx >> 2) & 1 ? '#4e7a3a' : '#6a9a4a');
       if (wx % 24 === 0) band(ctx, x + 1, 12 + Math.abs(sag), 1, 2, '#d8d8e0');
     }
-    frame(ctx, V, 128, wl - 60, 16, 20, '#6a7a8a');  // a mirror
-    band(ctx, X(V, 128) - 5, wl - 57, 2, 6, '#c8d4e0');
+    frame(ctx, V, 128, wl - 36, 16, 20, '#6a7a8a');  // a mirror
+    band(ctx, X(V, 128) - 5, wl - 33, 2, 6, '#c8d4e0');
     // the long table with a white cloth, cake, candles and the photograph
     const tx = table(ctx, V, 180, 64, 16);
     if (inView(V, tx, 64)) {
@@ -544,7 +545,7 @@ export const INTERIORS = {
       band(ctx, x, wl - 24, 2, 24, '#4a3020'); band(ctx, x, wl - 11, 9, 2, '#6a4630'); band(ctx, x + 7, wl - 11, 2, 11, '#4a3020');
     });
     tileStove(ctx, V, 262);
-    wallClock(ctx, V, 296, wl - 66);
+    wallClock(ctx, V, 296, wl - 38);
     ctx.save(); ctx.globalAlpha = 0.06; ctx.fillStyle = '#fff0c0'; ctx.fillRect(0, 0, V.w, V.h); ctx.restore();
     roomEnds(ctx, V);
   },
@@ -552,7 +553,7 @@ export const INTERIORS = {
     walls(ctx, V, { wall: '#6a5a48', wallD: '#584a3a', beam: '#3a2e24', floor: '#5a4a3a', floorD: '#4a3c2e', base: '#342a20', stripe: 7 });
     const wl = V.wl;
     doorway(ctx, V, 30, '#c2d8e0');
-    windowAt(ctx, V, 84, wl - 60, 22, 18, 'sea');
+    windowAt(ctx, V, 84, wl - 34, 22, 18, 'sea');
     // nets hanging from the beam, swaying a little
     const nx = X(V, 112), sway = Math.round(Math.sin(V.t * 0.9) * 1);
     if (inView(V, nx, 60)) {
@@ -571,9 +572,9 @@ export const INTERIORS = {
     // oilskins on pegs
     const ox = X(V, 210);
     if (inView(V, ox - 4, 26)) {
-      band(ctx, ox - 4, wl - 64, 26, 2, '#3a2e24');
-      band(ctx, ox, wl - 62, 9, 24, '#d8b030'); band(ctx, ox + 1, wl - 62, 7, 2, '#b89020');
-      band(ctx, ox + 13, wl - 62, 8, 5, '#d8b030'); band(ctx, ox + 12, wl - 58, 10, 1, '#b89020');
+      band(ctx, ox - 4, wl - 40, 26, 2, '#3a2e24');
+      band(ctx, ox, wl - 38, 9, 24, '#d8b030'); band(ctx, ox + 1, wl - 38, 7, 2, '#b89020');
+      band(ctx, ox + 13, wl - 38, 8, 5, '#d8b030'); band(ctx, ox + 12, wl - 34, 10, 1, '#b89020');
     }
     ironStove(ctx, V, 244);
     const kx = X(V, 244);

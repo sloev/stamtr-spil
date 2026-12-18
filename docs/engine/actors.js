@@ -25,7 +25,8 @@ export function mkActor(n) {
   return {
     n, x: n.x, home: n.x, face: n.face || -1, moving: false, talk: false, walkDist: 0,
     anim: null, step: -1, until: S.T + 1 + Math.random() * 2, target: null,
-    blinkAt: S.T + 1 + Math.random() * 3, seed: Math.random() * 6, cols: npcColors(n)
+    blinkAt: S.T + 1 + Math.random() * 3, seed: Math.random() * 6, cols: npcColors(n),
+    frames: SPR.dressed ? SPR.dressed(n.base, SPR.wearFor(n)) : null
   };
 }
 function nextStep(a) {

@@ -34,7 +34,7 @@ export const B = {
     plinth: { kind: 'stone', h: 5 },
     roof: { kind: 'thatch', shape: 'hip', h: 34, c: '#8a7448', d: '#6a5634', l: '#b09a68', ridge: '#4a3e28', over: 7, sink: 3 },
     winStyle: { frame: '#2a2420', glass: '#1e1a16', cols: 2, rows: 1 },
-    win: [{ x: 6, y: 16, w: 8, h: 6, arch: true }, { x: 78, y: 16, w: 8, h: 6, arch: true }],
+    win: [{ x: 6, y: 14, w: 8, h: 6, arch: true }, { x: 78, y: 14, w: 8, h: 6, arch: true }],
     door: { x: 45, w: 30, h: 28, kind: 'gate', c: '#5a3e28', l: '#6a4c34', d: '#3a2818', frame: '#2a2420', ajar: true },
     dormers: [{ kind: 'hoist', x: 45, w: 16, h: 12, c: '#4a3426' }],
     smoke: false,
@@ -111,21 +111,21 @@ export const B = {
   // town house — oxblood-painted panelling with white corner boards and
   // frames, a steep tile roof, and worn steps up to the door (x 240).
   tonsbergTrek: {
-    w: 92, h: 40,
+    w: 92, h: 52,
     wall: { kind: 'boards', c: '#7a3a2e', d: '#5e2c22', l: '#8e4838' },
     plinth: { kind: 'granite', h: 6 },
     roof: { kind: 'tile', shape: 'gable', h: 26, c: '#5a3a30', d: '#422a22', l: '#6e4a3c', moss: '#5a6a4a', over: 4 },
     winStyle: { frame: WHITE_FR, cols: 2, rows: 3 },
-    win: [{ x: 8, y: 6, w: 10, h: 13 }, { x: 22, y: 6, w: 10, h: 13 }, { x: 41, y: 6, w: 10, h: 11 }, { x: 60, y: 6, w: 10, h: 13 }, { x: 74, y: 6, w: 10, h: 13 },
-      { x: 8, y: 24, w: 10, h: 12 }, { x: 22, y: 24, w: 10, h: 12 }, { x: 60, y: 24, w: 10, h: 12 }, { x: 74, y: 24, w: 10, h: 12 }],
-    door: { x: 44, w: 12, h: 22, kind: 'panel', c: '#2e4a5a', l: '#3e5e6e', frame: WHITE_FR, steps: 3 },
+    win: [{ x: 8, y: 8, w: 10, h: 13 }, { x: 22, y: 8, w: 10, h: 13 }, { x: 41, y: 8, w: 10, h: 11 }, { x: 60, y: 8, w: 10, h: 13 }, { x: 74, y: 8, w: 10, h: 13 },
+      { x: 8, y: 28, w: 10, h: 11 }, { x: 22, y: 28, w: 10, h: 11 }, { x: 60, y: 28, w: 10, h: 11 }, { x: 74, y: 28, w: 10, h: 11 }],
+    door: { x: 44, w: 12, h: 28, kind: 'panel', c: '#2e4a5a', l: '#3e5e6e', frame: WHITE_FR, steps: 3 },
     chim: [{ x: 30, kind: 'brick', c: '#6a4a3c', d: '#4c3428', h: 7 }, { x: 64, kind: 'brick', c: '#6a4a3c', d: '#4c3428', h: 7 }],
     smoke: false,
     front(ctx, V, x, wallY) {
-      band(ctx, x, wallY, 3, 40, WHITE_FR); band(ctx, x + 89, wallY, 3, 40, WHITE_FR);   // corner boards
-      band(ctx, x, wallY + 20, 36, 2, WHITE_FR); band(ctx, x + 52, wallY + 20, 40, 2, WHITE_FR);   // storey band, broken by the door
+      band(ctx, x, wallY, 3, 52, WHITE_FR); band(ctx, x + 89, wallY, 3, 52, WHITE_FR);   // corner boards
+      band(ctx, x, wallY + 24, 37, 2, WHITE_FR); band(ctx, x + 51, wallY + 24, 41, 2, WHITE_FR);   // storey band, broken by the door
       band(ctx, x, wallY, 92, 2, '#e8e2d2');       // eaves board
-      band(ctx, x + 39, wallY + 3, 14, 2, '#e8e2d2'); band(ctx, x + 44, wallY + 2, 5, 1, '#c8a040');   // crowned door pediment
+      band(ctx, x + 39, wallY + 21, 14, 2, '#e8e2d2'); band(ctx, x + 44, wallY + 20, 5, 1, '#c8a040');   // crowned door pediment
     }
   },
   // Langø: a limewashed longhouse under a hipped thatch with an eyebrow
@@ -169,7 +169,7 @@ export const B = {
     plinth: { kind: 'stone', h: 5 },
     roof: { kind: 'thatch', shape: 'halfhip', h: 28, c: '#8a7448', d: '#6a5634', l: '#a89060', ridge: '#4a3e28' },
     winStyle: { frame: WHITE_FR, cols: 3, rows: 2 },
-    win: [{ x: 6, y: 13, w: 11, h: 10 }, { x: 22, y: 13, w: 11, h: 10 }, { x: 62, y: 13, w: 11, h: 10 }, { x: 76, y: 13, w: 11, h: 10 }],
+    win: [{ x: 6, y: 11, w: 11, h: 10 }, { x: 22, y: 11, w: 11, h: 10 }, { x: 62, y: 11, w: 11, h: 10 }, { x: 76, y: 11, w: 11, h: 10 }],
     door: { x: 47, w: 11, h: 23, kind: 'plank', c: '#4a5a6a', l: '#5a6a7a', frame: '#6a3e28' },
     chim: [{ x: 32, kind: 'brick', c: '#8a4434', d: '#6a3024', h: 7 }],
     front(ctx, V, x, wallY, wl) { bench(ctx, x + 60, wl, 12); bucket(ctx, x + 36, wl); breadOven(ctx, x + 90, wl, '#d8b468', '#a8884a'); woodpile(ctx, x + 102, wl, 14, 4); }
@@ -229,7 +229,7 @@ export const B = {
     plinth: { kind: 'stone', h: 5 },
     roof: { kind: 'thatch', shape: 'hip', h: 30, c: '#8a7448', d: '#6a5634', l: '#a8905c', ridge: '#4a3e28', over: 7, sink: 3 },
     winStyle: { frame: '#2e2820', glass: '#1e1a16', cols: 2, rows: 1 },
-    win: [{ x: 10, y: 14, w: 8, h: 6, arch: true }, { x: 78, y: 14, w: 8, h: 6, arch: true }],
+    win: [{ x: 10, y: 13, w: 8, h: 6, arch: true }, { x: 78, y: 13, w: 8, h: 6, arch: true }],
     door: { x: 48, w: 26, h: 26, kind: 'gate', c: '#4a3626', l: '#5e4a34', d: '#322518', frame: '#2e2820', arch: '#8a5a44' },
     dormers: [{ kind: 'hoist', x: 48, w: 14, h: 11, c: '#4a3626' }],
     smoke: false,
@@ -261,7 +261,7 @@ export const B = {
     plinth: { kind: 'stone', h: 4 },
     roof: { kind: 'felt', shape: 'halfhip', h: 18, c: '#4a4440', d: '#36322e', l: '#5a544e', over: 5 },
     winStyle: { frame: '#2c2620', cols: 2, rows: 1 },
-    win: [{ x: 8, y: 10, w: 10, h: 8, lit: true }, { x: 48, y: 10, w: 8, h: 8 }],
+    win: [{ x: 8, y: 7, w: 10, h: 8, lit: true }, { x: 48, y: 7, w: 8, h: 8 }],
     door: { x: 34, w: 24, h: 22, kind: 'gate', c: '#2e2820', l: '#3e362c', d: '#1e1a14', frame: '#2c2620', ajar: true },
     chim: [{ x: 58, kind: 'brick', c: '#8a4434', d: '#6a3024', h: 14, w: 5 }],
     smoke: true,
@@ -291,7 +291,7 @@ export const B = {
     plinth: { kind: 'stone', h: 5 },
     roof: { kind: 'thatch', shape: 'hip', h: 28, c: '#8a7448', d: '#6a5634', l: '#a8905c', ridge: '#4a3e28', over: 7, sink: 3 },
     winStyle: { frame: '#3e3226', glass: '#2a2620', cols: 2, rows: 1 },
-    win: [{ x: 12, y: 12, w: 8, h: 6, arch: true }, { x: 80, y: 12, w: 8, h: 6, arch: true }],
+    win: [{ x: 12, y: 11, w: 8, h: 6, arch: true }, { x: 80, y: 11, w: 8, h: 6, arch: true }],
     door: { x: 50, w: 24, h: 24, kind: 'gate', c: '#4a3a28', l: '#5e4e38', d: '#362a1c', frame: '#3e3226', ajar: true },
     dormers: [{ kind: 'hoist', x: 50, w: 14, h: 11, c: '#4a3a28' }],
     smoke: false
@@ -320,7 +320,7 @@ export const B = {
     plinth: { kind: 'stone', h: 5 },
     roof: { kind: 'thatch', shape: 'hip', h: 32, c: '#8a7448', d: '#6a5634', l: '#a8905c', ridge: '#4a3e28', over: 7, sink: 3 },
     winStyle: { frame: '#26201a', glass: '#1a1614', cols: 2, rows: 1 },
-    win: [{ x: 10, y: 14, w: 8, h: 6, arch: true }, { x: 80, y: 14, w: 8, h: 6, arch: true }],
+    win: [{ x: 10, y: 13, w: 8, h: 6, arch: true }, { x: 80, y: 13, w: 8, h: 6, arch: true }],
     door: { x: 49, w: 26, h: 26, kind: 'gate', c: '#3a2c20', l: '#4a3a2c', d: '#2a2016', frame: '#26201a', ajar: true },
     dormers: [{ kind: 'hoist', x: 49, w: 15, h: 12, c: '#3a2c20' }],
     smoke: false

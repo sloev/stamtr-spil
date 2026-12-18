@@ -29,19 +29,10 @@ assumed for chapters 08–15.
 
 ## Integration status
 
-These are first-pass production drafts, not final art approval. The chapter
-files on `main` (08–24) currently use the seven-chapter baseline bases
-(`woman`, `man`, `elder`) plus the player Johannes; none of the new bases is
-wired into the runtime yet. Assets are isolated here and do not alter the
-current runtime or its existing actor bases.
-
-To regenerate PNGs from all JSON sources, run:
-
-```sh
-python3 tools/render_npc_prompt_sheets.py assets/spritesheets/npc
-```
-
-When the period bases are brought into the runtime, wire the new bases into
-the actor generator, runtime actor palette/lookup, and chapter validation
-together (`ALLOWED_NPC_BASES` in `tools/build_chapters.py`). Do not add names
-to validation without engine support.
+Wired into the runtime in December 2026, redrawn at the game's 16x24 scale
+rather than imported from these 12x20 drafts: `tools/make_actors.py` has
+all nine as bases (`officer`, `tropic`, `gentry`, `lady`, `printer`,
+`foged`, `worker`, `jurist`, `frue`), `docs/sprites.js` lists them,
+`ALLOWED_NPC_BASES` in `tools/build_chapters.py` allows them, and the
+chapter NPCs they were drawn for use them. These sheets stay as the design
+reference. `tools/import_sheet.py` still converts a new 16x24 sheet.

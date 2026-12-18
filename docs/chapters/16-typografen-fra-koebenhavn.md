@@ -121,7 +121,7 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
   "npcs": [
     {
       "id": "joergen-anton",
-      "base": "man",
+      "base": "printer",
       "name": "Jørgen Anton Jørgensen",
       "x": 430,
       "look": { "hair": "#4a3a2a", "cloth": "#3a3e46", "accent": "#8a8a92", "boot": "#2a2622", "skin": "#e0b090" },
@@ -190,7 +190,7 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
     },
     {
       "id": "aage",
-      "base": "man",
+      "base": "printer",
       "name": "Aage Evald Oskar Jørgensen",
       "x": 540,
       "look": { "hair": "#2e2a26", "cloth": "#4a4438", "accent": "#6a6a5a", "boot": "#2a2622", "skin": "#dcab8a" },
@@ -575,7 +575,7 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
       "npcs": [
         {
           "id": "laerlingen-poul",
-          "base": "man",
+          "base": "printer",
           "name": "Lærlingen Poul",
           "x": 120,
           "look": { "hair": "#5a4630", "cloth": "#6a6458", "accent": "#8a8478", "boot": "#33281f", "skin": "#e0b090" },

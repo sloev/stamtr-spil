@@ -61,11 +61,10 @@ export function resize() {
   // with its chimney, ~102 px tall, still fits under the top bar); never
   // narrower than 200 px.
   const playDev = (S.LOGH - S.CTRL) * S.SCALE;
-  // Inside a cutaway house, the zoom steps out to >= 134 px so the whole
-  // house (chimney tops up to 119 px above the floor, floor and
-  // foundation 15 px below) fits.
+  // Inside a cutaway house, the zoom fits the whole house: 134 px for
+  // the barn with its hay loft, 104-110 px for the low dwellings.
   const cut = S.game && S.game.sc && INTERIORS[S.game.sc.room];
-  S.WS = Math.max(S.SCALE, Math.floor(playDev / (cut ? 134 : 116)));
+  S.WS = Math.max(S.SCALE, Math.floor(playDev / Math.max(cut || 0, 116)));   // never closer than outdoors
   while (S.WS > S.SCALE && vwD / S.WS < 200) S.WS--;
   S.WW = Math.ceil(S.LOGW * S.SCALE / S.WS);
   S.WH = Math.ceil(playDev / S.WS);

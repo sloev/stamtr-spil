@@ -129,7 +129,7 @@ has not yet been read.
   "npcs": [
     {
       "id": "eduard",
-      "base": "man",
+      "base": "tropic",
       "name": "Eduard Gedde",
       "x": 300,
       "look": {
@@ -185,7 +185,7 @@ has not yet been read.
     },
     {
       "id": "wilson",
-      "base": "man",
+      "base": "tropic",
       "name": "Entomolog C. E. Wilson",
       "x": 550,
       "look": {
@@ -281,7 +281,7 @@ has not yet been read.
     },
     {
       "id": "markarbejderen",
-      "base": "man",
+      "base": "worker",
       "name": "Markarbejderen",
       "x": 210,
       "look": {

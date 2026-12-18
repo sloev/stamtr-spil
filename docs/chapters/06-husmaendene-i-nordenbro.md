@@ -111,7 +111,7 @@ proof. Kresten's death year and place are also unfound.
   "npcs": [
     {
       "id": "kresten",
-      "base": "man",
+      "base": "worker",
       "name": "Kresten",
       "x": 150,
       "look": {

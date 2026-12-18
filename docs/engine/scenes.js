@@ -54,7 +54,8 @@ export function camTarget() {
 }
 
 /* ================= layout helpers ================= */
-export const INTERIORS = { parlour: 1, barn: 1, birthroom: 1, office: 1, fishhouse: 1, langohouse: 1, husmandshus: 1, storstue: 1 };  // cutaway houses
+// cutaway houses, with the world px each needs on screen: roof, room, floor and foundation
+export const INTERIORS = { parlour: 104, barn: 134, birthroom: 104, office: 110, fishhouse: 104, langohouse: 104, husmandshus: 104, storstue: 104 };
 export function walkline() {
   // World px. The ground sits 12 px above the control bar.
   return S.WH - 12;

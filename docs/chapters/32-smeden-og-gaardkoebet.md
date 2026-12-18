@@ -170,7 +170,7 @@ whether Dorthe and Maren ever came to Birkely.
     },
     {
       "id": "skriveren",
-      "base": "man",
+      "base": "jurist",
       "name": "Herredsfogedens skriver",
       "x": 480,
       "look": { "hair": "#c8bca8", "cloth": "#3a3a4a", "accent": "#5a5a6a", "boot": "#2a2a30", "skin": "#e8b088" },
@@ -201,7 +201,7 @@ whether Dorthe and Maren ever came to Birkely.
     },
     {
       "id": "herredsfogeden",
-      "base": "oldman",
+      "base": "foged",
       "name": "Herredsfogeden",
       "x": 550,
       "look": { "hair": "#9a9488", "cloth": "#2e3440", "accent": "#b09040", "boot": "#241f1c", "skin": "#e0b090" },
@@ -225,7 +225,7 @@ whether Dorthe and Maren ever came to Birkely.
     },
     {
       "id": "karlen-mikkel",
-      "base": "man",
+      "base": "worker",
       "name": "Karlen Mikkel",
       "x": 170,
       "look": { "hair": "#3a2e20", "cloth": "#5a5448", "accent": "#7a7468", "boot": "#33281f", "skin": "#d8a878" },

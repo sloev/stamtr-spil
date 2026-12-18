@@ -340,7 +340,7 @@ function dormer(ctx, V, x, wallY, yTop, P, D, seed) {
 // move down in proportion to their height on the wall (lower ones keep
 // their sill height, upper ones stay under the eaves), a lean-to grows too.
 const FIG_H = 24, DOOR_MIN = FIG_H + 4, GROWN = new WeakMap();
-function grown(P) {
+export function grown(P) {
   let g = GROWN.get(P);
   if (g) return g;
   const G = P.door ? Math.max(0, DOOR_MIN - (P.door.h || 0)) : 0;

@@ -86,8 +86,8 @@ export function drawPlay() {
   for (const s of S.game.spots) {
     if (s.type !== 'npc') continue;
     const a = s.actor, base = SPR.bases[a.n.base] || SPR.bases.man, f = actorFrame(a);
-    const fm = base.frames[f];
-    drawLit(V, a.x - cam - (fm.w >> 1), wl - fm.h, fm.w, fm.h, (ax, ay) => drawSpriteMap(base.frames[f], a.cols, f, ax, ay, a.face < 0), 'n' + S.game.ch.id + s.id + f + (a.face < 0));
+    const frs = a.frames || base.frames, fm = frs[f];
+    drawLit(V, a.x - cam - (fm.w >> 1), wl - fm.h, fm.w, fm.h, (ax, ay) => drawSpriteMap(fm, a.cols, f, ax, ay, a.face < 0), 'n' + S.game.ch.id + s.id + f + (a.face < 0));
   }
   // player — sprite-sheet atlas first, compiled pixel maps as fallback
   const IX = johannes.idx || { idle: 0, blink: 6, reach: 5, walk: SPR.johannes.walkFrames };

@@ -3,18 +3,18 @@ export const CRIT = {
   hen: {
     pal: { w: '#e8e0d0', W: '#b8ac98', r: '#c83a2a', k: '#1a1410', y: '#e0a030' },
     frames: {
-      idle: ['.....rr...', '....rww...', '....wwk...', '....wwy...', 'w...ww....', 'wW.wwwww..', '.Wwwwwwww.', '.WWwwwwww.', '..WWWWWw..', '...y..y...'],
-      walk: ['.....rr...', '....rww...', '....wwk...', '....wwy...', 'w...ww....', 'wW.wwwww..', '.Wwwwwwww.', '.WWwwwwww.', '..WWWWWw..', '..y....y..'],
-      peck: ['..........', '..........', '..........', 'w.....ww..', 'wW...wwww.', '.Wwwwwwwww', '.WWwwwwww.', '..WWWWww..', '...y..wwk.', '...y..wwy.']
+      idle: ['.....r..', '....wwky', 'w...wwr.', 'wW.wwww.', '.WWwwww.', '..WWWW..', '..y..y..'],
+      walk: ['.....r..', '....wwky', 'w...wwr.', 'wW.wwww.', '.WWwwww.', '..WWWW..', '.y....y.'],
+      peck: ['........', '........', 'w.......', 'wW.wwww.', '.WWwwwwr', '..WWWwwk', '..y..y.y']
     }
   },
   cat: {
     pal: { k: '#2a2430', K: '#3e3646', e: '#a8d04a' },
     frames: {
-      sit: ['.......kk.k.', '.......kkkkk', '.......kekkk', '.k.....KKkk.', 'kk...KKKKkk.', 'kk.KKKKKKkk.', '.kKKKKKKkk..', '..kkkkkkk...', '..k.k..k.k..'],
-      flick: ['.......kk.k.', '.k.....kkkkk', 'kk.....kekkk', 'kk....KKkk..', '.k..KKKKkk..', '...KKKKKkk..', '..KKKKKkk...', '..kkkkkkk...', '..k.k..k.k..'],
-      walk: ['...........k.', '..........kkk', '.k........kek', '.kk.....KKkkk', '..kkKKKKKKkk.', '..KKKKKKKKk..', '..kkkkkkkk...', '..k.k..k.k...', '..k.k..k.k...'],
-      walk2: ['...........k.', '..........kkk', '.k........kek', '.kk.....KKkkk', '..kkKKKKKKkk.', '..KKKKKKKKk..', '..kkkkkkkk...', '.k.k..k.k....', '.k..k..k..k..']
+      sit: ['.......k.k.', '.......kkk.', '.......kek.', '.k.....KKk.', 'kk..KKKKkk.', '.kKKKKKKkk.', '..kk.k.kk..'],
+      flick: ['.......k.k.', '.k.....kkk.', 'kk.....kek.', 'k......KKk.', '...KKKKKkk.', '..KKKKKKkk.', '..kk.k.kk..'],
+      walk: ['...........', '........k.k', '.k......kkk', 'k.......kek', '.kKKKKKKKk.', '..kkkkkkk..', '..k.k..k.k.'],
+      walk2: ['...........', '........k.k', '.k......kkk', 'k.......kek', '.kKKKKKKKk.', '..kkkkkkk..', '.k..k.k..k.']
     }
   },
   dog: {
@@ -28,18 +28,18 @@ export const CRIT = {
   cow: {
     pal: { w: '#a85a3c', W: '#84442e', b: '#7a3a26', p: '#d89a8a', k: '#141010', h: '#e4dcc4' },  // red Danish dairy cow
     frames: {
-      idle: ['...............hh...', '..............hbb...', '..............bbkb..', 'w.............bbb...', 'w.............bppp..', 'w..wwwwwwwwwbbb.....', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwww.....', '.wwwwwwwppwwwww.....', '.wwwwwwwwwwwww......', '..ww.........ww.....', '..kk.........kk.....'],
-      walk: ['...............hh...', '..............hbb...', '..............bbkb..', 'w.............bbb...', 'w.............bppp..', 'w..wwwwwwwwwbbb.....', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwww.....', '.wwwwwwwppwwwww.....', '.wwwwwwwwwwwww......', '..ww.......ww.......', '...kk.......kk......'],
-      graze: ['....................', '....................', '....................', 'w...................', 'w..wwwwwwwwwbb......', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwbbb....', '.wwwwwwwppwwwbwk....', '.wwwwwwwwwwwwbbp....', '.wwwwwwwwwwwwwpp....', '..ww.........ww.....', '..kk.........kk.....'],
-      chew: ['...............hh...', '..............hbb...', '..............bbkb..', 'w.............bbb...', 'w..............bpp..', 'w..wwwwwwwwwbbb.....', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwww.....', '.wwwwwwwppwwwww.....', '.wwwwwwwwwwwww......', '..ww.........ww.....', '..kk.........kk.....']
+      idle: ['.......................hh...hh', '........................bbbbb.', '.......................bbbbbb.', '...wwwwwwwwwwwwwwwwww.bbbbkbb.', '.wwwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbpppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.pppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwwwww.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'k..WW.ww......ppppWW.ww.......', 'k..WW.ww......ppppWW.ww.......', '...WW.ww......p..pWW.ww.......', '...WW.ww..........WW.ww.......', '...WW.ww..........WW.ww.......', '...kk.kk..........kk.kk.......'],
+      walk: ['.......................hh...hh', '........................bbbbb.', '.......................bbbbbb.', '...wwwwwwwwwwwwwwwwww.bbbbkbb.', '.wwwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbpppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.pppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwwwww.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'k..WW.ww......ppppWW.ww.......', 'k..WW.ww......ppppWW.ww.......', '..WW...ww.....p..WW...ww......', '..WW...ww........WW...ww......', '..WW...ww........WW...ww......', '..kk...kk........kk...kk......'],
+      graze: ['..............................', '..............................', '..............................', '...wwwwwwwwwwwwwwwwww.........', '.wwwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwwwwhhb.....', 'W.WWWWWWWWWWWWWWWWWWWWbbbbbb..', 'W.WWWWWWWWWWWWWWWWWWWWWbkbbb..', 'k..WW.ww......ppppWW.wwbbbbb..', 'k..WW.ww......ppppWW.wwbbbbb..', '...WW.ww......p..pWW.wwbbbbb..', '...WW.ww..........WW.ww..ppp..', '...WW.ww..........WW.ww..ppp..', '...kk.kk..........kk.kk.......'],
+      chew: ['.......................hh...hh', '........................bbbbb.', '.......................bbbbbb.', '...wwwwwwwwwwwwwwwwww.bbbbkbb.', '.wwwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbpppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.bbbb', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwwwww.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'k..WW.ww......ppppWW.ww.......', 'k..WW.ww......ppppWW.ww.......', '...WW.ww......p..pWW.ww.......', '...WW.ww..........WW.ww.......', '...WW.ww..........WW.ww.......', '...kk.kk..........kk.kk.......']
     }
   },
   sheep: {
     pal: { w: '#e8e2d0', W: '#c8c0a8', f: '#2e2824', k: '#0e0c0a' },
     frames: {
-      idle: ['..........ff..', '.wwwwwww..fkf.', 'wwwwwwwwwwwfff', 'wWwwwwwwwwwwf.', '.WWWWWWWWWW...', '..ff.....ff...', '..ff.....ff...'],
-      walk: ['..........ff..', '.wwwwwww..fkf.', 'wwwwwwwwwwwfff', 'wWwwwwwwwwwwf.', '.WWWWWWWWWW...', '...ff...ff....', '..ff......ff..'],
-      graze: ['..............', '.wwwwwww......', 'wwwwwwwwwwwf..', 'wWwwwwwwwwwwf.', '.WWWWWWWWWWfkf', '..ff.....ff.f.', '..ff.....ff...']
+      idle: ['..................', '..WwwWwwWwwWwffff.', '.wwwwwwwwwwwwwfkf.', 'wwwwwwwwwwwwwwffff', 'wwwwwwwwwwwwwwfff.', 'wwwwwwwwwwwwww....', '.wwwwwwwwwwwww....', '.WWWWWWWWWWWWW....', '...f.f....f.f.....', '...f.f....f.f.....', '...k.k....k.k.....'],
+      walk: ['..................', '..WwwWwwWwwWwffff.', '.wwwwwwwwwwwwwfkf.', 'wwwwwwwwwwwwwwffff', 'wwwwwwwwwwwwwwfff.', 'wwwwwwwwwwwwww....', '.wwwwwwwwwwwww....', '.WWWWWWWWWWWWW....', '...f.f....f.f.....', '..f...f....f......', '..k...k....k......'],
+      graze: ['..................', '..WwwWwwWwwWw.....', '.wwwwwwwwwwwww....', 'wwwwwwwwwwwwwww...', 'wwwwwwwwwwwwwfff..', 'wwwwwwwwwwwwwfff..', '.wwwwwwwwwwwwfff..', '.WWWWWWWWWWWWWfff.', '...f.f....f.f.fkf.', '...f.f....f.f.fff.', '...k.k....k.k.....']
     }
   },
   goose: {
@@ -53,8 +53,8 @@ export const CRIT = {
   horse: {
     pal: { h: '#7a4a30', H: '#4e2e1e', m: '#2a1a12', k: '#0e0a08' },
     frames: {
-      idle: ['...........mm...', '..........mhhh..', 'H.........mhhhh.', 'H........mmhkhh.', 'H........mhhhhhh', 'H.......mhhhhhh.', 'HH..hhhhhhhhhh..', 'HHhhhhhhhhhhh...', '.Hhhhhhhhhhhh...', '..hhhhhhhhhh....', '..hh.......hh...', '..kk.......kk...'],
-      down: ['................', '................', 'H...............', 'H...............', 'HH....hhhhh.....', '.HHhhhhhhhhhh...', '.Hhhhhhhhhhhh...', '..hhhhhhhhhhhh..', '..hhhhhhhhhhhh..', '..hhhhhhhhhhhh..', '..hh.......hhhh.', '..kk.......hkkk.']
+      idle: ['.......................hh.....', '......................mhhhhh..', '....................mmhhhkhh..', '....................mmhhhhhh..', '....................mmhhhhhhhh', '....................mmhh.hhhhh', '....................mmhh.hhhHH', '....hhhhhhhhhhhhhhhhmmhh......', '.mmhhhhhhhhhhhhhhhhhmmhh......', '.mmhhhhhhhhhhhhhhhhhmmhh......', 'mm.hhhhhhhhhhhhhhhhhmmhh......', 'mm.hhhhhhhhhhhhhhhhhhhhh......', 'mm.hhhhhhhhhhhhhhhhhhhh.......', 'mm.hhhhhhhhhhhhhhhhhhhh.......', 'mm.HHHHHHHHHHHHHHHHHHHH.......', 'mm.HHHHHHHHHHHHHHHHHHHH.......', 'mm..HH.hh.........HH.hh.......', 'mm..HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....kk.kk.........kk.kk.......'],
+      down: ['..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '....hhhhhhhhhhhhhhhhh.........', '.mmhhhhhhhhhhhhhhhhhhmmm......', '.mmhhhhhhhhhhhhhhhhhhhmmh.....', 'mm.hhhhhhhhhhhhhhhhhhhmmh.....', 'mm.hhhhhhhhhhhhhhhhhhhmmh.....', 'mm.hhhhhhhhhhhhhhhhhhhmmh.....', 'mm.hhhhhhhhhhhhhhhhhhhhhhhh...', 'mm.HHHHHHHHHHHHHHHHHHHHhhhh...', 'mm.HHHHHHHHHHHHHHHHHHHHhhhh...', 'mm..HH.hh.........HH.hhhhhh...', 'mm..HH.hh.........HH.hhhhhh...', '....HH.hh.........HH.hh.hhhhh.', '....HH.hh.........HH.hh.hkhhh.', '....HH.hh.........HH.hh.hhhhh.', '....HH.hh.........HH.hh.hhhHH.', '....HH.hh.........HH.hh....HH.', '....kk.kk.........kk.kk.......']
     }
   }
 };

@@ -11,42 +11,42 @@ import { X, band, mod } from './pixels.js';
 // the walk line, so painters keep working in their own coordinates.
 // Tallest house: roof 30 + chimney 4 + beam 5 over the 80 px room; floor,
 // floor beam and foundation take 15 px below the walk line.
-const ROOM_H = 80, WALL_T = 4;
+const ROOM_H = 80, WALL_T = 4;   // the barn keeps 80 (hay loft); dwellings set h in CUT
 export const CUT = {
-  parlour: { wall: { kind: 'lime', c: '#d8b060', d: '#b8904a' }, base: { kind: 'brick', c: '#7a3a2e', d: '#5a2a22' },
+  parlour: { h: 50, wall: { kind: 'lime', c: '#d8b060', d: '#b8904a' }, base: { kind: 'brick', c: '#7a3a2e', d: '#5a2a22' },
     roof: { kind: 'tile', shape: 'halfhip', h: 28, c: '#8a3a30', d: '#6a2a24', l: '#a8503e', ridge: '#5a2420' },
     attic: '#3a2a20', atticD: '#2a1e16', loft: 'farm', gwin: 'round', sky: '#6b2f4a',
     chim: [{ x: 160, kind: 'brick', c: '#8a4434', d: '#6a3024' }] },
-  barn: { wall: { kind: 'brick', c: '#9a4a3a', d: '#7a3628', timber: '#2a2420' }, base: { kind: 'stone' },
+  barn: { h: 80, wall: { kind: 'brick', c: '#9a4a3a', d: '#7a3628', timber: '#2a2420' }, base: { kind: 'stone' },
     roof: { kind: 'thatch', shape: 'hip', h: 30, c: '#8a7448', d: '#6a5634', l: '#b09a68', ridge: '#4a3e28', moss: '#5a6a3a' },
     attic: '#2e2018', atticD: '#20160e', loft: 'hay', smoke: false },
-  birthroom: { wall: { kind: 'brick', c: '#8a7a58', d: '#6a5c40' }, base: { kind: 'tar' },
+  birthroom: { h: 50, wall: { kind: 'brick', c: '#8a7a58', d: '#6a5c40' }, base: { kind: 'tar' },
     roof: { kind: 'tile', shape: 'gable', h: 30, c: '#4a3a40', d: '#2e2430', l: '#5a4a50', snow: true },
     attic: '#2e2620', atticD: '#201a16', loft: 'laundry', gwin: 'square', sky: '#1c2642', lit: true,
     chim: [{ x: 140, kind: 'brick', c: '#6a4a3a', d: '#4a3028' }] },
-  office: { wall: { kind: 'lime', c: '#6e6e78', d: '#5a5a64', quoins: '#82828c' }, base: { kind: 'granite' },
+  office: { h: 56, wall: { kind: 'lime', c: '#6e6e78', d: '#5a5a64', quoins: '#82828c' }, base: { kind: 'granite' },
     roof: { kind: 'slate', shape: 'mansard', h: 28, c: '#3e4450', d: '#2e323c', l: '#5a6270', snow: true },
     attic: '#2a2a30', atticD: '#1e1e24', loft: 'files', dormers: 2, sky: '#1c2642', lit: true,
     chim: [{ x: 72, kind: 'brick', c: '#5a4a48', d: '#3e3232' }] },
-  fishhouse: { wall: { kind: 'boards', c: '#4a3a2e', d: '#3a2c22' }, base: { kind: 'stone' },
+  fishhouse: { h: 50, wall: { kind: 'boards', c: '#4a3a2e', d: '#3a2c22' }, base: { kind: 'stone' },
     roof: { kind: 'tile', shape: 'gable', h: 30, c: '#8a4a3a', d: '#6a3428', l: '#a05a44', moss: '#5a7a4a' },
     attic: '#2e2a26', atticD: '#201e1a', loft: 'nets', gwin: 'hatch', sky: '#8ab0c8', hatch: 56,
     chim: [{ x: 244, c: '#e8e4dc', d: '#c8c4bc' }] },
-  langohouse: { wall: { kind: 'lime', c: '#ece6d6', d: '#d8d0be' }, base: { kind: 'tar' },
+  langohouse: { h: 50, wall: { kind: 'lime', c: '#ece6d6', d: '#d8d0be' }, base: { kind: 'tar' },
     roof: { kind: 'thatch', shape: 'hip', h: 30, c: '#9a8450', d: '#7a663c', l: '#c0a870', ridge: '#5a4a2e' },
     attic: '#3a3020', atticD: '#2a2218', loft: 'grain', gwin: 'eyebrow', sky: '#a8bed0',
     chim: [{ x: 276, c: '#ece6d6', d: '#c8c0b0' }] },
-  husmandshus: { wall: { kind: 'lime', c: '#e4dccb', d: '#cfc6b2', timber: '#3a3028' }, base: { kind: 'stone' },
+  husmandshus: { h: 50, wall: { kind: 'lime', c: '#e4dccb', d: '#cfc6b2', timber: '#3a3028' }, base: { kind: 'stone' },
     roof: { kind: 'thatch', shape: 'hip', h: 26, c: '#7e6c46', d: '#5e4e30', l: '#9a8a5a', ridge: '#4a5a34', moss: '#5a6a3a' },
     attic: '#2a2216', atticD: '#1c160e', loft: 'smoke', hatch: 106,
     chim: [{ x: 82, c: '#e4dccb', d: '#c4bca8', w: 10 }] },
-  storstue: { wall: { kind: 'brick', c: '#a8483a', d: '#8a3a2e' }, base: { kind: 'stone' },
+  storstue: { h: 50, wall: { kind: 'brick', c: '#a8483a', d: '#8a3a2e' }, base: { kind: 'stone' },
     roof: { kind: 'thatch', shape: 'halfhip', h: 30, c: '#a08850', d: '#7e6a3c', l: '#c8b078', ridge: '#5e4c2c' },
     attic: '#3a2e20', atticD: '#2a2016', loft: 'kammer', gwin: 'square', sky: '#98b8d6',
     chim: [{ x: 262, kind: 'brick', c: '#9a4434', d: '#7a3024' }] }
 };
 function roomBox(V) {
-  const top = V.wl - ROOM_H;
+  const top = V.wl - (V.roomH || ROOM_H);
   return { top, L: X(V, 0), R: X(V, V.ww) };
 }
 // Run fn with the canvas clipped to the room and shifted so the room's
@@ -54,9 +54,10 @@ function roomBox(V) {
 export function inRoom(ctx, V, fn) {
   const b = roomBox(V);
   ctx.save();
-  ctx.beginPath(); ctx.rect(b.L, b.top, b.R - b.L, ROOM_H + 5); ctx.clip();
+  const RH = V.roomH || ROOM_H;
+  ctx.beginPath(); ctx.rect(b.L, b.top, b.R - b.L, RH + 5); ctx.clip();
   ctx.translate(0, b.top);
-  fn(Object.assign({}, V, { wl: ROOM_H, h: ROOM_H + 5, horizon: 0 }));
+  fn(Object.assign({}, V, { wl: RH, h: RH + 5, horizon: 0 }));
   ctx.restore();
 }
 function loftContents(ctx, V, C, base, room) {
@@ -126,7 +127,7 @@ const STORY = {
   parlour(ctx, V) {
     rug(ctx, V, 220, 46, ['#8a4a3a', '#4a6a8a', '#c8a84a', '#6a7a5a']);
     basket(ctx, V, 100, '#a84a4a');
-    vase(ctx, X(V, 86), V.wl - 42, '#d84a4a');
+    vase(ctx, X(V, 86), V.wl - 14, '#d84a4a');
   },
   barn(ctx, V) {
     hook(ctx, V, 70, V.wl - 56, 'harness'); hook(ctx, V, 240, V.wl - 62, 'lantern');
@@ -138,7 +139,7 @@ const STORY = {
     band(ctx, X(V, 78) - 9, V.wl - 15, 2, 9, '#e8e8f0');   // a towel on the washstand
   },
   office(ctx, V) {
-    hook(ctx, V, 50, V.wl - 62, 'coat');
+    hook(ctx, V, 50, V.wl - 40, 'coat');
     basket(ctx, V, 150, '#e8e0cc');
   },
   fishhouse(ctx, V) {
@@ -149,17 +150,17 @@ const STORY = {
   },
   langohouse(ctx, V) {
     rug(ctx, V, 236, 36, ['#4a6a8a', '#e8e0d0', '#4a6a8a', '#a84a4a']);
-    pail(ctx, V, 168, true); hook(ctx, V, 96, V.wl - 62, 'skimmer');
+    pail(ctx, V, 168, true); hook(ctx, V, 96, V.wl - 36, 'skimmer');
   },
   husmandshus(ctx, V) {
     shoes(ctx, V, 46, '#a8865a');
-    wallShelf(ctx, V, 186, V.wl - 54, 26, ['bowl', 'spoons', 'crock']);
+    wallShelf(ctx, V, 186, V.wl - 30, 26, ['bowl', 'spoons', 'crock']);
     pail(ctx, V, 226, false);
   },
   storstue(ctx, V) {
     rug(ctx, V, 182, 70, ['#8a4a3a', '#c8a84a', '#3e5a4a', '#e8e0d0']);
-    vase(ctx, X(V, 78), V.wl - 40, '#e8e0f0');
-    wallShelf(ctx, V, 104, V.wl - 52, 16, ['books']);
+    vase(ctx, X(V, 78), V.wl - 12, '#e8e0f0');
+    wallShelf(ctx, V, 104, V.wl - 30, 16, ['books']);
   }
 };
 // Light and shade over a room: dim corners under the ceiling and by the walls.
@@ -199,6 +200,7 @@ export function cutaway(key, paint) {
   const C = CUT[key], R = C.roof, RH = R.h;
   const thick = R.kind === 'thatch' ? 6 : 3, side = R.kind === 'thatch' ? 8 : 4;
   return function (ctx, V) {
+    V.roomH = C.h || ROOM_H;
     band(ctx, 0, 0, V.w, V.h, '#07060b');
     const b = roomBox(V), wl = V.wl, L = b.L, Rr = b.R, top = b.top;
     const beamY = top - 5, cx = Math.round((L + Rr) / 2), full = Math.round((Rr - L) / 2) + WALL_T + 7;
