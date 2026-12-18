@@ -132,17 +132,28 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
    (proof sheet + browser screenshots in ch01/ch08/ch17). The unused
    import-sheet toucan/mongoose rows stay as documentation of the
    user-provided pipeline.
-3. **Building variety inside themed chapters.** Landmarks carry identity,
+3. **[FIXED] Building variety inside themed chapters.** Done in pass 3
+   below; every farm/street/coast main scene now has local buildings or
+   none (night streets carry their own marks). ch33 Tønsberg got
+   `tonsbergTrek` (oxblood timber byfoged office, door on the x 240
+   hotspot, `coastX`). Original note: Landmarks carry identity,
    but the `house()` shells (Nybøl barn/house) still appear in themed
    chapters where a local building style would be better (e.g. yellow-
    brick Fuglslev farmhouse, half-timbered Herlufmagle stuehuse). Extend
    `B.*` building configs per look.
-4. **Journal and UI artwork.** Dialogue boxes, journal pages and buttons
+4. **[FIXED] Journal and UI artwork.** `panel()` and `button()` in
+   engine.js now draw pixel-art frames: notched black outline, gold rule
+   with a shaded inner rule, corner rivets, lit top/left and shaded
+   bottom/right on buttons. Interiors and text are unchanged, so
+   readability holds. Original note: Dialogue boxes, journal pages and buttons
    are functional but plain (VT323 + boxes). The old processed
    journal/UI board was removed in the repo tidy-up and is still in git
    history if its frame/icon references are wanted. Readability must not
    regress.
-5. **NPC prompt sheets.** `assets/spritesheets/npc/` (user-provided
+5. **[DEFERRED, separate task] NPC prompt sheets.** The runtime now has
+   six procedural bases (man, woman, elder, oldman, soldier, maid) that
+   cover every NPC; wiring the sheets is only worth it together with the
+   larger-frame upgrade in item 1. Original note: `assets/spritesheets/npc/` (user-provided
    pipeline, zip + contact sheet) stays as-is; wiring the 9 documented
    bases into the runtime is a separate integration task with its own
    pivot/baseline verification.
