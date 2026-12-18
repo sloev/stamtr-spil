@@ -11672,8 +11672,19 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Aage Evald Oskar Jørgensen (f. 17.10.1890 i Slagelse): natvægter i København (1918), gårdbestyrer i Kolind (1921–22), bestyrer af Gjellerup fattiggård (1925); gift 29.10.1921 i Kolind Kirke med Jensine Mariane Magdalene Gaardsted (f. 6.6.1894 i Kolind) (Link-Lives; AO:27841253). Familien slog sig ned i Hadsten i 1932 (story typografen-fra-koebenhavn).",
    "[FORTOLKNING] Niels Jørgensens fødested er læst som «Hove/Høje sogn, Svendborg amt», men sogn og amt passer ikke sammen: kandidaterne er Hove (Ringkøbing), Høje (Holbæk) og Høve (Sorø). Registeret til Vor Frue Kirkes vielser 1814–1891 er et findemiddel — selve indførslen er ikke læst, og fødestedet må ikke normaliseres (claim evald-niels-birthplace).",
    "[FORTOLKNING] Lovisas dødsindførsel (Slagelse, 12.10.1910) nævner faderen Niels Larsen som svensk far; ingen mor er registreret i stamtræet — en Malmö-fødselsindførsel skal findes og bekræftes, før en mor tilføjes (claim evald-lovisa-mother-malmo).",
-   "[DOKUMENTERET] Sønnen Evald tog navnet Gaardsted-Jørgensen — en sammensætning af de to slægtslinjers navne (story forpagteren-paa-vosnaesgaard)."
+   "[DOKUMENTERET] Sønnen Evald tog navnet Gaardsted-Jørgensen — en sammensætning af de to slægtslinjers navne (story forpagteren-paa-vosnaesgaard).",
+   "[FORTOLKNING] Scenen er sat som spil: vinkelstoken med dens to anvendelser (sætning og den fastklemte skabsskuffe), materialkæden sætning → farve → aftryk på værkstedet, den løse blysort i rendestenen, skabsskuffens indhold, landmærkerne, den løbende introduktionsregel omkring Lovisa (hun lukker kirkesporet, til Jørgen Anton har hilst — motorens met-betingelse), lærlingen Poul og avisdrengen Marius som bark-stemmer og galleriet som frokostbord er scenesat gameplay-furniture — ikke dokumenterede hændelser. Erhvervene, datoerne, vielsen i Sankt Johannes Kirke og navnet Gaardsted-Jørgensen er uforandrede."
   ],
+  "items": {
+   "vinkelstoken": {
+    "name": "Vinkelstoken",
+    "desc": [
+     "Sætterskens håndværktøj: en vinkelstok af jern og træ, hvor blybogstaverne føres på plads linje for linje.",
+     "To ting den kan: holde en satning — og, en gang, vippe en skuffe, der har sat sig fast. Håndværktøj kender mere end ét greb."
+    ],
+    "found_at": "Værkstedet, fra sættebordet"
+   }
+  },
   "npcs": [
    {
     "id": "joergen-anton",
@@ -11694,6 +11705,14 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Sønnen Aage gik sine egne veje — natvægter, gårdbestyrer, fattiggårdsbestyrer. Hele linjen kan læses i registrene."
+    ],
+    "chatter": [
+     [
+      "Blysætningen klirrer fra tidlig morgen — værkstedets dør går op efter lyset, ikke efter uret."
+     ],
+     [
+      "Papiret kommer med vognen: regnskabernes råvare, længe før nogen skriver i dem."
+     ]
     ],
     "routine": [
      {
@@ -11736,6 +11755,25 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Slagelse blev min by — her boede vi ved amtsbogtrykkeriet, og her boede jeg, da jeg døde i 1910."
     ],
+    "chatter": [
+     [
+      "Fra Malmö med færgen, og videre med alt hvad en tjenestepige ejer: én kuffert og et navn, som præsten staver, som det passer ham."
+     ],
+     [
+      "Kirkebogen skriver Louise; jeg kalder mig Lovisa. Begge navne er mine — indførslen afgør, hvad kilden siger."
+     ]
+    ],
+    "react": [
+     {
+      "if": {
+       "met": "joergen-anton"
+      },
+      "repeat": true,
+      "lines": [
+       "Lovisa nikker mod gaden: «Typografen har præsenteret dig. Nu kan vielsen i Sankt Johannes læses som en sag — ikke som en sladderhistorie.»"
+      ]
+     }
+    ],
     "routine": [
      {
       "wait": 4
@@ -11775,6 +11813,14 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Jensine var datter af husmanden Hans Peter Gaardsted i Kolind — og vores søn Evald tog senere navnet Gaardsted-Jørgensen."
+    ],
+    "chatter": [
+     [
+      "Natvægterens København er en anden by end dagens — samme gader, andre registre."
+     ],
+     [
+      "Fra fattiggårdsbestyrer til gårdbestyrer og tilbage: titlerne bytter plads, årstallene står fast."
+     ]
     ],
     "routine": [
      {
@@ -11818,10 +11864,50 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "kirkegaardens-mur",
+    "x": 70,
+    "kind": "vista",
+    "label": "Kirkegårdsmuren",
+    "prompt": "Se langs kirkegårdsmuren",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kirkegårdsmuren løber lavt langs gaden, og stenene står tæt — Sankt Johannes har begyndt at samle sine egne registre herude.",
+        "En mur mellem de levende og de optegnede: byens ældste skel mellem de to slags indførsler."
+       ]
+      }
+     },
+     {
+      "flag": "gaden-iagttaget"
+     }
+    ]
+   },
+   {
     "id": "hoekerens-bod",
     "x": 110,
     "label": "Høkerens bod",
     "prompt": "Undersøg høkerens bod",
+    "when": [
+     {
+      "if": {
+       "noflag": "gaden-iagttaget"
+      },
+      "prompt": "Boden kan vente",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Boden står med sine riller og hylder — men lad mig først se gaden an, inden jeg begynder at aflæse den.",
+          "Først blikket, så boderne. Sådan læser man en gade — og et arkiv."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -11839,22 +11925,62 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
-    "id": "kirken",
-    "x": 260,
-    "label": "Sankt Johannes Kirke",
-    "prompt": "Se på kirken",
+    "id": "boghandlens-vindue",
+    "x": 205,
+    "kind": "vista",
+    "label": "Boghandlens vindue",
+    "prompt": "Se ind i boghandlens vindue",
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Sankt Johannes Kirke, 31. januar 1886: typografen fra København og tjenestepigen fra Malmö blev viet her.",
-        "Én kirkebogsindførsel — og en hel bylinje begynder at vokse."
+        "Boghandlens vindue sorterer byens læsning i tre hylder: kalendere forrest, salmebøger midt, og i hjørnet hæfter uden omslag — trykkets afdrift.",
+        "Et vindue er en inventarliste med glas foran. Trykkeriet leverer; boghandlen fordeler; regnskaberne husker det hele."
        ]
       }
      },
      {
-      "note": "[DOKUMENTERET] Vielsen 31.1.1886 i Sankt Johannes Kirke, København: Jørgen Anton Jørgensen og Lovisa (Louise) Larsson (f. Malmö 28.6.1862, tjenestepige i København 1885). Kilde: Link-Lives."
+      "flag": "gaden-iagttaget"
+     }
+    ]
+   },
+   {
+    "id": "kirken",
+    "x": 260,
+    "label": "Sankt Johannes Kirke",
+    "prompt": "Se på kirken",
+    "when": [
+     {
+      "if": {
+       "met": "joergen-anton"
+      },
+      "prompt": "Vielsen i Sankt Johannes",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Sankt Johannes Kirke, 31. januar 1886: typografen fra København og tjenestepigen fra Malmö blev viet her.",
+          "Én kirkebogsindførsel — og en hel bylinje begynder at vokse."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Vielsen 31.1.1886 i Sankt Johannes Kirke, København: Jørgen Anton Jørgensen og Lovisa (Louise) Larsson (f. Malmö 28.6.1862, tjenestepige i København 1885). Kilde: Link-Lives."
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kirkedøren er lukket for fremmede udenordre — og vielsesindførslen fra 1886 er heller ikke noget, man læser på afstand.",
+        "Tjenestepigen derovre taler ikke med fremmede, før nogen har præsenteret dem. Typografen ved værkstedet kan gøre det."
+       ]
+      }
      }
     ]
    },
@@ -11874,6 +12000,45 @@ window.SPOR_CHAPTERS = [
      },
      {
       "puzzle": "aages-vej"
+     }
+    ]
+   },
+   {
+    "id": "vognmandens-papirloeb",
+    "x": 330,
+    "kind": "ambience",
+    "label": "Vognmandens papirlæs",
+    "prompt": "Se på papirlæsset",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vognmanden læsser papirballer af til trykkeriet — ramme på ramme, mærket med vægt og kvalitet i kridt.",
+        "Byens tal begynder som last: ballerne vejes, vejene noteres, og regnskabet venter længere nede ad gaden. Papir er det eneste, der bliver til dokumenter ved at blive tømt af."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "teglovnene-bag-gaden",
+    "x": 455,
+    "kind": "vista",
+    "label": "Teglovnene bag gaden",
+    "prompt": "Se mod teglovnene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bag gadens tage står teglovnenes skorstene og ryger i korte pust — byggeriets egen kalender, der regner i mursten.",
+        "Slægtslinjen skrev sig ikke her: bylinjen lever af bogstaver, ikke ler. Men begge dele føres i amtets registre."
+       ]
+      }
+     },
+     {
+      "flag": "gaden-iagttaget"
      }
     ]
    },
@@ -11898,6 +12063,24 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "skinnefugerne",
+    "x": 545,
+    "kind": "ambience",
+    "label": "Skinnefugerne",
+    "prompt": "Se på skinnefugerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skinnefugerne i brostenene er fyldt med kulstøv og blade — vognene har deres eget arkiv i fugerne, længere nede end nogen regnskabsskuffe.",
+        "Byen skriver med to hænder: brostenene skriver i fuger, kontorerne skriver i bøger. Kun det ene bliver læst op."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "malmoe",
     "x": 590,
     "label": "Sporet til Malmö",
@@ -11914,6 +12097,28 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[FORTOLKNING] Ingen mor er registreret for Lovisa Larsson. Malmö-fødselsindførslen (28.6.1862) og husforhør/flyttelængder skal findes, før moderen kan tilføjes (claim evald-lovisa-mother-malmo)."
+     }
+    ]
+   },
+   {
+    "id": "den-loese-blysort",
+    "x": 625,
+    "kind": "hidden",
+    "label": "Den løse blysort",
+    "prompt": "Se ned i rendestenen",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "I rendestenens fug, lige ved værkstedets dør: en løs blysort — et lille e'et, der er faldet af en vogn og slået rod i byen.",
+        "Bogstaver på afveje. Denne sort bliver aldrig sat — men den er kommet længere end de fleste tryk."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Den løse blysort i rendestenen er scenesat stemningsfund — intet dokumenteret objekt."
      }
     ]
    },
@@ -12034,14 +12239,24 @@ window.SPOR_CHAPTERS = [
    "label": "Tilbage til nutiden",
    "requires": [
     "rolerne",
-    "aages-vej"
+    "aages-vej",
+    "kirken",
+    "vaerksted-pressen"
    ],
    "lockedSay": [
-    "Gaden er ikke læst færdig endnu: erhvervene og stationerne skal på plads først."
+    "Gaden er ikke læst færdig endnu: erhvervene og stationerne skal på plads, vielsen skal introduceres — og satningen skal være trukket på pressen."
    ],
    "say": [
     "En bylinje fra bogstaver til natrunde til fattiggård — alt sammen læsbart i dokumenter, hvis man ved, hvor man skal lede.",
     "Familien har nu et navn, der bærer to linjer: Gaardsted-Jørgensen. Og to tomme pladser, der venter på deres kilder."
+   ]
+  },
+  "hint": {
+   "nudge": [
+    "Se gaden an først (muren, vinduet, teglovnene) — så åbner boderne. Typografen kan introducere dig for Lovisa, før kirken talefærdig gøres. Værkstedet: vinkelstoken sætter satningen, farvebordet farver formen, pressen trækker aftrykket — og skabsskuffen har sat sig fast."
+   ],
+   "help": [
+    "Følg rækkefølgen: iagttag gaden fra et af landmærkerne (kirkegårdsmuren, boghandlens vindue eller teglovnene) for at åbne høkerens bod — match erhvervene der. Gå ind til Jørgen Anton og hilse på ham; så taler Lovisa, og kirken (vielsen 1886) læses. Sortér Aages fire stationer og gennemgå navnet Gaardsted-Jørgensen. På værkstedet: tag vinkelstoken fra sættebordet, sæt satningen, farv formen på farvebordet og træk aftrykket på pressen. Vinkelstoken kan også vippe den fastklemte skabsskuffe — én gang. Se ned i rendestenen ved døren: en blysort er faldet der. Vognlæsset, skinnefugerne og galleriet er stemning."
    ]
   },
   "critters": [
@@ -12050,6 +12265,11 @@ window.SPOR_CHAPTERS = [
     "x": 220,
     "range": 16
    }
+  ],
+  "landmarks": [
+   "kirkegaardens-mur",
+   "boghandlens-vindue",
+   "teglovnene-bag-gaden"
   ],
   "scenes": {
    "vaerksted": {
@@ -12061,6 +12281,42 @@ window.SPOR_CHAPTERS = [
       "type": "cat",
       "x": 150,
       "range": 14
+     }
+    ],
+    "npcs": [
+     {
+      "id": "laerlingen-poul",
+      "base": "man",
+      "name": "Lærlingen Poul",
+      "x": 120,
+      "look": {
+       "hair": "#5a4630",
+       "cloth": "#6a6458",
+       "accent": "#8a8478",
+       "boot": "#33281f",
+       "skin": "#e0b090"
+      },
+      "bark": [
+       "Sorterne skal hjem i deres fag, før frokost — ellers finder galleriet dem først, og så er satningen til at spise.",
+       "Vinkelstoken, mester siger, er værkestediets tredje hånd. Den tredje hånd skal også lægges tilbage."
+      ]
+     },
+     {
+      "id": "avisdrengen-marius",
+      "base": "man",
+      "name": "Avisdrengen Marius",
+      "x": 250,
+      "look": {
+       "hair": "#3a3020",
+       "cloth": "#5a5044",
+       "accent": "#7a7468",
+       "boot": "#2a2420",
+       "skin": "#d8a878"
+      },
+      "bark": [
+       "Nyt papir til pressen — og i morgen tidlig: nye aviser ud ad døren, før København vågner.",
+       "Jeg bærer, hvad amtet skal læse. Indholdet er mesterens — vægten er min."
+      ]
      }
     ],
     "hotspots": [
@@ -12078,26 +12334,165 @@ window.SPOR_CHAPTERS = [
       ]
      },
      {
+      "id": "vaerksted-saetningen",
+      "x": 65,
+      "label": "Sættebordet",
+      "prompt": "Se på sættebordet",
+      "when": [
+       {
+        "if": {
+         "has": "vinkelstoken",
+         "noflag": "sat"
+        },
+        "prompt": "Sæt navnet i vinkelstoken",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Bogstav for bogstav føres sorten på plads i vinkelstoken — linjen vokser baglæns, som satning altid gør.",
+            "Satningen står. Næste trin er farven: formen venter på, at satningen først er hel."
+           ]
+          }
+         },
+         {
+          "flag": "sat"
+         }
+        ]
+       },
+       {
+        "if": {
+         "flag": "sat"
+        },
+        "prompt": "Satningen står klar",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Satningen står i vinkelstoken, klar til at føres over i formen. Materialekædens første led er i hus.",
+            "Typografi er en tilstandskæde: sat, farvet, trukket — hver tilstand sit dokument."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Sættebordet med skriftkassens fag og en vinkelstok i træ og jern — sætterskens tredje hånd.",
+          "Vinkelstoken følger med: den holder en satning. Og den kan mere — det finder vi ud af, når noget har sat sig fast."
+         ]
+        }
+       },
+       {
+        "give": "vinkelstoken"
+       }
+      ]
+     },
+     {
       "id": "vaerksted-pressen",
-      "x": 110,
-      "kind": "ambience",
+      "x": 100,
       "label": "Trykpressen",
       "prompt": "Se på trykpressen",
+      "when": [
+       {
+        "if": {
+         "flag": "farvet"
+        },
+        "prompt": "Træk prøvetrykket",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Formen i pressen, tovet ned, gang i swinget — og prøvetrykket glider ud i margen: satningens egne sidste aftryk.",
+            "Et erhverv efterlader dokumenter, hver gang man arbejder: satningen er tavshed, aftrykket er kilde."
+           ]
+          }
+         },
+         {
+          "flag": "aftrykket"
+         },
+         {
+          "note": "[FORTOLKNING] Materialkæden sætning → farve → aftryk er scenesat værkstedsfurniture — intet bestemt tryk eller dokument er påstået."
+         }
+        ]
+       }
+      ],
       "actions": [
        {
         "say": {
          "who": "Johannes",
          "lines": [
           "Trykpressen er i gang. Sorø Amts Bogtrykkeri trykker, hvad amtet behøver — og hver opgave efterlader et aftryk i regnskaberne.",
-          "Værkstedet er spillets illustration. Erhvervet er det, der er registreret."
+          "Men pressen tager kun formen, når satningen er hel og farven ligger. Sådan er kæden: sat, farvet, trukket."
          ]
         }
        }
       ]
      },
      {
+      "id": "vaerksted-farvebordet",
+      "x": 140,
+      "label": "Farvebordet",
+      "prompt": "Se på farvebordet",
+      "when": [
+       {
+        "if": {
+         "noflag": "sat"
+        },
+        "prompt": "Farven venter",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Farvebordet med bolchen og læderpladerne — tryksorten ligger tyk og venter.",
+            "Farven kommer på formen, når satningen står. Ikke omvendt: først sat, så farvet. Kæden har sin orden."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "flag": "farvet"
+        },
+        "prompt": "Formen er farvet",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Farven ligger jævnt på formen, og satningen hviler deri. Pressen venter på sit sidste led."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bolchen rulles ud over læderpladerne, og formen tager imod sorten — satningens konturer står klare.",
+          "Materialekædens andet led: farvet. Næste stop er pressen."
+         ]
+        }
+       },
+       {
+        "flag": "farvet"
+       }
+      ]
+     },
+     {
       "id": "vaerksted-skriftaesken",
-      "x": 190,
+      "x": 185,
       "kind": "ambience",
       "label": "Skriftæsken",
       "prompt": "Se på skriftæsken",
@@ -12113,8 +12508,83 @@ window.SPOR_CHAPTERS = [
       ]
      },
      {
+      "id": "vaerksted-galleriet",
+      "x": 215,
+      "kind": "ambience",
+      "label": "Galleriet",
+      "prompt": "Se på galleriet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Galleriet bærer morgenens satning — og smørrebrødsemner fra frokostpausen, omhyggeligt placeret mellem linjerne.",
+          "Værkstedets reglen er enkel: satning og frokost deler bord, men aldrig samme tredjedel. Sorterne skal findes igen på begge måder."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "vaerksted-skabsskuffen",
+      "x": 245,
+      "kind": "secret",
+      "label": "Skabsskuffen",
+      "prompt": "Se på skabsskuffen",
+      "when": [
+       {
+        "if": {
+         "lacks": "vinkelstoken"
+        },
+        "prompt": "Skuffen har sat sig fast",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Skabsskuffen har sat sig fast i fugten — og den vil ikke ud for fri hånd.",
+            "Håndværkets svar findes på sættebordet: noget med kant og vægt. Vinkelstoken har mere end ét greb."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "flag": "skuffen-aabnet"
+        },
+        "prompt": "Se i den åbnede skuffe",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Skuffen åbner sig: papirblanketter i stabler, en gammel korrekturstrimmel og en knude med reservedele til pressen.",
+            "Ingen hemmeligheder — bare en værketsskuffe, der gemmer på sit eget lager. Kilder er det ikke; hverdag er det."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Vinkelstokens kant under skuffekanten, et løft — og skuffen slipper med et klik, som glemte ting gør.",
+          "Værktøj med to anvendelser: den sætter navne og vipper skuffer. Håndværkets og arkivets fælles grundsætning."
+         ]
+        }
+       },
+       {
+        "flag": "skuffen-aabnet"
+       }
+      ]
+     },
+     {
       "id": "vaerksted-korrekturark",
-      "x": 260,
+      "x": 285,
       "kind": "ambience",
       "label": "Korrekturarket",
       "prompt": "Læs korrekturarket",
@@ -12164,8 +12634,27 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Rasmine Christine Andersen (f. 16.9.1855 i Fuglslev; registreret død «efter 1922»): gift med husmand/parcellist Hans Peter Gaardsted; datteren Jensine Mariane Magdalene Gaardsted gift 29.10.1921 i Kolind Kirke med Aage Evald Oskar Jørgensen (Link-Lives; AO:27841253).",
    "[FORTOLKNING] En anden Rasmus Jensen Rousing — smed på Visbeholm (Skærsø G304 nr. 206, 7.10.1813, fol. 331/336; hustru Kirsten Thygesdatter, døtrene Marie Cathrine, 19 år, og Anne Elisabeth) — behandles som en separat person: kronologien passer ikke med Fuglslev-manden, og sammenblandingen er ikke tilladt.",
    "[FORTOLKNING] Rasmus Jensen Smed: trolovelse 8.3.1744 og vielse 8.7.1744 med Anne Cathrine Sørensdatter (Tirstrup kirkebogsregister 1704–1799 — sekundært, ikke korrekturlæst); FT 1787 (gengivet i Aksel Rousings lokalhistoriske bog): 66 år, hustru Ane Cathrine 65, datter Mette 36, barnebarn Ane Poulsdatter 7; fæsteafståelse «af alderdom» 31.10.1784 (Skærsø fæsteprotokol nr. 9). Stærk kandidat til anen ca. 1718 — men ingen originalbilleder er visuelt kontrolleret, og gårdskronologien 1784 (registeret) versus 1788/1799 (Aksel Rousing) er uafklaret.",
-   "[FORTOLKNING] Navnet Rousing kan være et soldaternavn eller en tysk/nedertysk form — kun en søgehypotese; militærruller 1790–1810 og den oprindelige sognefogedudnævnelse i Djurs Nørre herred er ikke fundet (claim evald-rousing-office)."
+   "[FORTOLKNING] Navnet Rousing kan være et soldaternavn eller en tysk/nedertysk form — kun en søgehypotese; militærruller 1790–1810 og den oprindelige sognefogedudnævnelse i Djurs Nørre herred er ikke fundet (claim evald-rousing-office).",
+   "[FORTOLKNING] Scenen er sat som spil: kornkisten og bygshaanden, gaasekæden (fodret fra kornkisten, portet ved gaaseporten — før den finder præstegårdens bed), loftet med papirsoren og tinnappen, enkens familiesseddel, autoritetskæden (enken holder skabet lukket, til kirkeværgen har givet et haandslag — motorens met-betingelse), de tre landsbystemmer (karlen Mads, pigen Kirsten, gamle Søren) og landmærkerne er scenesat gameplay-furniture — ikke dokumenterede hændelser. Enken og kirkeværgen er fiktive rammefigurer omkring de dokumenterede generationer. Generationerne, husstanden i 1801, Visbeholm-adskillelsen og hypotesen ca. 1718 er uforandrede."
   ],
+  "items": {
+   "bygshaanden": {
+    "name": "En håndfuld byg",
+    "desc": [
+     "Kornkistens egen valuta: en håndfuld byg i lommen, tung og lidt støvet.",
+     "Gaasen regner i korn, ikke i ord. Den, der har bygget, har gaasens opmærksomhed."
+    ],
+    "found_at": "Gårdspladsen, fra kornkisten"
+   },
+   "familiesseddelen": {
+    "name": "Enkens familiesseddel",
+    "desc": [
+     "En seddel i enkens egen hånd: huset slipper sine papirer for forskeren, så længe kirkeværgen står for ham.",
+     "Autoritet skriver sedler, ikke løfter. Fogedlinjens hus åbner med et haandslag."
+    ],
+    "found_at": "Storstuen, fra enkens skab"
+   }
+  },
   "npcs": [
    {
     "id": "rasmine",
@@ -12186,6 +12675,14 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Min død skriver forskningen som «efter 1922». Intet årstal er fundet — og intet årstal opfindes, heller ikke i et spil."
+    ],
+    "chatter": [
+     [
+      "Gaaseflokken kommer som kirkelykken: den ved, hvem der har byg i lommen, før han selv ved det."
+     ],
+     [
+      "Sognefogeden skrev, hvem der flyttede ind og ud; kirken skrev, hvem der blev viet og begravet. Mellem de to bøger står en hel by."
+     ]
     ],
     "routine": [
      {
@@ -12226,6 +12723,14 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "En husstand er ikke et slægtskab, sagde forskningen. Men den er et belæg — og et belæg med ordet «sandsynlig» foran er ikke det samme som et bevis."
+    ],
+    "chatter": [
+     [
+      "En foged skriver, som vejet skriver: hvem flyttede, hvem fandtes, hvem afsluttede. Egne slægtsblade skriver man sidst — hvis overhovedet."
+     ],
+     [
+      "Gaaseporten er byens mindste domstol: den slår fast, hvem der må bygge, og hvem der må bide."
+     ]
     ],
     "routine": [
      {
@@ -12268,6 +12773,14 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Tre erhvervstitler, tre folketællinger. Mere er der ikke tilbage af mit liv — men det kan læses i dem."
     ],
+    "chatter": [
+     [
+      "Aftægten flyttede mig fra gårdmandens hus til bolets hus — 18 meter, og hele forskellen mellem to titler i samme tælling."
+     ],
+     [
+      "Stengærdet ved markvejen er ældre end nogen af os fire. Det holder kilderne ude — og køerne inde."
+     ]
+    ],
     "routine": [
      {
       "wait": 3
@@ -12286,6 +12799,105 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 2
      }
+    ]
+   },
+   {
+    "id": "kirkevaergen",
+    "base": "man",
+    "name": "Kirkeværgen",
+    "x": 205,
+    "look": {
+     "hair": "#6a5a44",
+     "cloth": "#4a4a52",
+     "accent": "#7a7a84",
+     "boot": "#2a2622",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Kirkeværgen er jeg — kirkens regnskaber og sognerådets hænder her i Fuglslev.",
+     "Sognefogeden var byens myndighed; kirkeværgen er kirkens. To embeter, to registre — og én gang imellem taler de for hinanden.",
+     "Skal du ind til enkens skab, så giv mig et haandslag først. Jeg taler for dem, der ser sig om — ikke for dem, der trisser forbi."
+    ],
+    "after": [
+     "Familien slipper ikke ud af skabet uden et haandslag. Nu har du mit — brug det med ro."
+    ],
+    "chatter": [
+     [
+      "Kirkens regnskaber fører kalk og lim — tagene spiser underholdning, som gaarden spiser fæste."
+     ],
+     [
+      "Gadekæret tørrer langsomt i år. Sivene husker hver en regn — det er vejrets kilder, ikke slægtens."
+     ]
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 245
+     },
+     {
+      "anim": "work",
+      "t": 3,
+      "face": -1
+     },
+     {
+      "walk": 205
+     },
+     {
+      "wait": 2
+     }
+    ]
+   },
+   {
+    "id": "karlen-mads",
+    "base": "man",
+    "name": "Karlen Mads",
+    "x": 265,
+    "look": {
+     "hair": "#3a2e20",
+     "cloth": "#5a5448",
+     "accent": "#7a7468",
+     "boot": "#33281f",
+     "skin": "#d8a878"
+    },
+    "bark": [
+     "Gaasen har været løs siden i morgens. Præstegårdens bed er næste punkt på hendes liste — salaterne står i rækkefølge, gaasen efter dem.",
+     "Fire generationer på én gård: min far karlede her, og jeg karler her. Folketællingerne kan lide sådan en slægt."
+    ]
+   },
+   {
+    "id": "pigen-kirsten",
+    "base": "maid",
+    "name": "Pigen Kirsten",
+    "x": 405,
+    "look": {
+     "hair": "#6a4630",
+     "cloth": "#7a6a58",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "bark": [
+     "Enken i stuen vender staben — og papirerne hører skabet til. Sådan har hun det med orden, og sådan bliver det.",
+     "Kornkisten er til gaasen, ikke til gæster. Men én håndfuld byg — den ses gennem fingre her i huset."
+    ]
+   },
+   {
+    "id": "gamle-soeren",
+    "base": "oldman",
+    "name": "Gamle Søren",
+    "x": 615,
+    "look": {
+     "hair": "#9a9488",
+     "cloth": "#44403a",
+     "accent": "#5a564e",
+     "boot": "#241f1c",
+     "skin": "#d0a888"
+    },
+    "bark": [
+     "Visbeholm-smeden og vor sognefoged: samme navn, to mænd. Man forveksler dem kun én gang her i Fuglslev — anden gang får man forelæsning.",
+     "Sporet går tilbage til en smed ca. 1718, siger nogen. Hypotese, siger enken. I Fuglslev siger vi: sandsynligvis."
     ]
    }
   ],
@@ -12318,10 +12930,50 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "gadekaeret",
+    "x": 65,
+    "kind": "vista",
+    "label": "Gadekæret",
+    "prompt": "Se over gadekæret",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gadekæret ligger blankt mellem landsbyhusene, og sivene står tæt langs randen — byens fælles spejl og gaasens første holdepunkt.",
+        "En landsby kalibrerer sig efter sit gadekær: vejr, møde og sladder aflæses her, længe før nogen skriver det ned."
+       ]
+      }
+     },
+     {
+      "flag": "gaarden-set"
+     }
+    ]
+   },
+   {
     "id": "generationerne",
     "x": 110,
     "label": "Fire generationer",
     "prompt": "Sortér generationerne",
+    "when": [
+     {
+      "if": {
+       "noflag": "gaarden-set"
+      },
+      "prompt": "Rækkefølgen venter",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Fire generationer står i kø i lommebogen — men lad mig først se, hvor de levede. Rækkefølgen venter.",
+          "Først gården, så generationerne. Sådan læser man en by."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -12334,6 +12986,49 @@ window.SPOR_CHAPTERS = [
      },
      {
       "puzzle": "fire-generationer"
+     }
+    ]
+   },
+   {
+    "id": "kirkespiret",
+    "x": 175,
+    "kind": "vista",
+    "label": "Kirkespiret",
+    "prompt": "Se op på kirkespiret",
+    "when": [
+     {
+      "if": {
+       "flag": "gaasen-lukket"
+      },
+      "prompt": "Spiret som byens tavle",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Spiret står der stadig — men nu, med gaasen i port og gården i ro, læses det som det, det var: fogedlinjens og sognekirkens fælles holdepunkt.",
+          "Byens ældste register spidser mod himlen. Dopisk: dåb, vielse, begravelse — tre indførsler pr. liv, tålmodigt ført i ovenløb."
+         ]
+        }
+       },
+       {
+        "flag": "gaarden-set"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kirkespiret rager op over tagene — sognekirkens kalender, hvor fødsel, vielse og begravelse står i sin egen rækkefølge.",
+        "Fra spiret ville hele byens fyldemærker stå som streger: gården, kæret, bedene. Sådan tegner man en by — fra oven."
+       ]
+      }
+     },
+     {
+      "flag": "gaarden-set"
      }
     ]
    },
@@ -12361,6 +13056,45 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "markvejen-mod-kolind",
+    "x": 330,
+    "kind": "vista",
+    "label": "Markvejen mod Kolind",
+    "prompt": "Se ad markvejen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Markvejen løber vest på mod Kolind — den vej, Rasmine tog, da hun giftede sig med husmanden Hans Peter Gaardsted.",
+        "Giftes ud af sognet og ind i et andet: folketællingerne fører slægten videre, kilde for kilde, som en kort over vejen."
+       ]
+      }
+     },
+     {
+      "flag": "gaarden-set"
+     }
+    ]
+   },
+   {
+    "id": "brøndens-reb",
+    "x": 305,
+    "kind": "ambience",
+    "label": "Brøndens reb",
+    "prompt": "Se på brøndens reb",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Brøndens reb er slidt blankt i midten — en gårdens dagbog i tovbane: rystet hver morgen, dækket hver aften.",
+        "Reb husker ikke årstal. Men slidet fortæller, at brønden er blevet spurgt — hver dag, i fire generationer."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "visbeholm",
     "x": 380,
     "label": "Smeden på Visbeholm",
@@ -12381,8 +13115,106 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "kornkisten",
+    "x": 445,
+    "label": "Kornkisten",
+    "prompt": "Se i kornkisten",
+    "when": [
+     {
+      "if": {
+       "has": "bygshaanden"
+      },
+      "prompt": "Kistens bestand",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kornkisten er tømt for i dages portioner — byg til gaasen, meel til huset, resten til lysning.",
+          "Én håndfuld byg i lommen. Nu gælder det gaasens opmærksomhed."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kornkisten står med loget låge og kistens egen lugt: byg, støv og regnvejr.",
+        "En håndfuld byg til lommen — kistens valuta bytter nemmest med gaasen."
+       ]
+      }
+     },
+     {
+      "give": "bygshaanden"
+     }
+    ]
+   },
+   {
+    "id": "gaasepladsen",
+    "x": 480,
+    "label": "Gaasepladsen",
+    "prompt": "Se på gaasen",
+    "when": [
+     {
+      "if": {
+       "has": "bygshaanden",
+       "noflag": "gaasen-fodret"
+      },
+      "prompt": "Giv gaasen en håndfuld byg",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bygget spredes på pladsen, og gaasen er over det på et øjeblik — opmærksomhed kan købes for en håndfuld korn, og den er nu fuldstændig min.",
+          "Nu følger den efter mig. Det er hele planen — og hele risikoen: næste stop er præstegårdens bed, hvis jeg ikke er hurtigere."
+         ]
+        }
+       },
+       {
+        "use_up": "bygshaanden"
+       },
+       {
+        "flag": "gaasen-fodret"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "gaasen-fodret"
+      },
+      "prompt": "Gaasen følger med",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Gaasen paraderer et skridt bagved, som en foged følger et vidne. Porten venter ved stengærdet."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gaasen strækker hals og regner mig op: sko, frakke, tomme hænder. Dommende, som gaaser er.",
+        "Kornkisten ved siden af har valutaen. Gaasen svarer kun på byg."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "smeden",
-    "x": 500,
+    "x": 505,
     "label": "Rasmus Jensen Smed",
     "prompt": "Sporet til ca. 1718",
     "actions": [
@@ -12397,6 +13229,62 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[FORTOLKNING] Rasmus Jensen Smed som slægtsane ca. 1718 hviler på sekundære kilder (Tirstrup kirkebogsregister; Aksel Rousings lokalhistoriske bog; Skærsø fæsteprotokol nr. 9). Ingen originalbilleder er visuelt kontrolleret; kronologikonflikten 1784 vs. 1788/1799 er ikke udjævnet."
+     }
+    ]
+   },
+   {
+    "id": "gaaseporten",
+    "x": 545,
+    "label": "Gaaseporten",
+    "prompt": "Port gaasen",
+    "when": [
+     {
+      "if": {
+       "flag": "gaasen-fodret",
+       "noflag": "gaasen-lukket"
+      },
+      "prompt": "Før gaasen ind i porten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Gaasen vikler ind gennem porten, sætter sig på sin plads og beder stengærdet om at tjene — gaasens egen dagbogsslutning.",
+          "Præstegårdens bed er reddet for i dag. Og loftstigen i stuen er fri: enken lover, at ro tæller som nøgle."
+         ]
+        }
+       },
+       {
+        "flag": "gaasen-lukket"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "gaasen-lukket"
+      },
+      "prompt": "Gaasen er portet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Porten lukket, gaasen i hus. Gården har sin orden — og loftet har sin stige tilbage."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gaaseporten står på klem ved stengærdet — port, der kun betyder noget, hvis gaasen kan lokkes hertil.",
+        "Kornkisten først: gaasen svarer på byg, ikke på portens opfordringer."
+       ]
+      }
      }
     ]
    },
@@ -12502,14 +13390,25 @@ window.SPOR_CHAPTERS = [
    "label": "Tilbage til nutiden",
    "requires": [
     "fire-generationer",
-    "sporet-til-1718"
+    "sporet-til-1718",
+    "husstand-1801",
+    "enkens-skab",
+    "gaaseporten"
    ],
    "lockedSay": [
-    "Generationerne skal i rækkefølge, og bevisets trin skal udfyldes, før vejen åbner."
+    "Generationerne skal i rækkefølge, bevisets trin skal udfyldes, husstanden skal være læst — og gaasen skal være i porten, før vejen åbner."
    ],
    "say": [
     "En sognefoged, en gård, fire generationer — og en forskning, der holder hypoteser og beviser adskilt i hver eneste linje.",
     "Rasmine giftede sig ud af sognet, til Kolind. Der møder denne historie typografens linje — men det er en anden dag."
+   ]
+  },
+  "hint": {
+   "nudge": [
+    "Se gården an fra et af landmærkerne (gadekæret, kirkespiret eller markvejen) — så åbner generationerne. Giv kirkeværgen et haandslag, før du beder enken om familiessedlen; sedlen åbner forskerbordets slot. Kornkisten → gaasen → gaaseporten, så er loftet i stuen fri."
+   ],
+   "help": [
+    "Rækkefølgen: iagttag gården fra gadekæret, kirkespiret eller markvejen (det åbner fire generationer ved gårdens gærde). Sortér generationerne og læs husstanden i 1801 (sandsynlig, ikke bevist). Undersøg Visbeholm-sammenfaldet og sporet til Rasmus Jensen Smed ca. 1718 (hypotese). Gå til kirkeværgen ved gadekæret og hils — enken i stuen slipper først familiessedden ud af skabet, når han har talt for dig. Sedlen åbner forskerbordet og bevisets trin (slot). Til gaasen: tag en håndfuld byg i kornkisten, fodr den på gaasepladsen og port den ved gaaseporten — før den finder præstegårdens bed. Med gaasen i port åbner loftet i stuen (en papirsnor og en tinnap venter). Karlen Mads, pigen Kirsten og gamle Søren taler med tage og gaaseport; brøndens reb er stemning."
    ]
   },
   "critters": [
@@ -12529,6 +13428,11 @@ window.SPOR_CHAPTERS = [
     "range": 16
    }
   ],
+  "landmarks": [
+   "gadekaeret",
+   "kirkespiret",
+   "markvejen-mod-kolind"
+  ],
   "scenes": {
    "stuen": {
     "title": "Storstuen på selvejergården",
@@ -12539,6 +13443,37 @@ window.SPOR_CHAPTERS = [
       "type": "cat",
       "x": 110,
       "range": 14
+     }
+    ],
+    "npcs": [
+     {
+      "id": "enken",
+      "base": "elder",
+      "name": "Enken på selvejergården",
+      "x": 95,
+      "look": {
+       "hair": "#b0aca4",
+       "cloth": "#2e2a32",
+       "accent": "#4a4048",
+       "boot": "#241f22",
+       "skin": "#e8b088"
+      },
+      "dialog": [
+       "Enke efter selvejeren og sognefogeden — husets papirer ligger i mit skab, og de slipper ikke ud til fremmede.",
+       "Har kirkeværgen givet dig et haandslag? Så kan du se, hvad huset har bevaret: fire generationer i skifter, tællinger og en lokalbog.",
+       "Gaasen har siddet under loftstigen hele dagen. Port den først — ro tæller som nøgle her i huset."
+      ],
+      "after": [
+       "Papirerne er husets; kopierne er dine. Sådan deler en enke med en forsker."
+      ],
+      "chatter": [
+       [
+        "Fuglslev skifter: mit hus har set tre fogeder og fire generationer komme gennem samme dør."
+       ],
+       [
+        "Rasmine giftede sig ud af sognet — papirerne blev her, som de skal. Sognefogedens hus beholder sine kilder."
+       ]
+      ]
      }
     ],
     "hotspots": [
@@ -12556,11 +13491,87 @@ window.SPOR_CHAPTERS = [
       ]
      },
      {
+      "id": "enkens-skab",
+      "x": 110,
+      "label": "Enkens skab",
+      "prompt": "Bed om at se familiens papirer",
+      "when": [
+       {
+        "if": {
+         "met": "kirkevaergen",
+         "lacks": "familiesseddelen"
+        },
+        "prompt": "Familiessedden udfærdiges",
+        "actions": [
+         {
+          "say": {
+           "who": "enken",
+           "lines": [
+            "Enken tager en seddel, skriver tre linjer og folder den: huset slipper sine papirer for forskeren, så længe kirkeværgen står for ham.",
+            "«Autoritet skriver sedler, ikke løfter,» siger hun. «Og en fogeds hus kender forskellen.»"
+           ]
+          }
+         },
+         {
+          "give": "familiesseddelen"
+         }
+        ]
+       },
+       {
+        "if": {
+         "has": "familiesseddelen"
+        },
+        "prompt": "Seddelens ordlyd",
+        "actions": [
+         {
+          "say": {
+           "who": "enken",
+           "lines": [
+            "«Forskeren Johannes har kirkeværgens haandslag. Huset slipper sine papirer — bevaret, ikke fæstet.» Sådan lyder sedlen, ord for ord.",
+            "Skabet holder regnskab med det, det slipper ud. Sedlen er skabets egen afskrift."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "enken",
+         "lines": [
+          "Skabet er familiens — fire generationer i skiftede og tællinger, og en søgehypotese om navnet Rousing.",
+          "Fremmede uden haandslag slipper ikke ind her. Kirkeværgen ude ved gadekæret kan tale for dig — enken tror på haandslag, ikke på hundeøjne."
+         ]
+        }
+       }
+      ]
+     },
+     {
       "id": "stuen-forskerbordet",
       "x": 150,
       "kind": "clue",
       "label": "Forskerens bord",
       "prompt": "Undersøg forskerbordet",
+      "when": [
+       {
+        "if": {
+         "lacks": "familiesseddelen"
+        },
+        "prompt": "Bordet står lukket",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Forskerbordet er ryddet, og husets papirer ligger ikke fremme — enken holder regnskab med sine kilder.",
+            "Familiessedden først: huset slipper sine trin for den, der er indført med et haandslag."
+           ]
+          }
+         }
+        ]
+       }
+      ],
       "actions": [
        {
         "say": {
@@ -12573,6 +13584,47 @@ window.SPOR_CHAPTERS = [
        },
        {
         "puzzle": "sporet-til-1718"
+       }
+      ]
+     },
+     {
+      "id": "stuen-loftet",
+      "x": 200,
+      "kind": "hidden",
+      "label": "Loftet over stuen",
+      "prompt": "Se op efter loftet",
+      "collectible": true,
+      "when": [
+       {
+        "if": {
+         "noflag": "gaasen-lukket"
+        },
+        "prompt": "Loftstigen er optaget",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Loftstigen står optaget af gaasen, som har slået hjerne under den — og enken sætter ro først.",
+            "Port gaasen ved gaaseporten; så slipper stigen og loftet til."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Op ad stigen: under loftet ligger stammødernes papirsnor i en kurv — og en tinnap, skubbet i side af en ryddelig hånd for længst.",
+          "Loftet gemmer på husets mellemregninger: papir, der ikke er kilder, og tin, der ikke lyser sager. Bare en gaard, der gemmer."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] Loftet, papirsoren og tinnappen er scenesat stemningsfund — ingen af delene er dokumenterede objekter, og loftet påstår ingen kilder."
        }
       ]
      },
@@ -12644,8 +13696,19 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Karen Jensen (p23): født 29. august 1852 i Skarrild efter dåb og vielse 1875; folketællingen 1901 skriver 29. juli. Dåb og vielse vinder; afvigelsen bevares som kildekonflikt (claim liss-karen-jensen-date).",
    "[FORTOLKNING] MyHeritage-matchforslagene («Paabøl»; dødsårene 1925 og 1938) kommer fra et brugeropbygget træ og er kun søgeord — ingen dato ændres i stamtræet på det grundlag (claim liss-mads-karen-marriage).",
    "[FORTOLKNING] Plejebørn i hedesognenes husstande registreres som husstandsforhold, ikke biologisk slægtskab — husstanden alene kan ikke gøres til et forældreled (claim liss-foster-households).",
-   "[DOKUMENTERET] Jens Nielsen Pedersen (f. 14.4.1891 i Vester Starup) gift 11.6.1916 i Ringkøbing med Hulda Christensen (f. 25.9.1895 i Sønder Felding); FT 1925: Silkeborg med Karen Margrethe, Anna Elvira og Nelly; Liss født 18.4.1931, døbt 24.5.1931 i Silkeborg Kirke (AO Silkeborg kirkebog 1931 nr. 25) med gårdejer Niels Pedersen som gudfar (p5, p10, p11, p20)."
+   "[DOKUMENTERET] Jens Nielsen Pedersen (f. 14.4.1891 i Vester Starup) gift 11.6.1916 i Ringkøbing med Hulda Christensen (f. 25.9.1895 i Sønder Felding); FT 1925: Silkeborg med Karen Margrethe, Anna Elvira og Nelly; Liss født 18.4.1931, døbt 24.5.1931 i Silkeborg Kirke (AO Silkeborg kirkebog 1931 nr. 25) med gårdejer Niels Pedersen som gudfar (p5, p10, p11, p20).",
+   "[FORTOLKNING] Scenen er sat som spil: slusenøglen med dens to anvendelser (sluseporten og kvitteringsskuffen — én gang), vandkæden sluseport stoppet → prammen flydt → folien hentet, oplæsningen af dåbsindførslen som lydhændelse til Hulda, møllestenene som diegetisk ur uden urskive, Mads' møllepatrulje, mølledrengen Vilfred og pigen Elna som bark-stemmer og landmærkerne er scenesat gameplay-furniture — ikke dokumenterede hændelser. Mølle-ejerskabet, de fire led, datokonflikten 29. juli/29. august 1852, Grindsted-vielsen og Silkeborg-dåben er uforandrede."
   ],
+  "items": {
+   "slusenoeglen": {
+    "name": "Slusenøglen",
+    "desc": [
+     "Møllens jernnøgle til sluseporten — tung, med et skævt skænderi af fordybninger.",
+     "To ting den kan: styre vandet ved sluseporten — og, en gang, vippe kvitteringsskuffen, der har sat sig fast. Møllens nøgle kender mere end én lås."
+    ],
+    "found_at": "Møllen, fra knagen ved mølleporten"
+   }
+  },
   "npcs": [
    {
     "id": "mads",
@@ -12667,12 +13730,20 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Et husmandssted er ikke et arvestykke — det er et arbejdssted. Min slægt kom ned fra møllen og ud på heden, og kilderne følger med, én registrering ad gangen."
     ],
+    "chatter": [
+     [
+      "Møllen ansætter mine ben, huset mine hænder — patruljen mellem dem er dagens mødesteder, slået op i stenslag."
+     ],
+     [
+      "Slusen stopper vandet; folketællingen stopper folkene. Begge dele står i regnskab — det ene i vand, det andet i navne."
+     ]
+    ],
     "routine": [
      {
       "wait": 2
      },
      {
-      "walk": 340
+      "walk": 160
      },
      {
       "anim": "work",
@@ -12707,6 +13778,14 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Én dato, to kilder, én afvigelse. Hvis du husker det fra dette kapitel, har du lært, hvordan forskningen skriver en person."
+    ],
+    "chatter": [
+     [
+      "Konflikten mellem juli og august bor i to kilder — jeg skal ikke være dommer i den, jeg skal være begge dele værd."
+     ],
+     [
+      "Heden giver lyng til brænde; registrene giver os datoer. Det ene brænder hurtigere end det andet."
+     ]
     ],
     "routine": [
      {
@@ -12748,6 +13827,26 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Fra heden til fabrikken i én generation. Folketællingerne fra 1901 til 1931 følger os hele vejen — det er dem, kapitlet er bygget på."
     ],
+    "chatter": [
+     [
+      "Fra Sønder Felding til Silkeborg i én flytning: maskinarbejderen fandt fabrikken, fabrikken fandt huset."
+     ],
+     [
+      "Drewsensvej 14: adressen står i dåbsindførslen — en hændelse skrevet ind med navn, dato og gudfar."
+     ]
+    ],
+    "hear": {
+     "on_noise": "doeb-hoejt",
+     "lines": [
+      "Hulda tæller navnene med på fingre, mens de læses op: Liss, født 18. april, døbt 24. maj i Silkeborg Kirke — og gudfaren, gårdejer Niels Pedersen, min svigerfar.",
+      "«Læs dem op igen til de små, når de kommer. Navne, der læses højt, huskes af flere end den, der skriver dem.»"
+     ],
+     "actions": [
+      {
+       "flag": "doeb-laest-hoejt"
+      }
+     ]
+    },
     "routine": [
      {
       "wait": 3
@@ -12766,6 +13865,40 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 2
      }
+    ]
+   },
+   {
+    "id": "molledrengen-vilfred",
+    "base": "man",
+    "name": "Mølledrengen Vilfred",
+    "x": 215,
+    "look": {
+     "hair": "#3a2e20",
+     "cloth": "#5a5448",
+     "accent": "#7a7468",
+     "boot": "#33281f",
+     "skin": "#d8a878"
+    },
+    "bark": [
+     "Slusen har sin nøgle på knagen ved mølleporten — porten åbner for den, der bærer nøglen med omtanke.",
+     "Kvitteringsskuffen husker, hvad møllen har malet: billet ind, mel ud. Bag den står de gamle billetter i stribe."
+    ]
+   },
+   {
+    "id": "pigen-elna",
+    "base": "maid",
+    "name": "Pigen Elna",
+    "x": 365,
+    "look": {
+     "hair": "#6a4630",
+     "cloth": "#7a6a58",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "bark": [
+     "Møllestenene slår tiden her — stenslag til stenslag, uden urskive og uden hastværk.",
+     "Prammen ligger lavt i renden i dag. Vandet hører slusen til — og slusen hører nøglen."
     ]
    }
   ],
@@ -12798,8 +13931,128 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
-    "id": "moellen",
+    "id": "hedens-horisont",
+    "x": 40,
+    "kind": "vista",
+    "label": "Hedens horisont",
+    "prompt": "Se ud over heden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Heden løber ud mod vest i én flad linje, og lyngen står i fuldt skorpebrun blomst — hedens egen kalender, som ingen folketælling skriver.",
+        "Fra møllen til heden og fra heden til fabrikken: hedelægtens fire led kan strækkes ud som denne horisont — én linje, fire milepæle."
+       ]
+      }
+     },
+     {
+      "flag": "heden-set"
+     }
+    ]
+   },
+   {
+    "id": "slusenoeglen-paa-knagen",
+    "x": 95,
+    "label": "Slusenøglen på knagen",
+    "prompt": "Tag slusenøglen",
+    "when": [
+     {
+      "if": {
+       "has": "slusenoeglen"
+      },
+      "prompt": "Knagen er tom",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Knagen ved mølleporten er tom — nøglen er i lommen, hvor møllen regner med den.",
+          "Sluseporten og kvitteringsskuffen: nøglen har to opringninger."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "På knagen ved mølleporten hænger slusenøglen — møllens jern, tungt som et kildebevis.",
+        "Nøglen følger med. Vandet i renden og skuffen i møllen: to ting, der venter på den."
+       ]
+      }
+     },
+     {
+      "give": "slusenoeglen"
+     }
+    ]
+   },
+   {
+    "id": "kvitterings-skuffen",
     "x": 130,
+    "kind": "secret",
+    "label": "Kvitteringsskuffen",
+    "prompt": "Se på kvitteringsskuffen",
+    "when": [
+     {
+      "if": {
+       "lacks": "slusenoeglen"
+      },
+      "prompt": "Skuffen har sat sig fast",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kvitteringsskuffen under møllebordet har sat sig fast i fugten — og den vil ikke ud for fri hånd.",
+          "Møllens svar hænger på knagen ved porten: jern med mere end ét greb."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "skuffen-aabnet"
+      },
+      "prompt": "Se i den åbnede skuffe",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skuffen glider op: gamle møllekvitteringer i stribe — billet ind, mel ud — og en blyant på en snor.",
+          "Møllens egen regnskabspraksis: hver ærind fik en kvittering. Slægten har sine registre; møllen har sine billetter."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] Kvitteringsskuffen og dens billetter er scenesat møllefurniture — intet bestemt regnskab eller kvittering er påstået."
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Slusenøglen under skuffekanten, et løft — og skuffen slipper med et klik, som fastgroede ting gør.",
+        "Nøglen med to anvendelser: den styrer vandet og vipper kvitteringer. Håndværk og regnskab i samme jern."
+       ]
+      }
+     },
+     {
+      "flag": "skuffen-aabnet"
+     }
+    ]
+   },
+   {
+    "id": "moellen",
+    "x": 165,
     "label": "Møllen i Hoven",
     "prompt": "Undersøg møllen",
     "actions": [
@@ -12818,10 +14071,125 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "moellestenene",
+    "x": 200,
+    "kind": "ambience",
+    "label": "Møllestenene",
+    "prompt": "Lyt til møllestenene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Møllestenene maler tiden i stenslag: tætte slag mod morgenkvalen, langsomme mod middagens hvile, igen om eftermiddagen.",
+        "Møllens ur hænger ikke på væggen — det slår i sten. Ingen slag straffer nogen; stenen maler bare, så længe vandet tillader."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vandloebet",
+    "x": 235,
+    "kind": "vista",
+    "label": "Vandløbet",
+    "prompt": "Se ned i vandløbet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vandløbet løber lavt mod møllens hjul, og renden står med bundsynlige sten — vandet er møllens pulsåre, og den puls i dag er svag.",
+        "Sluseporten længere nede styrer pulsen. Stop den, og renden fyldes: møllen kender både lavvande og opstemning."
+       ]
+      }
+     },
+     {
+      "flag": "heden-set"
+     }
+    ]
+   },
+   {
+    "id": "sluseporten",
+    "x": 270,
+    "label": "Sluseporten",
+    "prompt": "Betjen sluseporten",
+    "when": [
+     {
+      "if": {
+       "has": "slusenoeglen",
+       "noflag": "slusen-stoppet"
+      },
+      "prompt": "Stop slusen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Nøglen vender i portens sløjfe, og porten sænkes: vandet samler sig i renden, og møllens hjul hviler, mens niveuet stiger centimeter for centimeter.",
+          "Opstemningen står. Møllen maler ikke, mens vandet ventes — stenslagene holder pause, og renden vokser i ro."
+         ]
+        }
+       },
+       {
+        "flag": "slusen-stoppet"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "slusen-stoppet"
+      },
+      "prompt": "Slusen er stoppet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Porten står nede, og renden bærer fuldt vand — nok til, at en pram kan flyde, hvor den gik på bund.",
+          "Vandet venter. Prammen venter også."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Sluseporten har sin sløjfe — og sløjfen har sin nøgle, møllens jern fra knagen ved porten.",
+        "Vandet hører slusen til; slusen hører nøglen til. Sådan regner møllen."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "karens-dato",
-    "x": 260,
+    "x": 305,
     "label": "Karen Jensens dato",
     "prompt": "Afklar datokonflikten",
+    "when": [
+     {
+      "if": {
+       "noflag": "prammen-over"
+      },
+      "prompt": "Folien er på den anden side",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Karen Jensens datokonflikt bor i en folio, og folien ligger i prammen på den anden side af renden — hvor vandet i dag er for lavt.",
+          "Slusen først: opstemning fører prammen, prammen fører folien, folien fører datoen."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -12838,10 +14206,103 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "prammen",
+    "x": 340,
+    "label": "Prammen i renden",
+    "prompt": "Se på prammen",
+    "when": [
+     {
+      "if": {
+       "flag": "slusen-stoppet",
+       "noflag": "prammen-over"
+      },
+      "prompt": "Træk prammen over renden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Med opstemt rend flyder prammen af sig selv — den glider over til den fjernre bred, hvor folien venter i kurven.",
+          "Vandet gjorde arbejdet, slusen gjorde vandet, nøglen gjorde slusen. Møllens kæde, slået om til en færge."
+         ]
+        }
+       },
+       {
+        "flag": "prammen-over"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "prammen-over"
+      },
+      "prompt": "Prammen er over",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Prammen ligger ved den fjernre bred, tom og stille — folien er hentet, og datokonflikten kan lægges på bordet."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Prammen ligger på tør bund i renden og venter på vand, der ikke er der endnu.",
+        "Sluseporten kan ændre det — med møllens nøgle."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "lyngbedene",
+    "x": 370,
+    "kind": "ambience",
+    "label": "Lyngbedene",
+    "prompt": "Se på lyngbedene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Lyngbedene bag huset står tætte og tørre — hedens brænde og hedens bibier, klippet til vinterens ildsted.",
+        "Husmandsposten kom oftest fra lyngen: brænde, tørv og til tider strenge vilkår. Folketællingerne skrev husstanden; lyngen skrev brændeværdien."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "hede-linjen",
     "x": 400,
     "label": "Hedelægtens fire led",
     "prompt": "Sortér de fire led",
+    "when": [
+     {
+      "if": {
+       "noflag": "heden-set"
+      },
+      "prompt": "Rækkefølgen venter",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Fire led står i kø i lommebogen — men lad mig først se, hvor de levede. Rækkefølgen venter.",
+          "Først heden, så generationerne. Sådan læser man et sogn."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -12854,6 +14315,72 @@ window.SPOR_CHAPTERS = [
      },
      {
       "puzzle": "hede-linjen"
+     }
+    ]
+   },
+   {
+    "id": "vejen-til-silkeborg",
+    "x": 440,
+    "kind": "vista",
+    "label": "Vejen til Silkeborg",
+    "prompt": "Se ad vejen mod Silkeborg",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Markvejen løber mod øst, hvor fabrikken i Silkeborg kaldte på maskinarbejdere — vejen, der førte Hulda fra heden til byen.",
+        "Én flytning fra heden til fabrikken i én generation: folketællingerne fra 1901 til 1931 skriver hele rejsen uden at nævne vejene."
+       ]
+      }
+     },
+     {
+      "flag": "heden-set"
+     }
+    ]
+   },
+   {
+    "id": "doeb-udskriften",
+    "x": 475,
+    "label": "Dåbsindførslen",
+    "prompt": "Læs dåbsindførslen højt",
+    "when": [
+     {
+      "if": {
+       "flag": "doeb-laest-hoejt"
+      },
+      "prompt": "Navnene er læst højt",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Indførslen er læst højt: Liss, født 18. april 1931, døbt 24. maj i Silkeborg Kirke — gudfaren, gårdejer Niels Pedersen, står i den.",
+          "Navnene bor nu i ørerne såvel som i kirkebogen. Sådan deler en dåb sig."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Hulda har lagt udskriften af dåbsindførslen frem. Jeg læser den højt, så navnene når videre end papiret: Liss, født 18. april 1931 på Drewsensvej 14 i Silkeborg, døbt 24. maj 1931 i Silkeborg Kirke — gudfar: gårdejer Niels Pedersen, farfarens egen far.",
+        "En dåbsindførsel læses bedst i selskab — navnene huskes af flere end den, der skriver dem."
+       ]
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Liss født 18.4.1931 på Drewsensvej 14, Silkeborg; døbt 24.5.1931 i Silkeborg Kirke (AO Silkeborg kirkebog 1931 nr. 25), gudfar gårdejer Niels Pedersen (p5)."
+     },
+     {
+      "noise": {
+       "id": "doeb-hoejt",
+       "at": 475
+      }
      }
     ]
    },
@@ -12999,14 +14526,25 @@ window.SPOR_CHAPTERS = [
    "label": "Tilbage til nutiden",
    "requires": [
     "hede-linjen",
-    "karens-dato"
+    "karens-dato",
+    "moellen",
+    "prammen",
+    "doeb-udskriften"
    ],
    "lockedSay": [
-    "Hedelægtens fire led skal i rækkefølge, og datokonflikten skal afklares, før vejen åbner."
+    "Hedelægtens fire led skal i rækkefølge, datokonflikten skal afklares fra folien — og dåbsindførslen skal være læst højt, før vejen åbner."
    ],
    "say": [
     "Fra møllen ved Hoven til en lejlighed på Drewsensvej: fire led, fire kilder — og én dato, der blev stående som en konflikt, ikke som en rettelse.",
     "Farmor hed Liss. I 1931 blev hun døbt i Silkeborg Kirke med gårdejeren som gudfar. Slægten hedder nu Gaardsted-Jørgensen — og hedelægten er det fjerneste punkt, kilderne har ført den til."
+   ]
+  },
+  "hint": {
+   "nudge": [
+    "Se heden an fra et af landmærkerne (horisonten, vandløbet, Silkeborg-vejen) — så åbner hede-linjen. Slusenøglen hænger ved mølleporten: stop slusen, træk prammen over og hent folien til datokonflikten. Nøglen kan også vippe kvitteringsskuffen — én gang. Læs dåbsindførslen højt til Hulda."
+   ],
+   "help": [
+    "Rækkefølgen: iagttag heden fra hedens horisont, vandløbet eller vejen til Silkeborg (det åbner hede-linjen ved markvejen). Sortér de fire led og undersøg møllen (ejendomsspor, ikke slægtskabsbevis) og matchforslagene (søgeord). Tag slusenøglen fra knagen ved mølleporten, stop slusen ved sluseporten og træk prammen over renden — derefter åbner Karen Jensens datokonflikt (slot), med afvigelsen bevaret. Slusenøglen vipper også kvitteringsskuffen ved møllebordet — én gang. Læs dåbsindførslen højt ved Hulda: navnene lander i ørerne og i journalen. Møllestenene slår tiden; Mads patruljerer mellem mølle og hus; mølledrengen Vilfred og pigen Elna taler med nøgler og stenslag; lyngbedene er stemning."
    ]
   },
   "critters": [
@@ -13025,6 +14563,11 @@ window.SPOR_CHAPTERS = [
     "x": 420,
     "range": 16
    }
+  ],
+  "landmarks": [
+   "hedens-horisont",
+   "vandloebet",
+   "vejen-til-silkeborg"
   ],
   "scenes": {
    "huset": {
@@ -20252,7 +21795,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Trap, Kongeriget Danmark, 4. udgave, VII (1926), trykt s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884. Danske i Siam (1986), s. 135/175: Edvard Hammer Gedde (1845–1925) og Vitta Ludvigsen (1847–1927) som forældre til Vilhelm (f. 28.11.1878 på Provstlund) og Oluf (f. 20.12.1879 på Provstlund).",
    "[FORTOLKNING] Fadersporet: initialerne E.G./E.H., efternavnet, forpagterrollen, Tyrstinggaard i 1875 og børnenes fødsler på Provstlund gør Edvard Hammer til en stærk faderkandidat — men ingen trykt kilde siger, at Emil er hans søn. Den afgørende kilde er Tyrsting kirkebogs fødselsindførsel for 15.11.1875.",
    "[FORTOLKNING] Disposition: personposten bevares med 15.11.1876 / 1951; identiteten med den trykte 1875–1954-person markeres som uafklaret; arbejdshypotese: meget sandsynligt samme person, familiens årstal sandsynligvis fejlbehæftede; to personer er en sekundær forklaring; ingen relationer ændres.",
-   "[DOKUMENTERET] Eldorado i PHT 1956 er stedlig tilknytning — ikke sikkert dokumenteret dødssted."
+   "[DOKUMENTERET] Eldorado i PHT 1956 er stedlig tilknytning — ikke sikkert dokumenteret dødssted.",
+   "[FORTOLKNING] Scenen er sat som spil: arkivvognen, bordstigen og læslampen som fysiske indgange til de tre første opgaver, Vittas 1874-regning (en periodisk hukommelsesafvigelse — bevaret som fortolkning og rettet af Traps tryk ved oplæsningen som lydhændelse; begge læsninger føres videre), dekoykartonen «Gedde 1876» med den flotteste etikette og mindst indhold, landmærkerne og kontormandens chatter er scenesat gameplay-furniture — ikke dokumenterede hændelser. Trap trykker 1875; datoerne og dispositionen er uforandrede."
   ],
   "npcs": [
    {
@@ -20275,6 +21819,14 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Sygekassen og menigheden i Eldorado? Det står i spørgeskemaerne — Landbohøjskolens kontor trak dem ind.",
      "Hvis kirkebogen siger 1875, er familiens år forkerte. Hvis den siger 1876, er der to mænd. Ingen af os kan svare endnu."
+    ],
+    "chatter": [
+     [
+      "Kontorets og familiens to sæt årstal bor i samme mand — eller i to. Jeg er begge dele værd, indtil kirkebogen taler."
+     ],
+     [
+      "St. Croix-årene lægger jeg altid først: forsøgsstationen er det første sted, registrene mødte mig med et fuldt navn."
+     ]
     ],
     "routine": [
      {
@@ -20318,6 +21870,14 @@ window.SPOR_CHAPTERS = [
      "Familiekopien husker 1951. Fortegnelsen og PHT husker 19. juli 1954. Kirkebogen og den argentinske dødsakt må vise, hvem der husker rigtigt.",
      "Børnene nævnes uden navne i kilderne — det er der, privatlivet begynder."
     ],
+    "chatter": [
+     [
+      "Billedregistrets henvisninger (B9886, B9790) venter på originalerne — fotografiet er en kilde, ikke et pynt."
+     ],
+     [
+      "To børn uden navne i kilderne: privatlivet starter der, hvor fortegnelserne stopper."
+     ]
+    ],
     "routine": [
      {
       "wait": 4
@@ -20348,13 +21908,33 @@ window.SPOR_CHAPTERS = [
     },
     "dialog": [
      "Vitta Ludvigsen, gift med Edvard Hammer Gedde. Bogen om danskerne i Siam identificerer os som forældre til Vilhelm og Oluf — begge født på Provstlund.",
-     "Traps danske topografi skriver, at Provstlund i 1875 blev solgt til «Forp. E. H. Gedde paa Tyrstinggd.» — og i 1884 videre.",
+     "Husstandens regning har altid sagt 1874 — året, hvor købet faldt, siger familien. Trykket siger noget andet; jeg venter på at høre det læst højt, ord for ord.",
      "Initialerne matcher fortegnelsens «Forp. E.G.» — men at en forpagter står i et amt, gør ham ikke til nogen bestemt persons far."
     ],
     "after": [
      "Kirkebogen i Tyrsting sogn er den afgørende kilde: dåbsindførslen for 15. november 1875 — og 1876, hvis den findes.",
      "Slægtskab skrives med aktens dato og navne — ikke med initialernes mønster. Bevis eller intet."
     ],
+    "chatter": [
+     [
+      "Husstandens regninger skrider et år her og der — trykket skrider aldrig. Derfor venter jeg på, at Trap læses højt."
+     ],
+     [
+      "Provstlund og Tyrstinggaard: to gårde, én forpagterfamilie og et mønster af initialer. Mønstre beviser ingenting."
+     ]
+    ],
+    "hear": {
+     "on_noise": "trap-laest-hoejt",
+     "lines": [
+      "Vitta tæller årene på sine fingre, mens Trap læses op: «1875 — ikke 1874. Min regning har skredet et år; protokollen har ikke. Sådan står vi nu: regningen og trykket, begge bevaret.»",
+      "«Læs videre — indførslen fra 1875 skal op på bordet sammen med min gamle regning. Konflikten forsvinder ikke; den skal bare vise sig.»"
+     ],
+     "actions": [
+      {
+       "flag": "trap-laest-hoejt"
+      }
+     ]
+    },
     "routine": [
      {
       "wait": 5
@@ -20393,10 +21973,107 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "soen-bag-gaarden",
+    "x": 75,
+    "kind": "vista",
+    "label": "Soen bag gården",
+    "prompt": "Se over soen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Soen ligger blankt bag gården, og kysterne trækker mågerne sig frem — Tyrsting-egnen vandrer i sine egne spejlinger.",
+        "Et landskab, Trap beskrev i topografiens sprog: kirke, sogn, gårde, ejere. Den samme so optræder i registeret — uden årstal, uden konflikt."
+       ]
+      }
+     },
+     {
+      "flag": "gaarden-set"
+     }
+    ]
+   },
+   {
+    "id": "kvaegvolden",
+    "x": 105,
+    "kind": "ambience",
+    "label": "Kvægvolden",
+    "prompt": "Se på kvægvolden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kvægvolden er gennemblæst til den ene side, og kattene regner voldens blødhed som deres eget møbel.",
+        "Forpagterregnskaberne regner i kvæg, korn og kontrakter — volden regner i græs og vind. Begge dele står i husets regnskab; kun det ene er arkiveret."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bakkerne-mod-braedstrup",
+    "x": 140,
+    "kind": "vista",
+    "label": "Bakkerne mod Brædstrup",
+    "prompt": "Se mod bakkerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bakkerne mod Brædstrup ligger i efterårets tre kulører — og vejen ned til dem er den, slægtsopgørelsen og fortegnelsen aldrig kan enes om at have fulgt.",
+        "Landskabet husker veje; kilderne husker årstal. Først når kirkebogen taler, ved vi, hvilken årstal bakkerne så."
+       ]
+      }
+     },
+     {
+      "flag": "gaarden-set"
+     }
+    ]
+   },
+   {
+    "id": "kartonen-gedde-1876",
+    "x": 195,
+    "kind": "ambience",
+    "label": "Kartonen «Gedde 1876»",
+    "prompt": "Se på kartonen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kartonen mærket «Gedde 1876» står øverst i arkivvognen med den flotteste etikette af hele læsset — kraftigt skrift, lige streger, forsidefarvet.",
+        "Indholdet: forsendelseslapper, en glat rubrik og en binders uden papir. Den flotteste etikette er ikke altid den fyldigste mappe — arkiver skriver ærligt, når kartoner er tomme."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "to-kilder",
     "x": 230,
     "label": "To kildefamilier",
     "prompt": "Stil slægtsopgørelsen og fortegnelsen side om side",
+    "when": [
+     {
+      "if": {
+       "noflag": "vognen-skubbet"
+      },
+      "prompt": "Vognen står et andet sted",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "To kildefamilier venter side om side — men i vognens mørke hjørne. Bordet her har kun plads, når vognen er skubbet på plads.",
+          "Arkivvognen længere nede: én skubning, og slægtsopgørelsen og fortegnelsen møder bordet."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -20413,10 +22090,68 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "bordstigen",
+    "x": 285,
+    "label": "Bordstigen",
+    "prompt": "Slå bordstigen om",
+    "when": [
+     {
+      "if": {
+       "flag": "stigen-slaaet-om"
+      },
+      "prompt": "Stigen står om",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Stigen står om, og hyldens øverste hylde er tilgængelig — fortegnelsens bind er nu at nå for en stående læser.",
+          "Fysisk arkivarbejde: bindet hentes, hylden husker hullet. Sådan begynder alle karrierelister."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Fortegnelsens 1944-bind står på øverste hylde — højere end en stående arms rækkevidde. Bordstigen venter med sin ene beskedne pligt.",
+        "Ét slag med hånden: stigen står om. Karriereårstallene er et opslag og en hylde væk."
+       ]
+      }
+     },
+     {
+      "flag": "stigen-slaaet-om"
+     }
+    ]
+   },
+   {
     "id": "karrieren",
     "x": 320,
     "label": "Den trykte karriere",
     "prompt": "Læg karriereårstallene i rækkefølge",
+    "when": [
+     {
+      "if": {
+       "noflag": "stigen-slaaet-om"
+      },
+      "prompt": "Bindet er på øverste hylde",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Karriereårstallene bor i fortegnelsens 1944-bind — og bindet bor på øverste hylde, højere end en stående arms rækkevidde.",
+          "Bordstigen venter: ét slag, og hylden er at nå."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -20433,25 +22168,184 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
-    "id": "traps-spor",
-    "x": 430,
-    "label": "Traps topografi",
-    "prompt": "Læs Trap ordret",
+    "id": "arkivvognen",
+    "x": 355,
+    "label": "Arkivvognen",
+    "prompt": "Skub arkivvognen til bordet",
+    "when": [
+     {
+      "if": {
+       "noflag": "gaarden-set"
+      },
+      "prompt": "Vognen venter",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Arkivvognen er tung, og bordet er længere væk, end det ser ud — lad mig først se gården an, inden jeg skubber.",
+          "Først blikket, så vognen. Sådan begynder et arkivskift."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "vognen-skubbet"
+      },
+      "prompt": "Vognen står ved bordet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Arkivvognen står ved bordet, læsset med slægtsopgørelsen, fortegnelsens bind og kartoner i ordentlig orden.",
+          "Bordet er klar: to kildefamilier kan stilles side om side."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Trap 1926, VII, s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884.",
+        "Ét skub, og arkivvognen ruller mod bordet: hjulene klager, kartonerne holder tilsammen.",
+        "Slægtsopgørelsen og fortegnelsen er nu ved bordet — arkivets fysik før arkivets ord."
+       ]
+      }
+     },
+     {
+      "flag": "vognen-skubbet"
+     }
+    ]
+   },
+   {
+    "id": "traps-spor",
+    "x": 430,
+    "label": "Traps topografi",
+    "prompt": "Læs Trap ordret",
+    "when": [
+     {
+      "if": {
+       "noflag": "lampen-vaeltet"
+      },
+      "prompt": "Satsen er mørk",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Traps små satser står tæt, og lyset falder forkert på siden — fine tryk kræver en vinkel, ikke et anstrengt øje.",
+          "Læslampen ved bordet kan vaeltes. Topografiens ord skal være læsbare, før de læses højt."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Trap 1926, VII, s. 414, ordret: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884. Jeg læser det højt, så husstandens regning kan møde trykket.",
         "Danske i Siam placerer Vilhelm og Olufs fødsler på Provstlund i 1878 og 1879 — inden for ejertiden. Mønsteret er stærkt, men det er ikke et vidnesbyrd."
        ]
       }
      },
      {
-      "puzzle": "trap-slot"
+      "note": "[DOKUMENTERET] Trap 1926 VII s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884."
      },
      {
-      "note": "[DOKUMENTERET] Trap 1926 VII s. 414: Provstlund solgt 1875 til «Forp. E. H. Gedde paa Tyrstinggd.», videre solgt 1884."
+      "note": "[FORTOLKNING] Vittas husstandsregning (købet som 1874) er en periodisk hukommelsesafvigelse — bevaret som fortolkning og rettet af Traps tryk ved oplæsningen. Begge læsninger føres videre; protokollen retter ingen regninger uden dag."
+     },
+     {
+      "noise": {
+       "id": "trap-laest-hoejt",
+       "at": 430
+      }
+     }
+    ]
+   },
+   {
+    "id": "laeglampen",
+    "x": 460,
+    "label": "Læslampen",
+    "prompt": "Vael læslampen",
+    "when": [
+     {
+      "if": {
+       "flag": "lampen-vaeltet"
+      },
+      "prompt": "Lyset står i vinkel",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Lampen står vaelter i sin holde — lysvinklen rammer satsen skråt, som fintryk skal læses.",
+          "Trap er nu til at aflæse ord for ord. Vinklen er en del af kildens las."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Læslampen vaeltes med én hånd: skærmen vender, lyset rammer bordet i en lang, skrå vinkel.",
+        "Fine satser kræver vinkel, ikke kræfter. Nu kan Trap aflæses — ord for ord."
+       ]
+      }
+     },
+     {
+      "flag": "lampen-vaeltet"
+     }
+    ]
+   },
+   {
+    "id": "trap-blankerne",
+    "x": 500,
+    "label": "Traps blanker",
+    "prompt": "Udfyld Traps oplysning",
+    "when": [
+     {
+      "if": {
+       "noflag": "trap-laest-hoejt"
+      },
+      "prompt": "Blankerne venter på oplæsningen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Blankerne venter — men årstallens blank er allerede lukket: Trap skriver 1875, læst højt i husstandens påhør.",
+          "Den åbnede blank: forpagterens initialer og videre salgsår. Læs Trap ordret ved Traps topografi først."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Trap er læst højt, og husstandens 1874-regning er rettet — begge dele bevaret i journalen.",
+        "Nu kan blankerne udfyldes med det, trykket faktisk siger."
+       ]
+      }
+     },
+     {
+      "puzzle": "trap-slot"
      }
     ]
    },
@@ -20476,6 +22370,24 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "broen-over-beken",
+    "x": 545,
+    "kind": "ambience",
+    "label": "Broen over bækken",
+    "prompt": "Se på broen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Broen over bækken er én planke på to sten — og bækken lyder som en fortegnelse over hvert eneste sving den tager.",
+        "Bækkens rute er dokumenteret af vandet selv: ingen blanker, ingen afvigelser. Sådan lyder en kilde, når den kun kender én vej."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "storstue-doer",
     "x": 585,
     "label": "Forpagterens storstue",
@@ -20493,6 +22405,27 @@ window.SPOR_CHAPTERS = [
      {
       "goto": "storstuen",
       "x": 40
+     }
+    ]
+   },
+   {
+    "id": "tyrsting-kirken",
+    "x": 635,
+    "kind": "vista",
+    "label": "Tyrsting kirken",
+    "prompt": "Se mod kirken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tyrsting kirke står lavt bag volden — og dens kirkebog gemmer dåbsindførslen, som kan afgøre, om 1875 og 1876 er én mand eller to.",
+        "Konfliktens afgørende kilde står bag et tårn, en låge og en læsning, der ikke er foretaget endnu. Kirken holder svaret — ikke trykket."
+       ]
+      }
+     },
+     {
+      "flag": "gaarden-set"
      }
     ]
    }
@@ -20523,6 +22456,14 @@ window.SPOR_CHAPTERS = [
       "after": [
        "Derfor kan fødselsåret være kontorets arkivfejl — eller familiens fejl. Vi er kilder, ikke dommere.",
        "1955-udgaven korrigerede dødsdatoen til 19. juli — og PHT 1956 bekræftede den uafhængigt."
+      ],
+      "chatter": [
+       [
+        "Spørgeskemaerne kom retur med stempler fra Misiones — vi trykker, hvad de returnerer, forkortelser og alt."
+       ],
+       [
+        "Forkortelseslisten er fortegnelsens grammatik: «S. a.» og «Forp.» gør én linje til et helt forhold — uden at bevise noget."
+       ]
       ],
       "routine": [
        {
@@ -20559,6 +22500,24 @@ window.SPOR_CHAPTERS = [
     ],
     "hotspots": [
      {
+      "id": "kakkelovnen",
+      "x": 80,
+      "kind": "ambience",
+      "label": "Kakkelovnen",
+      "prompt": "Se på kakkelovnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kakkelovnen holder efterårshuset varm, og fliserne bærer samme jerngrønne glasur som fortegnelsens omslag.",
+          "Kontoret og stuen deler varme og farve: 1944-udgaven tryktes i år med kolde somre. Ovnen husker det; fortegnelsen husker årstal."
+         ]
+        }
+       }
+      ]
+     },
+     {
       "id": "forkortelserne",
       "x": 130,
       "label": "Forkortelseslisten",
@@ -20575,6 +22534,24 @@ window.SPOR_CHAPTERS = [
        },
        {
         "note": "[DOKUMENTERET] 1944-fortegnelsen s. 75 nr. 563: «S. a. Forp. E.G.» — forordet: fødselsdata fra Landbohøjskolens kontor; poster via spørgeskemaer."
+       }
+      ]
+     },
+     {
+      "id": "sporgeskema-arkivet",
+      "x": 240,
+      "kind": "ambience",
+      "label": "Spørgeskema-arkivet",
+      "prompt": "Se på spørgeskema-arkivet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Spørgeskema-arkivet står i lossestabler: knap skrift, stempler fra Misiones og kolonner, der venter på at blive udfyldt.",
+          "Kontorets egen proveniens: hvert svar en formular, hver formular et stempel. Fortegnelsen trykker arkivets verdensbillede — med alle dets blindvinkler."
+         ]
+        }
        }
       ]
      },
@@ -20692,18 +22669,10 @@ window.SPOR_CHAPTERS = [
    "trap-slot": {
     "type": "slot",
     "title": "Trap, ord for ord",
-    "brief": "Udfyld Traps oplysning om Provstlund.",
-    "wrongFeedback": "Trap skriver om et køb i 1875 — og et salg i 1884.",
-    "template": "Trap (1926, VII, s. 414): Provstlund blev i {0} solgt til «Forp. {1} paa Tyrstinggd.», som solgte gården videre i {2}.",
+    "brief": "Udfyld Traps oplysning om Provstlund — årstallet 1875 er allerede læst højt.",
+    "wrongFeedback": "Trap skriver E. H. Gedde — og et salg i 1884.",
+    "template": "Trap (1926, VII, s. 414): Provstlund blev i 1875 solgt til «Forp. {0} paa Tyrstinggd.», som solgte gården videre i {1}.",
     "blanks": [
-     {
-      "options": [
-       "1875",
-       "1876",
-       "1884"
-      ],
-      "correct": "1875"
-     },
      {
       "options": [
        "E. H. Gedde",
@@ -20831,15 +22800,29 @@ window.SPOR_CHAPTERS = [
    "requires": [
     "kilder-match",
     "karriere-raekkefoelge",
-    "trap-slot",
+    "traps-spor",
+    "trap-blankerne",
     "afgoerelse-routing"
    ],
    "lockedSay": [
-    "De to fortegnelser venter på at blive stilt side om side."
+    "De to fortegnelser venter på at blive stilt side om side — vognen, stigen, lampen og oplæsningen skal have gjort deres."
    ],
    "say": [
     "To sæt årstal, samme dag og måned, én karriere gennem St. Croix og Eldorado — og en forpagter ved navn E. H. Gedde i Traps topografi.",
     "Dispositionen følger med: datoerne bevares, fadersporet er en arbejdshypotese med kildeangivelse, og kirkebogen i Tyrsting forbliver den afgørende kilde."
+   ]
+  },
+  "landmarks": [
+   "soen-bag-gaarden",
+   "bakkerne-mod-braedstrup",
+   "tyrsting-kirken"
+  ],
+  "hint": {
+   "nudge": [
+    "Se gården an fra et af landmærkerne (soen, bakkerne, kirken) — så er arkivvognen at skubbe, og kilde-matchet åbner. Bordstigen giver karriereårstallene, læslampen giver Traps fine satser — læs Trap højt, og blankerne åbner med Vittas rettede regning."
+   ],
+   "help": [
+    "Rækkefølgen: iagttag gården fra soen, bakkerne eller Tyrsting kirken (landmærkerne). Skub arkivvognen til bordet — så kan de to kildefamilier matches (1876/1951 mod 1875/1954; ingen glatning). Slå bordstigen om og sortér karriereårstallene (1896 → St. Croix → plantage → sygekasse). Vael læslampen og læs Trap ordret: 1875, «Forp. E. H. Gedde», videre solgt 1884 — oplæsningen retter Vittas 1874-regning, og begge læsninger bevares. Trap-blankerne udfyldes derefter med E. H. Gedde og 1884. Planlæg til sidst kildevejen (kirkebog → dødsakt → udvandreroriginal → billeder) uden at rette personposten. Kartonen «Gedde 1876» er flottest og mest tom; kvægvolden og broen er stemning; kontormanden forklarer spørgeskemaerne i storstuen."
    ]
   }
  },
@@ -20869,12 +22852,23 @@ window.SPOR_CHAPTERS = [
   },
   "notes": [
    "[DOKUMENTERET] H. D. Lind, PHT 1913, s. 59–62: to Frederik Ejler Gedder er blandet sammen — viceadmiralen (1641–1717), søn af rigsadmiral Ove Gedde, og Brostrup Gedes søn (ca. 1652–?), født ca. 1652, ca. 16 år ved Brostrups død 1668.",
-   "[DOKUMENTERET] Under-Admiralitetsretten 1683: sagen om et gældsbevis fra Brostrup Gedde omtaler viceadmiralen som Brostrups søn. Lind: Brostrup ville kun have været 13 år ved viceadmiralens fødsel i 1641 — faderrelationen kan ikke passe.",
+   "[DOKUMENTERET] Under-Admiralitetsretten 1683: sagen om et gældsbevis fra Brostrup Gedde omtaler viceadmiralen som Brostrups søn. Lind: Brostrup kun 13 år ved viceadmiralens fødsel 1641 — faderrelationen kan ikke passe.",
    "[DOKUMENTERET] PHT 1882-stamtavlen gengiver Hans Christoffer Gjeddes brev af 17.2.1782: Samuel Christoffers far angives som oberst Christian Gjedde, søn af major Knud Gjedde — ikke kanselliråd Knud Gjedde til Vadskærgaard, som Hofman hævdede.",
    "[DOKUMENTERET] Lind forelagde i 1912 sagen for arkivar A. Thiset i Rigsarkivet. Artiklens næste skridt: Underadmiralitetsprotokoller 1667–1771 + register 1682–1694; datoerne 19. april, 15. november og 6. december 1683; originalbrevet fra 17.2.1782; PHT-indførselen fra 1885 kontrolleret separat før sammenlægning.",
    "[FORTOLKNING] At Brostrups søn er den, værgeoplysningen i 1668 gælder, bygger på aldersregnskabet — originalprotokollen fra 1683 er ikke læst, og den kan vise præcis, hvordan den forkerte faderrelation opstod.",
-   "[FORTOLKNING] Major Knuds identitet forbliver åben: PHT 1913 viser, at samme-navn-forvekslinger allerede skete i samtiden, så brevets major Knud må ikke uden videre ligeværdiges med Knud Gedde til Vadskærgaard."
+   "[FORTOLKNING] Major Knuds identitet forbliver åben: PHT 1913 viser, at samme-navn-forvekslinger allerede skete i samtiden, så brevets major Knud må ikke uden videre ligeværdiges med Knud Gedde til Vadskærgaard.",
+   "[FORTOLKNING] Scenen er sat som spil: protokolkabinettets falske laag (håndtaget på etiketsiden) og arkivarens wire, kabinettets åbning som adgang til protokolruten, bestillingsbordets navngivelse af PHT-1913-hylden som lyd gennem overhear-bordet (ikke dialog), dekoyprotokollerne med den flotteste tekst, det vendte bind som arkivets eneste anomaly, hyldeskortets tre aflæsninger som dyb-undersøgelse og chatterne er scenesat gameplay-furniture — ikke dokumenterede hændelser. Linds aldersregnskab, protokolvejen, 1782-brevet og 1885-indførselen er uforandrede."
   ],
+  "items": {
+   "arkiv-traaden": {
+    "name": "Arkivarens wire",
+    "desc": [
+     "En bukket stålwire fra arkivarens skuffe — læsesalens svar på en knibtang.",
+     "Håndtag på etiketsiden åbner ikke af sig selv. Wire gør."
+    ],
+    "found_at": "Læsesalen, fra arkivarens skuffe"
+   }
+  },
   "npcs": [
    {
     "id": "fe-vice",
@@ -20896,6 +22890,14 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Datoerne i sagen: 19. april, 15. november og 6. december 1683. Bestil protokollen — og se selv, hvordan fejlen står.",
      "Mit navn er min brors skæbne: samme navn, samme årtier, to mænd."
+    ],
+    "chatter": [
+     [
+      "Kaldelser og rangregninger skrev mig med fuldt navn — 1683-protokollen er den eneste, der skrev mig forkert far."
+     ],
+     [
+      "En række bind kan glemme en fejl i tre hundrede år. Regnestykker glemmer ingenting; de regner igen."
+     ]
     ],
     "routine": [
      {
@@ -20939,6 +22941,14 @@ window.SPOR_CHAPTERS = [
      "Hvor ligger Dalsgaard og Vraagaard? Protokollen siger kun navnene — resten står ikke skrevet endnu.",
      "Min dødsdato? Et spørgsmålstegn. Sådan står jeg i træet — indtil et skifte eller en begravelse taler."
     ],
+    "chatter": [
+     [
+      "Brostrups gårdnavne er alt, protokollen giver mig: to navne, ingen veje. Et sted uden vej er en sag, ikke et hjem."
+     ],
+     [
+      "Værgen førte mig til konfirmationen; stamtavlerne førte mig til en fremmed admiral. Aldersregnskabet fører mig hjem."
+     ]
+    ],
     "routine": [
      {
       "wait": 3
@@ -20975,6 +22985,14 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Og brevet fra 1782? Originalen i Geheimearkivets genealogisk-heraldiske arkiv — ikke Thisets 1882-gengivelse.",
      "Lind forelagde sagen for Thiset i 1912. Arkivarer og slægtsforskere reviderer hinanden — det er sådan, det virker."
+    ],
+    "chatter": [
+     [
+      "Registeret 1682–1694 binder årgangene sammen — uden det er protokolserien en labyrint med laage."
+     ],
+     [
+      "Kabinettets håndtag sidder på etiketsiden — vi kalder det falsk-åbner. Min wire har set den slags håndværkerarv før."
+     ]
     ],
     "routine": [
      {
@@ -21015,6 +23033,84 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "protokol-kabinettet",
+    "x": 80,
+    "label": "Protokolkabinettet",
+    "prompt": "Se på kabinettet",
+    "when": [
+     {
+      "if": {
+       "lacks": "arkiv-traaden"
+      },
+      "prompt": "Håndtaget sidder på etiketsiden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kabinettets håndtag er monteret på etiketsiden — en klassisk falsk-åbner. Trækker du i den, vaelter du kun etiketten.",
+          "Arkivaren har wire til den slags håndværkerarv: en bukket stålwire i skuffen, der løfter laag den rigtige vej."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "arkiv-traaden",
+       "noflag": "kabinettet-aabnet"
+      },
+      "prompt": "Flip laaget med wiren",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Wiren bukkes om laagarmen, trykket går den rigtige vej — og kabinettet glider op: Underadmiralitetsprotokollerne 1667–1771, med registeret 1682–1694 forrest i skuffen.",
+          "Håndværk før viden her: wiren valgte laaget, registraturet valgte sagen."
+         ]
+        }
+       },
+       {
+        "flag": "kabinettet-aabnet"
+       },
+       {
+        "note": "[DOKUMENTERET] Underadmiralitetsprotokoller 1667–1771 + register 1682–1694 (Daisy registrerer samme serie) — Linds bestilling fra 1913, artiklens egen arkivrute."
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kabinettet står åbent på sine skinner: protokolryggene 1667–1771 og registerkortene 1682–1694 i forreste skuffe.",
+        "Registratur først, protokol så — arkivrutens faste rækkefølge."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "protokolryggene",
+    "x": 150,
+    "kind": "ambience",
+    "label": "Protokolryggene",
+    "prompt": "Se på protokolryggene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Protokolryggene står i række med årgangenes bogstaver præget i læderet — 1667 til 1771, en tidsrejse med frakkeskuffer.",
+        "En serie binder årene sammen, som stamtavler binder navne — og som stamtavler kan en serie linje dagene. Ryggene lyver aldrig; de husker bare, hvor lang tid der var."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "samtiden",
     "x": 210,
     "label": "De to samtidige",
@@ -21031,6 +23127,24 @@ window.SPOR_CHAPTERS = [
      },
      {
       "puzzle": "adskillelsen"
+     }
+    ]
+   },
+   {
+    "id": "det-vendte-bind",
+    "x": 270,
+    "kind": "ambience",
+    "label": "Det vendte bind",
+    "prompt": "Se på det vendte bind",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Mellem 1684 og 1686 står ét bind på hovedet — ryggen ned, forsiden op. Arkivets eneste anomaly i hele rækken.",
+        "Ingen kilde, ingen fejl i registraturen — bare en hånd, der var for hurtig en fredag eftermiddag. Anomalier viser, hvor hænderne har været; kilder viser, hvor teksten er."
+       ]
+      }
      }
     ]
    },
@@ -21062,6 +23176,25 @@ window.SPOR_CHAPTERS = [
     "x": 420,
     "label": "Protokolvejen",
     "prompt": "Følg artikelens arkivrute",
+    "when": [
+     {
+      "if": {
+       "noflag": "kabinettet-aabnet"
+      },
+      "prompt": "Ruten begynder i kabinettet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Protokolruten begynder i kabinettet — og kabinettets laag har håndtaget på etiketsiden.",
+          "Wiren først (arkivarens skuffe), så registraturet, så sagen. Sådan lyder arkivets orden."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -21074,6 +23207,24 @@ window.SPOR_CHAPTERS = [
      },
      {
       "puzzle": "protokol-ruten"
+     }
+    ]
+   },
+   {
+    "id": "kortkataloget",
+    "x": 460,
+    "kind": "ambience",
+    "label": "Kortkataloget",
+    "prompt": "Se på kortkataloget",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kortkataloget står med skuffen på klem: registerkort 1682–1694 i løbende håndskrift, ét kort pr. sag.",
+        "Kort fører til sag, sag til side — arkivets simple geografi. Hver labyrint starter dér, hvor et kort blev sprunget over."
+       ]
+      }
      }
     ]
    },
@@ -21098,8 +23249,69 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "arkivarens-skuffe",
+    "x": 585,
+    "label": "Arkivarens skuffe",
+    "prompt": "Bed om arkivarens wire",
+    "when": [
+     {
+      "if": {
+       "has": "arkiv-traaden"
+      },
+      "prompt": "Skuffens standart",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skuffen har alt hvad en wire behøver omkring sig: bomuldshandsker, blyantsstumper og den bukkede stålwire i lommen.",
+          "Wiren vender hjem til skuffen, når laaget er flipet. Sådan deler læsesalen sit værktøj."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Arkivarens skuffe: bomuldshandsker, blyantsstumper — og en bukket stålwire, der har løftet flere laag end nogen hånd.",
+        "Wiren lånes. Kabinettets laag på etiketsiden lader sig ikke narre med fingerspitzengføhl."
+       ]
+      }
+     },
+     {
+      "give": "arkiv-traaden"
+     }
+    ]
+   },
+   {
+    "id": "bestillingsbordet",
+    "x": 645,
+    "kind": "overhear",
+    "label": "Bestillingsbordet",
+    "prompt": "Lyt ved bestillingsbordet",
+    "actions": [
+     {
+      "say": {
+       "who": "To stemmer ved bordet",
+       "lines": [
+        "«…Linds 1913-artikel står i PHT's sjette række — hylde 14, ved 1913-årgangens ryg mellem 1912 og 1914…»",
+        "«…og 1885-indførselen er registreret separat under Linds navn — kontroller den alene, før nogen lægger bindene sammen…»",
+        "Jeg står ved bordet og lytter, til samtalen er færdig. To arkivarer planlægger en bestilling — og navngiver hylden, studien har brug for."
+       ]
+      }
+     },
+     {
+      "flag": "hylden-1913-navngivet"
+     }
+    ]
+   },
+   {
     "id": "studie-doer",
-    "x": 620,
+    "x": 605,
     "label": "Historikerens studie",
     "prompt": "Gå ind i studiet",
     "kind": "door",
@@ -21146,6 +23358,14 @@ window.SPOR_CHAPTERS = [
        "Og husk 1885-indførselen: indholdsfortegnelsen registrerer den også under mit navn. Den skal kontrolleres separat — ikke sammenlægges med 1913.",
        "En korrektion er også en kilde. Læs den med samme skepsis som fejlen."
       ],
+      "chatter": [
+       [
+        "Regnestykket fører sagen: 1641 minus Brostrup, 1668 minus sønnen. Aritmetik skriver ingen slægtskab — men den kan afsløre et."
+       ],
+       [
+        "Hyldeskortet er mit eget skilt: 1913 ved ryggen, 1885 separat. Hylder følger registratur — ikke hukommelse."
+       ]
+      ],
       "routine": [
        {
         "anim": "write",
@@ -21185,6 +23405,19 @@ window.SPOR_CHAPTERS = [
     ],
     "hotspots": [
      {
+      "id": "studie-ud",
+      "x": 30,
+      "label": "Ud til læsesalen",
+      "prompt": "Tilbage til læsesalen",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 580
+       }
+      ]
+     },
+     {
       "id": "pht-hyllerne",
       "x": 130,
       "label": "PHT-hyllerne",
@@ -21205,15 +23438,91 @@ window.SPOR_CHAPTERS = [
       ]
      },
      {
-      "id": "studie-ud",
-      "x": 30,
-      "label": "Ud til læsesalen",
-      "prompt": "Tilbage til læsesalen",
-      "kind": "door",
+      "id": "notesbogs-stakken",
+      "x": 170,
+      "kind": "ambience",
+      "label": "Notesbogsstakken",
+      "prompt": "Se på notesbogsstakken",
       "actions": [
        {
-        "goto": "main",
-        "x": 580
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Notesbogsstakken på bordet står i kronologisk uorden: etagere af små hæfter med regnestykker i margenerne.",
+          "Korrektions arbejde bor i margener: små tal, store konsekvenser. Stakken er Linds regnemaskine — hånddrevet, som det var 1912."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "hyldeskortet-1913",
+      "x": 230,
+      "label": "Hyldeskortet 1913",
+      "prompt": "Aflæs hyldeskortet",
+      "when": [
+       {
+        "if": {
+         "flag": "hylden-1913-navngivet"
+        },
+        "prompt": "Kortet møder navngivelsen",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Kortet bekræfter stemmen fra bestillingsbordet: PHT's sjette række, hylde 14 — 1913-årgangen med Linds artikel, s. 59–62.",
+            "Første aflæsning: kortet. Anden: aldersregnskabet. Tredje: 1912 og 1885 — hver sin post, hver sin kontrol. Sådan læser et skilt tre gange."
+           ]
+          }
+         },
+         {
+          "note": "[DOKUMENTERET] Lind, PHT 1913 s. 59–62: aldersregnskabet mod 1683-faderrelationen; sagen forelagt arkivar A. Thiset i Rigsarkivet 1912; PHT-indførselen fra 1885 registreret under Lind og kontrolleres separat."
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Hyldeskortet ved bindene: «PHT 1913 — 6. række. Lind, H. D.: To mænd med samme navn, s. 59–62.» Et kort med tre aflæsninger, hvis man står ved det længe nok.",
+          "Hylder følger registratur — ikke hukommelse. Kortet skriver, hvad hyldebæreren plejer at glemme."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Lind, PHT 1913 s. 59–62: aldersregnskabet mod 1683-faderrelationen; sagen forelagt arkivar A. Thiset i Rigsarkivet 1912; PHT-indførselen fra 1885 registreret under Lind og kontrolleres separat."
+       }
+      ],
+      "look_stages": [
+       [
+        "Første aflæsning — kortet: «PHT 1913, 6. række, hylde 14. Lind, H. D.: To mænd med samme navn, s. 59–62.» Registraturens egen oplysning, skrevet hvor bindene bor."
+       ],
+       [
+        "Anden aflæsning — metoden bag sidetal: aldersregnskabet. 1641 mod Brostrup; 1668 mod sønnen. Et regnestykke, der er kort nok til et hyldekort og tungt nok til tre hundrede års stamtavler."
+       ],
+       [
+        "Tredje aflæsning — de to sokkel-poster: sagen forelagt arkivar A. Thiset i 1912, og 1885-indførselen registreret separat under Linds navn. Hver post sin kontrol — hyldeskortet blander dem ikke."
+       ]
+      ]
+     },
+     {
+      "id": "koppen-med-blyanter",
+      "x": 295,
+      "kind": "ambience",
+      "label": "Koppen med blyanter",
+      "prompt": "Se på blyantkoppen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Koppen med blyanter står ved lampen: alle spidset til forskellige tidspunkter — regnestykkets egen tidslinje i grafitspidser.",
+          "Blyanter husker hvad træ husker: hvor hånden sad, da tallet blev skrevet. Aldersregnskabet begyndte som en spids på papir."
+         ]
+        }
        }
       ]
      }
@@ -21421,15 +23730,25 @@ window.SPOR_CHAPTERS = [
    "requires": [
     "adskillelsen",
     "alder-slot",
+    "protokol-kabinettet",
     "protokol-ruten",
+    "hyldeskortet-1913",
     "knud-slot"
    ],
    "lockedSay": [
-    "Aldersregnskabet, protokolvejen og 1782-brevet venter."
+    "Aldersregnskabet, kabinettets laag, protokolvejen, hyldeskortet og 1782-brevet venter."
    ],
    "say": [
     "To Frederik Ejler'er står nu adskilt: viceadmiralen og Brostrups søn — og 1683-protokollens fejl er dateret og forklaret.",
     "Major Knuds identitet følger med — åben, som den skal være, indtil Underadmiralitetsprotokollerne og originalbrevet fra 1782 er læst."
+   ]
+  },
+  "hint": {
+   "nudge": [
+    "Kabinettets håndtag sidder på etiketsiden — hent arkivarens wire først, så åbner protokolruten. Lyt ved bestillingsbordet: arkivarerne navngiver PHT-1913-hylden, og hyldeskortet i studiet giver den i tre aflæsninger. Dekoyerne: protokolryggene, det vendte bind og kortkataloget har arkivets bedste tekst."
+   ],
+   "help": [
+    "Rækkefølgen: adskil de to Frederik Ejler'er (match) og prøv aldersregnskabet (slot) — 13 år kan ikke være far. Hent arkivarens wire fra skuffen, flip kabinettets laag (håndtaget på etiketsiden) — så åbner protokolvejen (route: protokoller + register + tre sagsdage, ingen relation ændret). Læs brevet fra 1782 (slot: major Knud — ikke Vadskærgaard; identiteten uafklaret). Lyt ved bestillingsbordet: to stemmer navngiver PHT 1913, hylde 14. I studiet: aflæs hyldeskortet i tre trin (kort → metode → 1912/1885 separat), og se pht-hyllerne. Protokolryggene, det vendte bind (arkivets anomaly) og kortkataloget er dekoy-arkiv med de bedste tekster; notesbogsstakken og blyantkoppen er stemning."
    ]
   }
  },
@@ -23390,6 +25709,14 @@ window.SPOR_CHAPTERS = [
      "En gulnet strimmel, klippet af Danske Jurister 1736–1936, bind II, s. 13.",
      "Papiret siger: «Gedde, Ove Frederik Christopher, f. 27. Juni 1808 i Fredensborg, d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)»."
     ]
+   },
+   "kalender-aargangen": {
+    "name": "Hof- og Statskalenderen 1847",
+    "desc": [
+     "Kalenderårgangen med Directeur-opslaget: Magnus Cornelius Møller ved Brandassurancecompagniet (s. 121).",
+     "Kalenderen læses ikke stille — embeder skal høres, før de trykkes i hukommelsen. Bær den ud til Charlotte."
+    ],
+    "found_at": "Storstuen, fra kalenderopslagene"
    }
   },
   "notes": [
@@ -23398,7 +25725,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] «Nykjøbing paa Morsø» i kalenderen 1839 hører til nabospalten — ikke til Møllers bopæl.",
    "[FORTOLKNING] Magnus Cornelius Møller og Emilie Charlotte Bertelsen som Charlottes forældre: kun det ene trykte opslag; begge ført med conf: probable (hypotese).",
    "[DOKUMENTERET] Manden Ove Frederik Christopher Gedde døde 13.10.1864 «paa Oringe» i Vordingborg Landsogn. Kilden siger kun stedet — ikke, hvad der skete dér.",
-   "[DOKUMENTERET] Viborggaard: «Bestyrer, senere Ejer» — overgangen er ikke dateret; personposten tilføjer «for mosteren 1840–50»."
+   "[DOKUMENTERET] Viborggaard: «Bestyrer, senere Ejer» — overgangen er ikke dateret; personposten tilføjer «for mosteren 1840–50».",
+   "[FORTOLKNING] Scenen er sat som spil: Idas følgelinje, mens strimlen bæres (motorens follow_if_item), oplæsningen af 1847-årgangen som lydhændelse til Charlotte (motorens hear-betingelse), oringe-vistaen mod vest og dens konvertering efter mindepladsens slot, fiolen i kalenderens binding, brøndens is, landmærkerne og storstuens møbler er scenesat gameplay-furniture — ikke dokumenterede hændelser. Charlottes to datoer, kalenderopslagene og Oringe-stednavnets grænse er uforandrede."
   ],
   "npcs": [
    {
@@ -23422,7 +25750,27 @@ window.SPOR_CHAPTERS = [
     "after": [
      "To datoer og en kalender. Det er ikke meget, Johannes — men det er ærligt.",
      "Og hvis du en dag finder min dåb i Garnisons sogn, så husk at skrive præstens navn med."
-    ]
+    ],
+    "chatter": [
+     [
+      "Kalenderen læses ikke stille, Johannes — embeder skal høres, før de trykkes i hukommelsen."
+     ],
+     [
+      "København i januar: sne i Garnisons sogn også, regner jeg med. To datoer, én vinter hver."
+     ]
+    ],
+    "hear": {
+     "on_noise": "kalender-hoejt",
+     "lines": [
+      "Charlotte tæller titlerne med på fingre, mens årgangen læses op: «Administrator i 1839 — Directeur i 1847. Samme Compagni, samme fader, forskellige kalenderår.»",
+      "«Læs også nabospalten, Johannes — og lad den stå ved siden af. Kalendere skriver i kolonner; kolonner laver slægtskab, hvis man læser dem i ro. Det er derfor, man læser dem højt: ørerne adskiller bedre end øjnene.»"
+     ],
+     "actions": [
+      {
+       "flag": "kalender-1847-laest-hoejt"
+      }
+     ]
+    }
    },
    {
     "id": "ida",
@@ -23452,6 +25800,11 @@ window.SPOR_CHAPTERS = [
       "Rimfrost på stakitten ligner rådpels. Jeg sagde det til fruens kusine engang — hun lo."
      ]
     ],
+    "bark": [
+     "Strimlen i lommen — bær den mod vest, fruens vindue ser derud. Jeg følger med til oringe-mindet.",
+     "Isen på spanden igen... men strimlen er det, hun venter på. Bær den, som man bærer breve."
+    ],
+    "follow_if_item": "ark",
     "react": [
      {
       "if": {
@@ -23496,24 +25849,38 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
-    "id": "storstue-doer",
-    "x": 340,
-    "label": "Storstuen",
-    "prompt": "Gå ind i storstuen",
-    "kind": "door",
+    "id": "aaen-ved-lavningen",
+    "x": 150,
+    "kind": "vista",
+    "label": "Åen ved lavningen",
+    "prompt": "Se ned mod åen",
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Døren giver efter med et lavt knirk.",
-        "Inde er der varmt: kaklelse, vokslys og en gryde med gløder."
+        "Åen ved lavningen har fået en mørk, skarp kant af is — vinterens egen kildehenvisning, skrevet i frost og strøm.",
+        "En å fører vand, som et register fører navne: samme linje, samme rækkefølge, samme tavshed om, hvad der bor under isen."
        ]
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "brønden-med-is",
+    "x": 185,
+    "kind": "ambience",
+    "label": "Brønden med is",
+    "prompt": "Se på brønden",
+    "actions": [
      {
-      "goto": "storstue",
-      "x": 40
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Brønden står med en iskant rundt om laaget — Idas spand og deres morgenslag bor her.",
+        "Brønde husker vintre ved kanten: isen er årets marginalnote, skrevet hver januar og slettet hver forår."
+       ]
+      }
      }
     ]
    },
@@ -23533,6 +25900,24 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[DOKUMENTERET] «Bestyrer, senere Ejer af Viborggaard, Herlufmagle Sogn» — overgangen er ikke dateret; personposten tilføjer «for mosteren 1840–50»."
+     }
+    ]
+   },
+   {
+    "id": "marken-under-rimfrost",
+    "x": 230,
+    "kind": "vista",
+    "label": "Marken under rimfrost",
+    "prompt": "Se over markerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Markerne ligger stive af rimfrost — jorder, kalenderne aldrig nævner, men som gårdenes regnskaber regnede i.",
+        "Frost tegner gården i hvidt; tegninger og kalendere har én ting til fælles: de viser embeder og jorder — ikke mennesker."
+       ]
+      }
      }
     ]
    },
@@ -23575,7 +25960,87 @@ window.SPOR_CHAPTERS = [
        "who": "Johannes",
        "lines": [
         "Et lille bord ved gårdmuren. Charlotte læner sig mod det og ser mod vest.",
-        "Hun venter på noget — noget af papir, føler jeg."
+        "Hun venter på noget — noget af papir, føler jeg. Og bagefter: noget af en kalender, læst højt."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "oplaesningen",
+    "x": 270,
+    "label": "Oplæsningen",
+    "prompt": "Læs kalenderens opslag højt",
+    "when": [
+     {
+      "if": {
+       "lacks": "kalender-aargangen"
+      },
+      "prompt": "Årgangen bor i storstuen",
+      "actions": [
+       {
+        "say": {
+         "who": "Charlotte",
+         "lines": [
+          "Kalenderen læses ikke stille, Johannes. 1847-årgangen bor inde i storstuen, ved kalenderopslagene.",
+          "Hent den — embeder skal høres, før de trykkes i hukommelsen."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "kalender-aargangen",
+       "noflag": "kalender-1847-laest-hoejt"
+      },
+      "prompt": "Oplæsningen for Charlotte",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Jeg læser opslaget højt, så navnet når videre end siden: «Møller, Magnus Cornelius — Directeur ved Brandassurancecompagniet.» 1847, s. 121.",
+          "Og 1839-årgangen skriver administrator — samme Compagni, samme navn, titel undervejs. Udnævnt 16. januar 1822, står der i den årgang."
+         ]
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Hof- og Statskalenderen 1839, s. 98: administrator, udnævnt 16.1.1822. 1847, s. 121: «Directeur ved Brandassurancecompagniet». Årgangene imellem er ikke læst."
+       },
+       {
+        "noise": {
+         "id": "kalender-hoejt",
+         "at": 270
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "kalender-1847-laest-hoejt"
+      },
+      "prompt": "Titlerne er læst højt",
+      "actions": [
+       {
+        "say": {
+         "who": "Charlotte",
+         "lines": [
+          "Kalenderen er læst højt: administrator, så Directeur. Embedet står nu i ørerne såvel som i trykket.",
+          "Kalendrene viser embedet, Johannes. De viser mig ikke. Forskellen er hele kapitlets punktov."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Oplæsningens plads ved Charlottes side: kalenderens kolonner aflæses højt, så nabospalten kan ikke snige sig ind som slægtskab.",
+        "Ørerne adskiller kolonner bedre end øjnene — derfor læses kalendere til mennesker, ikke til rum."
        ]
       }
      }
@@ -23594,6 +26059,43 @@ window.SPOR_CHAPTERS = [
        "lines": [
         "Ruderne er hvide i kanterne. Inderst er der en klar dråbe, hvor nogen har åndet på glasset.",
         "Ude på marken står rimmørket lys og venter på solen."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "oringe-mod-vest",
+    "x": 500,
+    "kind": "vista",
+    "label": "Vesten mod Oringe-egnen",
+    "prompt": "Se mod vest",
+    "when": [
+     {
+      "if": {
+       "solved": "oringe-slot"
+      },
+      "prompt": "Vesten efter mindepladsen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Vesten står stille nu, og mindepladsen er aflæst: Oringe er et stednavn, og stednavnet er alt, kilden skriver.",
+          "Slotssætningen fik grænserne på plads: stedet ja, diagnosen nej. Vesten bærer det videre — et sted, som venter på kirkebogen, og ellers intet."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vesten, hvor Charlottes blik bor: lavningen, skoven og den vej, der mod østenden fører til Vordingborg-egnen — til Oringe.",
+        "Oringe bor i teksten som et stednavn. Vesten viser det, som frost viser marken: konturen, ikke indholdet."
        ]
       }
      }
@@ -23620,6 +26122,23 @@ window.SPOR_CHAPTERS = [
         }
        }
       ]
+     },
+     {
+      "if": {
+       "noflag": "kalender-1847-laest-hoejt"
+      },
+      "prompt": "Kalenderen først",
+      "actions": [
+       {
+        "say": {
+         "who": "Charlotte",
+         "lines": [
+          "Før kalenderen, Johannes. Min faders Directeur-opslag skal læses højt, før vi går til det, min stemme undgår.",
+          "Oplæsningen ved bordet — så mindepladsen. Sådan har jeg det med orden."
+         ]
+        }
+       }
+      ]
      }
     ],
     "actions": [
@@ -23635,6 +26154,28 @@ window.SPOR_CHAPTERS = [
      },
      {
       "puzzle": "oringe-slot"
+     }
+    ]
+   },
+   {
+    "id": "storstue-doer",
+    "x": 340,
+    "label": "Storstuen",
+    "prompt": "Gå ind i storstuen",
+    "kind": "door",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Døren giver efter med et lavt knirk.",
+        "Inde er der varmt: kaklelse, vokslys og en gryde med gløder."
+       ]
+      }
+     },
+     {
+      "goto": "storstue",
+      "x": 40
      }
     ]
    }
@@ -23775,22 +26316,112 @@ window.SPOR_CHAPTERS = [
     "npcs": [],
     "hotspots": [
      {
+      "id": "tilbage-doer",
+      "x": 20,
+      "label": "Ud på gårdpladsen",
+      "prompt": "Gå ud",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 360
+       }
+      ]
+     },
+     {
+      "id": "vokslysene",
+      "x": 80,
+      "kind": "ambience",
+      "label": "Vokslysene",
+      "prompt": "Se på vokslysene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Vokslysene står i en række på kakkelovnskanten — stuenes egen kalender rækker, der vokser nedad i løbet af januar.",
+          "Voks husker eftermiddage ved deres længde: lysene er dagens marginalnoter, skrevet i flammer."
+         ]
+        }
+       }
+      ]
+     },
+     {
       "id": "kalender-opslag",
       "x": 120,
       "label": "Kalenderopslagene",
       "prompt": "Læs de to kalenderopslag",
+      "when": [
+       {
+        "if": {
+         "has": "kalender-aargangen"
+        },
+        "prompt": "1847 er i lommen",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "1847-årgangen følger med — til oplæsningen ved Charlottes side.",
+            "1839'eren bliver liggende: administrator-opslaget står der, som det har stået siden 1839."
+           ]
+          }
+         }
+        ]
+       }
+      ],
       "actions": [
        {
         "say": {
          "who": "Johannes",
          "lines": [
           "To tykke årgange ligger på bordet: 1839 og 1847.",
-          "Samme navn, to titler — og en håndbog ved siden af."
+          "Samme navn, to titler — og en håndbog ved siden af. 1847'eren følger med ud til oplæsningen."
          ]
         }
        },
        {
-        "puzzle": "kalender-match"
+        "give": "kalender-aargangen"
+       }
+      ]
+     },
+     {
+      "id": "fiolett-i-bindingen",
+      "x": 180,
+      "kind": "hidden",
+      "label": "Fiolen i bindingen",
+      "prompt": "Se i kalenderens binding",
+      "collectible": true,
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Mellem 1847-årgangens ryg og sit omslag: en presset fiol — lagt der af en hånd, der blegede med tidens farve.",
+          "Kalendere viser embeder; fioler viser efterår. Denne er både og intet af det: bare en blomst, der ventede på en læser."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] Den pressedede fiol i kalenderens binding er scenesat stemningsfund — intet dokumenteret objekt."
+       }
+      ]
+     },
+     {
+      "id": "kakkelovnen",
+      "x": 220,
+      "kind": "ambience",
+      "label": "Kakkelovnen",
+      "prompt": "Se på kakkelovnen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kakkelovnen holder januar ude — fliserne i den jerngrønne glasur, som Viborggaards vintre kendes ved.",
+          "Ovne regner i brænde; kalendere regner i embeder. Stuen bærer begge regnskaber — kun det ene bliver arkiveret."
+         ]
+        }
        }
       ]
      },
@@ -23810,6 +26441,24 @@ window.SPOR_CHAPTERS = [
        },
        {
         "puzzle": "livslinjen"
+       }
+      ]
+     },
+     {
+      "id": "glodegryden",
+      "x": 285,
+      "kind": "ambience",
+      "label": "Glodegryden",
+      "prompt": "Se på glodegryden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Glodegryden står klar ved skrivebordet — stuenes varmeregnskab fører den uden linjer.",
+          "Gløder skriver i lys og varme: en marginal, der sletter sig selv. Alt hvad en januarstue behøver at huske."
+         ]
+        }
        }
       ]
      },
@@ -23836,19 +26485,6 @@ window.SPOR_CHAPTERS = [
         "flag": "strippen-fundet"
        }
       ]
-     },
-     {
-      "id": "tilbage-doer",
-      "x": 20,
-      "label": "Ud på gårdpladsen",
-      "prompt": "Gå ud",
-      "kind": "door",
-      "actions": [
-       {
-        "goto": "main",
-        "x": 360
-       }
-      ]
      }
     ]
    }
@@ -23862,15 +26498,30 @@ window.SPOR_CHAPTERS = [
     "oringe-slot",
     "gaardnavnet",
     "skrivebords-skuffen",
-    "bordet"
+    "bordet",
+    "oplaesningen",
+    "kalender-opslag"
    ],
    "lockedSay": [
-    "Charlotte ryster blidt på hovedet: «Kalenderen, livslinjen — og husk hvad Oringe er: et sted. Kom igen, når du har det hele.»"
+    "Charlotte ryster blidt på hovedet: «Kalenderen højt, strimlen vist — og husk hvad Oringe er: et sted. Kom igen, når du har det hele.»"
    ],
    "say": [
     "Sneen tykner over Viborggaard.",
     "«To datoer og en kalender,» siger Charlotte. «Og tre kirkebøger, ingen har læst. Det er mit eftermæle — indtil nogen finder dem.»",
     "Johannes lukker lommebogen om frost og vokslys og en kvinde med to datoer."
+   ]
+  },
+  "landmarks": [
+   "aaen-ved-lavningen",
+   "marken-under-rimfrost",
+   "oringe-mod-vest"
+  ],
+  "hint": {
+   "nudge": [
+    "Tag 1847-årgangen fra kalenderopslagene i storstuen og læs den højt ved Charlottes side — så åbner mindepladsen. Bær strimlen (skuffen) til bordet; Ida følger med, mens den bæres. Vesten mod Oringe konverterer, når slotsætningen står. Fiol venter i bindingen."
+   ],
+   "help": [
+    "Rækkefølgen: læs gårdskiltet og se landmærkerne (åen, markerne, vesten). I storstuen: træk skrivebordsskuffen ud og tag opslagsstrimlen, tag 1847-årgangen fra kalenderopslagene og find fiolen i bindingen. Ude: vis strimlen ved bordet (Ida følger dig, mens den bæres), læs 1847-opslaget højt ved oplæsningen (nabospalten adskilles af ørerne), og gennemgå kalenderopslagene: kalender-match (embeder mod håndbogens hypotese). Læg livslinjen i orden og afklar Oringe-mindepladsens slot — et stednavn er ikke en diagnose. Vesten mod Oringe konverterer, når slotsætningen står. Vokslysene, kakkelovnen og glodegryden er stemning."
    ]
   }
  },
@@ -23902,8 +26553,33 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Skøde 5.8.1803: størstedelen af en gård og halvdelen af bygningerne i Fuglslev, 280 rigsdaler; senere matrikel nr. 5, Birkely.",
    "[FORTOLKNING] 1790-brudgommen og 1803-køberen er ført adskilt i træet, til originalskødet og kirkebogen er sammenholdt.",
    "[DOKUMENTERET] Rute i arkivet: køber kendt → navneregisteret til skøde- og panteprotokollen (1747–1806); matrikel kendt → realregisteret; den fulde ordlyd står i skødeprotokollen.",
-   "[DOKUMENTERET] 1790-skiftet ligger før herredsfogedens skifteprotokol 1794–1824 og hører til Søholt G297's egen protokol."
+   "[DOKUMENTERET] 1790-skiftet ligger før herredsfogedens skifteprotokol 1794–1824 og hører til Søholt G297's egen protokol.",
+   "[FORTOLKNING] Scenen er sat som spil: den delegerede reparation (spillerens betingelser — kul, bælg og læst skøde; smedens akt, ført i journalen som hans håndværk), viserækken skifteuddrag → skriver → Peder → herredsfoged med endelig deponering (motorens hand_over og give_only_to), bælgens tre slag som diegetisk ur uden urskive, kulspanden, skrinets laas, de to karles segl-argument og gaardspladsens møbler er scenesat gameplay-furniture — ikke dokumenterede hændelser. Skifteuddraget, skødet, arkivruten og identitetens åbne spørgsmål er uforandrede."
   ],
+  "items": {
+   "kullet": {
+    "name": "En spand kul",
+    "desc": [
+     "En spand kul fra kurven ved smedjen — tung, sort og ærlig om sin vægt.",
+     "Bælgen og laagen spiser det samme: kul før stål, ild før håndværk."
+    ],
+    "found_at": "Gårdspladsen, fra kulkurven"
+   },
+   "soeholt-uddraget": {
+    "name": "Skifteuddraget (Søholt G297)",
+    "desc": [
+     "Et gulnet uddrag af skiftet efter Jens Jensen Obsen, 18.1.1790 — Søholt Gods G297, entry 59, fol. 100 og 104.",
+     "Linjen, nogen har villet huske: «Dorthe Sørensdatter som ægter Peder Jensen Smed.» Vises i orden — skriver, smed, herredsfoged — og deponeres bagefter."
+    ],
+    "found_at": "Gårdspladsen, fra bordet foran gården",
+    "give_only_to": {
+     "npc": "herredsfogeden",
+     "lines": [
+      "Protokoller passer på papir. Uddraget deponeres hos herredsfogeden — viset, læst og færdigbehandlet."
+     ]
+    }
+   }
+  },
   "npcs": [
    {
     "id": "peder",
@@ -23955,6 +26631,14 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Navneregister, skødeprotokol, realregister. Tre trin — og så matrikel nr. 5 til sidst."
     ],
+    "chatter": [
+     [
+      "Navneregister først — køberen er kendt. Realregisteret venter til matriklen er fundet: ruter har rækkefølge."
+     ],
+     [
+      "Viser først, deponer siden — sådan deler et kontor papir uden at miste det."
+     ]
+    ],
     "react": [
      {
       "if": {
@@ -23964,6 +26648,70 @@ window.SPOR_CHAPTERS = [
        "Du har været i smedjen — jeg kan lugte kul på dig. Fik du læst papirstumpen, når jernet var afkølet?"
       ]
      }
+    ]
+   },
+   {
+    "id": "herredsfogeden",
+    "base": "oldman",
+    "name": "Herredsfogeden",
+    "x": 550,
+    "look": {
+     "hair": "#9a9488",
+     "cloth": "#2e3440",
+     "accent": "#b09040",
+     "boot": "#241f1c",
+     "skin": "#e0b090"
+    },
+    "dialog": [
+     "Herredsfogeden i Djurs Sønder-Mols — eller hans bord, i det mindste. Skøde- og panteprotokollen 1747–1806 bor her, med navneregisteret forrest.",
+     "1790-skiftet hører Søholt G297's egen protokol til — den går forud for skifteprotokollen 1794–1824. To serier, to huse.",
+     "Deponer uddraget her, når det er vist. Protokoller passer på papir; folk passer på navne — forskellen er hele forvaltningen."
+    ],
+    "after": [
+     "Uddraget ligger nu i protokollen, hvor papir bor. Skødet fra 1803 venter på sin egen rute.",
+     "Og vielsen? Kirkebogen i Fuglslev — med vidner, hvis nogen finder den."
+    ],
+    "chatter": [
+     [
+      "Navneregisteret binder 1747–1806 — sådan en række kan holde et sogn sammen, år for år."
+     ],
+     [
+      "Justitsprotokollen 1688–1919 ved siden af: sager og skøder skilles ved bordet, ikke i bindene."
+     ]
+    ]
+   },
+   {
+    "id": "karlen-mikkel",
+    "base": "man",
+    "name": "Karlen Mikkel",
+    "x": 170,
+    "look": {
+     "hair": "#3a2e20",
+     "cloth": "#5a5448",
+     "accent": "#7a7468",
+     "boot": "#33281f",
+     "skin": "#d8a878"
+    },
+    "bark": [
+     "Seglet på skødet er rundt, siger jeg — herredsfogedens hånd har sat det. Rundt segl, ordnet papir.",
+     "Fluerne over vognsporet tæller sommertid bedre end noget ur. De ved, hvornår kornet lokker."
+    ]
+   },
+   {
+    "id": "drengen-soeren",
+    "base": "man",
+    "name": "Drengen Søren",
+    "x": 430,
+    "look": {
+     "hair": "#5a4630",
+     "cloth": "#6a6458",
+     "accent": "#8a8478",
+     "boot": "#33281f",
+     "skin": "#e0b090"
+    },
+    "bark": [
+     "Rundt? Kirkens segl er også rundt, Mikkel. Et segl siger, hvem der var til stede — ikke hvem der ejer sandheden.",
+     "Papirstumpen i smedjen gik forbi mig i går: én linje om et ægteskab, gemt bag jern. Nogen vilde huske netop den."
     ]
    }
   ],
@@ -24008,22 +26756,382 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "duebien-paa-tagstenen",
+    "x": 60,
+    "kind": "ambience",
+    "label": "Duebien på tagstenen",
+    "prompt": "Se på duebien",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En duebi står presset på tagstenen ved tagrenden — sommerens egen blomsterpress, uden omslag og uden dato.",
+        "Presserier kræver papir og tålmodighed; duebien kom til af én varm tagsten. Naturen har sin egen arkivteknik."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kul-kurven",
+    "x": 95,
+    "label": "Kulkurven",
+    "prompt": "Se i kulkurven",
+    "when": [
+     {
+      "if": {
+       "noflag": "gaarden-set"
+      },
+      "prompt": "Kurven venter",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kulkurven står ved smedjens væg — men lad mig først se gården an, inden jeg bærer kul.",
+          "Først gården, så kurven. Sådan læser man en sommerdag."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "kullet"
+      },
+      "prompt": "Kurvens bestand",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kurven er tømt for i dages portion — en spand kul i lommen, tung som et løfte.",
+          "Bælgen og laagen venter på den. Kul før stål."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kulkurven står ved smedjens væg — sort, tør og klar til dagens ild.",
+        "En spand kul følger med: håndværk begynder med brændsel, ikke med hamre."
+       ]
+      }
+     },
+     {
+      "give": "kullet"
+     }
+    ]
+   },
+   {
+    "id": "fluerne-over-vognsporet",
+    "x": 135,
+    "kind": "ambience",
+    "label": "Fluerne over vognsporet",
+    "prompt": "Se på fluerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Fluerne sværmer over vognsporet i tætte, roterende klynger — sommerens egne registre over alt, hvad der står stille.",
+        "De tæller varme, ikke mennesker. Sådan er de fleste registre — de fører hvad der passer dem, og de smutter når kilderne kalder."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "arkivruten",
+    "x": 180,
+    "label": "Skriverens bord",
+    "prompt": "Følg arkivruten til originalen",
+    "when": [
+     {
+      "if": {
+       "has": "soeholt-uddraget",
+       "noflag": "uddrag-vist-skriveren"
+      },
+      "prompt": "Vis uddraget til skriveren",
+      "actions": [
+       {
+        "say": {
+         "who": "skriveren",
+         "lines": [
+          "Skriveren holder uddraget mod lyset: «Søholt G297, entry 59, fol. 100 og 104. Januarmåned 1790 — og serien, den hører til G297's egen protokol, før 1794-serien begynder.»",
+          "«Vis det videre i orden, Johannes. Kontorer viser først — deponer siden.»"
+         ]
+        }
+       },
+       {
+        "flag": "uddrag-vist-skriveren"
+       },
+       {
+        "note": "[DOKUMENTERET] Søholt Gods G297, entry 59, fol. 100 og 104 — skiftet efter Jens Jensen Obsen, Fuglslev, 18.1.1790."
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "skriveren",
+       "lines": [
+        "Vi finder ikke et skøde ved at ønske det. Vi finder det ved at følge registrene i orden."
+       ]
+      }
+     },
+     {
+      "puzzle": "ruten"
+     }
+    ]
+   },
+   {
+    "id": "skrinets-laas",
+    "x": 240,
+    "label": "Skrinets laas",
+    "prompt": "Se på skrinets laas",
+    "when": [
+     {
+      "if": {
+       "lacks": "kullet"
+      },
+      "prompt": "Laasen sultner efter kul",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Laasen på skrinet har sat sig med det, gamle laager gør — den mangler ild, ikke ord.",
+          "Kulkurven ved smedjens væg: håndværkets første betingelse, båret af en spand."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "kullet",
+       "noflag": "baelgen-gaar"
+      },
+      "prompt": "Bælgen i smedjen venter",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kulden er der — men bælgen har ikke slået sine slag endnu, og smedjen maler i stille jern.",
+          "Tre slag på bælgen tæller en arbejdsrunde. Smeden kender dem, når de kommer."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "kullet",
+       "flag": "baelgen-gaar",
+       "unsolved": "koebet-slot"
+      },
+      "prompt": "Skødet skal læses først",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Ild og luft er klar — men smeden mener, laagen skal vide, hvad den vogter. Skødet på bordet må være læst og udfyldt først.",
+          "Håndværk tager imod viden før stål: «Hvad laagen vogter, står i papiret.»"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "kullet",
+       "flag": "baelgen-gaar",
+       "solved": "koebet-slot",
+       "noflag": "laasen-mendt"
+      },
+      "prompt": "Peders håndværk",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Betingelserne står: kul i kurven, bælgen slået, skødet læst. Jeg bærer skrinet ind — og Peder tager over: hamrene, stålet, en ny fjeder.",
+          "Laasen hel igen. Journalen skriver det, som det var: det er smedens akt — spilleren skabte kun vilkårene."
+         ]
+        }
+       },
+       {
+        "use_up": "kullet"
+       },
+       {
+        "flag": "laasen-mendt"
+       },
+       {
+        "note": "[FORTOLKNING] Reparationen er scenesat som delegeret håndværk: betingelserne er spillerens (kul, bælg, læst skøde), aktet er smedens — journalen fører det som hans (§64). Laasen og skrinet er gameplay-furniture."
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "laasen-mendt"
+      },
+      "prompt": "Laasen sidder hel",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Laasen sidder hel igen — Peders håndværk, spillerens forberedelse. Skrinet vogter skødet, som det gør.",
+          "En laas husker sine to hænder: den, der beredte, og den, der mendede."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skrinet ved bordet med skødet og sin gamle laas — en lås, der aldrig havde regnet med smedjens rytme som nabo.",
+        "Håndværket i skrinet er andre folks: smedens."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "roeget-fra-smedjen",
+    "x": 300,
+    "kind": "vista",
+    "label": "Røgsløret fra smedjen",
+    "prompt": "Se mod røgsløret",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Røgsløret fra smedjen står gråt og lodret over tagene — dagens ur, skrevet i kolonneform i stedet for slag.",
+        "En landsby læser sit røgslør som andre læser registre: hvornår den begynder, hvornår den holder op. Hamrenes dag har ingen klokkeslæt — kun runder."
+       ]
+      }
+     },
+     {
+      "flag": "gaarden-set"
+     }
+    ]
+   },
+   {
     "id": "skifte-1790",
     "x": 360,
     "label": "Skifteuddraget fra 1790",
     "prompt": "Læs skifteuddraget fra 18. januar 1790",
+    "when": [
+     {
+      "if": {
+       "has": "soeholt-uddraget"
+      },
+      "prompt": "Uddraget følger med",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Uddraget følger med i lommen — viset i orden: skriver, smed, herredsfoged. Så deponeres det.",
+          "Skiftets folk står i lommebogen: enken, datteren, farbroderen — fol. 100 og 104, intet mere."
+         ]
+        }
+       },
+       {
+        "puzzle": "skiftet-match"
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
         "Uddraget er gulnet. Øverst: Jens Jensen Obsen, Fuglslev. Datoen: 18. januar 1790. Søholt Gods, G297 — fol. 100 og 104.",
-        "Da jeg læser linjerne højt, trækker januar 1790 sin egen kulde ind i sommerdagen."
+        "Da jeg læser linjerne højt, trækker januar 1790 sin egen kulde ind i sommerdagen. Uddraget følger med — vises i orden, deponeres siden."
        ]
       }
      },
      {
+      "give": "soeholt-uddraget"
+     },
+     {
       "puzzle": "skiftet-match"
+     }
+    ]
+   },
+   {
+    "id": "peders-baenk",
+    "x": 330,
+    "label": "Peders bænk",
+    "prompt": "Ved Peders bænk",
+    "when": [
+     {
+      "if": {
+       "has": "soeholt-uddraget",
+       "noflag": "uddrag-vist-skriveren"
+      },
+      "prompt": "Skriveren ser først",
+      "actions": [
+       {
+        "say": {
+         "who": "peder",
+         "lines": [
+          "Peder nikker mod bordet: «Skriveren ser uddraget først — kontorets orden. Så kommer det til min bænk.»"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "soeholt-uddraget",
+       "flag": "uddrag-vist-skriveren",
+       "noflag": "uddrag-vist-pederen"
+      },
+      "prompt": "Vis uddraget til smeden",
+      "actions": [
+       {
+        "say": {
+         "who": "peder",
+         "lines": [
+          "Peder læser linjen langsomt: «Dorthe Sørensdatter som ægter Peder Jensen Smed.» Han ligger uddraget på bænken.",
+          "«Mit navn,» siger han. «Og tretten år imellem. Papiret siger, hvad det siger — jeg skriver ikke mere, end det kan bære.»"
+         ]
+        }
+       },
+       {
+        "flag": "uddrag-vist-pederen"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Peders bænk ved gårdmuren — træet er slidt blankt, hvor hamrene ikke når.",
+        "Her sidder smeden mellem to papirer: skødet fra 1803 i skrinet og en linje fra 1790, som han endnu ikke har læst højt."
+       ]
+      }
      }
     ]
    },
@@ -24048,28 +27156,9 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
-    "id": "arkivruten",
-    "x": 180,
-    "label": "Skriverens bord",
-    "prompt": "Følg arkivruten til originalen",
-    "actions": [
-     {
-      "say": {
-       "who": "skriveren",
-       "lines": [
-        "Vi finder ikke et skøde ved at ønske det. Vi finder det ved at følge registrene i orden."
-       ]
-      }
-     },
-     {
-      "puzzle": "ruten"
-     }
-    ]
-   },
-   {
     "id": "kornmarken",
     "x": 520,
-    "kind": "ambience",
+    "kind": "vista",
     "label": "Kornmarken",
     "prompt": "Se ud over kornet",
     "actions": [
@@ -24077,8 +27166,144 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "Kornet står stille i varmen, men det suser, når vinden skifter.",
-        "En due går på markstien og venter på efterårets nedfald."
+        "Kornet står stille i varmen, men det suser, når vinden skifter — en mark, som matrikel nr. 5 engang pegede ud i.",
+        "En due går på markstien og venter på efterårets nedfald. Korn og papir: begge dele skal modnes, før de binder noget."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "markstien-mod-herredsfoged",
+    "x": 445,
+    "kind": "vista",
+    "label": "Markstien til kontoret",
+    "prompt": "Se ad markstien",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Markstien går mellem korn og gærde, til herredsfogedens bord — den vej, skøder og viser har gået i hundrede år.",
+        "Stien er arkivets første dokument: den fører papir fra bord til bord, uden at spørge om noget."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "deponeringen",
+    "x": 580,
+    "label": "Uddraget deponeres",
+    "prompt": "Deponer uddraget hos herredsfogeden",
+    "when": [
+     {
+      "if": {
+       "lacks": "soeholt-uddraget"
+      },
+      "prompt": "Uddraget findes først",
+      "actions": [
+       {
+        "say": {
+         "who": "herredsfogeden",
+         "lines": [
+          "Ingenting at deponere endnu. Uddraget bor på bordet foran gården — i januar 1790, med et navn øverst."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "soeholt-uddraget",
+       "noflag": "uddrag-vist-skriveren"
+      },
+      "prompt": "Skriveren må se det først",
+      "actions": [
+       {
+        "say": {
+         "who": "herredsfogeden",
+         "lines": [
+          "Ordenen først: skriveren må se uddraget, før jeg deponerer det. Kontorer viser — deponer siden."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "soeholt-uddraget",
+       "flag": "uddrag-vist-skriveren",
+       "noflag": "uddrag-vist-pederen"
+      },
+      "prompt": "Smeden først",
+      "actions": [
+       {
+        "say": {
+         "who": "herredsfogeden",
+         "lines": [
+          "Smeden først — det er hans navn, der står øverst i linjen. Vis uddraget ved Peders bænk; så deponeres det her."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "soeholt-uddraget",
+       "flag": "uddrag-vist-pederen",
+       "noflag": "uddrag-deponeret"
+      },
+      "prompt": "Deponer uddraget",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Uddraget glider til herredsfogeden — viset af skriveren, læst af smeden, ført af protokollen. Papiret bor nu, hvor papir bor.",
+          "Viserækken står: skriver, smed, herredsfoged. Hvert blik, hvert aftryk i journalen."
+         ]
+        }
+       },
+       {
+        "hand_over": {
+         "item": "soeholt-uddraget",
+         "to": "herredsfogeden",
+         "flag": "uddrag-deponeret"
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Søholt Gods G297, entry 59, fol. 100 og 104: skiftet efter Jens Jensen Obsen, 18.1.1790 — uddragets ordlyd uforandret."
+       },
+       {
+        "note": "[FORTOLKNING] Viserækken (skriver → Peder → herredsfoged) med endelig deponering er scenesat spilmekanik; uddragets ordlyd er uforandret."
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "uddrag-deponeret"
+      },
+      "prompt": "Uddraget er deponeret",
+      "actions": [
+       {
+        "say": {
+         "who": "herredsfogeden",
+         "lines": [
+          "Uddraget bor i protokollen nu — viset af skriveren, læst af smeden, ført i orden. Sådan deler et kontor papir."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "herredsfogeden",
+       "lines": [
+        "Deponeringspladsen ved herredsfogedens bord: protokoller, låste skuffer og én åben hylde, der venter på uddraget.",
+        "Papir bor i protokoller; visninger bor i journalen. Forskellen er hele forvaltningen."
        ]
       }
      }
@@ -24086,7 +27311,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "smedjen-doer",
-    "x": 600,
+    "x": 615,
     "label": "Smedjen",
     "prompt": "Gå ind i smedjen",
     "kind": "door",
@@ -24287,6 +27512,40 @@ window.SPOR_CHAPTERS = [
     "successWho": "Johannes"
    }
   },
+  "final": {
+   "x": 645,
+   "label": "Vejen videre",
+   "requires": [
+    "skiftet-match",
+    "koebet-slot",
+    "ruten",
+    "smedjen-doer",
+    "papirstumpen",
+    "skrinets-laas",
+    "deponeringen"
+   ],
+   "lockedSay": [
+    "Smeden ryster på hovedet: «Uddraget viset i orden, laagen repareret, ruten fulgt — find dem alle, før du går. Og lad de to mænd stå ved siden af hinanden.»"
+   ],
+   "say": [
+    "Johannes lægger de to papirer ved siden af hinanden én sidste gang.",
+    "«Samme navn,» siger han, «men ikke samme bevis. Det er forskellen på et match og et bevis.»",
+    "Smedjen ryger, kornet venter — og spørgsmålet fra 1790 til 1803 følger med i lommebogen, åbent."
+   ]
+  },
+  "hint": {
+   "nudge": [
+    "Tag en spand kul fra kulkurven, slå bælgen tre slag i smedjen og læs skødet (slot) — så reparerer Peder skrinets laas, og journalen skriver det som hans håndværk. Uddraget fra bordet vises i orden: skriver, smed, herredsfoged — og deponeres bagefter."
+   ],
+   "help": [
+    "Rækkefølgen: læs skifteuddraget på bordet (match: enke, datter, farbroder) og tag det med — det vises til skriveren ved hans bord, til Peder ved bænken og deponeres sidst hos herredsfogeden. Læs skødet (slot: størstedelen, halvdelen, 280, Birkely) og følg arkivruten (navneregister → skødeprotokol → realregister). Til laasen: spand kul fra kulkurven, tre slag på bælgen i smedjen (deres takt er dagens ur) og skødet læst — så reparerer Peder, og journalen fører det som hans akt. Papirstumpen bag hammeren (efter bælgen) gemmer 1790-linjen. Karlen Mikkel og drengen Søren taler om seglets form; røgsløret, markstien, kornmarken, duebien og fluerne er stemning."
+   ]
+  },
+  "landmarks": [
+   "roeget-fra-smedjen",
+   "markstien-mod-herredsfoged",
+   "kornmarken"
+  ],
   "scenes": {
    "smedjen": {
     "title": "Smedjen",
@@ -24294,6 +27553,57 @@ window.SPOR_CHAPTERS = [
     "worldWidth": 320,
     "npcs": [],
     "hotspots": [
+     {
+      "id": "ud-doer",
+      "x": 20,
+      "label": "Ud til gården",
+      "prompt": "Gå ud",
+      "kind": "door",
+      "actions": [
+       {
+        "goto": "main",
+        "x": 580
+       }
+      ]
+     },
+     {
+      "id": "baelgen",
+      "x": 80,
+      "label": "Bælgen",
+      "prompt": "Tag fat i bælgen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Første slag — kuldet vågner. Andet — gløden finder sin runde. Tredje — tre slag, en arbejdsrunde: klokkeslæt bor ikke i smedjen, kun runder.",
+          "Smeden nikker uden at se op: hamrene tager en ny runde, og dagens takt er slået fast — uden ur, uden straf."
+         ]
+        }
+       },
+       {
+        "flag": "baelgen-gaar"
+       }
+      ]
+     },
+     {
+      "id": "svaesenket",
+      "x": 180,
+      "kind": "ambience",
+      "label": "Svæsken ved bælgen",
+      "prompt": "Se på svæsken",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Svæsken under bælgen er fuld af dage af brugt brænde — og en kant, hvor småtækken har gjort sit eget registersystem.",
+          "Brænde fører i svæs: hver stak er en uge, hver kant en regnskabslinje. Smedjens regnskab brænder op — og genlæses aldrig."
+         ]
+        }
+       }
+      ]
+     },
      {
       "id": "hamrene",
       "x": 120,
@@ -24311,26 +27621,6 @@ window.SPOR_CHAPTERS = [
        },
        {
         "note": "[FORTOLKNING] «Smed» i Peder Jensen Smed kan både være et efternavn og et erhverv — uddragene siger ikke, hvilken del der bærer."
-       }
-      ]
-     },
-     {
-      "id": "baelgen",
-      "x": 80,
-      "label": "Bælgen",
-      "prompt": "Tag fat i bælgen",
-      "actions": [
-       {
-        "say": {
-         "who": "Johannes",
-         "lines": [
-          "Jeg får fat i de to håndtag og presser. Bælgen klager i langsomme åbninger, og kuldet gløder op.",
-          "Smeden nikker uden at se op: hamrene tager en ny runde."
-         ]
-        }
-       },
-       {
-        "flag": "baelgen-gaar"
        }
       ]
      },
@@ -24373,39 +27663,25 @@ window.SPOR_CHAPTERS = [
       ]
      },
      {
-      "id": "ud-doer",
-      "x": 20,
-      "label": "Ud til gården",
-      "prompt": "Gå ud",
-      "kind": "door",
+      "id": "taemmervaeggen",
+      "x": 290,
+      "kind": "ambience",
+      "label": "Tæmmervæggen",
+      "prompt": "Se på tæmmervæggen",
       "actions": [
        {
-        "goto": "main",
-        "x": 580
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Tæmmervæggen ved ilden er fuld af små hak — mærker efter hver tæmning, der er gjort i dette rum.",
+          "Hakker er håndværkets egne marginalnoter: små, utællige og altid ærlige om mængden."
+         ]
+        }
        }
       ]
      }
     ]
    }
-  },
-  "final": {
-   "x": 645,
-   "label": "Vejen videre",
-   "requires": [
-    "skiftet-match",
-    "koebet-slot",
-    "ruten",
-    "smedjen-doer",
-    "papirstumpen"
-   ],
-   "lockedSay": [
-    "Smeden ryster på hovedet: «Uddraget, skødet, ruten — find dem alle tre, før du går. Og lad de to mænd stå ved siden af hinanden.»"
-   ],
-   "say": [
-    "Johannes lægger de to papirer ved siden af hinanden én sidste gang.",
-    "«Samme navn,» siger han, «men ikke samme bevis. Det er forskellen på et match og et bevis.»",
-    "Smedjen ryger, kornet venter — og spørgsmålet fra 1790 til 1803 følger med i lommebogen, åbent."
-   ]
   }
  },
  {
