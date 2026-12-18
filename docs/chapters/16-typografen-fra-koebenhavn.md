@@ -62,6 +62,11 @@ settlement with more precision than the story's own one-line statement.
 - Gjellerup fattiggård, Kolind and Hadsten are named, not depicted.
 - No information about living persons; Evald appears only as the documented
   name-taking, with no dates beyond the published sources.
+- The mechanics (the vinkelstok with its two uses, the set-type → ink →
+  impression chain, the stuck cabinet drawer, the loose lead sort, the
+  introduction rule around Lovisa, the bark-only apprentice and paper boy and
+  the street landmarks) are staged gameplay furniture — see the chapter's
+  FORTOLKNING notes.
 
 ## Open research question
 
@@ -100,8 +105,19 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
     "[DOKUMENTERET] Aage Evald Oskar Jørgensen (f. 17.10.1890 i Slagelse): natvægter i København (1918), gårdbestyrer i Kolind (1921–22), bestyrer af Gjellerup fattiggård (1925); gift 29.10.1921 i Kolind Kirke med Jensine Mariane Magdalene Gaardsted (f. 6.6.1894 i Kolind) (Link-Lives; AO:27841253). Familien slog sig ned i Hadsten i 1932 (story typografen-fra-koebenhavn).",
     "[FORTOLKNING] Niels Jørgensens fødested er læst som «Hove/Høje sogn, Svendborg amt», men sogn og amt passer ikke sammen: kandidaterne er Hove (Ringkøbing), Høje (Holbæk) og Høve (Sorø). Registeret til Vor Frue Kirkes vielser 1814–1891 er et findemiddel — selve indførslen er ikke læst, og fødestedet må ikke normaliseres (claim evald-niels-birthplace).",
     "[FORTOLKNING] Lovisas dødsindførsel (Slagelse, 12.10.1910) nævner faderen Niels Larsen som svensk far; ingen mor er registreret i stamtræet — en Malmö-fødselsindførsel skal findes og bekræftes, før en mor tilføjes (claim evald-lovisa-mother-malmo).",
-    "[DOKUMENTERET] Sønnen Evald tog navnet Gaardsted-Jørgensen — en sammensætning af de to slægtslinjers navne (story forpagteren-paa-vosnaesgaard)."
+    "[DOKUMENTERET] Sønnen Evald tog navnet Gaardsted-Jørgensen — en sammensætning af de to slægtslinjers navne (story forpagteren-paa-vosnaesgaard).",
+    "[FORTOLKNING] Scenen er sat som spil: vinkelstoken med dens to anvendelser (sætning og den fastklemte skabsskuffe), materialkæden sætning → farve → aftryk på værkstedet, den løse blysort i rendestenen, skabsskuffens indhold, landmærkerne, den løbende introduktionsregel omkring Lovisa (hun lukker kirkesporet, til Jørgen Anton har hilst — motorens met-betingelse), lærlingen Poul og avisdrengen Marius som bark-stemmer og galleriet som frokostbord er scenesat gameplay-furniture — ikke dokumenterede hændelser. Erhvervene, datoerne, vielsen i Sankt Johannes Kirke og navnet Gaardsted-Jørgensen er uforandrede."
   ],
+  "items": {
+    "vinkelstoken": {
+      "name": "Vinkelstoken",
+      "desc": [
+        "Sætterskens håndværktøj: en vinkelstok af jern og træ, hvor blybogstaverne føres på plads linje for linje.",
+        "To ting den kan: holde en satning — og, en gang, vippe en skuffe, der har sat sig fast. Håndværktøj kender mere end ét greb."
+      ],
+      "found_at": "Værkstedet, fra sættebordet"
+    }
+  },
   "npcs": [
     {
       "id": "joergen-anton",
@@ -116,6 +132,14 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
       ],
       "after": [
         "Sønnen Aage gik sine egne veje — natvægter, gårdbestyrer, fattiggårdsbestyrer. Hele linjen kan læses i registrene."
+      ],
+      "chatter": [
+        [
+          "Blysætningen klirrer fra tidlig morgen — værkstedets dør går op efter lyset, ikke efter uret."
+        ],
+        [
+          "Papiret kommer med vognen: regnskabernes råvare, længe før nogen skriver i dem."
+        ]
       ],
       "routine": [
         { "wait": 3 },
@@ -139,6 +163,23 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
       "after": [
         "Slagelse blev min by — her boede vi ved amtsbogtrykkeriet, og her boede jeg, da jeg døde i 1910."
       ],
+      "chatter": [
+        [
+          "Fra Malmö med færgen, og videre med alt hvad en tjenestepige ejer: én kuffert og et navn, som præsten staver, som det passer ham."
+        ],
+        [
+          "Kirkebogen skriver Louise; jeg kalder mig Lovisa. Begge navne er mine — indførslen afgør, hvad kilden siger."
+        ]
+      ],
+      "react": [
+        {
+          "if": { "met": "joergen-anton" },
+          "repeat": true,
+          "lines": [
+            "Lovisa nikker mod gaden: «Typografen har præsenteret dig. Nu kan vielsen i Sankt Johannes læses som en sag — ikke som en sladderhistorie.»"
+          ]
+        }
+      ],
       "routine": [
         { "wait": 4 },
         { "walk": 190 },
@@ -161,6 +202,14 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
       "after": [
         "Jensine var datter af husmanden Hans Peter Gaardsted i Kolind — og vores søn Evald tog senere navnet Gaardsted-Jørgensen."
       ],
+      "chatter": [
+        [
+          "Natvægterens København er en anden by end dagens — samme gader, andre registre."
+        ],
+        [
+          "Fra fattiggårdsbestyrer til gårdbestyrer og tilbage: titlerne bytter plads, årstallene står fast."
+        ]
+      ],
       "routine": [
         { "wait": 3 },
         { "walk": 580 },
@@ -178,10 +227,46 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
   ],
   "hotspots": [
     {
+      "id": "kirkegaardens-mur",
+      "x": 70,
+      "kind": "vista",
+      "label": "Kirkegårdsmuren",
+      "prompt": "Se langs kirkegårdsmuren",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kirkegårdsmuren løber lavt langs gaden, og stenene står tæt — Sankt Johannes har begyndt at samle sine egne registre herude.",
+              "En mur mellem de levende og de optegnede: byens ældste skel mellem de to slags indførsler."
+            ]
+          }
+        },
+        { "flag": "gaden-iagttaget" }
+      ]
+    },
+    {
       "id": "hoekerens-bod",
       "x": 110,
       "label": "Høkerens bod",
       "prompt": "Undersøg høkerens bod",
+      "when": [
+        {
+          "if": { "noflag": "gaden-iagttaget" },
+          "prompt": "Boden kan vente",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Boden står med sine riller og hylder — men lad mig først se gaden an, inden jeg begynder at aflæse den.",
+                  "Først blikket, så boderne. Sådan læser man en gade — og et arkiv."
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "actions": [
         {
           "say": {
@@ -197,22 +282,58 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
       ]
     },
     {
-      "id": "kirken",
-      "x": 260,
-      "label": "Sankt Johannes Kirke",
-      "prompt": "Se på kirken",
+      "id": "boghandlens-vindue",
+      "x": 205,
+      "kind": "vista",
+      "label": "Boghandlens vindue",
+      "prompt": "Se ind i boghandlens vindue",
       "actions": [
         {
           "say": {
             "who": "Johannes",
             "lines": [
-              "Sankt Johannes Kirke, 31. januar 1886: typografen fra København og tjenestepigen fra Malmö blev viet her.",
-              "Én kirkebogsindførsel — og en hel bylinje begynder at vokse."
+              "Boghandlens vindue sorterer byens læsning i tre hylder: kalendere forrest, salmebøger midt, og i hjørnet hæfter uden omslag — trykkets afdrift.",
+              "Et vindue er en inventarliste med glas foran. Trykkeriet leverer; boghandlen fordeler; regnskaberne husker det hele."
             ]
           }
         },
+        { "flag": "gaden-iagttaget" }
+      ]
+    },
+    {
+      "id": "kirken",
+      "x": 260,
+      "label": "Sankt Johannes Kirke",
+      "prompt": "Se på kirken",
+      "when": [
         {
-          "note": "[DOKUMENTERET] Vielsen 31.1.1886 i Sankt Johannes Kirke, København: Jørgen Anton Jørgensen og Lovisa (Louise) Larsson (f. Malmö 28.6.1862, tjenestepige i København 1885). Kilde: Link-Lives."
+          "if": { "met": "joergen-anton" },
+          "prompt": "Vielsen i Sankt Johannes",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Sankt Johannes Kirke, 31. januar 1886: typografen fra København og tjenestepigen fra Malmö blev viet her.",
+                  "Én kirkebogsindførsel — og en hel bylinje begynder at vokse."
+                ]
+              }
+            },
+            {
+              "note": "[DOKUMENTERET] Vielsen 31.1.1886 i Sankt Johannes Kirke, København: Jørgen Anton Jørgensen og Lovisa (Louise) Larsson (f. Malmö 28.6.1862, tjenestepige i København 1885). Kilde: Link-Lives."
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kirkedøren er lukket for fremmede udenordre — og vielsesindførslen fra 1886 er heller ikke noget, man læser på afstand.",
+              "Tjenestepigen derovre taler ikke med fremmede, før nogen har præsenteret dem. Typografen ved værkstedet kan gøre det."
+            ]
+          }
         }
       ]
     },
@@ -231,6 +352,43 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
           }
         },
         { "puzzle": "aages-vej" }
+      ]
+    },
+    {
+      "id": "vognmandens-papirloeb",
+      "x": 330,
+      "kind": "ambience",
+      "label": "Vognmandens papirlæs",
+      "prompt": "Se på papirlæsset",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Vognmanden læsser papirballer af til trykkeriet — ramme på ramme, mærket med vægt og kvalitet i kridt.",
+              "Byens tal begynder som last: ballerne vejes, vejene noteres, og regnskabet venter længere nede ad gaden. Papir er det eneste, der bliver til dokumenter ved at blive tømt af."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "teglovnene-bag-gaden",
+      "x": 455,
+      "kind": "vista",
+      "label": "Teglovnene bag gaden",
+      "prompt": "Se mod teglovnene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Bag gadens tage står teglovnenes skorstene og ryger i korte pust — byggeriets egen kalender, der regner i mursten.",
+              "Slægtslinjen skrev sig ikke her: bylinjen lever af bogstaver, ikke ler. Men begge dele føres i amtets registre."
+            ]
+          }
+        },
+        { "flag": "gaden-iagttaget" }
       ]
     },
     {
@@ -254,6 +412,24 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
       ]
     },
     {
+      "id": "skinnefugerne",
+      "x": 545,
+      "kind": "ambience",
+      "label": "Skinnefugerne",
+      "prompt": "Se på skinnefugerne",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Skinnefugerne i brostenene er fyldt med kulstøv og blade — vognene har deres eget arkiv i fugerne, længere nede end nogen regnskabsskuffe.",
+              "Byen skriver med to hænder: brostenene skriver i fuger, kontorerne skriver i bøger. Kun det ene bliver læst op."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "malmoe",
       "x": 590,
       "label": "Sporet til Malmö",
@@ -270,6 +446,28 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
         },
         {
           "note": "[FORTOLKNING] Ingen mor er registreret for Lovisa Larsson. Malmö-fødselsindførslen (28.6.1862) og husforhør/flyttelængder skal findes, før moderen kan tilføjes (claim evald-lovisa-mother-malmo)."
+        }
+      ]
+    },
+    {
+      "id": "den-loese-blysort",
+      "x": 625,
+      "kind": "hidden",
+      "label": "Den løse blysort",
+      "prompt": "Se ned i rendestenen",
+      "collectible": true,
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "I rendestenens fug, lige ved værkstedets dør: en løs blysort — et lille e'et, der er faldet af en vogn og slået rod i byen.",
+              "Bogstaver på afveje. Denne sort bliver aldrig sat — men den er kommet længere end de fleste tryk."
+            ]
+          }
+        },
+        {
+          "note": "[FORTOLKNING] Den løse blysort i rendestenen er scenesat stemningsfund — intet dokumenteret objekt."
         }
       ]
     },
@@ -341,17 +539,30 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
   "final": {
     "x": 630,
     "label": "Tilbage til nutiden",
-    "requires": ["rolerne", "aages-vej"],
+    "requires": ["rolerne", "aages-vej", "kirken", "vaerksted-pressen"],
     "lockedSay": [
-      "Gaden er ikke læst færdig endnu: erhvervene og stationerne skal på plads først."
+      "Gaden er ikke læst færdig endnu: erhvervene og stationerne skal på plads, vielsen skal introduceres — og satningen skal være trukket på pressen."
     ],
     "say": [
       "En bylinje fra bogstaver til natrunde til fattiggård — alt sammen læsbart i dokumenter, hvis man ved, hvor man skal lede.",
       "Familien har nu et navn, der bærer to linjer: Gaardsted-Jørgensen. Og to tomme pladser, der venter på deres kilder."
     ]
   },
+  "hint": {
+    "nudge": [
+      "Se gaden an først (muren, vinduet, teglovnene) — så åbner boderne. Typografen kan introducere dig for Lovisa, før kirken talefærdig gøres. Værkstedet: vinkelstoken sætter satningen, farvebordet farver formen, pressen trækker aftrykket — og skabsskuffen har sat sig fast."
+    ],
+    "help": [
+      "Følg rækkefølgen: iagttag gaden fra et af landmærkerne (kirkegårdsmuren, boghandlens vindue eller teglovnene) for at åbne høkerens bod — match erhvervene der. Gå ind til Jørgen Anton og hilse på ham; så taler Lovisa, og kirken (vielsen 1886) læses. Sortér Aages fire stationer og gennemgå navnet Gaardsted-Jørgensen. På værkstedet: tag vinkelstoken fra sættebordet, sæt satningen, farv formen på farvebordet og træk aftrykket på pressen. Vinkelstoken kan også vippe den fastklemte skabsskuffe — én gang. Se ned i rendestenen ved døren: en blysort er faldet der. Vognlæsset, skinnefugerne og galleriet er stemning."
+    ]
+  },
   "critters": [
     { "type": "cat", "x": 220, "range": 16 }
+  ],
+  "landmarks": [
+    "kirkegaardens-mur",
+    "boghandlens-vindue",
+    "teglovnene-bag-gaden"
   ],
   "scenes": {
     "vaerksted": {
@@ -360,6 +571,30 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
       "worldWidth": 320,
       "critters": [
         { "type": "cat", "x": 150, "range": 14 }
+      ],
+      "npcs": [
+        {
+          "id": "laerlingen-poul",
+          "base": "man",
+          "name": "Lærlingen Poul",
+          "x": 120,
+          "look": { "hair": "#5a4630", "cloth": "#6a6458", "accent": "#8a8478", "boot": "#33281f", "skin": "#e0b090" },
+          "bark": [
+            "Sorterne skal hjem i deres fag, før frokost — ellers finder galleriet dem først, og så er satningen til at spise.",
+            "Vinkelstoken, mester siger, er værkestediets tredje hånd. Den tredje hånd skal også lægges tilbage."
+          ]
+        },
+        {
+          "id": "avisdrengen-marius",
+          "base": "man",
+          "name": "Avisdrengen Marius",
+          "x": 250,
+          "look": { "hair": "#3a3020", "cloth": "#5a5044", "accent": "#7a7468", "boot": "#2a2420", "skin": "#d8a878" },
+          "bark": [
+            "Nyt papir til pressen — og i morgen tidlig: nye aviser ud ad døren, før København vågner.",
+            "Jeg bærer, hvad amtet skal læse. Indholdet er mesterens — vægten er min."
+          ]
+        }
       ],
       "hotspots": [
         {
@@ -373,26 +608,146 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
           ]
         },
         {
+          "id": "vaerksted-saetningen",
+          "x": 65,
+          "label": "Sættebordet",
+          "prompt": "Se på sættebordet",
+          "when": [
+            {
+              "if": { "has": "vinkelstoken", "noflag": "sat" },
+              "prompt": "Sæt navnet i vinkelstoken",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Bogstav for bogstav føres sorten på plads i vinkelstoken — linjen vokser baglæns, som satning altid gør.",
+                      "Satningen står. Næste trin er farven: formen venter på, at satningen først er hel."
+                    ]
+                  }
+                },
+                { "flag": "sat" }
+              ]
+            },
+            {
+              "if": { "flag": "sat" },
+              "prompt": "Satningen står klar",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Satningen står i vinkelstoken, klar til at føres over i formen. Materialekædens første led er i hus.",
+                      "Typografi er en tilstandskæde: sat, farvet, trukket — hver tilstand sit dokument."
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Sættebordet med skriftkassens fag og en vinkelstok i træ og jern — sætterskens tredje hånd.",
+                  "Vinkelstoken følger med: den holder en satning. Og den kan mere — det finder vi ud af, når noget har sat sig fast."
+                ]
+              }
+            },
+            { "give": "vinkelstoken" }
+          ]
+        },
+        {
           "id": "vaerksted-pressen",
-          "x": 110,
-          "kind": "ambience",
+          "x": 100,
           "label": "Trykpressen",
           "prompt": "Se på trykpressen",
+          "when": [
+            {
+              "if": { "flag": "farvet" },
+              "prompt": "Træk prøvetrykket",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Formen i pressen, tovet ned, gang i swinget — og prøvetrykket glider ud i margen: satningens egne sidste aftryk.",
+                      "Et erhverv efterlader dokumenter, hver gang man arbejder: satningen er tavshed, aftrykket er kilde."
+                    ]
+                  }
+                },
+                { "flag": "aftrykket" },
+                {
+                  "note": "[FORTOLKNING] Materialkæden sætning → farve → aftryk er scenesat værkstedsfurniture — intet bestemt tryk eller dokument er påstået."
+                }
+              ]
+            }
+          ],
           "actions": [
             {
               "say": {
                 "who": "Johannes",
                 "lines": [
                   "Trykpressen er i gang. Sorø Amts Bogtrykkeri trykker, hvad amtet behøver — og hver opgave efterlader et aftryk i regnskaberne.",
-                  "Værkstedet er spillets illustration. Erhvervet er det, der er registreret."
+                  "Men pressen tager kun formen, når satningen er hel og farven ligger. Sådan er kæden: sat, farvet, trukket."
                 ]
               }
             }
           ]
         },
         {
+          "id": "vaerksted-farvebordet",
+          "x": 140,
+          "label": "Farvebordet",
+          "prompt": "Se på farvebordet",
+          "when": [
+            {
+              "if": { "noflag": "sat" },
+              "prompt": "Farven venter",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Farvebordet med bolchen og læderpladerne — tryksorten ligger tyk og venter.",
+                      "Farven kommer på formen, når satningen står. Ikke omvendt: først sat, så farvet. Kæden har sin orden."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "if": { "flag": "farvet" },
+              "prompt": "Formen er farvet",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Farven ligger jævnt på formen, og satningen hviler deri. Pressen venter på sit sidste led."
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Bolchen rulles ud over læderpladerne, og formen tager imod sorten — satningens konturer står klare.",
+                  "Materialekædens andet led: farvet. Næste stop er pressen."
+                ]
+              }
+            },
+            { "flag": "farvet" }
+          ]
+        },
+        {
           "id": "vaerksted-skriftaesken",
-          "x": 190,
+          "x": 185,
           "kind": "ambience",
           "label": "Skriftæsken",
           "prompt": "Se på skriftæsken",
@@ -408,8 +763,77 @@ Malmö birth entry is found. Niels Jørgensen's death year is only bracketed
           ]
         },
         {
+          "id": "vaerksted-galleriet",
+          "x": 215,
+          "kind": "ambience",
+          "label": "Galleriet",
+          "prompt": "Se på galleriet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Galleriet bærer morgenens satning — og smørrebrødsemner fra frokostpausen, omhyggeligt placeret mellem linjerne.",
+                  "Værkstedets reglen er enkel: satning og frokost deler bord, men aldrig samme tredjedel. Sorterne skal findes igen på begge måder."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "vaerksted-skabsskuffen",
+          "x": 245,
+          "kind": "secret",
+          "label": "Skabsskuffen",
+          "prompt": "Se på skabsskuffen",
+          "when": [
+            {
+              "if": { "lacks": "vinkelstoken" },
+              "prompt": "Skuffen har sat sig fast",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Skabsskuffen har sat sig fast i fugten — og den vil ikke ud for fri hånd.",
+                      "Håndværkets svar findes på sættebordet: noget med kant og vægt. Vinkelstoken har mere end ét greb."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "if": { "flag": "skuffen-aabnet" },
+              "prompt": "Se i den åbnede skuffe",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Skuffen åbner sig: papirblanketter i stabler, en gammel korrekturstrimmel og en knude med reservedele til pressen.",
+                      "Ingen hemmeligheder — bare en værketsskuffe, der gemmer på sit eget lager. Kilder er det ikke; hverdag er det."
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Vinkelstokens kant under skuffekanten, et løft — og skuffen slipper med et klik, som glemte ting gør.",
+                  "Værktøj med to anvendelser: den sætter navne og vipper skuffer. Håndværkets og arkivets fælles grundsætning."
+                ]
+              }
+            },
+            { "flag": "skuffen-aabnet" }
+          ]
+        },
+        {
           "id": "vaerksted-korrekturark",
-          "x": 260,
+          "x": 285,
           "kind": "ambience",
           "label": "Korrekturarket",
           "prompt": "Læs korrekturarket",

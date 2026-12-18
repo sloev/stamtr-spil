@@ -75,6 +75,11 @@ source.
   placerer gårdene, for det er ikke oplyst hvor de ligger.
 - 1683-sagen vises kun som protokolhenvisning; originalprotokollen er ikke
   læst.
+- Mekanikken (den falske laag med håndtaget på etiketsiden, arkivarens
+  wire, hyldenavngivelsen som lyd gennem overhear-bordet, dekoyprotokollerne,
+  det vendte bind som arkivets eneste anomaly, hyldeskortets tre aflæsninger
+  og chatterne) er scenesat gameplay-furniture — se kapitlets
+  FORTOLKNING-noter.
 
 ## Open research question
 
@@ -109,12 +114,23 @@ og originalbrevet fra 1782 er læst.
   "keepsake": { "id": "pht-1913-kildekritikken", "name": "Minde om Linds kildekritik i PHT 1913" },
   "notes": [
    "[DOKUMENTERET] H. D. Lind, PHT 1913, s. 59–62: to Frederik Ejler Gedder er blandet sammen — viceadmiralen (1641–1717), søn af rigsadmiral Ove Gedde, og Brostrup Gedes søn (ca. 1652–?), født ca. 1652, ca. 16 år ved Brostrups død 1668.",
-   "[DOKUMENTERET] Under-Admiralitetsretten 1683: sagen om et gældsbevis fra Brostrup Gedde omtaler viceadmiralen som Brostrups søn. Lind: Brostrup ville kun have været 13 år ved viceadmiralens fødsel i 1641 — faderrelationen kan ikke passe.",
+   "[DOKUMENTERET] Under-Admiralitetsretten 1683: sagen om et gældsbevis fra Brostrup Gedde omtaler viceadmiralen som Brostrups søn. Lind: Brostrup kun 13 år ved viceadmiralens fødsel 1641 — faderrelationen kan ikke passe.",
    "[DOKUMENTERET] PHT 1882-stamtavlen gengiver Hans Christoffer Gjeddes brev af 17.2.1782: Samuel Christoffers far angives som oberst Christian Gjedde, søn af major Knud Gjedde — ikke kanselliråd Knud Gjedde til Vadskærgaard, som Hofman hævdede.",
    "[DOKUMENTERET] Lind forelagde i 1912 sagen for arkivar A. Thiset i Rigsarkivet. Artiklens næste skridt: Underadmiralitetsprotokoller 1667–1771 + register 1682–1694; datoerne 19. april, 15. november og 6. december 1683; originalbrevet fra 17.2.1782; PHT-indførselen fra 1885 kontrolleret separat før sammenlægning.",
    "[FORTOLKNING] At Brostrups søn er den, værgeoplysningen i 1668 gælder, bygger på aldersregnskabet — originalprotokollen fra 1683 er ikke læst, og den kan vise præcis, hvordan den forkerte faderrelation opstod.",
-   "[FORTOLKNING] Major Knuds identitet forbliver åben: PHT 1913 viser, at samme-navn-forvekslinger allerede skete i samtiden, så brevets major Knud må ikke uden videre ligeværdiges med Knud Gedde til Vadskærgaard."
+   "[FORTOLKNING] Major Knuds identitet forbliver åben: PHT 1913 viser, at samme-navn-forvekslinger allerede skete i samtiden, så brevets major Knud må ikke uden videre ligeværdiges med Knud Gedde til Vadskærgaard.",
+   "[FORTOLKNING] Scenen er sat som spil: protokolkabinettets falske laag (håndtaget på etiketsiden) og arkivarens wire, kabinettets åbning som adgang til protokolruten, bestillingsbordets navngivelse af PHT-1913-hylden som lyd gennem overhear-bordet (ikke dialog), dekoyprotokollerne med den flotteste tekst, det vendte bind som arkivets eneste anomaly, hyldeskortets tre aflæsninger som dyb-undersøgelse og chatterne er scenesat gameplay-furniture — ikke dokumenterede hændelser. Linds aldersregnskab, protokolvejen, 1782-brevet og 1885-indførselen er uforandrede."
   ],
+  "items": {
+   "arkiv-traaden": {
+    "name": "Arkivarens wire",
+    "desc": [
+     "En bukket stålwire fra arkivarens skuffe — læsesalens svar på en knibtang.",
+     "Håndtag på etiketsiden åbner ikke af sig selv. Wire gør."
+    ],
+    "found_at": "Læsesalen, fra arkivarens skuffe"
+   }
+  },
   "npcs": [
    {
     "id": "fe-vice",
@@ -130,6 +146,14 @@ og originalbrevet fra 1782 er læst.
     "after": [
      "Datoerne i sagen: 19. april, 15. november og 6. december 1683. Bestil protokollen — og se selv, hvordan fejlen står.",
      "Mit navn er min brors skæbne: samme navn, samme årtier, to mænd."
+    ],
+    "chatter": [
+     [
+      "Kaldelser og rangregninger skrev mig med fuldt navn — 1683-protokollen er den eneste, der skrev mig forkert far."
+     ],
+     [
+      "En række bind kan glemme en fejl i tre hundrede år. Regnestykker glemmer ingenting; de regner igen."
+     ]
     ],
     "routine": [
      { "wait": 4 }, { "walk": 270 }, { "face": 1, "t": 3 }, { "walk": 220 }, { "anim": "work", "t": 4, "face": -1 }
@@ -150,6 +174,14 @@ og originalbrevet fra 1782 er læst.
      "Hvor ligger Dalsgaard og Vraagaard? Protokollen siger kun navnene — resten står ikke skrevet endnu.",
      "Min dødsdato? Et spørgsmålstegn. Sådan står jeg i træet — indtil et skifte eller en begravelse taler."
     ],
+    "chatter": [
+     [
+      "Brostrups gårdnavne er alt, protokollen giver mig: to navne, ingen veje. Et sted uden vej er en sag, ikke et hjem."
+     ],
+     [
+      "Værgen førte mig til konfirmationen; stamtavlerne førte mig til en fremmed admiral. Aldersregnskabet fører mig hjem."
+     ]
+    ],
     "routine": [
      { "wait": 3 }, { "walk": 410 }, { "face": -1, "t": 4 }, { "walk": 360 }
     ]
@@ -169,6 +201,14 @@ og originalbrevet fra 1782 er læst.
      "Og brevet fra 1782? Originalen i Geheimearkivets genealogisk-heraldiske arkiv — ikke Thisets 1882-gengivelse.",
      "Lind forelagde sagen for Thiset i 1912. Arkivarer og slægtsforskere reviderer hinanden — det er sådan, det virker."
     ],
+    "chatter": [
+     [
+      "Registeret 1682–1694 binder årgangene sammen — uden det er protokolserien en labyrint med laage."
+     ],
+     [
+      "Kabinettets håndtag sidder på etiketsiden — vi kalder det falsk-åbner. Min wire har set den slags håndværkerarv før."
+     ]
+    ],
     "routine": [
      { "anim": "write", "t": 5, "face": 1 }, { "wait": 3 }, { "walk": 560 }, { "face": -1, "t": 3 }
     ]
@@ -182,6 +222,51 @@ og originalbrevet fra 1782 er læst.
   ],
   "hotspots": [
    {
+    "id": "protokol-kabinettet",
+    "x": 80,
+    "label": "Protokolkabinettet",
+    "prompt": "Se på kabinettet",
+    "when": [
+     {
+      "if": { "lacks": "arkiv-traaden" },
+      "prompt": "Håndtaget sidder på etiketsiden",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Kabinettets håndtag er monteret på etiketsiden — en klassisk falsk-åbner. Trækker du i den, vaelter du kun etiketten.",
+        "Arkivaren har wire til den slags håndværkerarv: en bukket stålwire i skuffen, der løfter laag den rigtige vej." ] } }
+      ]
+     },
+     {
+      "if": { "has": "arkiv-traaden", "noflag": "kabinettet-aabnet" },
+      "prompt": "Flip laaget med wiren",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Wiren bukkes om laagarmen, trykket går den rigtige vej — og kabinettet glider op: Underadmiralitetsprotokollerne 1667–1771, med registeret 1682–1694 forrest i skuffen.",
+        "Håndværk før viden her: wiren valgte laaget, registraturet valgte sagen." ] } },
+       { "flag": "kabinettet-aabnet" },
+       { "note": "[DOKUMENTERET] Underadmiralitetsprotokoller 1667–1771 + register 1682–1694 (Daisy registrerer samme serie) — Linds bestilling fra 1913, artiklens egen arkivrute." }
+      ]
+     }
+    ],
+    "actions": [
+     { "say": { "who": "Johannes", "lines": [
+      "Kabinettet står åbent på sine skinner: protokolryggene 1667–1771 og registerkortene 1682–1694 i forreste skuffe.",
+      "Registratur først, protokol så — arkivrutens faste rækkefølge." ] } }
+    ]
+   },
+   {
+    "id": "protokolryggene",
+    "x": 150,
+    "kind": "ambience",
+    "label": "Protokolryggene",
+    "prompt": "Se på protokolryggene",
+    "actions": [
+     { "say": { "who": "Johannes", "lines": [
+      "Protokolryggene står i række med årgangenes bogstaver præget i læderet — 1667 til 1771, en tidsrejse med frakkeskuffer.",
+      "En serie binder årene sammen, som stamtavler binder navne — og som stamtavler kan en serie linje dagene. Ryggene lyver aldrig; de husker bare, hvor lang tid der var." ] } }
+    ]
+   },
+   {
     "id": "samtiden",
     "x": 210,
     "label": "De to samtidige",
@@ -191,6 +276,18 @@ og originalbrevet fra 1782 er læst.
       "Samme navn, samme årtier: viceadmiralen (1641–1717), søn af Ove — og Brostrups søn (ca. 1652–?).",
       "Stamtavlerne lagde dem sammen. Linds artikel fra 1913 skiller dem ad igen." ] } },
      { "puzzle": "adskillelsen" }
+    ]
+   },
+   {
+    "id": "det-vendte-bind",
+    "x": 270,
+    "kind": "ambience",
+    "label": "Det vendte bind",
+    "prompt": "Se på det vendte bind",
+    "actions": [
+     { "say": { "who": "Johannes", "lines": [
+      "Mellem 1684 og 1686 står ét bind på hovedet — ryggen ned, forsiden op. Arkivets eneste anomaly i hele rækken.",
+      "Ingen kilde, ingen fejl i registraturen — bare en hånd, der var for hurtig en fredag eftermiddag. Anomalier viser, hvor hænderne har været; kilder viser, hvor teksten er." ] } }
     ]
    },
    {
@@ -211,11 +308,34 @@ og originalbrevet fra 1782 er læst.
     "x": 420,
     "label": "Protokolvejen",
     "prompt": "Følg artikelens arkivrute",
+    "when": [
+     {
+      "if": { "noflag": "kabinettet-aabnet" },
+      "prompt": "Ruten begynder i kabinettet",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Protokolruten begynder i kabinettet — og kabinettets laag har håndtaget på etiketsiden.",
+        "Wiren først (arkivarens skuffe), så registraturet, så sagen. Sådan lyder arkivets orden." ] } }
+      ]
+     }
+    ],
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "Underadmiralitetsprotokoller 1667–1771, register 1682–1694. Datoerne: 19. april, 15. november og 6. december 1683.",
       "Originalprotokollen kan vise, præcis hvordan den forkerte faderrelation blev ført ind. Den er ikke læst endnu." ] } },
      { "puzzle": "protokol-ruten" }
+    ]
+   },
+   {
+    "id": "kortkataloget",
+    "x": 460,
+    "kind": "ambience",
+    "label": "Kortkataloget",
+    "prompt": "Se på kortkataloget",
+    "actions": [
+     { "say": { "who": "Johannes", "lines": [
+      "Kortkataloget står med skuffen på klem: registerkort 1682–1694 i løbende håndskrift, ét kort pr. sag.",
+      "Kort fører til sag, sag til side — arkivets simple geografi. Hver labyrint starter dér, hvor et kort blev sprunget over." ] } }
     ]
    },
    {
@@ -231,8 +351,45 @@ og originalbrevet fra 1782 er læst.
     ]
    },
    {
+    "id": "arkivarens-skuffe",
+    "x": 585,
+    "label": "Arkivarens skuffe",
+    "prompt": "Bed om arkivarens wire",
+    "when": [
+     {
+      "if": { "has": "arkiv-traaden" },
+      "prompt": "Skuffens standart",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Skuffen har alt hvad en wire behøver omkring sig: bomuldshandsker, blyantsstumper og den bukkede stålwire i lommen.",
+        "Wiren vender hjem til skuffen, når laaget er flipet. Sådan deler læsesalen sit værktøj." ] } }
+      ]
+     }
+    ],
+    "actions": [
+     { "say": { "who": "Johannes", "lines": [
+      "Arkivarens skuffe: bomuldshandsker, blyantsstumper — og en bukket stålwire, der har løftet flere laag end nogen hånd.",
+      "Wiren lånes. Kabinettets laag på etiketsiden lader sig ikke narre med fingerspitzengføhl." ] } },
+     { "give": "arkiv-traaden" }
+    ]
+   },
+   {
+    "id": "bestillingsbordet",
+    "x": 645,
+    "kind": "overhear",
+    "label": "Bestillingsbordet",
+    "prompt": "Lyt ved bestillingsbordet",
+    "actions": [
+     { "say": { "who": "To stemmer ved bordet", "lines": [
+      "«…Linds 1913-artikel står i PHT's sjette række — hylde 14, ved 1913-årgangens ryg mellem 1912 og 1914…»",
+      "«…og 1885-indførselen er registreret separat under Linds navn — kontroller den alene, før nogen lægger bindene sammen…»",
+      "Jeg står ved bordet og lytter, til samtalen er færdig. To arkivarer planlægger en bestilling — og navngiver hylden, studien har brug for." ] } },
+     { "flag": "hylden-1913-navngivet" }
+    ]
+   },
+   {
     "id": "studie-doer",
-    "x": 620,
+    "x": 605,
     "label": "Historikerens studie",
     "prompt": "Gå ind i studiet",
     "kind": "door",
@@ -263,6 +420,14 @@ og originalbrevet fra 1782 er læst.
        "Og husk 1885-indførselen: indholdsfortegnelsen registrerer den også under mit navn. Den skal kontrolleres separat — ikke sammenlægges med 1913.",
        "En korrektion er også en kilde. Læs den med samme skepsis som fejlen."
       ],
+      "chatter": [
+       [
+        "Regnestykket fører sagen: 1641 minus Brostrup, 1668 minus sønnen. Aritmetik skriver ingen slægtskab — men den kan afsløre et."
+       ],
+       [
+        "Hyldeskortet er mit eget skilt: 1913 ved ryggen, 1885 separat. Hylder følger registratur — ikke hukommelse."
+       ]
+      ],
       "routine": [
        { "anim": "write", "t": 5, "face": -1 }, { "wait": 3 }, { "walk": 170 }, { "face": 1, "t": 3 }
       ]
@@ -276,6 +441,14 @@ og originalbrevet fra 1782 er læst.
     ],
     "hotspots": [
      {
+      "id": "studie-ud",
+      "x": 30,
+      "label": "Ud til læsesalen",
+      "prompt": "Tilbage til læsesalen",
+      "kind": "door",
+      "actions": [ { "goto": "main", "x": 580 } ]
+     },
+     {
       "id": "pht-hyllerne",
       "x": 130,
       "label": "PHT-hyllerne",
@@ -288,12 +461,63 @@ og originalbrevet fra 1782 er læst.
       ]
      },
      {
-      "id": "studie-ud",
-      "x": 30,
-      "label": "Ud til læsesalen",
-      "prompt": "Tilbage til læsesalen",
-      "kind": "door",
-      "actions": [ { "goto": "main", "x": 580 } ]
+      "id": "notesbogs-stakken",
+      "x": 170,
+      "kind": "ambience",
+      "label": "Notesbogsstakken",
+      "prompt": "Se på notesbogsstakken",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Notesbogsstakken på bordet står i kronologisk uorden: etagere af små hæfter med regnestykker i margenerne.",
+        "Korrektions arbejde bor i margener: små tal, store konsekvenser. Stakken er Linds regnemaskine — hånddrevet, som det var 1912." ] } }
+      ]
+     },
+     {
+      "id": "hyldeskortet-1913",
+      "x": 230,
+      "label": "Hyldeskortet 1913",
+      "prompt": "Aflæs hyldeskortet",
+      "when": [
+       {
+        "if": { "flag": "hylden-1913-navngivet" },
+        "prompt": "Kortet møder navngivelsen",
+        "actions": [
+         { "say": { "who": "Johannes", "lines": [
+          "Kortet bekræfter stemmen fra bestillingsbordet: PHT's sjette række, hylde 14 — 1913-årgangen med Linds artikel, s. 59–62.",
+          "Første aflæsning: kortet. Anden: aldersregnskabet. Tredje: 1912 og 1885 — hver sin post, hver sin kontrol. Sådan læser et skilt tre gange." ] } },
+         { "note": "[DOKUMENTERET] Lind, PHT 1913 s. 59–62: aldersregnskabet mod 1683-faderrelationen; sagen forelagt arkivar A. Thiset i Rigsarkivet 1912; PHT-indførselen fra 1885 registreret under Lind og kontrolleres separat." }
+        ]
+       }
+      ],
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Hyldeskortet ved bindene: «PHT 1913 — 6. række. Lind, H. D.: To mænd med samme navn, s. 59–62.» Et kort med tre aflæsninger, hvis man står ved det længe nok.",
+        "Hylder følger registratur — ikke hukommelse. Kortet skriver, hvad hyldebæreren plejer at glemme." ] } },
+       { "note": "[DOKUMENTERET] Lind, PHT 1913 s. 59–62: aldersregnskabet mod 1683-faderrelationen; sagen forelagt arkivar A. Thiset i Rigsarkivet 1912; PHT-indførselen fra 1885 registreret under Lind og kontrolleres separat." }
+      ],
+      "look_stages": [
+       [
+        "Første aflæsning — kortet: «PHT 1913, 6. række, hylde 14. Lind, H. D.: To mænd med samme navn, s. 59–62.» Registraturens egen oplysning, skrevet hvor bindene bor."
+       ],
+       [
+        "Anden aflæsning — metoden bag sidetal: aldersregnskabet. 1641 mod Brostrup; 1668 mod sønnen. Et regnestykke, der er kort nok til et hyldekort og tungt nok til tre hundrede års stamtavler."
+       ],
+       [
+        "Tredje aflæsning — de to sokkel-poster: sagen forelagt arkivar A. Thiset i 1912, og 1885-indførselen registreret separat under Linds navn. Hver post sin kontrol — hyldeskortet blander dem ikke."
+       ]
+      ]
+     },
+     {
+      "id": "koppen-med-blyanter",
+      "x": 295,
+      "kind": "ambience",
+      "label": "Koppen med blyanter",
+      "prompt": "Se på blyantkoppen",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Koppen med blyanter står ved lampen: alle spidset til forskellige tidspunkter — regnestykkets egen tidslinje i grafitspidser.",
+        "Blyanter husker hvad træ husker: hvor hånden sad, da tallet blev skrevet. Aldersregnskabet begyndte som en spids på papir." ] } }
+      ]
      }
     ]
    }
@@ -396,12 +620,20 @@ og originalbrevet fra 1782 er læst.
   "final": {
    "x": 660,
    "label": "Videre i arkivet",
-   "requires": ["adskillelsen", "alder-slot", "protokol-ruten", "knud-slot"],
-   "lockedSay": [ "Aldersregnskabet, protokolvejen og 1782-brevet venter." ],
+   "requires": ["adskillelsen", "alder-slot", "protokol-kabinettet", "protokol-ruten", "hyldeskortet-1913", "knud-slot"],
+   "lockedSay": [ "Aldersregnskabet, kabinettets laag, protokolvejen, hyldeskortet og 1782-brevet venter." ],
    "say": [
     "To Frederik Ejler'er står nu adskilt: viceadmiralen og Brostrups søn — og 1683-protokollens fejl er dateret og forklaret.",
     "Major Knuds identitet følger med — åben, som den skal være, indtil Underadmiralitetsprotokollerne og originalbrevet fra 1782 er læst."
    ]
+  },
+  "hint": {
+   "nudge": [
+    "Kabinettets håndtag sidder på etiketsiden — hent arkivarens wire først, så åbner protokolruten. Lyt ved bestillingsbordet: arkivarerne navngiver PHT-1913-hylden, og hyldeskortet i studiet giver den i tre aflæsninger. Dekoyerne: protokolryggene, det vendte bind og kortkataloget har arkivets bedste tekst."
+   ],
+   "help": [
+    "Rækkefølgen: adskil de to Frederik Ejler'er (match) og prøv aldersregnskabet (slot) — 13 år kan ikke være far. Hent arkivarens wire fra skuffen, flip kabinettets laag (håndtaget på etiketsiden) — så åbner protokolvejen (route: protokoller + register + tre sagsdage, ingen relation ændret). Læs brevet fra 1782 (slot: major Knud — ikke Vadskærgaard; identiteten uafklaret). Lyt ved bestillingsbordet: to stemmer navngiver PHT 1913, hylde 14. I studiet: aflæs hyldeskortet i tre trin (kort → metode → 1912/1885 separat), og se pht-hyllerne. Protokolryggene, det vendte bind (arkivets anomaly) og kortkataloget er dekoy-arkiv med de bedste tekster; notesbogsstakken og blyantkoppen er stemning."
+   ]
   }
-}
+ }
 ```

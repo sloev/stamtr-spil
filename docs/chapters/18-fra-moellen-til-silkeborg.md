@@ -89,6 +89,11 @@ death years or the 1812 trace as fact.
   reproduced.
 - No information about living persons; Liss appears through her 1931 baptism
   record, a public archival entry.
+- The mechanics (the slusenøgle with its two uses, the stop-sluise → raise
+  water → float-the-pram chain, the kvitteringsskuffe, the read-aloud of the
+  baptism entry as a sound event, the millstones' diegetic clock, Mads' mill
+  patrol, the bark-only mill boy and maid and the landmarks) are staged
+  gameplay furniture — see the chapter's FORTOLKNING notes.
 
 ## Open research question
 
@@ -129,8 +134,19 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
     "[DOKUMENTERET] Karen Jensen (p23): født 29. august 1852 i Skarrild efter dåb og vielse 1875; folketællingen 1901 skriver 29. juli. Dåb og vielse vinder; afvigelsen bevares som kildekonflikt (claim liss-karen-jensen-date).",
     "[FORTOLKNING] MyHeritage-matchforslagene («Paabøl»; dødsårene 1925 og 1938) kommer fra et brugeropbygget træ og er kun søgeord — ingen dato ændres i stamtræet på det grundlag (claim liss-mads-karen-marriage).",
     "[FORTOLKNING] Plejebørn i hedesognenes husstande registreres som husstandsforhold, ikke biologisk slægtskab — husstanden alene kan ikke gøres til et forældreled (claim liss-foster-households).",
-    "[DOKUMENTERET] Jens Nielsen Pedersen (f. 14.4.1891 i Vester Starup) gift 11.6.1916 i Ringkøbing med Hulda Christensen (f. 25.9.1895 i Sønder Felding); FT 1925: Silkeborg med Karen Margrethe, Anna Elvira og Nelly; Liss født 18.4.1931, døbt 24.5.1931 i Silkeborg Kirke (AO Silkeborg kirkebog 1931 nr. 25) med gårdejer Niels Pedersen som gudfar (p5, p10, p11, p20)."
+    "[DOKUMENTERET] Jens Nielsen Pedersen (f. 14.4.1891 i Vester Starup) gift 11.6.1916 i Ringkøbing med Hulda Christensen (f. 25.9.1895 i Sønder Felding); FT 1925: Silkeborg med Karen Margrethe, Anna Elvira og Nelly; Liss født 18.4.1931, døbt 24.5.1931 i Silkeborg Kirke (AO Silkeborg kirkebog 1931 nr. 25) med gårdejer Niels Pedersen som gudfar (p5, p10, p11, p20).",
+    "[FORTOLKNING] Scenen er sat som spil: slusenøglen med dens to anvendelser (sluseporten og kvitteringsskuffen — én gang), vandkæden sluseport stoppet → prammen flydt → folien hentet, oplæsningen af dåbsindførslen som lydhændelse til Hulda, møllestenene som diegetisk ur uden urskive, Mads' møllepatrulje, mølledrengen Vilfred og pigen Elna som bark-stemmer og landmærkerne er scenesat gameplay-furniture — ikke dokumenterede hændelser. Mølle-ejerskabet, de fire led, datokonflikten 29. juli/29. august 1852, Grindsted-vielsen og Silkeborg-dåben er uforandrede."
   ],
+  "items": {
+    "slusenoeglen": {
+      "name": "Slusenøglen",
+      "desc": [
+        "Møllens jernnøgle til sluseporten — tung, med et skævt skænderi af fordybninger.",
+        "To ting den kan: styre vandet ved sluseporten — og, en gang, vippe kvitteringsskuffen, der har sat sig fast. Møllens nøgle kender mere end én lås."
+      ],
+      "found_at": "Møllen, fra knagen ved mølleporten"
+    }
+  },
   "npcs": [
     {
       "id": "mads",
@@ -146,9 +162,17 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
       "after": [
         "Et husmandssted er ikke et arvestykke — det er et arbejdssted. Min slægt kom ned fra møllen og ud på heden, og kilderne følger med, én registrering ad gangen."
       ],
+      "chatter": [
+        [
+          "Møllen ansætter mine ben, huset mine hænder — patruljen mellem dem er dagens mødesteder, slået op i stenslag."
+        ],
+        [
+          "Slusen stopper vandet; folketællingen stopper folkene. Begge dele står i regnskab — det ene i vand, det andet i navne."
+        ]
+      ],
       "routine": [
         { "wait": 2 },
-        { "walk": 340 },
+        { "walk": 160 },
         { "anim": "work", "t": 4, "face": 1 },
         { "walk": 300 },
         { "face": -1, "t": 3 }
@@ -167,6 +191,14 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
       ],
       "after": [
         "Én dato, to kilder, én afvigelse. Hvis du husker det fra dette kapitel, har du lært, hvordan forskningen skriver en person."
+      ],
+      "chatter": [
+        [
+          "Konflikten mellem juli og august bor i to kilder — jeg skal ikke være dommer i den, jeg skal være begge dele værd."
+        ],
+        [
+          "Heden giver lyng til brænde; registrene giver os datoer. Det ene brænder hurtigere end det andet."
+        ]
       ],
       "routine": [
         { "wait": 4 },
@@ -190,12 +222,52 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
       "after": [
         "Fra heden til fabrikken i én generation. Folketællingerne fra 1901 til 1931 følger os hele vejen — det er dem, kapitlet er bygget på."
       ],
+      "chatter": [
+        [
+          "Fra Sønder Felding til Silkeborg i én flytning: maskinarbejderen fandt fabrikken, fabrikken fandt huset."
+        ],
+        [
+          "Drewsensvej 14: adressen står i dåbsindførslen — en hændelse skrevet ind med navn, dato og gudfar."
+        ]
+      ],
+      "hear": {
+        "on_noise": "doeb-hoejt",
+        "lines": [
+          "Hulda tæller navnene med på fingre, mens de læses op: Liss, født 18. april, døbt 24. maj i Silkeborg Kirke — og gudfaren, gårdejer Niels Pedersen, min svigerfar.",
+          "«Læs dem op igen til de små, når de kommer. Navne, der læses højt, huskes af flere end den, der skriver dem.»"
+        ],
+        "actions": [
+          { "flag": "doeb-laest-hoejt" }
+        ]
+      },
       "routine": [
         { "wait": 3 },
         { "walk": 520 },
         { "anim": "reach", "t": 3, "face": -1 },
         { "walk": 480 },
         { "wait": 2 }
+      ]
+    },
+    {
+      "id": "molledrengen-vilfred",
+      "base": "man",
+      "name": "Mølledrengen Vilfred",
+      "x": 215,
+      "look": { "hair": "#3a2e20", "cloth": "#5a5448", "accent": "#7a7468", "boot": "#33281f", "skin": "#d8a878" },
+      "bark": [
+        "Slusen har sin nøgle på knagen ved mølleporten — porten åbner for den, der bærer nøglen med omtanke.",
+        "Kvitteringsskuffen husker, hvad møllen har malet: billet ind, mel ud. Bag den står de gamle billetter i stribe."
+      ]
+    },
+    {
+      "id": "pigen-elna",
+      "base": "maid",
+      "name": "Pigen Elna",
+      "x": 365,
+      "look": { "hair": "#6a4630", "cloth": "#7a6a58", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e8b088" },
+      "bark": [
+        "Møllestenene slår tiden her — stenslag til stenslag, uden urskive og uden hastværk.",
+        "Prammen ligger lavt i renden i dag. Vandet hører slusen til — og slusen hører nøglen."
       ]
     }
   ],
@@ -209,8 +281,116 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
   ],
   "hotspots": [
     {
-      "id": "moellen",
+      "id": "hedens-horisont",
+      "x": 40,
+      "kind": "vista",
+      "label": "Hedens horisont",
+      "prompt": "Se ud over heden",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Heden løber ud mod vest i én flad linje, og lyngen står i fuldt skorpebrun blomst — hedens egen kalender, som ingen folketælling skriver.",
+              "Fra møllen til heden og fra heden til fabrikken: hedelægtens fire led kan strækkes ud som denne horisont — én linje, fire milepæle."
+            ]
+          }
+        },
+        { "flag": "heden-set" }
+      ]
+    },
+    {
+      "id": "slusenoeglen-paa-knagen",
+      "x": 95,
+      "label": "Slusenøglen på knagen",
+      "prompt": "Tag slusenøglen",
+      "when": [
+        {
+          "if": { "has": "slusenoeglen" },
+          "prompt": "Knagen er tom",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Knagen ved mølleporten er tom — nøglen er i lommen, hvor møllen regner med den.",
+                  "Sluseporten og kvitteringsskuffen: nøglen har to opringninger."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "På knagen ved mølleporten hænger slusenøglen — møllens jern, tungt som et kildebevis.",
+              "Nøglen følger med. Vandet i renden og skuffen i møllen: to ting, der venter på den."
+            ]
+          }
+        },
+        { "give": "slusenoeglen" }
+      ]
+    },
+    {
+      "id": "kvitterings-skuffen",
       "x": 130,
+      "kind": "secret",
+      "label": "Kvitteringsskuffen",
+      "prompt": "Se på kvitteringsskuffen",
+      "when": [
+        {
+          "if": { "lacks": "slusenoeglen" },
+          "prompt": "Skuffen har sat sig fast",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kvitteringsskuffen under møllebordet har sat sig fast i fugten — og den vil ikke ud for fri hånd.",
+                  "Møllens svar hænger på knagen ved porten: jern med mere end ét greb."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": { "flag": "skuffen-aabnet" },
+          "prompt": "Se i den åbnede skuffe",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Skuffen glider op: gamle møllekvitteringer i stribe — billet ind, mel ud — og en blyant på en snor.",
+                  "Møllens egen regnskabspraksis: hver ærind fik en kvittering. Slægten har sine registre; møllen har sine billetter."
+                ]
+              }
+            },
+            {
+              "note": "[FORTOLKNING] Kvitteringsskuffen og dens billetter er scenesat møllefurniture — intet bestemt regnskab eller kvittering er påstået."
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Slusenøglen under skuffekanten, et løft — og skuffen slipper med et klik, som fastgroede ting gør.",
+              "Nøglen med to anvendelser: den styrer vandet og vipper kvitteringer. Håndværk og regnskab i samme jern."
+            ]
+          }
+        },
+        { "flag": "skuffen-aabnet" }
+      ]
+    },
+    {
+      "id": "moellen",
+      "x": 165,
       "label": "Møllen i Hoven",
       "prompt": "Undersøg møllen",
       "actions": [
@@ -229,10 +409,114 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
       ]
     },
     {
+      "id": "moellestenene",
+      "x": 200,
+      "kind": "ambience",
+      "label": "Møllestenene",
+      "prompt": "Lyt til møllestenene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Møllestenene maler tiden i stenslag: tætte slag mod morgenkvalen, langsomme mod middagens hvile, igen om eftermiddagen.",
+              "Møllens ur hænger ikke på væggen — det slår i sten. Ingen slag straffer nogen; stenen maler bare, så længe vandet tillader."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vandloebet",
+      "x": 235,
+      "kind": "vista",
+      "label": "Vandløbet",
+      "prompt": "Se ned i vandløbet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Vandløbet løber lavt mod møllens hjul, og renden står med bundsynlige sten — vandet er møllens pulsåre, og den puls i dag er svag.",
+              "Sluseporten længere nede styrer pulsen. Stop den, og renden fyldes: møllen kender både lavvande og opstemning."
+            ]
+          }
+        },
+        { "flag": "heden-set" }
+      ]
+    },
+    {
+      "id": "sluseporten",
+      "x": 270,
+      "label": "Sluseporten",
+      "prompt": "Betjen sluseporten",
+      "when": [
+        {
+          "if": { "has": "slusenoeglen", "noflag": "slusen-stoppet" },
+          "prompt": "Stop slusen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Nøglen vender i portens sløjfe, og porten sænkes: vandet samler sig i renden, og møllens hjul hviler, mens niveuet stiger centimeter for centimeter.",
+                  "Opstemningen står. Møllen maler ikke, mens vandet ventes — stenslagene holder pause, og renden vokser i ro."
+                ]
+              }
+            },
+            { "flag": "slusen-stoppet" }
+          ]
+        },
+        {
+          "if": { "flag": "slusen-stoppet" },
+          "prompt": "Slusen er stoppet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Porten står nede, og renden bærer fuldt vand — nok til, at en pram kan flyde, hvor den gik på bund.",
+                  "Vandet venter. Prammen venter også."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Sluseporten har sin sløjfe — og sløjfen har sin nøgle, møllens jern fra knagen ved porten.",
+              "Vandet hører slusen til; slusen hører nøglen til. Sådan regner møllen."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "karens-dato",
-      "x": 260,
+      "x": 305,
       "label": "Karen Jensens dato",
       "prompt": "Afklar datokonflikten",
+      "when": [
+        {
+          "if": { "noflag": "prammen-over" },
+          "prompt": "Folien er på den anden side",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Karen Jensens datokonflikt bor i en folio, og folien ligger i prammen på den anden side af renden — hvor vandet i dag er for lavt.",
+                  "Slusen først: opstemning fører prammen, prammen fører folien, folien fører datoen."
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "actions": [
         {
           "say": {
@@ -247,10 +531,94 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
       ]
     },
     {
+      "id": "prammen",
+      "x": 340,
+      "label": "Prammen i renden",
+      "prompt": "Se på prammen",
+      "when": [
+        {
+          "if": { "flag": "slusen-stoppet", "noflag": "prammen-over" },
+          "prompt": "Træk prammen over renden",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Med opstemt rend flyder prammen af sig selv — den glider over til den fjernre bred, hvor folien venter i kurven.",
+                  "Vandet gjorde arbejdet, slusen gjorde vandet, nøglen gjorde slusen. Møllens kæde, slået om til en færge."
+                ]
+              }
+            },
+            { "flag": "prammen-over" }
+          ]
+        },
+        {
+          "if": { "flag": "prammen-over" },
+          "prompt": "Prammen er over",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Prammen ligger ved den fjernre bred, tom og stille — folien er hentet, og datokonflikten kan lægges på bordet."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Prammen ligger på tør bund i renden og venter på vand, der ikke er der endnu.",
+              "Sluseporten kan ændre det — med møllens nøgle."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lyngbedene",
+      "x": 370,
+      "kind": "ambience",
+      "label": "Lyngbedene",
+      "prompt": "Se på lyngbedene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Lyngbedene bag huset står tætte og tørre — hedens brænde og hedens bibier, klippet til vinterens ildsted.",
+              "Husmandsposten kom oftest fra lyngen: brænde, tørv og til tider strenge vilkår. Folketællingerne skrev husstanden; lyngen skrev brændeværdien."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "hede-linjen",
       "x": 400,
       "label": "Hedelægtens fire led",
       "prompt": "Sortér de fire led",
+      "when": [
+        {
+          "if": { "noflag": "heden-set" },
+          "prompt": "Rækkefølgen venter",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Fire led står i kø i lommebogen — men lad mig først se, hvor de levede. Rækkefølgen venter.",
+                  "Først heden, så generationerne. Sådan læser man et sogn."
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "actions": [
         {
           "say": {
@@ -262,6 +630,63 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
           }
         },
         { "puzzle": "hede-linjen" }
+      ]
+    },
+    {
+      "id": "vejen-til-silkeborg",
+      "x": 440,
+      "kind": "vista",
+      "label": "Vejen til Silkeborg",
+      "prompt": "Se ad vejen mod Silkeborg",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Markvejen løber mod øst, hvor fabrikken i Silkeborg kaldte på maskinarbejdere — vejen, der førte Hulda fra heden til byen.",
+              "Én flytning fra heden til fabrikken i én generation: folketællingerne fra 1901 til 1931 skriver hele rejsen uden at nævne vejene."
+            ]
+          }
+        },
+        { "flag": "heden-set" }
+      ]
+    },
+    {
+      "id": "doeb-udskriften",
+      "x": 475,
+      "label": "Dåbsindførslen",
+      "prompt": "Læs dåbsindførslen højt",
+      "when": [
+        {
+          "if": { "flag": "doeb-laest-hoejt" },
+          "prompt": "Navnene er læst højt",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Indførslen er læst højt: Liss, født 18. april 1931, døbt 24. maj i Silkeborg Kirke — gudfaren, gårdejer Niels Pedersen, står i den.",
+                  "Navnene bor nu i ørerne såvel som i kirkebogen. Sådan deler en dåb sig."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Hulda har lagt udskriften af dåbsindførslen frem. Jeg læser den højt, så navnene når videre end papiret: Liss, født 18. april 1931 på Drewsensvej 14 i Silkeborg, døbt 24. maj 1931 i Silkeborg Kirke — gudfar: gårdejer Niels Pedersen, farfarens egen far.",
+              "En dåbsindførsel læses bedst i selskab — navnene huskes af flere end den, der skriver dem."
+            ]
+          }
+        },
+        {
+          "note": "[DOKUMENTERET] Liss født 18.4.1931 på Drewsensvej 14, Silkeborg; døbt 24.5.1931 i Silkeborg Kirke (AO Silkeborg kirkebog 1931 nr. 25), gudfar gårdejer Niels Pedersen (p5)."
+        },
+        { "noise": { "id": "doeb-hoejt", "at": 475 } }
       ]
     },
     {
@@ -363,19 +788,32 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
   "final": {
     "x": 630,
     "label": "Tilbage til nutiden",
-    "requires": ["hede-linjen", "karens-dato"],
+    "requires": ["hede-linjen", "karens-dato", "moellen", "prammen", "doeb-udskriften"],
     "lockedSay": [
-      "Hedelægtens fire led skal i rækkefølge, og datokonflikten skal afklares, før vejen åbner."
+      "Hedelægtens fire led skal i rækkefølge, datokonflikten skal afklares fra folien — og dåbsindførslen skal være læst højt, før vejen åbner."
     ],
     "say": [
       "Fra møllen ved Hoven til en lejlighed på Drewsensvej: fire led, fire kilder — og én dato, der blev stående som en konflikt, ikke som en rettelse.",
       "Farmor hed Liss. I 1931 blev hun døbt i Silkeborg Kirke med gårdejeren som gudfar. Slægten hedder nu Gaardsted-Jørgensen — og hedelægten er det fjerneste punkt, kilderne har ført den til."
     ]
   },
+  "hint": {
+    "nudge": [
+      "Se heden an fra et af landmærkerne (horisonten, vandløbet, Silkeborg-vejen) — så åbner hede-linjen. Slusenøglen hænger ved mølleporten: stop slusen, træk prammen over og hent folien til datokonflikten. Nøglen kan også vippe kvitteringsskuffen — én gang. Læs dåbsindførslen højt til Hulda."
+    ],
+    "help": [
+      "Rækkefølgen: iagttag heden fra hedens horisont, vandløbet eller vejen til Silkeborg (det åbner hede-linjen ved markvejen). Sortér de fire led og undersøg møllen (ejendomsspor, ikke slægtskabsbevis) og matchforslagene (søgeord). Tag slusenøglen fra knagen ved mølleporten, stop slusen ved sluseporten og træk prammen over renden — derefter åbner Karen Jensens datokonflikt (slot), med afvigelsen bevaret. Slusenøglen vipper også kvitteringsskuffen ved møllebordet — én gang. Læs dåbsindførslen højt ved Hulda: navnene lander i ørerne og i journalen. Møllestenene slår tiden; Mads patruljerer mellem mølle og hus; mølledrengen Vilfred og pigen Elna taler med nøgler og stenslag; lyngbedene er stemning."
+    ]
+  },
   "critters": [
     { "type": "sheep", "x": 250, "range": 24 },
     { "type": "hen", "x": 180, "range": 20 },
     { "type": "goose", "x": 420, "range": 16 }
+  ],
+  "landmarks": [
+    "hedens-horisont",
+    "vandloebet",
+    "vejen-til-silkeborg"
   ],
   "scenes": {
     "huset": {

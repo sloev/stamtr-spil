@@ -75,6 +75,12 @@ agree.
 - The smithy is a schematic smith workplace for the gameplay; the sources
   name the man «Smed», not his workshop's layout.
 - No living persons; no private sources.
+- The mechanics (the delegated mend — player's conditions, smith's act; the
+  show-in-sequence of the probate extract skriver → Peder → herredsfoged with
+  the final deposit; the bellows' three beats as diegetic clock; the coal
+  bucket; the lockbox; the two farmhands' seal argument and the yard
+  furniture) are staged gameplay furniture — see the chapter's
+  FORTOLKNING notes.
 
 ## Open research question
 
@@ -110,8 +116,33 @@ whether Dorthe and Maren ever came to Birkely.
     "[DOKUMENTERET] Skøde 5.8.1803: størstedelen af en gård og halvdelen af bygningerne i Fuglslev, 280 rigsdaler; senere matrikel nr. 5, Birkely.",
     "[FORTOLKNING] 1790-brudgommen og 1803-køberen er ført adskilt i træet, til originalskødet og kirkebogen er sammenholdt.",
     "[DOKUMENTERET] Rute i arkivet: køber kendt → navneregisteret til skøde- og panteprotokollen (1747–1806); matrikel kendt → realregisteret; den fulde ordlyd står i skødeprotokollen.",
-    "[DOKUMENTERET] 1790-skiftet ligger før herredsfogedens skifteprotokol 1794–1824 og hører til Søholt G297's egen protokol."
+    "[DOKUMENTERET] 1790-skiftet ligger før herredsfogedens skifteprotokol 1794–1824 og hører til Søholt G297's egen protokol.",
+    "[FORTOLKNING] Scenen er sat som spil: den delegerede reparation (spillerens betingelser — kul, bælg og læst skøde; smedens akt, ført i journalen som hans håndværk), viserækken skifteuddrag → skriver → Peder → herredsfoged med endelig deponering (motorens hand_over og give_only_to), bælgens tre slag som diegetisk ur uden urskive, kulspanden, skrinets laas, de to karles segl-argument og gaardspladsens møbler er scenesat gameplay-furniture — ikke dokumenterede hændelser. Skifteuddraget, skødet, arkivruten og identitetens åbne spørgsmål er uforandrede."
   ],
+  "items": {
+    "kullet": {
+      "name": "En spand kul",
+      "desc": [
+        "En spand kul fra kurven ved smedjen — tung, sort og ærlig om sin vægt.",
+        "Bælgen og laagen spiser det samme: kul før stål, ild før håndværk."
+      ],
+      "found_at": "Gårdspladsen, fra kulkurven"
+    },
+    "soeholt-uddraget": {
+      "name": "Skifteuddraget (Søholt G297)",
+      "desc": [
+        "Et gulnet uddrag af skiftet efter Jens Jensen Obsen, 18.1.1790 — Søholt Gods G297, entry 59, fol. 100 og 104.",
+        "Linjen, nogen har villet huske: «Dorthe Sørensdatter som ægter Peder Jensen Smed.» Vises i orden — skriver, smed, herredsfoged — og deponeres bagefter."
+      ],
+      "found_at": "Gårdspladsen, fra bordet foran gården",
+      "give_only_to": {
+        "npc": "herredsfogeden",
+        "lines": [
+          "Protokoller passer på papir. Uddraget deponeres hos herredsfogeden — viset, læst og færdigbehandlet."
+        ]
+      }
+    }
+  },
   "npcs": [
     {
       "id": "peder",
@@ -151,6 +182,14 @@ whether Dorthe and Maren ever came to Birkely.
       "after": [
         "Navneregister, skødeprotokol, realregister. Tre trin — og så matrikel nr. 5 til sidst."
       ],
+      "chatter": [
+        [
+          "Navneregister først — køberen er kendt. Realregisteret venter til matriklen er fundet: ruter har rækkefølge."
+        ],
+        [
+          "Viser først, deponer siden — sådan deler et kontor papir uden at miste det."
+        ]
+      ],
       "react": [
         {
           "if": { "flag": "baelgen-gaar" },
@@ -158,6 +197,52 @@ whether Dorthe and Maren ever came to Birkely.
             "Du har været i smedjen — jeg kan lugte kul på dig. Fik du læst papirstumpen, når jernet var afkølet?"
           ]
         }
+      ]
+    },
+    {
+      "id": "herredsfogeden",
+      "base": "oldman",
+      "name": "Herredsfogeden",
+      "x": 550,
+      "look": { "hair": "#9a9488", "cloth": "#2e3440", "accent": "#b09040", "boot": "#241f1c", "skin": "#e0b090" },
+      "dialog": [
+        "Herredsfogeden i Djurs Sønder-Mols — eller hans bord, i det mindste. Skøde- og panteprotokollen 1747–1806 bor her, med navneregisteret forrest.",
+        "1790-skiftet hører Søholt G297's egen protokol til — den går forud for skifteprotokollen 1794–1824. To serier, to huse.",
+        "Deponer uddraget her, når det er vist. Protokoller passer på papir; folk passer på navne — forskellen er hele forvaltningen."
+      ],
+      "after": [
+        "Uddraget ligger nu i protokollen, hvor papir bor. Skødet fra 1803 venter på sin egen rute.",
+        "Og vielsen? Kirkebogen i Fuglslev — med vidner, hvis nogen finder den."
+      ],
+      "chatter": [
+        [
+          "Navneregisteret binder 1747–1806 — sådan en række kan holde et sogn sammen, år for år."
+        ],
+        [
+          "Justitsprotokollen 1688–1919 ved siden af: sager og skøder skilles ved bordet, ikke i bindene."
+        ]
+      ]
+    },
+    {
+      "id": "karlen-mikkel",
+      "base": "man",
+      "name": "Karlen Mikkel",
+      "x": 170,
+      "look": { "hair": "#3a2e20", "cloth": "#5a5448", "accent": "#7a7468", "boot": "#33281f", "skin": "#d8a878" },
+      "bark": [
+        "Seglet på skødet er rundt, siger jeg — herredsfogedens hånd har sat det. Rundt segl, ordnet papir.",
+        "Fluerne over vognsporet tæller sommertid bedre end noget ur. De ved, hvornår kornet lokker."
+      ]
+    },
+    {
+      "id": "drengen-soeren",
+      "base": "man",
+      "name": "Drengen Søren",
+      "x": 430,
+      "look": { "hair": "#5a4630", "cloth": "#6a6458", "accent": "#8a8478", "boot": "#33281f", "skin": "#e0b090" },
+      "bark": [
+        "Rundt? Kirkens segl er også rundt, Mikkel. Et segl siger, hvem der var til stede — ikke hvem der ejer sandheden.",
+        "Papirstumpen i smedjen gik forbi mig i går: én linje om et ægteskab, gemt bag jern. Nogen vilde huske netop den."
       ]
     }
   ],
@@ -175,13 +260,177 @@ whether Dorthe and Maren ever came to Birkely.
   ],
   "hotspots": [
     {
+      "id": "duebien-paa-tagstenen",
+      "x": 60,
+      "kind": "ambience",
+      "label": "Duebien på tagstenen",
+      "prompt": "Se på duebien",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["En duebi står presset på tagstenen ved tagrenden — sommerens egen blomsterpress, uden omslag og uden dato.", "Presserier kræver papir og tålmodighed; duebien kom til af én varm tagsten. Naturen har sin egen arkivteknik."] } }
+      ]
+    },
+    {
+      "id": "kul-kurven",
+      "x": 95,
+      "label": "Kulkurven",
+      "prompt": "Se i kulkurven",
+      "when": [
+        {
+          "if": { "noflag": "gaarden-set" },
+          "prompt": "Kurven venter",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Kulkurven står ved smedjens væg — men lad mig først se gården an, inden jeg bærer kul.", "Først gården, så kurven. Sådan læser man en sommerdag."] } }
+          ]
+        },
+        {
+          "if": { "has": "kullet" },
+          "prompt": "Kurvens bestand",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Kurven er tømt for i dages portion — en spand kul i lommen, tung som et løfte.", "Bælgen og laagen venter på den. Kul før stål."] } }
+          ]
+        }
+      ],
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Kulkurven står ved smedjens væg — sort, tør og klar til dagens ild.", "En spand kul følger med: håndværk begynder med brændsel, ikke med hamre."] } },
+        { "give": "kullet" }
+      ]
+    },
+    {
+      "id": "fluerne-over-vognsporet",
+      "x": 135,
+      "kind": "ambience",
+      "label": "Fluerne over vognsporet",
+      "prompt": "Se på fluerne",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Fluerne sværmer over vognsporet i tætte, roterende klynger — sommerens egne registre over alt, hvad der står stille.", "De tæller varme, ikke mennesker. Sådan er de fleste registre — de fører hvad der passer dem, og de smutter når kilderne kalder."] } }
+      ]
+    },
+    {
+      "id": "arkivruten",
+      "x": 180,
+      "label": "Skriverens bord",
+      "prompt": "Følg arkivruten til originalen",
+      "when": [
+        {
+          "if": { "has": "soeholt-uddraget", "noflag": "uddrag-vist-skriveren" },
+          "prompt": "Vis uddraget til skriveren",
+          "actions": [
+            { "say": { "who": "skriveren", "lines": ["Skriveren holder uddraget mod lyset: «Søholt G297, entry 59, fol. 100 og 104. Januarmåned 1790 — og serien, den hører til G297's egen protokol, før 1794-serien begynder.»", "«Vis det videre i orden, Johannes. Kontorer viser først — deponer siden.»"] } },
+            { "flag": "uddrag-vist-skriveren" },
+            { "note": "[DOKUMENTERET] Søholt Gods G297, entry 59, fol. 100 og 104 — skiftet efter Jens Jensen Obsen, Fuglslev, 18.1.1790." }
+          ]
+        }
+      ],
+      "actions": [
+        { "say": { "who": "skriveren", "lines": ["Vi finder ikke et skøde ved at ønske det. Vi finder det ved at følge registrene i orden."] } },
+        { "puzzle": "ruten" }
+      ]
+    },
+    {
+      "id": "skrinets-laas",
+      "x": 240,
+      "label": "Skrinets laas",
+      "prompt": "Se på skrinets laas",
+      "when": [
+        {
+          "if": { "lacks": "kullet" },
+          "prompt": "Laasen sultner efter kul",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Laasen på skrinet har sat sig med det, gamle laager gør — den mangler ild, ikke ord.", "Kulkurven ved smedjens væg: håndværkets første betingelse, båret af en spand."] } }
+          ]
+        },
+        {
+          "if": { "has": "kullet", "noflag": "baelgen-gaar" },
+          "prompt": "Bælgen i smedjen venter",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Kulden er der — men bælgen har ikke slået sine slag endnu, og smedjen maler i stille jern.", "Tre slag på bælgen tæller en arbejdsrunde. Smeden kender dem, når de kommer."] } }
+          ]
+        },
+        {
+          "if": { "has": "kullet", "flag": "baelgen-gaar", "unsolved": "koebet-slot" },
+          "prompt": "Skødet skal læses først",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Ild og luft er klar — men smeden mener, laagen skal vide, hvad den vogter. Skødet på bordet må være læst og udfyldt først.", "Håndværk tager imod viden før stål: «Hvad laagen vogter, står i papiret.»"] } }
+          ]
+        },
+        {
+          "if": { "has": "kullet", "flag": "baelgen-gaar", "solved": "koebet-slot", "noflag": "laasen-mendt" },
+          "prompt": "Peders håndværk",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Betingelserne står: kul i kurven, bælgen slået, skødet læst. Jeg bærer skrinet ind — og Peder tager over: hamrene, stålet, en ny fjeder.", "Laasen hel igen. Journalen skriver det, som det var: det er smedens akt — spilleren skabte kun vilkårene."] } },
+            { "use_up": "kullet" },
+            { "flag": "laasen-mendt" },
+            { "note": "[FORTOLKNING] Reparationen er scenesat som delegeret håndværk: betingelserne er spillerens (kul, bælg, læst skøde), aktet er smedens — journalen fører det som hans (§64). Laasen og skrinet er gameplay-furniture." }
+          ]
+        },
+        {
+          "if": { "flag": "laasen-mendt" },
+          "prompt": "Laasen sidder hel",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Laasen sidder hel igen — Peders håndværk, spillerens forberedelse. Skrinet vogter skødet, som det gør.", "En laas husker sine to hænder: den, der beredte, og den, der mendede."] } }
+          ]
+        }
+      ],
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Skrinet ved bordet med skødet og sin gamle laas — en lås, der aldrig havde regnet med smedjens rytme som nabo.", "Håndværket i skrinet er andre folks: smedens."] } }
+      ]
+    },
+    {
+      "id": "roeget-fra-smedjen",
+      "x": 300,
+      "kind": "vista",
+      "label": "Røgsløret fra smedjen",
+      "prompt": "Se mod røgsløret",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Røgsløret fra smedjen står gråt og lodret over tagene — dagens ur, skrevet i kolonneform i stedet for slag.", "En landsby læser sit røgslør som andre læser registre: hvornår den begynder, hvornår den holder op. Hamrenes dag har ingen klokkeslæt — kun runder."] } },
+        { "flag": "gaarden-set" }
+      ]
+    },
+    {
       "id": "skifte-1790",
       "x": 360,
       "label": "Skifteuddraget fra 1790",
       "prompt": "Læs skifteuddraget fra 18. januar 1790",
+      "when": [
+        {
+          "if": { "has": "soeholt-uddraget" },
+          "prompt": "Uddraget følger med",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Uddraget følger med i lommen — viset i orden: skriver, smed, herredsfoged. Så deponeres det.", "Skiftets folk står i lommebogen: enken, datteren, farbroderen — fol. 100 og 104, intet mere."] } },
+            { "puzzle": "skiftet-match" }
+          ]
+        }
+      ],
       "actions": [
-        { "say": { "who": "Johannes", "lines": ["Uddraget er gulnet. Øverst: Jens Jensen Obsen, Fuglslev. Datoen: 18. januar 1790. Søholt Gods, G297 — fol. 100 og 104.", "Da jeg læser linjerne højt, trækker januar 1790 sin egen kulde ind i sommerdagen."] } },
+        { "say": { "who": "Johannes", "lines": ["Uddraget er gulnet. Øverst: Jens Jensen Obsen, Fuglslev. Datoen: 18. januar 1790. Søholt Gods, G297 — fol. 100 og 104.", "Da jeg læser linjerne højt, trækker januar 1790 sin egen kulde ind i sommerdagen. Uddraget følger med — vises i orden, deponeres siden."] } },
+        { "give": "soeholt-uddraget" },
         { "puzzle": "skiftet-match" }
+      ]
+    },
+    {
+      "id": "peders-baenk",
+      "x": 330,
+      "label": "Peders bænk",
+      "prompt": "Ved Peders bænk",
+      "when": [
+        {
+          "if": { "has": "soeholt-uddraget", "noflag": "uddrag-vist-skriveren" },
+          "prompt": "Skriveren ser først",
+          "actions": [
+            { "say": { "who": "peder", "lines": ["Peder nikker mod bordet: «Skriveren ser uddraget først — kontorets orden. Så kommer det til min bænk.»"] } }
+          ]
+        },
+        {
+          "if": { "has": "soeholt-uddraget", "flag": "uddrag-vist-skriveren", "noflag": "uddrag-vist-pederen" },
+          "prompt": "Vis uddraget til smeden",
+          "actions": [
+            { "say": { "who": "peder", "lines": ["Peder læser linjen langsomt: «Dorthe Sørensdatter som ægter Peder Jensen Smed.» Han ligger uddraget på bænken.", "«Mit navn,» siger han. «Og tretten år imellem. Papiret siger, hvad det siger — jeg skriver ikke mere, end det kan bære.»"] } },
+            { "flag": "uddrag-vist-pederen" }
+          ]
+        }
+      ],
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Peders bænk ved gårdmuren — træet er slidt blankt, hvor hamrene ikke når.", "Her sidder smeden mellem to papirer: skødet fra 1803 i skrinet og en linje fra 1790, som han endnu ikke har læst højt."] } }
       ]
     },
     {
@@ -195,28 +444,77 @@ whether Dorthe and Maren ever came to Birkely.
       ]
     },
     {
-      "id": "arkivruten",
-      "x": 180,
-      "label": "Skriverens bord",
-      "prompt": "Følg arkivruten til originalen",
-      "actions": [
-        { "say": { "who": "skriveren", "lines": ["Vi finder ikke et skøde ved at ønske det. Vi finder det ved at følge registrene i orden."] } },
-        { "puzzle": "ruten" }
-      ]
-    },
-    {
       "id": "kornmarken",
       "x": 520,
-      "kind": "ambience",
+      "kind": "vista",
       "label": "Kornmarken",
       "prompt": "Se ud over kornet",
       "actions": [
-        { "say": { "who": "Johannes", "lines": ["Kornet står stille i varmen, men det suser, når vinden skifter.", "En due går på markstien og venter på efterårets nedfald."] } }
+        { "say": { "who": "Johannes", "lines": ["Kornet står stille i varmen, men det suser, når vinden skifter — en mark, som matrikel nr. 5 engang pegede ud i.", "En due går på markstien og venter på efterårets nedfald. Korn og papir: begge dele skal modnes, før de binder noget."] } }
+      ]
+    },
+    {
+      "id": "markstien-mod-herredsfoged",
+      "x": 445,
+      "kind": "vista",
+      "label": "Markstien til kontoret",
+      "prompt": "Se ad markstien",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Markstien går mellem korn og gærde, til herredsfogedens bord — den vej, skøder og viser har gået i hundrede år.", "Stien er arkivets første dokument: den fører papir fra bord til bord, uden at spørge om noget."] } }
+      ]
+    },
+    {
+      "id": "deponeringen",
+      "x": 580,
+      "label": "Uddraget deponeres",
+      "prompt": "Deponer uddraget hos herredsfogeden",
+      "when": [
+        {
+          "if": { "lacks": "soeholt-uddraget" },
+          "prompt": "Uddraget findes først",
+          "actions": [
+            { "say": { "who": "herredsfogeden", "lines": ["Ingenting at deponere endnu. Uddraget bor på bordet foran gården — i januar 1790, med et navn øverst."] } }
+          ]
+        },
+        {
+          "if": { "has": "soeholt-uddraget", "noflag": "uddrag-vist-skriveren" },
+          "prompt": "Skriveren må se det først",
+          "actions": [
+            { "say": { "who": "herredsfogeden", "lines": ["Ordenen først: skriveren må se uddraget, før jeg deponerer det. Kontorer viser — deponer siden."] } }
+          ]
+        },
+        {
+          "if": { "has": "soeholt-uddraget", "flag": "uddrag-vist-skriveren", "noflag": "uddrag-vist-pederen" },
+          "prompt": "Smeden først",
+          "actions": [
+            { "say": { "who": "herredsfogeden", "lines": ["Smeden først — det er hans navn, der står øverst i linjen. Vis uddraget ved Peders bænk; så deponeres det her."] } }
+          ]
+        },
+        {
+          "if": { "has": "soeholt-uddraget", "flag": "uddrag-vist-pederen", "noflag": "uddrag-deponeret" },
+          "prompt": "Deponer uddraget",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Uddraget glider til herredsfogeden — viset af skriveren, læst af smeden, ført af protokollen. Papiret bor nu, hvor papir bor.", "Viserækken står: skriver, smed, herredsfoged. Hvert blik, hvert aftryk i journalen."] } },
+            { "hand_over": { "item": "soeholt-uddraget", "to": "herredsfogeden", "flag": "uddrag-deponeret" } },
+            { "note": "[DOKUMENTERET] Søholt Gods G297, entry 59, fol. 100 og 104: skiftet efter Jens Jensen Obsen, 18.1.1790 — uddragets ordlyd uforandret." },
+            { "note": "[FORTOLKNING] Viserækken (skriver → Peder → herredsfoged) med endelig deponering er scenesat spilmekanik; uddragets ordlyd er uforandret." }
+          ]
+        },
+        {
+          "if": { "flag": "uddrag-deponeret" },
+          "prompt": "Uddraget er deponeret",
+          "actions": [
+            { "say": { "who": "herredsfogeden", "lines": ["Uddraget bor i protokollen nu — viset af skriveren, læst af smeden, ført i orden. Sådan deler et kontor papir."] } }
+          ]
+        }
+      ],
+      "actions": [
+        { "say": { "who": "herredsfogeden", "lines": ["Deponeringspladsen ved herredsfogedens bord: protokoller, låste skuffer og én åben hylde, der venter på uddraget.", "Papir bor i protokoller; visninger bor i journalen. Forskellen er hele forvaltningen."] } }
       ]
     },
     {
       "id": "smedjen-doer",
-      "x": 600,
+      "x": 615,
       "label": "Smedjen",
       "prompt": "Gå ind i smedjen",
       "kind": "door",
@@ -308,6 +606,30 @@ whether Dorthe and Maren ever came to Birkely.
       "successWho": "Johannes"
     }
   },
+  "final": {
+    "x": 645,
+    "label": "Vejen videre",
+    "requires": ["skiftet-match", "koebet-slot", "ruten", "smedjen-doer", "papirstumpen", "skrinets-laas", "deponeringen"],
+    "lockedSay": ["Smeden ryster på hovedet: «Uddraget viset i orden, laagen repareret, ruten fulgt — find dem alle, før du går. Og lad de to mænd stå ved siden af hinanden.»"],
+    "say": [
+      "Johannes lægger de to papirer ved siden af hinanden én sidste gang.",
+      "«Samme navn,» siger han, «men ikke samme bevis. Det er forskellen på et match og et bevis.»",
+      "Smedjen ryger, kornet venter — og spørgsmålet fra 1790 til 1803 følger med i lommebogen, åbent."
+    ]
+  },
+  "hint": {
+    "nudge": [
+      "Tag en spand kul fra kulkurven, slå bælgen tre slag i smedjen og læs skødet (slot) — så reparerer Peder skrinets laas, og journalen skriver det som hans håndværk. Uddraget fra bordet vises i orden: skriver, smed, herredsfoged — og deponeres bagefter."
+    ],
+    "help": [
+      "Rækkefølgen: læs skifteuddraget på bordet (match: enke, datter, farbroder) og tag det med — det vises til skriveren ved hans bord, til Peder ved bænken og deponeres sidst hos herredsfogeden. Læs skødet (slot: størstedelen, halvdelen, 280, Birkely) og følg arkivruten (navneregister → skødeprotokol → realregister). Til laasen: spand kul fra kulkurven, tre slag på bælgen i smedjen (deres takt er dagens ur) og skødet læst — så reparerer Peder, og journalen fører det som hans akt. Papirstumpen bag hammeren (efter bælgen) gemmer 1790-linjen. Karlen Mikkel og drengen Søren taler om seglets form; røgsløret, markstien, kornmarken, duebien og fluerne er stemning."
+    ]
+  },
+  "landmarks": [
+    "roeget-fra-smedjen",
+    "markstien-mod-herredsfoged",
+    "kornmarken"
+  ],
   "scenes": {
     "smedjen": {
       "title": "Smedjen",
@@ -316,13 +638,13 @@ whether Dorthe and Maren ever came to Birkely.
       "npcs": [],
       "hotspots": [
         {
-          "id": "hamrene",
-          "x": 120,
-          "label": "Hamrene",
-          "prompt": "Se på hamrene",
+          "id": "ud-doer",
+          "x": 20,
+          "label": "Ud til gården",
+          "prompt": "Gå ud",
+          "kind": "door",
           "actions": [
-            { "say": { "who": "Johannes", "lines": ["Amboltet bærer spor efter årtier af hamre og ild.", "Smede skifter slægt og beholder redskaberne — et navn kan være både slægt og erhverv."] } },
-            { "note": "[FORTOLKNING] «Smed» i Peder Jensen Smed kan både være et efternavn og et erhverv — uddragene siger ikke, hvilken del der bærer." }
+            { "goto": "main", "x": 580 }
           ]
         },
         {
@@ -331,8 +653,28 @@ whether Dorthe and Maren ever came to Birkely.
           "label": "Bælgen",
           "prompt": "Tag fat i bælgen",
           "actions": [
-            { "say": { "who": "Johannes", "lines": ["Jeg får fat i de to håndtag og presser. Bælgen klager i langsomme åbninger, og kuldet gløder op.", "Smeden nikker uden at se op: hamrene tager en ny runde."] } },
+            { "say": { "who": "Johannes", "lines": ["Første slag — kuldet vågner. Andet — gløden finder sin runde. Tredje — tre slag, en arbejdsrunde: klokkeslæt bor ikke i smedjen, kun runder.", "Smeden nikker uden at se op: hamrene tager en ny runde, og dagens takt er slået fast — uden ur, uden straf."] } },
             { "flag": "baelgen-gaar" }
+          ]
+        },
+        {
+          "id": "svaesenket",
+          "x": 180,
+          "kind": "ambience",
+          "label": "Svæsken ved bælgen",
+          "prompt": "Se på svæsken",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Svæsken under bælgen er fuld af dage af brugt brænde — og en kant, hvor småtækken har gjort sit eget registersystem.", "Brænde fører i svæs: hver stak er en uge, hver kant en regnskabslinje. Smedjens regnskab brænder op — og genlæses aldrig."] } }
+          ]
+        },
+        {
+          "id": "hamrene",
+          "x": 120,
+          "label": "Hamrene",
+          "prompt": "Se på hamrene",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Amboltet bærer spor efter årtier af hamre og ild.", "Smede skifter slægt og beholder redskaberne — et navn kan være både slægt og erhverv."] } },
+            { "note": "[FORTOLKNING] «Smed» i Peder Jensen Smed kan både være et efternavn og et erhverv — uddragene siger ikke, hvilken del der bærer." }
           ]
         },
         {
@@ -355,28 +697,17 @@ whether Dorthe and Maren ever came to Birkely.
           ]
         },
         {
-          "id": "ud-doer",
-          "x": 20,
-          "label": "Ud til gården",
-          "prompt": "Gå ud",
-          "kind": "door",
+          "id": "taemmervaeggen",
+          "x": 290,
+          "kind": "ambience",
+          "label": "Tæmmervæggen",
+          "prompt": "Se på tæmmervæggen",
           "actions": [
-            { "goto": "main", "x": 580 }
+            { "say": { "who": "Johannes", "lines": ["Tæmmervæggen ved ilden er fuld af små hak — mærker efter hver tæmning, der er gjort i dette rum.", "Hakker er håndværkets egne marginalnoter: små, utællige og altid ærlige om mængden."] } }
           ]
         }
       ]
     }
-  },
-  "final": {
-    "x": 645,
-    "label": "Vejen videre",
-    "requires": ["skiftet-match", "koebet-slot", "ruten", "smedjen-doer", "papirstumpen"],
-    "lockedSay": ["Smeden ryster på hovedet: «Uddraget, skødet, ruten — find dem alle tre, før du går. Og lad de to mænd stå ved siden af hinanden.»"],
-    "say": [
-      "Johannes lægger de to papirer ved siden af hinanden én sidste gang.",
-      "«Samme navn,» siger han, «men ikke samme bevis. Det er forskellen på et match og et bevis.»",
-      "Smedjen ryger, kornet venter — og spørgsmålet fra 1790 til 1803 følger med i lommebogen, åbent."
-    ]
   }
 }
 ```

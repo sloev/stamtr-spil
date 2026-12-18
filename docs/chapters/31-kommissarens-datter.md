@@ -1,58 +1,30 @@
-# Kapitel 31 — Kommissærens datter (København — Vordingborg — Herlufmagle, 1815–1893)
+# Kapitel 31 — Kommissærens datter (Viborggaard, Herlufmagle, januar 1893)
 
 ## Research basis
 
 Based on the public, curated genealogy repository `sloev/tree`, pinned to tree
-commit `ad7462e864460e126393c5063de6519104671db0`.
-Primary references: `content/claims/ove-frederik-christopher-gedde-1864-oringe.md`,
-`content/claims/magnus-cornelius-moller-brandassurance-1839-1847.md`,
-`content/people/p109.md`, `content/people/p218.md`.
+commit `cafb1354ed1def89c801cfa7357907431330ff11`.
+Primary reference: `content/claims/gedde-charlotte-moller-viborggaard-1893.md`.
 
 Documented facts used in this chapter:
-
-- **Charlotte Frederikke Christine Møller** (the family tree's ancestor 109)
-  was born **12 March 1815 in Copenhagen, Garnisons sogn**, and died **9 January
-  1893 in Herlufmagle**. Source: **Danske Jurister 1736–1936, bind II, trykt
-  s. 13** (PDF text layer, read 10.12.2026) — the same printed page that
-  chapter 23 used for her husband.
-- The same printed entry calls her daughter of **overkrigskommissær, senere
-  generalkrigskommissær Magnus Cornelius Møller** (ancestor 218) and **Emilie
-  Charlotte Bertelsen** (ancestor 219). This is the **only evidence for the
-  fatherhood**; both persons are created in the tree with `conf: probable`
-  (hypotese). The calendars prove his office, not that he was her father.
-- **Magnus Cornelius Møller's office, read in contemporary calendars:**
-  appointed **16 January 1822** as **administrator ved
-  Brandassurance-Compagniet**; **Hof- og Statskalenderen 1839** (PDF s. 98)
-  lists him under generalkrigskommissærerne as administrator, and in the same
-  bind (PDF s. 303) at the assurance company as generalkrigskommissær,
-  sekretær og kasserer. **Kongelig Dansk Hof- og Stats-Calender for Aaret
-  1847** (PDF s. 121) lists «**Magnus Cornelius Møller, Directeur ved
-  Brandassurancecompagniet**» — the first read year with the directeur title.
-  The almanac years between 1839 and 1847 have not been read, so the day the
-  title changed is unknown. The entry «Nykjøbing paa Morsø» in the 1839
-  calendar belongs to the neighbouring column of local commissionærer and is
-  **not** his residence.
-- **Her husband Ove Frederik Christopher Gedde** (ancestor 108, chapter 23's
-  subject): born **27 June 1808 in Fredensborg**, died **13 October 1864 «paa
-  Oringe» i Vordingborg Landsogn** (Danske Jurister bind II, s. 13). Career
-  from the same page: student **1827**, **cand.jur. 30 October 1833**,
-  **tiendekommissær i Vordingborg distrikt 19 February 1845**, **formand for
-  Vordingborgs nordre tiendekommission 19 April 1854**, «**Bestyrer, senere
-  Ejer af Viborggaard, Herlufmagle Sogn**». The transition from bestyrer to
-  ejer is not dated; the person record adds that he managed the farm «for
-  mosteren 1840–50».
-- **Oringe** was the site of **Østifternes Sindssygeanstalt**, which opened
-  in **1858** (Psykiatrihistorisk Museum Oringe). The printed source says only
-  «paa Oringe» — it does **not** say that he was a patient, and this chapter
-  does not present it as a fact. A burial entry or patient protocol would be
-  needed first.
-- **What is missing (the open questions):** Charlotte's baptism in **Garnisons
-  sogn** around **12 March / 11 May 1815** (parents, father's position and
-  address not confirmed); her **burial in Herlufmagle, January 1893**; her
-  husband's burial in **Vordingborg Landsogn, October 1864**; **Magnus
-  Cornelius Møller's birth and death dates**; and a **vielse in Helligånds
-  sogn 16 October 1840**, which the research record lists as an unfollowed
-  check without saying whose wedding it was.
+- Charlotte Frederikke Christine Møller: born **12 March 1815** in Garnisons
+  sogn, København; died **9 January 1893** in Herlufmagle (Danske Jurister
+  1736–1936, bind II, s. 13).
+- Her father Magnus Cornelius Møller: appointed administrator at
+  Brandassurance-Compagniet **16 January 1822** (Hof- og Statskalenderen 1839,
+  s. 98); «Directeur ved Brandassurancecompagniet» in the 1847 calendar
+  (s. 121). The calendar years between 1839 and 1847 are not read.
+- The fatherhood (Magnus Cornelius Møller and Emilie Charlotte Bertelsen) rests
+  only on the printed entry in Danske Jurister and is carried as
+  «conf: probable».
+- The husband, Ove Frederik Christopher Gedde (f. 27.6.1808 in Fredensborg),
+  died **13 October 1864 «paa Oringe» (Vordingborg Landsogn)** — the source
+  names only the place.
+- Viborggaard: «Bestyrer, senere Ejer» — the transition is not dated; the
+  personpost adds «for mosteren 1840–50».
+- Unfound: Charlotte's baptism (Garnisons sogn, 1815), the two burials (1864,
+  1893), Magnus Cornelius Møller's birth and death, and the vielse in
+  Helligånds sogn 16 October 1840.
 
 ## What the player can learn
 
@@ -84,6 +56,11 @@ and Magnus Cornelius Møller's own birth and death **forbliver uafklarede**.
   chapter 23 does — the asylum that once stood there is mentioned as
   background, never as his diagnosis.
 - No living persons; no private sources; no cause-of-death claims.
+- The mechanics (Ida's follow-the-strip line, the read-aloud of the 1847
+  calendar as a sound event, the westward Oringe vista with its conversion,
+  the pressed violet in the binding, the well ice, the landmark triad and the
+  parlour furniture) are staged gameplay furniture — see the chapter's
+  FORTOLKNING notes.
 
 ## Open research question
 
@@ -123,6 +100,14 @@ that uncertainty rather than inventing a resolution.
         "En gulnet strimmel, klippet af Danske Jurister 1736–1936, bind II, s. 13.",
         "Papiret siger: «Gedde, Ove Frederik Christopher, f. 27. Juni 1808 i Fredensborg, d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)»."
       ]
+    },
+    "kalender-aargangen": {
+      "name": "Hof- og Statskalenderen 1847",
+      "desc": [
+        "Kalenderårgangen med Directeur-opslaget: Magnus Cornelius Møller ved Brandassurancecompagniet (s. 121).",
+        "Kalenderen læses ikke stille — embeder skal høres, før de trykkes i hukommelsen. Bær den ud til Charlotte."
+      ],
+      "found_at": "Storstuen, fra kalenderopslagene"
     }
   },
   "notes": [
@@ -131,7 +116,8 @@ that uncertainty rather than inventing a resolution.
     "[DOKUMENTERET] «Nykjøbing paa Morsø» i kalenderen 1839 hører til nabospalten — ikke til Møllers bopæl.",
     "[FORTOLKNING] Magnus Cornelius Møller og Emilie Charlotte Bertelsen som Charlottes forældre: kun det ene trykte opslag; begge ført med conf: probable (hypotese).",
     "[DOKUMENTERET] Manden Ove Frederik Christopher Gedde døde 13.10.1864 «paa Oringe» i Vordingborg Landsogn. Kilden siger kun stedet — ikke, hvad der skete dér.",
-    "[DOKUMENTERET] Viborggaard: «Bestyrer, senere Ejer» — overgangen er ikke dateret; personposten tilføjer «for mosteren 1840–50»."
+    "[DOKUMENTERET] Viborggaard: «Bestyrer, senere Ejer» — overgangen er ikke dateret; personposten tilføjer «for mosteren 1840–50».",
+    "[FORTOLKNING] Scenen er sat som spil: Idas følgelinje, mens strimlen bæres (motorens follow_if_item), oplæsningen af 1847-årgangen som lydhændelse til Charlotte (motorens hear-betingelse), oringe-vistaen mod vest og dens konvertering efter mindepladsens slot, fiolen i kalenderens binding, brøndens is, landmærkerne og storstuens møbler er scenesat gameplay-furniture — ikke dokumenterede hændelser. Charlottes to datoer, kalenderopslagene og Oringe-stednavnets grænse er uforandrede."
   ],
   "npcs": [
     {
@@ -149,7 +135,25 @@ that uncertainty rather than inventing a resolution.
       "after": [
         "To datoer og en kalender. Det er ikke meget, Johannes — men det er ærligt.",
         "Og hvis du en dag finder min dåb i Garnisons sogn, så husk at skrive præstens navn med."
-      ]
+      ],
+      "chatter": [
+        [
+          "Kalenderen læses ikke stille, Johannes — embeder skal høres, før de trykkes i hukommelsen."
+        ],
+        [
+          "København i januar: sne i Garnisons sogn også, regner jeg med. To datoer, én vinter hver."
+        ]
+      ],
+      "hear": {
+        "on_noise": "kalender-hoejt",
+        "lines": [
+          "Charlotte tæller titlerne med på fingre, mens årgangen læses op: «Administrator i 1839 — Directeur i 1847. Samme Compagni, samme fader, forskellige kalenderår.»",
+          "«Læs også nabospalten, Johannes — og lad den stå ved siden af. Kalendere skriver i kolonner; kolonner laver slægtskab, hvis man læser dem i ro. Det er derfor, man læser dem højt: ørerne adskiller bedre end øjnene.»"
+        ],
+        "actions": [
+          { "flag": "kalender-1847-laest-hoejt" }
+        ]
+      }
     },
     {
       "id": "ida",
@@ -173,6 +177,11 @@ that uncertainty rather than inventing a resolution.
           "Rimfrost på stakitten ligner rådpels. Jeg sagde det til fruens kusine engang — hun lo."
         ]
       ],
+      "bark": [
+        "Strimlen i lommen — bær den mod vest, fruens vindue ser derud. Jeg følger med til oringe-mindet.",
+        "Isen på spanden igen... men strimlen er det, hun venter på. Bær den, som man bærer breve."
+      ],
+      "follow_if_item": "ark",
       "react": [
         {
           "if": { "flag": "strippen-laest" },
@@ -195,14 +204,23 @@ that uncertainty rather than inventing a resolution.
   ],
   "hotspots": [
     {
-      "id": "storstue-doer",
-      "x": 340,
-      "label": "Storstuen",
-      "prompt": "Gå ind i storstuen",
-      "kind": "door",
+      "id": "aaen-ved-lavningen",
+      "x": 150,
+      "kind": "vista",
+      "label": "Åen ved lavningen",
+      "prompt": "Se ned mod åen",
       "actions": [
-        { "say": { "who": "Johannes", "lines": ["Døren giver efter med et lavt knirk.", "Inde er der varmt: kaklelse, vokslys og en gryde med gløder."] } },
-        { "goto": "storstue", "x": 40 }
+        { "say": { "who": "Johannes", "lines": ["Åen ved lavningen har fået en mørk, skarp kant af is — vinterens egen kildehenvisning, skrevet i frost og strøm.", "En å fører vand, som et register fører navne: samme linje, samme rækkefølge, samme tavshed om, hvad der bor under isen."] } }
+      ]
+    },
+    {
+      "id": "brønden-med-is",
+      "x": 185,
+      "kind": "ambience",
+      "label": "Brønden med is",
+      "prompt": "Se på brønden",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Brønden står med en iskant rundt om laaget — Idas spand og deres morgenslag bor her.", "Brønde husker vintre ved kanten: isen er årets marginalnote, skrevet hver januar og slettet hver forår."] } }
       ]
     },
     {
@@ -213,6 +231,16 @@ that uncertainty rather than inventing a resolution.
       "actions": [
         { "say": { "who": "Johannes", "lines": ["VIBORGGAARD · HERLUFMAGLE. Malingen er revnet, men navnet står fast."] } },
         { "note": "[DOKUMENTERET] «Bestyrer, senere Ejer af Viborggaard, Herlufmagle Sogn» — overgangen er ikke dateret; personposten tilføjer «for mosteren 1840–50»." }
+      ]
+    },
+    {
+      "id": "marken-under-rimfrost",
+      "x": 230,
+      "kind": "vista",
+      "label": "Marken under rimfrost",
+      "prompt": "Se over markerne",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Markerne ligger stive af rimfrost — jorder, kalenderne aldrig nævner, men som gårdenes regnskaber regnede i.", "Frost tegner gården i hvidt; tegninger og kalendere har én ting til fælles: de viser embeder og jorder — ikke mennesker."] } }
       ]
     },
     {
@@ -233,7 +261,41 @@ that uncertainty rather than inventing a resolution.
         }
       ],
       "actions": [
-        { "say": { "who": "Johannes", "lines": ["Et lille bord ved gårdmuren. Charlotte læner sig mod det og ser mod vest.", "Hun venter på noget — noget af papir, føler jeg."] } }
+        { "say": { "who": "Johannes", "lines": ["Et lille bord ved gårdmuren. Charlotte læner sig mod det og ser mod vest.", "Hun venter på noget — noget af papir, føler jeg. Og bagefter: noget af en kalender, læst højt."] } }
+      ]
+    },
+    {
+      "id": "oplaesningen",
+      "x": 270,
+      "label": "Oplæsningen",
+      "prompt": "Læs kalenderens opslag højt",
+      "when": [
+        {
+          "if": { "lacks": "kalender-aargangen" },
+          "prompt": "Årgangen bor i storstuen",
+          "actions": [
+            { "say": { "who": "Charlotte", "lines": ["Kalenderen læses ikke stille, Johannes. 1847-årgangen bor inde i storstuen, ved kalenderopslagene.", "Hent den — embeder skal høres, før de trykkes i hukommelsen."] } }
+          ]
+        },
+        {
+          "if": { "has": "kalender-aargangen", "noflag": "kalender-1847-laest-hoejt" },
+          "prompt": "Oplæsningen for Charlotte",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Jeg læser opslaget højt, så navnet når videre end siden: «Møller, Magnus Cornelius — Directeur ved Brandassurancecompagniet.» 1847, s. 121.", "Og 1839-årgangen skriver administrator — samme Compagni, samme navn, titel undervejs. Udnævnt 16. januar 1822, står der i den årgang."] } },
+            { "note": "[DOKUMENTERET] Hof- og Statskalenderen 1839, s. 98: administrator, udnævnt 16.1.1822. 1847, s. 121: «Directeur ved Brandassurancecompagniet». Årgangene imellem er ikke læst." },
+            { "noise": { "id": "kalender-hoejt", "at": 270 } }
+          ]
+        },
+        {
+          "if": { "flag": "kalender-1847-laest-hoejt" },
+          "prompt": "Titlerne er læst højt",
+          "actions": [
+            { "say": { "who": "Charlotte", "lines": ["Kalenderen er læst højt: administrator, så Directeur. Embedet står nu i ørerne såvel som i trykket.", "Kalendrene viser embedet, Johannes. De viser mig ikke. Forskellen er hele kapitlets punktov."] } }
+          ]
+        }
+      ],
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Oplæsningens plads ved Charlottes side: kalenderens kolonner aflæses højt, så nabospalten kan ikke snige sig ind som slægtskab.", "Ørerne adskiller kolonner bedre end øjnene — derfor læses kalendere til mennesker, ikke til rum."] } }
       ]
     },
     {
@@ -244,6 +306,25 @@ that uncertainty rather than inventing a resolution.
       "prompt": "Se på ruderne",
       "actions": [
         { "say": { "who": "Johannes", "lines": ["Ruderne er hvide i kanterne. Inderst er der en klar dråbe, hvor nogen har åndet på glasset.", "Ude på marken står rimmørket lys og venter på solen."] } }
+      ]
+    },
+    {
+      "id": "oringe-mod-vest",
+      "x": 500,
+      "kind": "vista",
+      "label": "Vesten mod Oringe-egnen",
+      "prompt": "Se mod vest",
+      "when": [
+        {
+          "if": { "solved": "oringe-slot" },
+          "prompt": "Vesten efter mindepladsen",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Vesten står stille nu, og mindepladsen er aflæst: Oringe er et stednavn, og stednavnet er alt, kilden skriver.", "Slotssætningen fik grænserne på plads: stedet ja, diagnosen nej. Vesten bærer det videre — et sted, som venter på kirkebogen, og ellers intet."] } }
+          ]
+        }
+      ],
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Vesten, hvor Charlottes blik bor: lavningen, skoven og den vej, der mod østenden fører til Vordingborg-egnen — til Oringe.", "Oringe bor i teksten som et stednavn. Vesten viser det, som frost viser marken: konturen, ikke indholdet."] } }
       ]
     },
     {
@@ -258,11 +339,29 @@ that uncertainty rather than inventing a resolution.
           "actions": [
             { "say": { "who": "Charlotte", "lines": ["Ikke endnu, Johannes. Først vil jeg se strimlen igen — det trykte er det eneste, der er tilbage af ham."] } }
           ]
+        },
+        {
+          "if": { "noflag": "kalender-1847-laest-hoejt" },
+          "prompt": "Kalenderen først",
+          "actions": [
+            { "say": { "who": "Charlotte", "lines": ["Før kalenderen, Johannes. Min faders Directeur-opslag skal læses højt, før vi går til det, min stemme undgår.", "Oplæsningen ved bordet — så mindepladsen. Sådan har jeg det med orden."] } }
+          ]
         }
       ],
       "actions": [
         { "say": { "who": "Charlotte", "lines": ["Efteråret 1864 tog ham fra mig. Den trykte bog skriver: «d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)».", "Oringe er et sted, Johannes. En egn ved Vordingborg. Sikkert et skønt sted, når det ikke er januar.", "Men bogen siger ikke andet. Og jeg skriver ikke mere, end bogen kan bære."] } },
         { "puzzle": "oringe-slot" }
+      ]
+    },
+    {
+      "id": "storstue-doer",
+      "x": 340,
+      "label": "Storstuen",
+      "prompt": "Gå ind i storstuen",
+      "kind": "door",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": ["Døren giver efter med et lavt knirk.", "Inde er der varmt: kaklelse, vokslys og en gryde med gløder."] } },
+        { "goto": "storstue", "x": 40 }
       ]
     }
   ],
@@ -340,13 +439,64 @@ that uncertainty rather than inventing a resolution.
       "npcs": [],
       "hotspots": [
         {
+          "id": "tilbage-doer",
+          "x": 20,
+          "label": "Ud på gårdpladsen",
+          "prompt": "Gå ud",
+          "kind": "door",
+          "actions": [
+            { "goto": "main", "x": 360 }
+          ]
+        },
+        {
+          "id": "vokslysene",
+          "x": 80,
+          "kind": "ambience",
+          "label": "Vokslysene",
+          "prompt": "Se på vokslysene",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Vokslysene står i en række på kakkelovnskanten — stuenes egen kalender rækker, der vokser nedad i løbet af januar.", "Voks husker eftermiddage ved deres længde: lysene er dagens marginalnoter, skrevet i flammer."] } }
+          ]
+        },
+        {
           "id": "kalender-opslag",
           "x": 120,
           "label": "Kalenderopslagene",
           "prompt": "Læs de to kalenderopslag",
+          "when": [
+            {
+              "if": { "has": "kalender-aargangen" },
+              "prompt": "1847 er i lommen",
+              "actions": [
+                { "say": { "who": "Johannes", "lines": ["1847-årgangen følger med — til oplæsningen ved Charlottes side.", "1839'eren bliver liggende: administrator-opslaget står der, som det har stået siden 1839."] } }
+              ]
+            }
+          ],
           "actions": [
-            { "say": { "who": "Johannes", "lines": ["To tykke årgange ligger på bordet: 1839 og 1847.", "Samme navn, to titler — og en håndbog ved siden af."] } },
-            { "puzzle": "kalender-match" }
+            { "say": { "who": "Johannes", "lines": ["To tykke årgange ligger på bordet: 1839 og 1847.", "Samme navn, to titler — og en håndbog ved siden af. 1847'eren følger med ud til oplæsningen."] } },
+            { "give": "kalender-aargangen" }
+          ]
+        },
+        {
+          "id": "fiolett-i-bindingen",
+          "x": 180,
+          "kind": "hidden",
+          "label": "Fiolen i bindingen",
+          "prompt": "Se i kalenderens binding",
+          "collectible": true,
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Mellem 1847-årgangens ryg og sit omslag: en presset fiol — lagt der af en hånd, der blegede med tidens farve.", "Kalendere viser embeder; fioler viser efterår. Denne er både og intet af det: bare en blomst, der ventede på en læser."] } },
+            { "note": "[FORTOLKNING] Den pressedede fiol i kalenderens binding er scenesat stemningsfund — intet dokumenteret objekt." }
+          ]
+        },
+        {
+          "id": "kakkelovnen",
+          "x": 220,
+          "kind": "ambience",
+          "label": "Kakkelovnen",
+          "prompt": "Se på kakkelovnen",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Kakkelovnen holder januar ude — fliserne i den jerngrønne glasur, som Viborggaards vintre kendes ved.", "Ovne regner i brænde; kalendere regner i embeder. Stuen bærer begge regnskaber — kun det ene bliver arkiveret."] } }
           ]
         },
         {
@@ -360,6 +510,16 @@ that uncertainty rather than inventing a resolution.
           ]
         },
         {
+          "id": "glodegryden",
+          "x": 285,
+          "kind": "ambience",
+          "label": "Glodegryden",
+          "prompt": "Se på glodegryden",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": ["Glodegryden står klar ved skrivebordet — stuenes varmeregnskab fører den uden linjer.", "Gløder skriver i lys og varme: en marginal, der sletter sig selv. Alt hvad en januarstue behøver at huske."] } }
+          ]
+        },
+        {
           "id": "skrivebords-skuffen",
           "x": 300,
           "label": "Skrivebordsskuffen",
@@ -370,16 +530,6 @@ that uncertainty rather than inventing a resolution.
             { "take": "ark" },
             { "flag": "strippen-fundet" }
           ]
-        },
-        {
-          "id": "tilbage-doer",
-          "x": 20,
-          "label": "Ud på gårdpladsen",
-          "prompt": "Gå ud",
-          "kind": "door",
-          "actions": [
-            { "goto": "main", "x": 360 }
-          ]
         }
       ]
     }
@@ -387,12 +537,25 @@ that uncertainty rather than inventing a resolution.
   "final": {
     "x": 645,
     "label": "Vejen videre",
-    "requires": ["kalender-match", "livslinjen", "oringe-slot", "gaardnavnet", "skrivebords-skuffen", "bordet"],
-    "lockedSay": ["Charlotte ryster blidt på hovedet: «Kalenderen, livslinjen — og husk hvad Oringe er: et sted. Kom igen, når du har det hele.»"],
+    "requires": ["kalender-match", "livslinjen", "oringe-slot", "gaardnavnet", "skrivebords-skuffen", "bordet", "oplaesningen", "kalender-opslag"],
+    "lockedSay": ["Charlotte ryster blidt på hovedet: «Kalenderen højt, strimlen vist — og husk hvad Oringe er: et sted. Kom igen, når du har det hele.»"],
     "say": [
       "Sneen tykner over Viborggaard.",
       "«To datoer og en kalender,» siger Charlotte. «Og tre kirkebøger, ingen har læst. Det er mit eftermæle — indtil nogen finder dem.»",
       "Johannes lukker lommebogen om frost og vokslys og en kvinde med to datoer."
+    ]
+  },
+  "landmarks": [
+    "aaen-ved-lavningen",
+    "marken-under-rimfrost",
+    "oringe-mod-vest"
+  ],
+  "hint": {
+    "nudge": [
+      "Tag 1847-årgangen fra kalenderopslagene i storstuen og læs den højt ved Charlottes side — så åbner mindepladsen. Bær strimlen (skuffen) til bordet; Ida følger med, mens den bæres. Vesten mod Oringe konverterer, når slotsætningen står. Fiol venter i bindingen."
+    ],
+    "help": [
+      "Rækkefølgen: læs gårdskiltet og se landmærkerne (åen, markerne, vesten). I storstuen: træk skrivebordsskuffen ud og tag opslagsstrimlen, tag 1847-årgangen fra kalenderopslagene og find fiolen i bindingen. Ude: vis strimlen ved bordet (Ida følger dig, mens den bæres), læs 1847-opslaget højt ved oplæsningen (nabospalten adskilles af ørerne), og gennemgå kalenderopslagene: kalender-match (embeder mod håndbogens hypotese). Læg livslinjen i orden og afklar Oringe-mindepladsens slot — et stednavn er ikke en diagnose. Vesten mod Oringe konverterer, når slotsætningen står. Vokslysene, kakkelovnen og glodegryden er stemning."
     ]
   }
 }
