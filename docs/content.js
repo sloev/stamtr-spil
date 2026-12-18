@@ -9439,7 +9439,8 @@ window.SPOR_CHAPTERS = [
   "intro": [
    "København, efter 1807. Byen står med sår fra bombardementet, og papirerne begynder at hobe sig op. En krigskommission er nedsat på grund af kapitulationen — og Ingeniørkorpsets chef sidder i husarrest.",
    "Generalmajor Hans Christopher Gedde, 69 år, chef for Ingeniørkorpset siden 1806. I september fastholdt han ved krigsrådet, at fæstningen ikke kunne holdes. I november 1808 dømmer kommissionen ham til døden.",
-   "Historien lever videre i resolutioner og pensioner. I dag følger jeg papirsporet — og lader de tavse kilder forblive tavse."
+   "Historien lever videre i resolutioner og pensioner. I dag følger jeg papirsporet — og lader de tavse kilder forblive tavse.",
+   "Kommissionen skriver bag lukkede døre, men byen læser op mellem husene: en bekendtgørelse kræver tilhørere, og protokollen følger ordonnansens runde."
   ],
   "epilogue": [
    "Rækkefølgen er dokumenteret: chef fra 1806, kapitulationen september 1807, arresteret samme år, dødsdommen 16. november 1808 — og nåden i januar 1809: afsked uden pension.",
@@ -9458,7 +9459,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Nåden: 'Dommen af Kongen ændret til Afsked i Naade uden Pension 18/j 1809' (Tychsen — OCR-læsning). Parallel: samme kommission dømte generalmajor C. F. Bielefeldt 16.11.1808, og hans dom blev formildet 18.1.1809 (DBL/Bielefeldt) — en slutning, fordi artiklen ikke nævner Gedde.",
    "[DOKUMENTERET] Pensionen: hustruen fik ved kgl. resolution af 12.2.1809 en årlig pension af 1.200 rigsdaler (Tychsen). Hustruen i 1809 var formodentlig hans anden hustru Øllegaard Sophie Fischer (gift 1789, død 1821) — slutning ud fra ægteskabsdatoerne; Tychsen nævner hende ikke ved navn.",
    "[FORTOLKNING] Hvad der mangler: selve dommen, anklageskriftet og kommissionens protokol; Tychsen siger ikke, hvad Gedde blev anklaget for, eller hvilken rolle han havde under belejringen august–september 1807. Om andre officerer blev dømt sammen med ham: ikke undersøgt — må ikke antages. Hans eget forsvarsskrift er trykt af J. S. Munch i Saga II (Kristiania 1819).",
-   "[DOKUMENTERET] Næste arkivmål: Overkrigskommissionen 1807–09 angående Københavns overgivelse (Rigsarkivet) for dom og forhør; Meddelelser fra Krigsarkiverne I–III (1883–88); københavnske begravelser marts 1817 (Garnisons og Holmens sogne først — hustruen døde i København 1821)."
+   "[DOKUMENTERET] Næste arkivmål: Overkrigskommissionen 1807–09 angående Københavns overgivelse (Rigsarkivet) for dom og forhør; Meddelelser fra Krigsarkiverne I–III (1883–88); københavnske begravelser marts 1817 (Garnisons og Holmens sogne først — hustruen døde i København 1821).",
+   "[FORTOLKNING] Scenen er sat som spil: bekendtgørelsen ved brønden (læst op, først når tre står ved), ordonnansens runde i kommissionsrummet, vagten og kuréren på gaden, blækhuset som papirvægt og løsbladet bag hegnet er scenesat gameplay-furniture — ikke dokumenterede hændelser i København 1807–09. Den op læste dom er genfortælling af Tychsens trykte linje, ikke en fundet oplæsning. Alle dokumenterede fakta (krigsrådet september 1807, dommen 16.11.1808, nåden og pensionen 1809, døden 9.3.1817, Bielefeldt-parallellen) er uforandrede."
   ],
   "npcs": [
    {
@@ -9480,6 +9482,10 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Afsked i nåde, uden pension. Hustruen fik 1.200 rigsdaler om året — resolutionen er dateret 12. februar 1809. Papirer kan mildne, hvad de først idømte."
+    ],
+    "chatter": [
+     "Tredive år med fæstninger på tegnebrættet — og én sætning om én af dem fylder nu mere end alle planerne.",
+     "Papirer tåler vinter; mennesker tøver. Læs dem i den rækkefølge, de blev skrevet i."
     ],
     "routine": [
      {
@@ -9522,6 +9528,36 @@ window.SPOR_CHAPTERS = [
     "after": [
      "To generaler, to domme, to nåder — og én ulæst protokol, der kan skille de to sager ad."
     ],
+    "chatter": [
+     "En kommission med to generaler på anklagebænken — Tychsen må have haft sine datoer fra protokollen, som ingen har citeret siden.",
+     "OCR-tegn læses bedst med to sager på bordet. Min sag gør «16/n» og «18/j» læsbare."
+    ],
+    "react": [
+     {
+      "if": {
+       "noflag": "protokollen-set"
+      },
+      "repeat": true,
+      "lines": [
+       "Bielefeldt strammer kappen: «Samme kommission, samme dag — vi blev dømt sammen, er min regning. Sådan regnede perioden.»",
+       "«Min nåde er dateret til dagen. Hans er en slutning — men regnestykket føles sikkert, ikk'?»"
+      ]
+     },
+     {
+      "if": {
+       "flag": "protokollen-set"
+      },
+      "lines": [
+       "Bielefeldt kigger mod rummet bag døren: «Ordonnansen lukkede bordet op, ser jeg. Ingen fælles forhandling i det, protokollen rækker — min regning står nu som det, den er: en antagelse fra perioden.»",
+       "«To sager, to domme, to nåder — og en protokol, der ikke viser os sammen. Sådan holder vi det, til arkivet siger andet.»"
+      ],
+      "actions": [
+       {
+        "note": "[FORTOLKNING] Bielefeldts antagelse om fælles dom er periodens regnemåde — ikke dokumenteret. Om andre officerer blev dømt sammen med Gedde er ikke undersøgt og må ikke antages; kommissionens protokol er ikke citeret i nogen trykt kilde."
+       }
+      ]
+     }
+    ],
     "routine": [
      {
       "anim": "reach",
@@ -9542,6 +9578,84 @@ window.SPOR_CHAPTERS = [
       "t": 3
      }
     ]
+   },
+   {
+    "id": "vagten",
+    "base": "man",
+    "name": "Vagten fra Kastellet",
+    "x": 180,
+    "look": {
+     "hair": "#1c1a18",
+     "cloth": "#3a4252",
+     "accent": "#b8342c",
+     "boot": "#22242a",
+     "skin": "#c89a78"
+    },
+    "bark": [
+     "Kastellet tager imod arrestanter, ikke besøg. Generalen bag voldene har sin egen ur-visning.",
+     "Bekendtgørelser læses, hvor folk står — ved brønden, ved porten, ved ruinerne. Tre par ører, og det er en forsamling."
+    ],
+    "routine": [
+     {
+      "walk": 260
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": -1
+     },
+     {
+      "walk": 240
+     },
+     {
+      "wait": 3
+     },
+     {
+      "walk": 150
+     },
+     {
+      "wait": 2
+     }
+    ]
+   },
+   {
+    "id": "kureeren",
+    "base": "man",
+    "name": "Kuréren fra krigskancelliet",
+    "x": 320,
+    "look": {
+     "hair": "#3a2c22",
+     "cloth": "#5e5648",
+     "accent": "#e0d2b0",
+     "boot": "#2a2622",
+     "skin": "#dcae8c"
+    },
+    "bark": [
+     "Papirer går hurtigere end tropper — jeg har kørt resolutioner, før blækket var tørt i kancelliet.",
+     "Rigsarkivet, krigskancelliet, kommissionen: tre steder, én sag. Jeg kører dem alle tre."
+    ],
+    "routine": [
+     {
+      "walk": 380
+     },
+     {
+      "wait": 2
+     },
+     {
+      "walk": 320
+     },
+     {
+      "anim": "reach",
+      "t": 4,
+      "face": 1
+     },
+     {
+      "walk": 300
+     },
+     {
+      "wait": 3
+     }
+    ]
    }
   ],
   "props": [
@@ -9559,6 +9673,10 @@ window.SPOR_CHAPTERS = [
     "x": 400
    },
    {
+    "type": "well",
+    "x": 270
+   },
+   {
     "type": "papers",
     "x": 540
    },
@@ -9569,6 +9687,139 @@ window.SPOR_CHAPTERS = [
    }
   ],
   "hotspots": [
+   {
+    "id": "brandruinerne",
+    "x": 150,
+    "kind": "vista",
+    "label": "Ruinerne efter bombardementet",
+    "prompt": "Se mod ruinerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gavle uden tage står i række mod øst, branden i dem slukket for længst — ruinerne er blevet byens nye skygge.",
+        "Kapitlet viser aldrig bombardementet; det viser papiret bagefter. Ruinerne er scenografi for det, kilderne siger — ikke en scene fra natten."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kirketaarnene",
+    "x": 330,
+    "kind": "vista",
+    "label": "Kirketårnene over byen",
+    "prompt": "Se op mod kirketårnene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kirketårnene står over tagryggene, hvor de stod før — byen regner sig selv i tårne, når den skal findes igen.",
+        "Begravelsesstedet 1817 står ikke i nogen kilde. Tårnene gemmer sogne og begravelser — Garnisons og Holmens først, siger næste arkivmål."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "voldenes-reparation",
+    "x": 500,
+    "kind": "vista",
+    "label": "Voldenes reparation",
+    "prompt": "Se på voldenes reparation",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Voldene repareres i det tempo, resolutionerne tillader — stillingen, der kostede en karriere, ses stadig i murens falde.",
+        "«Fæstningsværkernes mangelfulde tilstand»: DBL's grund for dommen. Muren udsiger det samme; den kan bare ikke dateres."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vognen-med-murbrokker",
+    "x": 430,
+    "kind": "ambience",
+    "label": "Vognen med murbrokker",
+    "prompt": "Se på vognen med murbrokker",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "En vogn losser murbrokker ved det nederste hjørne — byen bygger sig op igen, sten for sten, resolution for resolution.",
+        "Murbrokker i vognen, papirer i arkivet: to slags efterkrig. Den ene slags har sit lager med mål og datoer; den anden har trækkene."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "loesbladet",
+    "x": 605,
+    "kind": "hidden",
+    "label": "Et løsblad bag hegnet",
+    "prompt": "Se bag hegnet",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Bag hegnslatten: et løsblad af et trykt annonceark, blækket udvasket af regnen. Nogen har læst det, foldet det og glemt det her.",
+        "Jeg lægger det i lommen som fund — det tæller med og beviser ingenting. Det er hele pointen med et fund uden funktion."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bekendtgorelsen",
+    "x": 300,
+    "label": "Kommissionens bekendtgørelse",
+    "prompt": "Se på bekendtgørelsen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kommissionens bekendtgørelse er slået op ved brønden — men den læses kun op, hvor folk står. Én læser er ikke en forsamling.",
+        "Vent med ved brønden, til gaden fyldes: vagten, kuréren, generalen. Tre til stede — og dommen lyder i luften."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "witness": 2
+      },
+      "prompt": "Hør bekendtgørelsen læst op",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Tre til stede ved brønden — en forsamling, sådan som gaden regner den. Stemmen læser: «dømt til at have sit Liv forbrudt, 16/n 1808».",
+          "En dødsdom, læst op mellem husene. OCR-tegnet «16/n» bliver til november, når tilhørerne bekræfter, hvad siden siger."
+         ]
+        }
+       },
+       {
+        "flag": "dommen-offentliggjort"
+       },
+       {
+        "note": "[DOKUMENTERET] Dommen læst op som sceneset genfortælling af Tychsen 1893: «dømt til at have sit Liv forbrudt 16/n 1808», kommissionen nedsat på grund af kapitulationen. Selve dommen og anklageskriftet er ikke set."
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "krigsraadet",
     "x": 110,
@@ -9825,6 +10076,52 @@ window.SPOR_CHAPTERS = [
     "title": "Kommissionsrummet",
     "room": "office",
     "worldWidth": 320,
+    "npcs": [
+     {
+      "id": "ordonnansen",
+      "base": "man",
+      "name": "Ordonnansen",
+      "x": 250,
+      "look": {
+       "hair": "#2e2a26",
+       "cloth": "#4a4438",
+       "accent": "#6a6a5a",
+       "boot": "#2a2622",
+       "skin": "#dcab8a"
+      },
+      "bark": [
+       "Protokollen følger mig — ellers følger nysgerrige den. Kaptajnens ordre, ikke min.",
+       "Rummet er kommissionens; bordet er mit pas. Jeg går min runde, og bordet ånder."
+      ],
+      "routine": [
+       {
+        "walk": 240
+       },
+       {
+        "anim": "reach",
+        "t": 3,
+        "face": -1
+       },
+       {
+        "wait": 2
+       },
+       {
+        "walk": 110
+       },
+       {
+        "anim": "work",
+        "t": 6,
+        "face": 1
+       },
+       {
+        "walk": 140
+       },
+       {
+        "wait": 1
+       }
+      ]
+     }
+    ],
     "hotspots": [
      {
       "id": "kommissionen-door",
@@ -9842,7 +10139,6 @@ window.SPOR_CHAPTERS = [
      {
       "id": "kommissionen-protokol",
       "x": 140,
-      "kind": "ambience",
       "label": "Protokollen",
       "prompt": "Se på protokollen",
       "actions": [
@@ -9850,10 +10146,35 @@ window.SPOR_CHAPTERS = [
         "say": {
          "who": "Johannes",
          "lines": [
-          "Kommissionens protokol — den del af sagen, ingen trykt kilde har citeret i sin helhed.",
-          "Rigsarkivet gemmer Overkrigskommissionen 1807–09 angående Københavns overgivelse. Dom og forhør venter der. Rummet her er spillets illustration; protokollen er dokumentet."
+          "Ordonnansen passer bordet med protokollen — hans runde er bordets lås: han står ved det, indtil runden går ham forbi vinduet.",
+          "Rummet fylder ikke meget. Vent på hans runde — protokollen åbner sig kun, når bordet står alene."
          ]
         }
+       }
+      ],
+      "when": [
+       {
+        "if": {
+         "absent": "ordonnansen"
+        },
+        "prompt": "Se i den ulæste protokol",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Kommissionens protokol — den del af sagen, ingen trykt kilde har citeret i sin helhed. Siderne ligger i datoorden; rummet her er spillets illustration, protokollen er dokumentet.",
+            "Ingen fælles forhandling i det, bordet rækker — Bielefeldts antagelse om fælles dom står nu som antagelse. Rigsarkivet gemmer Overkrigskommissionen 1807–09; dom og forhør venter der."
+           ]
+          }
+         },
+         {
+          "flag": "protokollen-set"
+         },
+         {
+          "note": "[DOKUMENTERET] Kommissionens protokol og anklageskrift er ikke citeret i nogen læst kilde; Overkrigskommissionen 1807–09 i Rigsarkivet er arkivmålet (claim hans-christopher-gedde-1808-doedsdom)."
+         }
+        ]
        }
       ]
      },
@@ -9870,6 +10191,24 @@ window.SPOR_CHAPTERS = [
          "lines": [
           "'18/j 1809' — et OCR-tegn, der kan læses som januar, fordi datoerne i Bielefeldt-sagen passer.",
           "En mærket slutning i en datolinje: småt, men ærligt. Sådan holder en tidslinje sig hel, selv hvor papirerne er tavse."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kommissionen-blaekhuset",
+      "x": 90,
+      "kind": "ambience",
+      "label": "Blækhuset",
+      "prompt": "Se på blækhuset",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Blækhuset er lukket med skruer — det er ikke blevet fyldt, siden kommissionen begyndte.",
+          "Det holder nu kun lampebrættet nede: en papirvægt med plads til blæk. Domme, der kan formildes, skrives med blyant."
          ]
         }
        }
@@ -9895,6 +10234,19 @@ window.SPOR_CHAPTERS = [
      }
     ]
    }
+  },
+  "landmarks": [
+   "brandruinerne",
+   "kirketaarnene",
+   "voldenes-reparation"
+  ],
+  "hint": {
+   "nudge": [
+    "Kommissionen læser ikke op for én tilhører — gaden skal fyldes ved brønden. Og protokollen i kommissionsrummet åbner sig kun, når ordonnansen er på sin runde."
+   ],
+   "help": [
+    "Vent ved bekendtgørelsen, til vagten og kuréren står ved brønden (tre til stede) — så læses dommen op. I kommissionsrummet: vent på ordonnansens runde, se i den ulæste protokol og vend tilbage til Bielefeldt, der regner for hurtigt. Sortér papirsporet og matcher kilderne ved dommen og nåden. Et løsblad ligger bag hegnet — fund uden funktion."
+   ]
   }
  },
  {
@@ -10541,7 +10893,8 @@ window.SPOR_CHAPTERS = [
   "intro": [
    "En havneby ved elven, fæstningen på den anden side. I tre generationer tegnede denne slægt det, de så: voldene, havnene, elvmundingerne.",
    "Samuel Christopher Gedde tegnede Fredrikstads fæstning i 1740'erne — og leverede i 1753–55 også forslag til Københavns og Christianshavns befæstning. Sønnen Hans Christopher tegnede fæstningen igen i 1775 og 1793 og ledede Norges geografiske opmåling fra 1796.",
-   "Og barnebarnet Frederik Christopher? Han tegnede havne og elvmundinger ned gennem hele Norge, 1807–1829. Tre generationer, ét håndværk — og ét kortspor, der endnu ikke er opklaret."
+   "Og barnebarnet Frederik Christopher? Han tegnede havne og elvmundinger ned gennem hele Norge, 1807–1829. Tre generationer, ét håndværk — og ét kortspor, der endnu ikke er opklaret.",
+   "Tegnehuset holder sine egne regler: skuffen kræver en kile, planen kræver begge hænder, og havnearbejderen passer bordet ved kranen, til hans losserunde trækker sig tilbage."
   ],
   "epilogue": [
    "Katalogerne har dem alle tre: fjorten og flere poster for Samuel Christopher i Fredrikstad 1740–1753 — plus Kalvebod Bastion og Christianshavn i København 1753–55. Fem blade med Sibrand og Zernickow i 1775; den store 1793-plan, 115,5 gange 138 centimeter.",
@@ -10559,7 +10912,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Hans Christopher Gedde (1738–1817): 1775, KHB m2–4 — fæstningsplan over Fredrikstad og Kongsten med J. H. Sibrand og Hans Jacob Zernickow, fem blade; 1793, KBK XVIII 11a — 'Plan over Fæstningen Friderichstad og det Fort Kongsten samt en Deel af dens omkringliggende Egn', 115,5 × 138 cm. Direktør for Norges geografiske opmåling fra 1796; kommandør for det norske ingeniørdetachement (NVE; biografiske kilder; Norsk kunstnerleksikon).",
    "[DOKUMENTERET] Frederik Christopher Gedde (1781–1840), søn af Hans Christopher (NVE-rapport 32/2014, s. 25–28): 1807 batterier og befæstninger ved Brevig–Stathelle; 1815 Plan af Drams-Elvens Udløb; 1816 Croquie af Arendal havn og løb; 1820 Cart over Bremsnæs L ved Christiansund; 1824 Cart over mundingen af Nidelven; 1829 Plan af Drams Elvens Udløb og Plan Af Krahnbryggen i Holmestrand. Direkte katalogtilskrivninger — originale ark bør inspiceres, før håndskrift/tegnestil bruges til nye tilskrivninger.",
    "[FORTOLKNING] Det adskilte kortspor: Ove Samuel Gedde (1778–1843), søn af Hans Christopher ifølge nekrologen 1843, optræder som kartograf i metadata til Kartverkets 1796-kort ('Ove Samuel') og 1805-kort (fuldt navn). Hans militære biografi placerer ham i infanteriet; ingen originalsignatur eller tjenesteordre er kontrolleret. Attributionen bevares som separat, åbent spor — og må ikke bruges som bevis for familiens øvrige kortarbejde.",
-   "[DOKUMENTERET] Norsk kunstnerleksikon har en post for Hans Christopher Gedde — en korttegner i et kunstnerleksikon. Kunst og ingeniørarbejde mødes i det samme arkivmateriale."
+   "[DOKUMENTERET] Norsk kunstnerleksikon har en post for Hans Christopher Gedde — en korttegner i et kunstnerleksikon. Kunst og ingeniørarbejde mødes i det samme arkivmateriale.",
+   "[FORTOLKNING] Scenen er sat som spil: målstokken (kile mod planskuffen, én måling af vinduesnicen), den fastklemte planskuffe, tegnstuekopien af 1793-planen (båret med begge hænder og overgivet ved bordet ved kranen), havenarbejderens losserunde, passerfundet og gavlenes farve er scenesat gameplay-furniture — ikke dokumenterede hændelser. Originalen (KBK XVIII 11a, 115,5 × 138 cm) findes i Riksarkivet. Alle dokumenterede katalogposter er uforandrede."
   ],
   "npcs": [
    {
@@ -10581,6 +10935,20 @@ window.SPOR_CHAPTERS = [
     ],
     "after": [
      "Tre generationer i kataloget — og mit eget livs store vending venter i kapitel tretten. Kortet slutter aldrig; det skifter bare målestok."
+    ],
+    "chatter": [
+     "Målstokkene i den her tegnstue har slået følge med tre generationer. De er slidte dér, hvor hænderne holder.",
+     "En plan bæres fladt og tæt på kroppen — ellers vinder vinden den. Giv den til mig, når du har den over bordet."
+    ],
+    "react": [
+     {
+      "if": {
+       "has": "planen-1793"
+      },
+      "lines": [
+       "Hans Christopher ser kopien i dine arme: «Bordet ved kranen er fladt og udsat for træk — læg den der, så læser jeg den i fuldt format. Begge hænder om papiret, hele vejen.»"
+      ]
+     }
     ],
     "routine": [
      {
@@ -10624,6 +10992,10 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Fra voldene til vandet — tre generationer, næsten et århundrede med opmåling. Resten af historien står i arkivkatalogerne, post for post."
     ],
+    "chatter": [
+     "Havne og elvmundinger tegnes fra både og bræer — ikke fra skriveborde. Min del af slægten lugter af tjære.",
+     "Passere, linealer, vinkler: tegnstuens værktøj er anonymt. Kataloget registrerer værker — ikke hænder."
+    ],
     "routine": [
      {
       "wait": 2
@@ -10643,6 +11015,56 @@ window.SPOR_CHAPTERS = [
       "face": 1,
       "t": 3
      }
+    ]
+   },
+   {
+    "id": "havenarbejderen",
+    "base": "man",
+    "name": "Havnearbejderen",
+    "x": 160,
+    "look": {
+     "hair": "#1c1a18",
+     "cloth": "#5e6156",
+     "accent": "#c9b98a",
+     "boot": "#2a2622",
+     "skin": "#b98a68"
+    },
+    "bark": [
+     "Kasser op, kasser ned — bordet ved kranen er mit lossebord, til lasten er talt.",
+     "Planer og papirer på lossebordet? Kun når tængen er tør, og jeg står i den anden ende."
+    ],
+    "routine": [
+     {
+      "walk": 280
+     },
+     {
+      "anim": "work",
+      "t": 5,
+      "face": -1
+     },
+     {
+      "walk": 150
+     },
+     {
+      "wait": 2
+     }
+    ]
+   },
+   {
+    "id": "skibsdrengen",
+    "base": "man",
+    "name": "Skibsdrengen på kajkanten",
+    "x": 360,
+    "look": {
+     "hair": "#3a2c22",
+     "cloth": "#6a5a46",
+     "accent": "#e0d2b0",
+     "boot": "#2a2622",
+     "skin": "#dcae8c"
+    },
+    "bark": [
+     "Masten kan måles med stokken — men kataloget registrerer den aldrig. Skibets mål bor i skibsbyggeriets papirer, ikke i mine.",
+     "Skibene tegnes andre steder; her losser vi. Tegnestuen lugter ikke af tjære, siger de — de lugter af blæk."
     ]
    }
   ],
@@ -10675,6 +11097,176 @@ window.SPOR_CHAPTERS = [
    }
   ],
   "hotspots": [
+   {
+    "id": "kranen",
+    "x": 90,
+    "kind": "vista",
+    "label": "Havnekranen",
+    "prompt": "Se på havnekranen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Havnekranen læner sig over lossepladsen — arm og kontraarm, periodens simple regning i træ og jern.",
+        "Kranen løfter kasser; kataloget løfter navne. Begge dele skal være målt, før noget slippes."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "planbordet",
+    "x": 205,
+    "label": "Bordet ved kranen",
+    "prompt": "Se på bordet ved kranen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Lossebordet ved kranen: fladt, tørt, udsat for træk — netop derfor egnet til papir i fuld størrelse.",
+        "Havnearbejderen passer bordet, når han losser. Vent til hans runde trækker sig til den anden ende af kajkanten."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "absent": "havenarbejderen",
+       "has": "planen-1793"
+      },
+      "prompt": "Læg planen på bordet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Planen glider fladt ud på bordet — 115,5 gange 138 centimeter, målt med stokken, læst med øjnene.",
+          "Hans Christopher kommer over; kopien er hans at læse, originalen arkivets at bevare."
+         ]
+        }
+       },
+       {
+        "hand_over": {
+         "item": "planen-1793",
+         "to": "hans-christopher-kort",
+         "flag": "planen-leveret",
+         "note": "[FORTOLKNING] Tegnstuekopien af 1793-planen er scenesat spil; originalen (KBK XVIII 11a) findes i Riksarkivet. Overdragelsen ved bordet er gameplay-furniture."
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "planen-1793"
+      },
+      "prompt": "Læg planen på bordet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Havnearbejderen losser kasser over bordet — planen vinder intet på at møde en tauekasse. Vent til hans runde går den anden vej."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tegnehus-gavlen",
+    "x": 430,
+    "kind": "vista",
+    "label": "Den gule tegnehusgavl",
+    "prompt": "Se på tegnehusgavlen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Den gule gavl vender sig mod havnen — tegnestuens ene væg er vist som farve, fordi gavle skal findes igen fra vandet.",
+        "Fæstningen tegnes på den ene side af muren, havnene på den anden. Gavlen er slægtens vendepunkt, malet på huset."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "masten",
+    "x": 505,
+    "kind": "vista",
+    "label": "Masten på kajkanten",
+    "prompt": "Se på masten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Masten står lodret over kajkanten — den måles med stokken, registreres aldrig og står der alligevel.",
+        "Nogle mål bor i arkiver; andre bor i mennesker. Skibsdrengen ved, hvor højt den er. Kataloget gør ikke."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "rebene",
+    "x": 545,
+    "kind": "ambience",
+    "label": "Rebene ved masten",
+    "prompt": "Se på rebene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Reb trillene i kranens kontraarm, våde af havluft — lossepladsens måleenhed er favne, ikke centimeter.",
+        "Opmåling sker med det, hånden har: stok, reb, skridt. Kataloget registrerer resultatet — aldrig den rejse, målet tog."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "passerfundet",
+    "x": 575,
+    "kind": "hidden",
+    "label": "En rusten passer mellem stenene",
+    "prompt": "Se mellem stenene",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Mellem havnestenene: en passer, rusten fast i leddet. Ingen etiket, ingen signatur — bare et redskab, gledet ud af en tegnstuelomme.",
+        "Fund uden funktion: jeg tæller det med og beviser ingenting. Katalogen registrerer værker — ikke værktøj."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "has": "planen-1793"
+      },
+      "prompt": "Se mellem stenene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Begge hænder er fulde af plan — 1793-planen bæres fladt med hele overkroppen. Finder i stenene venter, til planen er overgivet ved bordet."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "katalogerne",
     "x": 150,
@@ -10856,6 +11448,30 @@ window.SPOR_CHAPTERS = [
     "range": 10
    }
   ],
+  "items": {
+   "maalstokken": {
+    "name": "Målstokken",
+    "desc": [
+     "Sammenfoldelig målestok i messing — tegnehusets faste redskab, slidt af tre generationers fingre.",
+     "To jobs: den kiler en fastklemt skuffe op og måler en niche én gang. Redskaber med to jobs er tegnestuens valuta."
+    ],
+    "found_at": "Tegnehuset, fra tegnebordet"
+   },
+   "planen-1793": {
+    "name": "Planen over Fredrikstad og Kongsten, 1793",
+    "desc": [
+     "Tegnstuens fulde kopi af den store plan — 115,5 gange 138 centimeter papir, mere end bordet holder.",
+     "Bæres med begge hænder: lommen er effektivt lukket, til planen er overgivet ved bordet ved kranen."
+    ],
+    "found_at": "Tegnehuset, fra planskuffen",
+    "give_only_to": {
+     "npc": "hans-christopher-kort",
+     "lines": [
+      "Planen er en tegnstuekopi, der skal tilbage til den, der tegnede originalen — Hans Christopher ved bordet ved kranen. Ingen andre hænder."
+     ]
+    }
+   }
+  },
   "scenes": {
    "tegnehuset": {
     "title": "Tegnehuset",
@@ -10887,9 +11503,13 @@ window.SPOR_CHAPTERS = [
          "who": "Johannes",
          "lines": [
           "Lineal, griffel, målestok — og en foldet plan af Fredrikstad og Kongsten. Papiret er større end bordet: 115,5 gange 138 centimeter.",
-          "Tegnebordet er spillets illustration. Planen findes i Riksarkivet, katalogpost KBK XVIII 11a."
+          "Tegnebordet er spillets illustration. Planen findes i Riksarkivet, katalogpost KBK XVIII 11a.",
+          "Målstokken ligger øverst på bordet, sammenfoldet som en harmonika. Jeg tager den med — tegnstuens redskab, lån uden lånebog."
          ]
         }
+       },
+       {
+        "give": "maalstokken"
        }
       ]
      },
@@ -10912,6 +11532,61 @@ window.SPOR_CHAPTERS = [
       ]
      },
      {
+      "id": "planskuffen",
+      "x": 250,
+      "label": "Planskuffen under bordet",
+      "prompt": "Træk i planskuffen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skuffen sidder fast — planer i fuldt format klemmer skuffebunden, når fugt trækker i træet.",
+          "Den trænger til en kile: flad, tynd, med mål på. Noget, en tegnstue alligevel har liggende."
+         ]
+        }
+       }
+      ],
+      "when": [
+       {
+        "if": {
+         "has": "planen-1793"
+        },
+        "prompt": "Se i planskuffen",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Skuffen er tom — planen ligger i dine arme og venter på bordet ved kranen."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "has": "maalstokken"
+        },
+        "prompt": "Kil skuffen op med målstokken",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Målstokken glider ind som kile, skuffen giver sig med et suk — og der ligger den: tegnstuens kopi af 1793-planen, fuldt format.",
+            "115,5 gange 138 centimeter. Den løftes med begge hænder — og lommen er effektivt lukket, til den er overgivet ved bordet ved kranen."
+           ]
+          }
+         },
+         {
+          "give": "planen-1793"
+         }
+        ]
+       }
+      ]
+     },
+     {
       "id": "tegnehuset-vindue",
       "x": 290,
       "kind": "ambience",
@@ -10927,10 +11602,45 @@ window.SPOR_CHAPTERS = [
          ]
         }
        }
+      ],
+      "when": [
+       {
+        "if": {
+         "has": "maalstokken"
+        },
+        "prompt": "Mål vinduesnicen",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Målstokken folder ud i vinduesnicen: bredde, højde, dybde — opmåling som husarbejde, én måling, én gang.",
+            "Planer bevises med mål. 115,5 gange 138 centimeter var netop sådan en måling — blot af papir, ikke af mur."
+           ]
+          }
+         },
+         {
+          "flag": "nicen-maalt"
+         }
+        ]
+       }
       ]
      }
     ]
    }
+  },
+  "landmarks": [
+   "kranen",
+   "tegnehus-gavlen",
+   "masten"
+  ],
+  "hint": {
+   "nudge": [
+    "Skuffen i tegnehuset kræver en kile — tegnebordet har målstokken. Og planen bæres med begge hænder, til den er over bordet ved kranen."
+   ],
+   "help": [
+    "Se på tegnebordet (tag målstokken), kil planskuffen op og løft planen, og vent på, at havenarbejderens runde går den anden vej — læg planen på bordet ved kranen. Mål vinduesnicen med stokken undervejs. Matcher generationerne ved katalogerne. En rusten passer ligger mellem havnestenene — fund uden funktion, men først når planen er leveret."
+   ]
   }
  },
  {
@@ -13015,7 +13725,8 @@ window.SPOR_CHAPTERS = [
   "objective": "Læg nekrologens dokumenterede karriere i rækkefølge — og hold de tre brødres roller adskilt.",
   "intro": [
    "Helsingør, 1829. Kronborg ligger i horisonten, og Kronens Regiment til Fods har hovedkvarter i byen. Hof- og Stats-Calenderen ligger åben på skrivebordet i regimentets kontor.",
-   "I kalenderen står et navn: major Ove Samuel v. Gedde. Nekrologen fra 1843 fortæller, hvordan en norskfødt kadet blev dansk major — og Kartverkets katalog forsøger stadig at gøre ham til korttegner. Tre brødre, to våbenarter, ét åbent spørgsmål."
+   "I kalenderen står et navn: major Ove Samuel v. Gedde. Nekrologen fra 1843 fortæller, hvordan en norskfødt kadet blev dansk major — og Kartverkets katalog forsøger stadig at gøre ham til korttegner. Tre brødre, to våbenarter, ét åbent spørgsmål.",
+   "Kasernegården har sin egen klokke og sin egen regel: skriveren tager ikke imod folk uden jacket. Kappen hænger på knagen — lånt, båret, lagt tilbage."
   ],
   "epilogue": [
    "Fra kadet 1788 til major 1818: hver grad står i nekrologen med årstal og regiment. Overførslen 1803 — fra den norske til den danske armé — er vejen fra Fredrikstad til Helsingør.",
@@ -13035,7 +13746,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Vielsen 24.6.1806 med Frederikke Louise Dorthea von Kleist (PHT 1882 stamtavle; p216). Hendes slægtslinje til Sophie Rosenkrantz er kapitel 14's emne.",
    "[DOKUMENTERET] Nicolai Wilhelm Gedde (1779–1833): fænrik 3.12.1790, ingeniørpremierløjtnant 20.4.1804, Trondheim fra 1808. Frederik Christopher Gedde (1781–1840): dessinateur 23.5.1794, sekondløjtnant 2.10.1796, kaptajn 19.6.1806, kanal- og havneinspektør 1813 (Norsk kunstnerleksikon; PHT 1882 s. 170–171; NVE-rapport 32, 2014).",
    "[FORTOLKNING] Kartverkets katalog tilskriver Ove Samuel Gedde to kort (Smålenenes amt nr. 204, 1796; 32C-6-øst, Hedmark, 1805), men hans kendte tjeneste var infanteri, nekrologen nævner ingen korttegning, og ingen originalsignatur er kontrolleret. Brødrene er dokumenterede alternative kandidater. Attributionen holdes adskilt — som i kapitel 15 (claim ove-samuel-gedde-cartography-lead).",
-   "[FORTOLKNING] Folketællingen 1801: «Ove Gedde», 24 år, ugift, premierløjtnant, Borgerskandsen på Fredriksten. Ingen anden Ove Gedde kendes — men aldersoplysningen passer ikke helt med fødselsåret 1778. Arbejdshypotese (p216)."
+   "[FORTOLKNING] Folketællingen 1801: «Ove Gedde», 24 år, ugift, premierløjtnant, Borgerskandsen på Fredriksten. Ingen anden Ove Gedde kendes — men aldersoplysningen passer ikke helt med fødselsåret 1778. Arbejdshypotese (p216).",
+   "[FORTOLKNING] Scenen er sat som spil: regimentskappen på knagen (lånt af vagtmanden, båret, lagt tilbage), kasernegårdens klokke med klokkeslæt (morgen, frokost, eftermiddag), skriverens frokostfravær (fortalt, ikke simuleret), klokkestøberen og svenden, knapfundet og redskabspladsen er scenesat gameplay-furniture — ikke dokumenterede hændelser ved Kronens Regiment. Klokken holder aldrig spilleren tilbage. Alle dokumenterede fakta (nekrologens karriere, kalenderen 1829, brødrenes roller) er uforandrede."
   ],
   "npcs": [
    {
@@ -13058,6 +13770,10 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Byens råd? Det også: borgerrepræsentant fra 1823. En officers papirspor er langt — men hver grad har sit dokument.",
      "Kortene, du spørger om? Kartverket skriver mit navn. Min nekrolog gør det ikke. Ingen af os har set en signatur. Lad sporet stå åbent — det er mere ærligt."
+    ],
+    "chatter": [
+     "Nekrologen er ikke en levnedsbeskrivelse — den er en tjenesteliste, trykt to år før døden. Den husker graderne; den glemmer hverdagen.",
+     "Kronens Regiment i 1807: Kronborg. Siden kalenderen: Helsingør. Soldaten bor, hvor papiret placerer ham."
     ],
     "routine": [
      {
@@ -13100,6 +13816,10 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Majorens grad står i nekrologen; vores hjem står i folketællingerne. To kilder, to slags hverdage."
     ],
+    "chatter": [
+     "«von Gedde» står i folketællingen 1834 — et navn med von, skrevet af en folketællers hånd. Dokumenterne bestemmer navnet, ikke omvendt.",
+     "Henriette er født 1819 — hun står i tællingen som husets datter. Det er hele hendes kilde, denne gang."
+    ],
     "routine": [
      {
       "wait": 5
@@ -13140,6 +13860,32 @@ window.SPOR_CHAPTERS = [
     "after": [
      "En kalender registrerer en stilling. En nekrolog registrerer et liv. Et kort registrerer en hånd. Tre kilder — tre forskellige sandheder."
     ],
+    "chatter": [
+     "Klokkeslæt er regimentets gæld til tiden: morgen, frokost, eftermiddag — klokken slår, og blyanten følger.",
+     "En kalender er trykt med regimentet som centrum. Læs den sådan — rang og sted, intet mere."
+    ],
+    "react": [
+     {
+      "if": {
+       "not_worn": "regimentskappen",
+       "noflag": "kalenderen-laest"
+      },
+      "repeat": true,
+      "lines": [
+       "Skriveren måler dig med blikket: «Skriveren tager ikke imod folk uden jacket. Kappen hænger på knagen ved kasernegården — lånt, båret, lagt tilbage.»",
+       "«Rang er ikke pynt her. Kalenderen læses med regimentets regler — eller slet ikke.»"
+      ]
+     },
+     {
+      "if": {
+       "tod": "frokost"
+      },
+      "repeat": true,
+      "lines": [
+       "Skriveren står ved murkanten med sin madpakke: «Frokostslaget er slået — bordet er mit, men frokosten er miraklets. Klokken kalder; blyanten venter.»"
+      ]
+     }
+    ],
     "routine": [
      {
       "wait": 3
@@ -13158,6 +13904,73 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 2
      }
+    ]
+   },
+   {
+    "id": "klokkestoeberen",
+    "base": "man",
+    "name": "Klokkestøberen fra gadekæret",
+    "x": 350,
+    "look": {
+     "hair": "#4a3524",
+     "cloth": "#5e4a3a",
+     "accent": "#c9b98a",
+     "boot": "#2a2622",
+     "skin": "#dcae8c"
+    },
+    "bark": [
+     "En klokke er bare bronze, til den hænger. Nu hænger kasernegårdens — slå i den, og tiden går derpå.",
+     "Vi støber klokken én gang; regimentet ringer den hver dag. Det ene arbejde bærer det andet."
+    ],
+    "routine": [
+     {
+      "walk": 310
+     },
+     {
+      "anim": "work",
+      "t": 4,
+      "face": 1
+     },
+     {
+      "walk": 350
+     },
+     {
+      "wait": 2
+     }
+    ]
+   },
+   {
+    "id": "svenden",
+    "base": "man",
+    "name": "Støberens svend",
+    "x": 390,
+    "look": {
+     "hair": "#1c1a18",
+     "cloth": "#4a4438",
+     "accent": "#8a7a5a",
+     "boot": "#2a2622",
+     "skin": "#c89a78"
+    },
+    "bark": [
+     "Frokostslaget er det eneste slag, alle kender på forhånd. Morgen og eftermiddag — det er regimentets, ikke vores.",
+     "Bronze strækker sig, når den køler. Klokke-tungen fik én justering mere end regnet; nu slår den rent."
+    ]
+   },
+   {
+    "id": "vagtmanden",
+    "base": "man",
+    "name": "Vagtmanden ved knagen",
+    "x": 260,
+    "look": {
+     "hair": "#2e2a26",
+     "cloth": "#3a4252",
+     "accent": "#b03030",
+     "boot": "#2a2622",
+     "skin": "#dcab8a"
+    },
+    "bark": [
+     "Kappen er kasernegårdens, ikke min. Lånet går: på med den, ind til skriveren, tilbage på knagen.",
+     "Skriveren tager ikke imod folk uden jacket — reglen står ikke på skiltet; den står i ham."
     ]
    }
   ],
@@ -13186,6 +13999,309 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "skriverens-bord",
+    "x": 60,
+    "label": "Skriverens bord",
+    "prompt": "Se på skriverens bord",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skriverens bord: kalenderens opslag, blyant, linjal — og en tæge af glas med regimentets mærke.",
+        "Bordet følger skriveren; frokoststunden følger klokken. Kun frokostslaget efterlader bordet alene."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "tod": "frokost"
+      },
+      "prompt": "Se på bordet i frokoststunden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Frokoststunden: bordet står alene. Kalenderens opslag ligger åbent ved «Kronens Regiment til Fods» — major og bataljonskommandør fra 1. august 1829.",
+          "Ét bord i én frokost — papiret venter på sin læser, som kilderne venter på arkivet."
+         ]
+        }
+       },
+       {
+        "flag": "bordet-frokost"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "klokken-i-kasernaegaarden",
+    "x": 160,
+    "label": "Kasernegårdens klokke",
+    "prompt": "Se på klokken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kasernegårdens klokke: kastaniepost, bronze, og en tagrenne som opsving. Regimentet deler dagen i morgen, frokost, eftermiddag.",
+        "Klokken holder aldrig nogen tilbage — den ringer kun, til man har hørt tiden."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "tod": "morgen"
+      },
+      "prompt": "Ring frokostslaget",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Ét langt slag — frokostslaget over kasernegården. Skriveren lægger blyanten på bordet og går til murkanten; kalenderen bliver hængende på skrivebordet."
+         ]
+        }
+       },
+       {
+        "fx": "bell",
+        "to": 160
+       },
+       {
+        "set_tod": "frokost"
+       }
+      ]
+     },
+     {
+      "if": {
+       "tod": "frokost"
+      },
+      "prompt": "Ring eftermiddagsslaget",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "To slag — eftermiddagen tager over. Skriveren vender tilbage til bordet, og kalenderen åbnes, hvor den blev lagt."
+         ]
+        }
+       },
+       {
+        "fx": "bell",
+        "to": 160
+       },
+       {
+        "set_tod": "eftermiddag"
+       }
+      ]
+     },
+     {
+      "if": {
+       "tod": "eftermiddag"
+      },
+      "prompt": "Ring dagen i gang igen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Klokken kan slå dagen i ring: morgen igen. Ingen slag straffer — kalenderen venter, til folkene er tilbage."
+         ]
+        }
+       },
+       {
+        "fx": "bell",
+        "to": 160
+       },
+       {
+        "set_tod": "morgen"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kappen-paa-knagen",
+    "x": 240,
+    "label": "Regimentskappen på knagen",
+    "prompt": "Se på kappen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Knagen ved kasernegårdens mur: en regimentskappe, mørk med gul kant — lagt der til lån af den, der skal ind til skriveren.",
+        "Lånt, båret, lagt tilbage: det er kappens tre stadier. Skriveren kender dem alle."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "not_worn": "regimentskappen"
+      },
+      "prompt": "Tag regimentskappen på",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kappen over skuldrene: jacket, som skriveren kræver det. Nu tager han imod folk — og kalenderen er at læse."
+         ]
+        }
+       },
+       {
+        "give": "regimentskappen"
+       },
+       {
+        "wear": "regimentskappen"
+       }
+      ]
+     },
+     {
+      "if": {
+       "worn": "regimentskappen"
+      },
+      "prompt": "Hæng kappen tilbage på knagen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kappen af og på knagen igen — lagt tilbage, som lånet lød. Skriverens regler holder begge veje."
+         ]
+        }
+       },
+       {
+        "unwear": "regimentskappen"
+       },
+       {
+        "hand_over": {
+         "item": "regimentskappen",
+         "to": "vagtmanden",
+         "flag": "kappen-tilbage"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kronborg-silhuetten",
+    "x": 285,
+    "kind": "vista",
+    "label": "Kronborg i silhuet",
+    "prompt": "Se mod Kronborg",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kronborg ligger i horisonten som en lav sort streng over øresundet — tårnets dagsform afhænger af vejet.",
+        "Nekrologen placerer regimentet dér i 1807 — på papiret. Himmelbilledet her er scenografi; tjenesten står i nekrologen."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kasematmurene",
+    "x": 385,
+    "kind": "vista",
+    "label": "Kasematmurene mod nord",
+    "prompt": "Se på kasematmurene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kasematmurene tager ruset af øresundsvinden — soldaten føler dem i ryggen, når han står vagt.",
+        "Murene er scenografi; regimentets adresse står i kalenderen: hovedkvarter Helsingør. Byen er spillets illustration af den linje."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "skibene-paa-redten",
+    "x": 495,
+    "kind": "vista",
+    "label": "Skibene på redten",
+    "prompt": "Se på skibene på redten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skibene ligger på redten i vente-position — trafikken er øresundets ur, og den slår aldrig frokost.",
+        "Handel tælles i tønder og overgange; officerer i grader. Begge dele står i trykte kilder — kalenderen og klartegnerne."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "toemmerstakken",
+    "x": 605,
+    "kind": "ambience",
+    "label": "Tømmerstakken ved arnen",
+    "prompt": "Se på tømmerstakken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tømmerstakken ved arnen: kasernens vinter regnes i favne, ikke i grader.",
+        "Brænde rignes op som papirer: portion for portion. Regimentet fører regnskab i alt."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vandposten",
+    "x": 620,
+    "kind": "ambience",
+    "label": "Vandposten ved porten",
+    "prompt": "Se på vandposten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vandposten ved porteplænen: regimentets heste drikker efter tjeneste, ikke efter tørst.",
+        "Heste tælles ved trug; folk tælles i kalendere. Byen gemmer begge dele."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "knapfundet",
+    "x": 575,
+    "kind": "hidden",
+    "label": "En knap af regimentsmetal i græsset",
+    "prompt": "Se i græsset",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "I græsset ved redten: en knap af regimentsmetal, slået med kronen, ugravet af vejet og aldrig meldt.",
+        "Fund uden funktion: den tæller med og beviser ingenting. Knapper hører til jorden, indtil arkæologien siger andet."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "kalenderen",
     "x": 100,
     "label": "Kalenderen 1829",
@@ -13195,13 +14311,51 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "Kongelig Dansk Hof- og Stats-Calender for Aar 1829, «Land-Militair-Etaten»: Ove Samuel v. Gedde, major ved Kronens Regiment til Fods — hovedkvarter Helsingør.",
-        "Kalenderen registrerer også udnævnelsen: major og bataljonskommandør fra 1. august 1829. Rang og sted — det er det, en kalender kan bevise."
+        "Skriveren holder kalenderen under armen: «Jacket først — kalenderen siden.» Kappen hænger på knagen ved kasernegården: lånt, båret, lagt tilbage."
        ]
       }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "kalenderen-laest"
+      },
+      "prompt": "Læs kalenderens opslag igen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kongelig Dansk Hof- og Stats-Calender for Aar 1829, «Land-Militair-Etaten»: Ove Samuel v. Gedde, major ved Kronens Regiment til Fods — hovedkvarter Helsingør.",
+          "Rang og sted — det er det, en kalender kan bevise. Resten af livet bor i nekrologen og folketællingerne."
+         ]
+        }
+       }
+      ]
      },
      {
-      "note": "[DOKUMENTERET] Hof- og Stats-Calender 1829 (s. 233–234): major ved Kronens Regiment til Fods; major og bataljonskommandør fra 1.8.1829; hovedkvarter Helsingør (claim ove-samuel-gedde-cartography-lead)."
+      "if": {
+       "worn": "regimentskappen"
+      },
+      "prompt": "Læs Hof- og Stats-Calenderen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Med jacket tager skriveren imod: Kongelig Dansk Hof- og Stats-Calender for Aar 1829, «Land-Militair-Etaten» — Ove Samuel v. Gedde, major ved Kronens Regiment til Fods, hovedkvarter Helsingør.",
+          "Kalenderen registrerer også udnævnelsen: major og bataljonskommandør fra 1. august 1829. Rang og sted — det er det, en kalender kan bevise."
+         ]
+        }
+       },
+       {
+        "flag": "kalenderen-laest"
+       },
+       {
+        "note": "[DOKUMENTERET] Hof- og Stats-Calender 1829 (s. 233–234): major ved Kronens Regiment til Fods; major og bataljonskommandør fra 1.8.1829; hovedkvarter Helsingør (claim ove-samuel-gedde-cartography-lead)."
+       }
+      ]
      }
     ]
    },
@@ -13440,7 +14594,39 @@ window.SPOR_CHAPTERS = [
     "x": 520,
     "range": 14
    }
-  ]
+  ],
+  "clock": {
+   "tods": [
+    "morgen",
+    "frokost",
+    "eftermiddag"
+   ],
+   "start": "morgen"
+  },
+  "items": {
+   "regimentskappen": {
+    "name": "Regimentskappen",
+    "desc": [
+     "Kronens Regiment til Fods: mørk kappe med gul kant — regimentets farver bæres på skuldrene.",
+     "Tages på for at blive taget imod: skriveren fører kalenderen, men kun for folk med jacket."
+    ],
+    "found_at": "Kasernegården, fra knagen",
+    "wearable": true
+   }
+  },
+  "landmarks": [
+   "kronborg-silhuetten",
+   "kasematmurene",
+   "skibene-paa-redten"
+  ],
+  "hint": {
+   "nudge": [
+    "Skriveren tager ikke imod folk uden jacket — kappen lånes på knagen, og frokostslaget ringes på kasernegårdens klokke."
+   ],
+   "help": [
+    "Tag regimentskappen på (knagen), læs kalenderen, ring klokken gennem morgen, frokost og eftermiddag, og se skriverens bord i frokoststunden. Sortér karrieren og matcher brødrenes roller. Kappen lægges tilbage på knagen til sidst. En knap ligger i græsset ved redten — fund uden funktion."
+   ]
+  }
  },
  {
   "id": "ch21",
@@ -14014,7 +15200,8 @@ window.SPOR_CHAPTERS = [
   "intro": [
    "Fredrikstad, 1. februar 1801. Vinter i garnisonsbyen. På gården nr. 18 i tredje kvartal skal husstanden optælles — husbonden er general og interim kommandant, og protokollen skal vise hver stilling, hver civilstand, hver alder.",
    "Generalmajor Hans Christopher Gedde, 63 år, gift anden gang. Hans kone, Øllegaard Sophie Fischer, 49 år — gift første gang, for det er hendes første ægteskab og hans andet. To voksne børn i huset og fire tjenestefolk, der ikke hører til slægten.",
-   "Seks børn blev døbt i denne by 1778–1786. Tre af navnene står ikke i den gængse stamtavle. Tællingen skal vise, hvem der kan følges videre — og hvem der er forsvundet ud af papirerne."
+   "Seks børn blev døbt i denne by 1778–1786. Tre af navnene står ikke i den gængse stamtavle. Tællingen skal vise, hvem der kan følges videre — og hvem der er forsvundet ud af papirerne.",
+   "Tællemanden går sin runde, sluddet driver over vollene — og navne, der står stumme på papir, bliver til sprog, først når nogen læser dem op for huset."
   ],
   "epilogue": [
    "Huset er optalt: husbonden — «General major, commanderende ingenieur major og interim commandant» — hans kone, sønnen, premierløjtnant ved det søndenfjeldske regiment, og datteren, 18 år.",
@@ -14037,7 +15224,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Anden vielse 15.12.1789 i Fredrikstad (Histreg pv00000002801218): brud frøken Øllegaard Fischer, partner Hans Christopher von Gedde. Harbou trykker februar, Anker/DBL december — udtrækket afgør det til fordel for december, indtil selve vielseslinjen er læst. DBL: Øllegaard Sophie Fischer født 5.8.1752 i Ullensaker, død 9.12.1821 i København (Garnisons); en norsk officersbiografi skriver 5.8.1753; tællingens alder 49 passer med ca. 1752. Ullensaker-dåben er ikke læst (claim fredrikstad-1789-gedde-fischer-vielse).",
    "[DOKUMENTERET] To Fischer-søstre var de to hustruer — ikke samme person: Frederikke Christiane Fischer (døbt Toten 4.11.1745, død 28.2.1787) var første hustru (gift 1776 ifølge DBL); Øllegaard Sophie Fischer var anden hustru 1789. Nekrologen 1843 nævner Frederikke som Ove Samuels moder, og NVE-rapport 32 (2014) siger det samme om Frederik Christopher — Øllegaard er ikke deres moder (claim gedde-fischer-two-wives-parentage).",
    "[FORTOLKNING] DBL gør den første hustru til datter af Nicolai Daniel Fischer og Øllegaard Sophie Gedde (død 1793); Tønsberg-skiftet 1790 (transkription; protokol 4b s. 528b ikke læst som billede — kapitel 19's åbne punkt) gør bedstemoderen til født Gedde/Giedde. Skifteindeks 1790/1793 (SKRG 0702/0705) nævner Øllegaard Sophie Fischer som arving i Fredrikstad; forældrene navngives ikke i det udtræk. «Kusine»-koblingen indsættes ikke, før Toten-dåben og bedstemoderens egne forældre er læst.",
-   "[DOKUMENTERET] Manglende kilder: linjeafskrifter af de fem søskendedåb og af begravelsen 1787; Glemmen sogns bog 1771–1803 er ikke gennemsøgt; begravelse af Benedicte Christiana og Christian Carl i Fredrikstad eller Glemmen 1782–1801 er ikke fundet; Øllegaard Sophie Elisabeths skæbne efter 1801 er ukendt."
+   "[DOKUMENTERET] Manglende kilder: linjeafskrifter af de fem søskendedåb og af begravelsen 1787; Glemmen sogns bog 1771–1803 er ikke gennemsøgt; begravelse af Benedicte Christiana og Christian Carl i Fredrikstad eller Glemmen 1782–1801 er ikke fundet; Øllegaard Sophie Elisabeths skæbne efter 1801 er ukendt.",
+   "[FORTOLKNING] Scenen er sat som spil: tællemandens runde og middagsslaget fra vagtposten, sluddrivet, lånet af skrivekistens nøgle (kopieret linje overgivet Øllegaard Sophie Elisabeth), nabokonen og kirkebetjenten, gaasen og tin-soldaten er scenesat gameplay-furniture — ikke dokumenterede hændelser i Fredrikstad 1801. Tællemandens middagsfravær er fortalt, ikke simuleret; oplæsningen er spillets udgave af at læse primærkilde. Alle dokumenterede fakta (tællingen 1.2.1801, de seks dåb, fraværsvurderingerne, datoerne og vielsen) er uforandrede."
   ],
   "npcs": [
    {
@@ -14060,6 +15248,21 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Aldrene? Som folketællingsaldre ofte er: afrundede. Datteren står som 18 — hendes dåb siger januar 1784. Ét år ved siden af. Det er protokol, ikke fejl.",
      "Og de fraværende? En tælling kan kun sige, hvem der stod her. Hvorfor nogen mangler, skal kilderne udenfor huset fortælle."
+    ],
+    "chatter": [
+     "Runden er herskabet: gården nr. 18 først, protokollen tørres ved pejsen, når sluddet tætner.",
+     "Civilstand tælles med — «gift anden gang», «gift første gang». En tælling tæller ting, stamtavler glemmer."
+    ],
+    "react": [
+     {
+      "if": {
+       "tod": "middag"
+      },
+      "repeat": true,
+      "lines": [
+       "Tællemanden slår kappen tættere om halsen: «Middagsslaget — sluddet driver nu i vandret. Protokollen tørres inde; husstanden læses videre, når vejet slipper.»"
+      ]
+     }
     ],
     "routine": [
      {
@@ -14101,6 +15304,10 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Sønnen står i protokollen: Nicolay Wilhelm, 22, premierløjtnant ved det søndenfjeldske regiment. Datteren også: Øllegaard Sophie Elisabeth, 18.",
      "De andre? Tællingen kan kun optælle det, der står i gården. Resten venter på kirkebøger og andre protokoller — ikke på stamtavlers regnestykker."
+    ],
+    "chatter": [
+     "Folketællinger optæller husstanden én dag i året — kirkebøgerne optæller den hele året. Begge dele er kilder; ingen af dem er slægtstavler.",
+     "«Interim commandant»: stillingen står der, præcis sådan. En tælling tæller titler, som stamtavler glemmer."
     ],
     "routine": [
      {
@@ -14144,6 +15351,59 @@ window.SPOR_CHAPTERS = [
      "Min søster var hans første hustru. To søstre, to ægteskaber — det står i kilderne. Det gør os ikke til én person.",
      "Skifteindeksene fra 1790 og 1793 nævner mig som arving her i Fredrikstad. Mine forældre står ikke i det udtræk. Det venter på et læst skifte."
     ],
+    "chatter": [
+     "Skrivekisten er husets hukommelse — låst, ikke fordi den gemmer hemmeligheder, men fordi den gemmer papirer.",
+     "Sluddet går ind ad vinduerne her i februar. Nøglen er jern; papir er skrøbeligere end jern."
+    ],
+    "react": [
+     {
+      "if": {
+       "noflag": "noeglen-i-lommen"
+      },
+      "repeat": true,
+      "lines": [
+       "Øllegaard Fischer finder nøglen i klæderingen: «Kisten står på gaardspladsen under overdækket. Åbn den, kopiér hvad der skal til, og læg nøglen tilbage, hvor den kommer fra.»",
+       "Min mand skriver; jeg husker. De seks navne kender jeg udad — men kopieringen sker med blyant, ikke med hukommelse."
+      ],
+      "actions": [
+       {
+        "give": "laagenoeglen"
+       },
+       {
+        "flag": "noeglen-i-lommen"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "kisten-laest",
+       "has": "laagenoeglen"
+      },
+      "lines": [
+       "Nøglen vender tilbage til klæderingen: «Godt skift — papirer beholdes, nøgler returneres. Sådan holder husstanden regnskab med sig selv.»"
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "laagenoeglen",
+         "to": "oellegaard-fischer"
+        }
+       }
+      ]
+     }
+    ],
+    "hear": {
+     "on_noise": "baptismer-hoejt",
+     "lines": [
+      "Øllegaard Fischer tæller navnene på sine fingre, som de siger over gaardspladsen: «Fem har jeg set denne dag. Den sjette — Benedicte — ingen har set i dette hus.»",
+      "«Læs dem op igen, når du når til fraværerne. Navne, der læses højt, huskes af flere end den, der skriver dem.»"
+     ],
+     "actions": [
+      {
+       "flag": "baptismer-laest-hoejt"
+      }
+     ]
+    },
     "routine": [
      {
       "wait": 5
@@ -14185,6 +15445,43 @@ window.SPOR_CHAPTERS = [
      "Efter denne dag kender ingen kilde mig endnu. Min skæbne efter tællingen er et tomt felt — ikke en fejl, et felt.",
      "Benedicte? Hun skulle have stået her ved min side. Det er det skarpeste spor, huset har givet forskningen."
     ],
+    "chatter": [
+     "Papirer holder, hvis hænderne er tørre. Sluddet her i februar er papirets værste fjendestand.",
+     "Benedicte — hendes navn lærte jeg, før jeg kunne læse. Nu står det kun i udtrækket og i nogenlunde samme rækkefølge."
+    ],
+    "react": [
+     {
+      "if": {
+       "has": "daabsudtraekket"
+      },
+      "lines": [
+       "Øllegaard Sophie Elisabeth folder udklippet ind i sit lommetørklæde: «Seks navne, som jeg nu bærer med mig. Christian Carl og Benedicte — hvor de blev af, siger ingen linje endnu.»",
+       "«Et udklip er ikke et bevis — det er en påmindelse. Påmindelser holder slægten vågen.»"
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "daabsudtraekket",
+         "to": "oellegaard-elisabeth",
+         "flag": "linjen-i-husstanden"
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "linjen-i-husstanden"
+      },
+      "lines": [
+       "Øllegaard Sophie Elisabeth nikker mod ministerialbogens retning: «Kopien bor nu i husstanden, originalen i bogen. Begge dele siger de samme seks navne — og begge tavse om de to.»"
+      ],
+      "actions": [
+       {
+        "note": "[FORTOLKNING] Udklippet af dåbsudtrækket er scenesat spil; de seks dåbslinjer står i ministerialbogen (Histreg + udtræk). Christian Carls og Benedictes skæbne forbliver uafklaret."
+       }
+      ]
+     }
+    ],
     "routine": [
      {
       "wait": 4
@@ -14203,6 +15500,40 @@ window.SPOR_CHAPTERS = [
      {
       "wait": 3
      }
+    ]
+   },
+   {
+    "id": "nabokonen",
+    "base": "woman",
+    "name": "Nabokonen fra gården nr. 17",
+    "x": 480,
+    "look": {
+     "hair": "#4a3a2a",
+     "cloth": "#6a5a4a",
+     "accent": "#d8c8a8",
+     "boot": "#3a2c22",
+     "skin": "#e0ab88"
+    },
+    "bark": [
+     "Tællemanden tæller nr. 18 først — generalens husstand optælles, før garnisonens spisehus ryger.",
+     "Vi i nr. 17 tælles til sidst. Rækkefølgen er i sagens natur: huse tælles ét ad gangen."
+    ]
+   },
+   {
+    "id": "kirkebetjenten",
+    "base": "man",
+    "name": "Kirkebetjenten med krogene",
+    "x": 180,
+    "look": {
+     "hair": "#3a322c",
+     "cloth": "#4a4438",
+     "accent": "#8a7a5a",
+     "boot": "#2a2622",
+     "skin": "#dcab8a"
+    },
+    "bark": [
+     "Ministerialbogen holder tør februar — jeg bærer krogene, præsten bærer blyanten.",
+     "Dåbslinjer læses bedst højt: navnene finder deres egen vægt, når de siger i luften."
     ]
    }
   ],
@@ -14230,6 +15561,329 @@ window.SPOR_CHAPTERS = [
    }
   ],
   "hotspots": [
+   {
+    "id": "broenden",
+    "x": 45,
+    "kind": "ambience",
+    "label": "Brønden ved portkanten",
+    "prompt": "Se i brønden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Brønden ved portkanten: isslag i randen, vand i midten — husstandens drik tælles ikke i protokollen.",
+        "Brønden og kirkebogen har ét til fælles: begge gemmer det, husstanden drikker og døber, uden at spørge stamtavler."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "tinsoldaten",
+    "x": 95,
+    "kind": "hidden",
+    "label": "En tin-soldat i brøndkanten",
+    "prompt": "Se i brøndkanten",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "I brøndkanten: en tin-soldat, støbt groft, hel endnu. Nogen her i kvarteret har mistet sin garnison.",
+        "Fund uden funktion: han tæller med og kommanderer ingenting. Soldater af tin venter på deres regiment — ligesom spor venter på kilder."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "taellemandens-runde",
+    "x": 165,
+    "kind": "ambience",
+    "label": "Tællemandens runde",
+    "prompt": "Se tællemandens runde",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tællemandens runde er læsbar: fra protokollen ned ad gaardspladsen, tilbage med protokollen tørret mod kappen.",
+        "Følg ham et stykke: ruten tælles i samme orden som husstanden — husbonden først, så kone, børn, tjenestefolk."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "present": "taellemanden"
+      },
+      "prompt": "Gå et stykke af runden med ham",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Et stykke af runden, side om side: gården nr. 18, tellingskrets 002, tredje kvartal — ruten er arkivets adresse, læst i gangart.",
+          "«Før arkivet, siden huset»: runden og ruten er samme ordning — én gang til fods, én gang til bords."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "olaesningen",
+    "x": 195,
+    "label": "Navnene læst op",
+    "prompt": "Se på oplæsningen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Navnene på seks dåb er kun blæk, til nogen siger dem i luften — literacy i 1801 er en social øvelse.",
+        "Kirkebetjenten bærer krogene; husfruen bærer hukommelsen. Læs dem op mod huset — højt."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "noflag": "baptismer-laest-hoejt"
+      },
+      "prompt": "Læs de seks dåb op",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Ove Samuel. Necolai Wilhelm. Friderich Christopher. Christian Carl. Øllegaard Sophia Elisabet. Benedicte Christiana.",
+          "Seks navne, i luften over gaardspladsen — og ved forkælelset står husfruen og tæller med på fingrene."
+         ]
+        }
+       },
+       {
+        "noise": {
+         "id": "baptismer-hoejt",
+         "at": 430
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "baptismer-laest-hoejt"
+      },
+      "prompt": "Læs navnene op igen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Navnene siger igen — gaasen hører dem, naboerne hører dem, husstanden husker dem.",
+          "Én læsning er linjerne; flere læsninger er slægtens erindring. Fraværerne venter nu på at blive vejet."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "skrivekisten",
+    "x": 275,
+    "label": "Skrivekisten på gaardspladsen",
+    "prompt": "Se på skrivekisten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Skrivekisten på gaardspladsen under overdækket: lås i jern, papirer i tørhold — husets hukommelse står i kistens sprog.",
+        "Lågen er låst med nøgle; nøglen båres af husfruen. Børnene får se, hvad der kopieres — slægtens papir er husstandens papir."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "has": "laagenoeglen",
+       "flag": "kisten-laest"
+      },
+      "prompt": "Se i skrivekisten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kisten er læst, kopien er væk — overgivet til den, den er skrevet til. Nøglen vender tilbage til klæderingen til sidst."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "laagenoeglen"
+      },
+      "prompt": "Åbn skrivekisten og kopiér linjerne",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Nøglen vender, lågen giver slip: udtrækkets linjer ligger i hæfte — de seks dåb 1778–1786, afskrevet med husets blyant.",
+          "Jeg kopiér navnerækken over på et løsblad — kopiering er husstandens deling: én holder originalen, én holder afskriften."
+         ]
+        }
+       },
+       {
+        "give": "daabsudtraekket"
+       },
+       {
+        "flag": "kisten-laest"
+       }
+      ]
+     },
+     {
+      "if": {
+       "noflag": "noeglen-i-lommen"
+      },
+      "prompt": "Se på skrivekisten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Lågen rører ikke på sig — nøglen bor i Øllegaard Fischers klædering. Lån sker med ord i dette hus: gå til hende og spørg."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vagtposten",
+    "x": 395,
+    "label": "Vagtposten ved garnisonsporten",
+    "prompt": "Se på vagtposten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vagtposten ved garnisonsporten: bajonetten på skrå, klokken i postens side. Fredrikstads dag deles i morgen og middag — vagten slår.",
+        "Slud i februar er garnisonens mest vedholdende vagt. Klokken slår, når middagen kalder — aldrig før, aldrig straffende."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "tod": "morgen"
+      },
+      "prompt": "Vent på middagsslaget",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Middagsslaget fra vagtposten — klokken tæller dagens midte, og sluddet tætner over vollene.",
+          "Tællemanden slår kappen tættere om sig: protokollen vinder ikke på vejr; husstanden gør det heller ikke. Men runden gør."
+         ]
+        }
+       },
+       {
+        "fx": "bell",
+        "to": 395
+       },
+       {
+        "set_tod": "middag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vollene-mod-oest",
+    "x": 505,
+    "kind": "vista",
+    "label": "Vollene mod øst",
+    "prompt": "Se på vollene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Vollene mod øst: glacis og palisader i vinterskinnet — fæstningen, der gør Fredrikstad til garnison.",
+        "Fæstningen tælles af ingeniører; husstanden af tællemanden. To regnskaber, samme dag."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kirkespiret-over-byen",
+    "x": 575,
+    "kind": "vista",
+    "label": "Kirkespiret over byen",
+    "prompt": "Se op mod kirkespiret",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kirkespiret over byen: ministerialbogens hus — dåbene, begravelserne, vielserne står alle under det spir.",
+        "Tællingen siger, hvem der stod i huset 1. februar 1801. Spirret siger, hvem der blev født, gift og jordfæstet. Kilderne supplerer; de erstatter ikke hinanden."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "elven-med-overfartet",
+    "x": 600,
+    "kind": "vista",
+    "label": "Elven med overfartet",
+    "prompt": "Se mod elven",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Elven med overfartet: iskanter driver langs broerne, og færgemanden holder landgang, til sluddet slipper.",
+        "Elven deler kvartaler, som protokollen deler husstande — i bosted, med nummer og præcist mål."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "gaasen",
+    "x": 635,
+    "kind": "ambience",
+    "label": "Gaasen på gaardspladsen",
+    "prompt": "Se på gaasen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gaasen på gaardspladsen: hvæsner mod tællemanden, rygger mod nabokonen, og tager imod korn fra enhver, der byder.",
+        "Gæs tælles med i husstanden, når de gør — men slægten er en anden opgave. Det gælder både for gæs og tjenestefolk."
+       ]
+      }
+     }
+    ]
+   },
    {
     "id": "protokollen",
     "x": 110,
@@ -14285,14 +15939,33 @@ window.SPOR_CHAPTERS = [
       "say": {
        "who": "Johannes",
        "lines": [
-        "Hvem manglede i huset, og hvad betyder det? Frederik Christopher på 19–20 var konfirmeret 1795 og sekondløjtnant 1796 — hans fravær er ventet.",
-        "Ove Samuel på 22? «Ove Gedde», 24, premierløjtnant, står i Fredrikstens-tællingen samme år — men koblingen er en arbejdshypotese.",
-        "Benedicte på 14–15 er det skarpe spor: en datter på den alder burde stå i huset, når søsteren på 17–18 gør det. Christian Carl på 18 kan være kadet — et svagere spor."
+        "Fraværerne venter på deres vægt — men navnene er kun blæk på papir, til de er læst op for huset.",
+        "Kirkebetjenten siger det hele dagen: dåbslinjer læses bedst højt. Læs de seks navne op fra oplæsningen — Øllegaard Fischer hører dem fra forkælelset."
        ]
       }
-     },
+     }
+    ],
+    "when": [
      {
-      "puzzle": "fravaerendene"
+      "if": {
+       "flag": "baptismer-laest-hoejt"
+      },
+      "prompt": "Match de fraværendes spor",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Hvem manglede i huset, og hvad betyder det? Frederik Christopher på 19–20 var konfirmeret 1795 og sekondløjtnant 1796 — hans fravær er ventet.",
+          "Ove Samuel på 22? «Ove Gedde», 24, premierløjtnant, står i Fredrikstens-tællingen samme år — men koblingen er en arbejdshypotese.",
+          "Benedicte på 14–15 er det skarpe spor: en datter på den alder burde stå i huset, når søsteren på 17–18 gør det. Christian Carl på 18 kan være kadet — et svagere spor."
+         ]
+        }
+       },
+       {
+        "puzzle": "fravaerendene"
+       }
+      ]
      }
     ]
    },
@@ -14592,8 +16265,70 @@ window.SPOR_CHAPTERS = [
     "type": "cat",
     "x": 260,
     "range": 14
+   },
+   {
+    "type": "goose",
+    "x": 600,
+    "range": 18
    }
-  ]
+  ],
+  "clock": {
+   "tods": [
+    "morgen",
+    "middag"
+   ],
+   "start": "morgen"
+  },
+  "weather": {
+   "states": [
+    "slud",
+    "klart"
+   ],
+   "start": "slud",
+   "styles": {
+    "slud": {
+     "kind": "rain",
+     "color": "rgba(120,132,150,0.14)"
+    }
+   }
+  },
+  "items": {
+   "laagenoeglen": {
+    "name": "Nøglen til skrivekisten",
+    "desc": [
+     "Lågenøgle i jern, båret på klæderingen — skrivekistens eneste lås i huset.",
+     "Lånt af Øllegaard Sophie Fischer med én betingelse: kisten åbnes, og nøglen vender tilbage."
+    ],
+    "found_at": "Øllegaard Fischer, fra sin klædering"
+   },
+   "daabsudtraekket": {
+    "name": "Udklippet af dåbsudtrækket",
+    "desc": [
+     "En afskrift af de seks dåbslinjer 1778–1786 — kopieret med husets blyant fra udtrækkets hæfte.",
+     "Skal til Øllegaard Sophie Elisabeth: den ene af navnene, der kan følges videre, får linjerne at holde."
+    ],
+    "found_at": "Skrivekisten på gaardspladsen",
+    "give_only_to": {
+     "npc": "oellegaard-elisabeth",
+     "lines": [
+      "Udklippet er kopieret til hende, der står i huset — Øllegaard Sophie Elisabeth. Andre hænder får høre navnene, ikke holde dem."
+     ]
+    }
+   }
+  },
+  "landmarks": [
+   "vollene-mod-oest",
+   "kirkespiret-over-byen",
+   "elven-med-overfartet"
+  ],
+  "hint": {
+   "nudge": [
+    "Navne på papir lyder først, når de læses op — kirkebetjenten siger det, og Øllegaard Fischer hører det fra forkælelset. Og slud tætter: vagtposten slår middag, når du venter."
+   ],
+   "help": [
+    "Læs de seks dåb op ved oplæsningen (Øllegaard Fischer hører dem), lån skrivekistens nøgle af hende, kopiér udtrækket og giv det til Øllegaard Sophie Elisabeth. Gå et stykke af tællemandens runde, ring middagsslaget ved vagtposten — og match til sidst fraværerne og tællemandens rute. En tin-soldat ligger i brøndkanten: fund uden funktion."
+   ]
+  }
  },
  {
   "id": "ch23",
@@ -14607,7 +16342,8 @@ window.SPOR_CHAPTERS = [
   "intro": [
    "Herlufmagle, Sydsjælland. Viborggaard ligger med avlsladen ned mod marken. Gården bestyres — og ejes til sidst — af en jurist, der blev født på Fredensborg som søn af kaptajnen ved Kronens Regiment.",
    "Ove Frederik Christopher Gedde: født 27. juni 1808, student 1827, cand.jur. 1833, tiendekommissær i Vordingborg distrikt 1845, formand for nordre tiendekommission 1854. Danske Jurister 1736–1936 skriver forløbet — og slutter 13. oktober 1864 «paa Oringe».",
-   "Oringe er stedet, hvor Østifternes Sindssygeanstalt åbnede i 1858. Men kilden siger kun «paa Oringe». Grænsen mellem sted og indlæggelse er kapitlets skarpeste linje — og den skal holdes."
+   "Oringe er stedet, hvor Østifternes Sindssygeanstalt åbnede i 1858. Men kilden siger kun «paa Oringe». Grænsen mellem sted og indlæggelse er kapitlets skarpeste linje — og den skal holdes.",
+   "Tiendekommissionen tager ikke imod sager uden attest — fødselsognets linje først. Og gården holder sit eget småsamfund: to fæstere bytter, hvad den ene har og den anden trænger."
   ],
   "epilogue": [
    "Karrieren står nu i orden: student (privat) 1827 — cand.jur. 30. oktober 1833 — tiendekommissær 1845 — formand 1854 — Viborggaard, bestyrer og siden ejer. Hver linje med årstal, fra én trykt side.",
@@ -14628,7 +16364,8 @@ window.SPOR_CHAPTERS = [
    "[FORTOLKNING] Oringe-forbeholdet: Oringe var stedet for Østifternes Sindssygeanstalt, som åbnede i 1858 (Psykiatrihistorisk Museum Oringe). Kilden siger kun «paa Oringe». Den siger ikke, at han var patient — og det skal ikke skrives som et faktum, før en begravelsesindførsel eller en patientprotokol er set (claim ove-frederik-christopher-gedde-1864-oringe).",
    "[DOKUMENTERET] Overgangen fra «Bestyrer» til «Ejer» af Viborggaard er ikke dateret. Personposten siger fortsat, at han bestyrede gården for mosteren 1840–50.",
    "[DOKUMENTERET] Manglende kilder: begravelsen i Vordingborg Landsogns kirkebog, oktober 1864, og en eventuel dødsattest; Charlottes dåb i Garnisons Kirke, marts 1815; Charlottes begravelse i Herlufmagle, januar 1893; Magnus Cornelius Møllers levetid og stilling i Hof- og Statscalenderen. Det tidligere hint på myerichsen.net (dødsdatoen) er nu afløst af håndbogsopslaget selv.",
-   "[DOKUMENTERET] Næste trin (forskningsnotens egen liste): 1) Vordingborg Landsogn, ministerialbog, døde mænd 1864 (Arkivalieronline); 2) Garnisons sogn, fødte/døbte 1815 omkring 12. marts; 3) Herlufmagle, døde kvinder 1893; 4) Østifternes Sindssygeanstalts indlæggelsesprotokol (Rigsarkivet) — kun hvis begravelsen peger på anstalten."
+   "[DOKUMENTERET] Næste trin (forskningsnotens egen liste): 1) Vordingborg Landsogn, ministerialbog, døde mænd 1864 (Arkivalieronline); 2) Garnisons sogn, fødte/døbte 1815 omkring 12. marts; 3) Herlufmagle, døde kvinder 1893; 4) Østifternes Sindssygeanstalts indlæggelsesprotokol (Rigsarkivet) — kun hvis begravelsen peger på anstalten.",
+   "[FORTOLKNING] Scenen er sat som spil: tiendekommissionens bord på gården (attestlinjen først), fæsternes nøgle-for-sten-bytte, postvognens kusk, opslaget i Danske Jurister som tre blikke og tin-koppen er scenesat gameplay-furniture — ikke dokumenterede hændelser. Kommissionsprotokoller, skifter og skøder venter i arkiverne. Alle dokumenterede fakta (fødslen, karrieren, Charlotte, Oringe-forbeholdet) er uforandrede."
   ],
   "npcs": [
    {
@@ -14651,6 +16388,10 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Håndbogen slutter 13. oktober 1864, «paa Oringe». Den skriver stedet — ikke mere.",
      "Og stedet er kendt: der åbnede en sindssygeanstalt i 1858. Men en stedsangivelse er ikke en diagnose. Begravelsesindførslen afgør, hvad Oringe betyder — eller også gør den ikke."
+    ],
+    "chatter": [
+     "Tiende er kornets tiende del på papir — kommissionerne fører protokoller; juristen læser dem med cand.jur.-øjne.",
+     "Bestyrer før ejer: overgangen uden årstal er opslagets mest pacificerede linje. Skøderne venter."
     ],
     "routine": [
      {
@@ -14693,6 +16434,10 @@ window.SPOR_CHAPTERS = [
      "«Sandsynlig» er ikke et svar — det er en ventestilling. Én dåbslinje i Garnisons sogn vil gøre mere end tre trykte sider.",
      "Gården? Bestyrer først, ejer siden — men overgangen står uden årstal. Skøderne venter."
     ],
+    "chatter": [
+     "Herlufmagle kirke har min begravelse i januar 1893 — linjen venter stadig, som min dåb i Garnisons venter.",
+     "Fæsterne på loddene regner med gården mere end vi: tiende og fæste er deres årstid."
+    ],
     "routine": [
      {
       "wait": 5
@@ -14733,6 +16478,22 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Én side, et helt liv — Danske Jurister er et fint kort. Men kortet skal tolkes på jorden: kirkebøgerne er jorden her."
     ],
+    "chatter": [
+     "Tiendekommissioner fører to protokoller: sager og indberetninger. Kommissæren fra 1845 og formanden fra 1854 står i begge.",
+     "En attest fra fødselsognet er sagens første linje — uden den er bordet kun et bord."
+    ],
+    "react": [
+     {
+      "if": {
+       "noflag": "fredensborg-attesten"
+      },
+      "repeat": true,
+      "lines": [
+       "Skriveren skubber bordet en tredjedel til: «Tiendekommissionen tager ikke imod sager uden attest fra fødselsognet. Fredensborg først — hjemmedåben indført 24. juli 1808 er linjen, der åbner bordet.»",
+       "«Attesten er ikke formalia: den siger, hvem sagen handler om — født hvor og hvornår. Fødselslinjen først, embedslinjerne siden.»"
+      ]
+     }
+    ],
     "routine": [
      {
       "wait": 3
@@ -14750,6 +16511,124 @@ window.SPOR_CHAPTERS = [
      },
      {
       "wait": 2
+     }
+    ]
+   },
+   {
+    "id": "kusken",
+    "base": "man",
+    "name": "Kusken fra postvognen",
+    "x": 590,
+    "look": {
+     "hair": "#3a2c22",
+     "cloth": "#5e5648",
+     "accent": "#e0d2b0",
+     "boot": "#2a2622",
+     "skin": "#dcae8c"
+    },
+    "bark": [
+     "Fredensborg — Vordingborg — Herlufmagle: postvognen kører alle tre stop, men papirerne bytter ikke sogn undervejs.",
+     "Posten kommer hver uge; arkivsvaret tager længere. Hesten slår alle protokoller på tålmodighed."
+    ]
+   },
+   {
+    "id": "faestebonden",
+    "base": "man",
+    "name": "Fæstebonden på lod 3",
+    "x": 150,
+    "look": {
+     "hair": "#1c1a18",
+     "cloth": "#5e6156",
+     "accent": "#c9b98a",
+     "boot": "#2a2622",
+     "skin": "#b98a68"
+    },
+    "bark": [
+     "Tiende af kornet, fæste af jorden — vi regner begge dele i småruter, når kommissæren kommer.",
+     "Nøglen til tørveskuret ligger hos mig, til enken skal hente tørv. Stenene på klikken holder loddene adskilt — mest."
+    ],
+    "react": [
+     {
+      "if": {
+       "has": "graensestenen"
+      },
+      "lines": [
+       "Fæstebonden vejer stenen i hånden og sætter den tilbage i klikken: «Fra enkens side — frost løfter dem; mennesker lægger dem tilbage. Det er hele fæstets ret.»",
+       "«Byttet er byttet værd: nøgle mod sten. Arkiverne gemmer ruterne, ikke skavanken.»"
+      ],
+      "actions": [
+       {
+        "hand_over": {
+         "item": "graensestenen",
+         "to": "faestebonden",
+         "flag": "stenen-sat-tilbage",
+         "note": "[FORTOLKNING] Nøgle-for-sten-byttet mellem fæsterne er scenesat spil; tiendekommissionens sager og fæstevæsenet venter i arkiverne."
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "noflag": "noeglen-i-lommen"
+      },
+      "repeat": true,
+      "lines": [
+       "Fæstebonden finder dørnøglen under klædebindet: «Tørveskuret står åbent for enken — tag nøglen, så hun slipper for slæbet. Og ser du sten på klikken, der er rykket: bonden sætter dem tilbage.»"
+      ],
+      "actions": [
+       {
+        "give": "noeglen-til-torveskuret"
+       },
+       {
+        "flag": "noeglen-i-lommen"
+       }
+      ]
+     }
+    ],
+    "routine": [
+     {
+      "wait": 4
+     },
+     {
+      "walk": 170
+     },
+     {
+      "anim": "work",
+      "t": 3,
+      "face": -1
+     },
+     {
+      "walk": 150
+     },
+     {
+      "wait": 2
+     }
+    ]
+   },
+   {
+    "id": "enken",
+    "base": "woman",
+    "name": "Enken på den anden side af klikken",
+    "x": 470,
+    "look": {
+     "hair": "#6a4a2a",
+     "cloth": "#5a4a5a",
+     "accent": "#c8b898",
+     "boot": "#3a2c22",
+     "skin": "#e8b088"
+    },
+    "bark": [
+     "Tørve-sliddet er mit; skuret er fæstebondens. Nøglen regulerer begge dele.",
+     "Grændsestenene rykker i frost. Vi henter og lægger tilbage — klikken er også en protokol."
+    ],
+    "react": [
+     {
+      "if": {
+       "flag": "stenen-sat-tilbage"
+      },
+      "lines": [
+       "Enken nikker over klikken: «Stenen tilbage, tørven i gang. Byttet holder loddene i god ro — og tiendemanden udenom slagsmål.»"
+      ]
      }
     ]
    }
@@ -14783,6 +16662,242 @@ window.SPOR_CHAPTERS = [
   ],
   "hotspots": [
    {
+    "id": "tiendekommissionens-bord",
+    "x": 60,
+    "label": "Tiendekommissionens bord",
+    "prompt": "Se på kommissionsbordet",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tiendekommissionens bord: sagsmapper i søjle, indberetninger i bunker — og en skriver, der sorterer efter attest.",
+        "Sager uden attest fra fødselsognet vender tilbage. Bordet er kommissionens front: fødselslinjen først."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "fredensborg-attesten",
+       "noflag": "sagen-optaget"
+      },
+      "prompt": "Læg attesten frem",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Attestlinjen fra Fredensborg glider over bordet: født 27.6.1808, hjemmedåben indført 24.7.1808, forældrene Giedde og Kleist i kirkebogens stavning.",
+          "Skriveren nikker og lægger sagen op: tiendekommissær 1845, formand 1854 — og protokollerne, der venter i landsarkivet, når spørgeren er reel."
+         ]
+        }
+       },
+       {
+        "flag": "sagen-optaget"
+       },
+       {
+        "note": "[DOKUMENTERET] Karriereprotokollerne (tiendekommissær 1845, formand 1854) er dokumenteret i Danske Jurister bind II, s. 13; kommissionsarkiverne selv (landsarkiv/Rigsarkivet) er ikke gennemgået i den læste forskning."
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "sagen-optaget"
+      },
+      "prompt": "Se på sagen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Sagen ligger åben: attest, embedslinjer, kommissionsmøder. Papirerne beviser embede og årstal — hvor manden boede i sit sidste år, beviser de ikke."
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "opslaget",
+    "x": 245,
+    "label": "Opslaget i Danske Jurister",
+    "prompt": "Slå opslaget op",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Opslaget er læst i tre blikke — ramme, linjer, forbehold. Danske Jurister bærer det hele; sognets bøger bekræfter det, linje for linje."
+       ]
+      }
+     }
+    ],
+    "look_stages": [
+     [
+      "Bindet åbner ved trykt s. 13: «Gedde, Ove Frederik Christopher, f. 27. Juni 1808 i Fredensborg, d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)».",
+      "Én håndbogslinje bærer hele rammen: født, død, sted."
+     ],
+     [
+      "Forældrelinjen: «Kaptajn, senere Oberst Ove Samuel G. og Frederikke Louise Dorothea Kleist» — kaptajnen fra kapitlerne bag os, slægtslinjen fra kapitel ni og tyve.",
+      "Karrierelinjerne: student (privat) 1827, cand.jur. 30.10.1833, tiendekommissær 19.2.1845, formand 19.4.1854, «Bestyrer, senere Ejer af Viborggaard»."
+     ],
+     [
+      "Og den sidste linje — «paa Oringe» — er opslagets tyngste og letteste på én gang: et sted, ikke en diagnose.",
+      "Håndbogen siger, hvad den siger. Begravelsesindførslen afgør, hvad Oringe betyder — eller også ikke. Fundet tæller med: opslaget er nu læst i tre blikke."
+     ]
+    ]
+   },
+   {
+    "id": "torveskuret",
+    "x": 300,
+    "label": "Tørveskuret på klikken",
+    "prompt": "Se på tørveskuret",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Tørveskuret på klikkens anden side: tørv i lag, fugt i taget, dør med jernlås.",
+        "Skuret tjener enken — nøglen bor hos fæstebonden på lod 3, til sliddet kalder."
+       ]
+      }
+     }
+    ],
+    "when": [
+     {
+      "if": {
+       "flag": "stenen-sat-tilbage"
+      },
+      "prompt": "Se i tørveskuret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skuret står åbent i dag — tørv i lag, sten tilbage på klikken. Byttet er byttet."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "has": "noeglen-til-torveskuret"
+      },
+      "prompt": "Åbn tørveskuret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Nøglen knirkende, lågen ombord: i skuret ligger tørv i lag — og i dørkarmen, en randsten fra klikken, frost-løftet.",
+          "Stenene mellem loddene er fæstets sprog. Jeg samler den op — den skal sættes tilbage fra den rigtige side."
+         ]
+        }
+       },
+       {
+        "give": "graensestenen"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "avlsladen",
+    "x": 385,
+    "kind": "vista",
+    "label": "Avlsladen ved Viborggaard",
+    "prompt": "Se på avlsladen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Avlsladen står med straa ned mod marken — bestyrerens gård fra opslaget, tegnet som spillets eneste bygning.",
+        "Gården er dokumenteret i en linje: «Bestyrer, senere Ejer». Ladens strå tæller ikke årstal; skøderne gør — når de er fundet."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "klikken-med-stenene",
+    "x": 505,
+    "kind": "vista",
+    "label": "Klikken med grændsestenene",
+    "prompt": "Se på klikken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Klikken mellem loddene: grøften er natur, stenene er protokol — fæstets egen grænseliste, skrevet i sten.",
+        "Frost løfter stenene hver vinter; mennesker lægger dem tilbage. Arkiverne gemmer ruterne — ikke frosten."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "koppen-i-klikken",
+    "x": 530,
+    "kind": "hidden",
+    "label": "En tin-kop i klikken",
+    "prompt": "Se i klikken",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "I klikkens grøft: en tin-kop, dentslået, men hel. Tiendemanden og tørvebønderne har drukket af den samme — tin er demokratisk.",
+        "Fund uden funktion: koppen tæller med og bærer ingenting. Arkiverne skriver, hvad koppen drak af — ikke hvem den hørte til."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "klikke-kratten",
+    "x": 585,
+    "kind": "ambience",
+    "label": "Fuglekratten langs klikken",
+    "prompt": "Se på fuglekratten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Fuglekratten langs klikken: sangerne tæller hvert strå i februarlynen — naturen fører sit eget register.",
+        "Et register uden kilder er stadig et register: fuglene tæller, som matrikler tæller — med deres egne enheder."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kirken-i-herlufmagle",
+    "x": 610,
+    "kind": "vista",
+    "label": "Kirken i Herlufmagle",
+    "prompt": "Se mod kirken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kirken i Herlufmagle: sognets bog venter dér — Charlottes begravelse januar 1893 er en af de linjer, ingen har læst endnu.",
+        "Dødsangivelsen siger Vordingborg Landsogn; sognets bog i Herlufmagle venter på Charlottes linje. To sogn, to bøger, ét ægteskab."
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "dabsindfoerslen",
     "x": 100,
     "label": "Hjemmedåben fra Fredensborg",
@@ -14794,7 +16909,8 @@ window.SPOR_CHAPTERS = [
        "lines": [
         "Fredensborg kirkebog: hjemmedåben indført 24. juli 1808 — forældrene «Ove Samuel Giedde» og «Frederikke Lovise Birthe født Kleist».",
         "Indførslen giver måneden, ikke dagen. Dagen — 27. juni — står i PHT 1882 og i Danske Jurister: to trykte kilder, samme dato.",
-        "Personposten stod længe med «1808-07» — indførslens måned, fejllæst som præcision. Rettelsen er lærerig: måneden fra kirkebogen, dagen fra trykkene, hver del mærket."
+        "Personposten stod længe med «1808-07» — indførslens måned, fejllæst som præcision. Rettelsen er lærerig: måneden fra kirkebogen, dagen fra trykkene, hver del mærket.",
+        "Og det er attesten, kommissionen efterspørger: fødselslinjen — hvem, hvor, hvornår. Med den i lommen åbner tiendekommissionens bord."
        ]
       }
      },
@@ -14803,6 +16919,9 @@ window.SPOR_CHAPTERS = [
      },
      {
       "note": "[FORTOLKNING] Kirkebogens stavninger «Giedde» og «Birthe» afviger fra trykkene og bevares som kildeafhængige læsninger — ikke normaliseret."
+     },
+     {
+      "flag": "fredensborg-attesten"
      }
     ]
    },
@@ -15130,7 +17249,44 @@ window.SPOR_CHAPTERS = [
     "x": 170,
     "range": 30
    }
-  ]
+  ],
+  "items": {
+   "noeglen-til-torveskuret": {
+    "name": "Nøglen til tørveskuret",
+    "desc": [
+     "En knirkende dørnøgle — fæstebonden på lod 3 låner den ud, mens tørven er talt.",
+     "Skuret tjener enken på den anden side af klikken; hun henter tørv, når sliddet tager hendes krafter."
+    ],
+    "found_at": "Fæstebonden på lod 3"
+   },
+   "graensestenen": {
+    "name": "Randstenen fra klikken",
+    "desc": [
+     "En lille randsten fra klikken mellem loddene — løftet af frost, fundet i tørveskurets dørkarm.",
+     "Skal tilbage til fæstebondens lod: stenene mellem loddene er fæstets sprog, og fæstebonden skriver det sprog."
+    ],
+    "found_at": "Tørveskuret",
+    "give_only_to": {
+     "npc": "faestebonden",
+     "lines": [
+      "Stenen hører til lod 3's side af klikken — fæstebondens regnskab, ingen andens. Enken henter; bonden sætter tilbage."
+     ]
+    }
+   }
+  },
+  "landmarks": [
+   "avlsladen",
+   "klikken-med-stenene",
+   "kirken-i-herlufmagle"
+  ],
+  "hint": {
+   "nudge": [
+    "Tiendekommissionens bord åbner med en attest — fødselsognets linje står i hjemmedåben fra Fredensborg. Og fæsterne bytter: nøgle mod sten."
+   ],
+   "help": [
+    "Læs hjemmedåben (attestlinjen), læg attesten frem ved kommissionsbordet, tag nøglen af fæstebonden, åbn tørveskuret og sæt stenen tilbage hos ham. Opslaget i Danske Jurister læses i tre blikke. Postvognens kusk kender de tre stop. Sortér karrieren, matcher kilderne og hold Oringe-adskillelsen til sidst. En tin-kop ligger i klikken: fund uden funktion."
+   ]
+  }
  },
  {
   "id": "ch24",
