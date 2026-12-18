@@ -6,6 +6,7 @@ on:
     paths:
       - "docs/chapters/**"
       - "tools/build_chapters.py"
+      - "docs/engine/**"
       - ".github/workflows/rebuild-chapters.yml"
   workflow_dispatch:
 

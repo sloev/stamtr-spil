@@ -1,0 +1,15 @@
+{
+  "name": "spor",
+  "private": true,
+  "description": "SPOR — dev tooling only; the game itself is static files in docs/ with no build step.",
+  "scripts": {
+    "serve": "python3 -m http.server 8765 -d docs",
+    "lint": "eslint docs/engine docs/rooms docs/audio tools/*.js",
+    "smoke": "node tools/smoke.js",
+    "check": "python3 tools/build_chapters.py --check && npm run lint"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0"
+  }
+}

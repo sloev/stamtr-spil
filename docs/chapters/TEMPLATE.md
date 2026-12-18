@@ -160,7 +160,7 @@ Kapitel 01 (Nybøl) bruger dem alle og er det bedste eksempel.
 
 - `items`: genstande Johannes kan bære: `{"stige": {"name": "Stigen", "desc": ["…"]}}`.
   De vises i lommen i kontrolbjælken; et tryk får Johannes til at se på dem.
-  Ikoner (engine.js `ICONS`): `knap`, `stige`, `ark`, `sten`, `aeg`.
+  Ikoner (docs/engine/story.js `ICONS`): `knap`, `stige`, `ark`, `sten`, `aeg`.
 - `button`: Johannes' tanker om messingknappen i dette kapitel (knappen er altid i lommen).
   Knappen har ingen kræfter og afgør intet historisk spørgsmål.
 - Handlinger ud over say/puzzle/note/goto: `{"give": id}`, `{"take": id}`, `{"flag": navn}`,
@@ -171,7 +171,7 @@ Kapitel 01 (Nybøl) bruger dem alle og er det bedste eksempel.
   hotspottets egne `actions`), `show` (skjul hotspot), `level` (fx `loft`), `draw`
   (`{"icon", "dx", "dy", "if", "flutter"}` tegner genstanden i verden), kind `secret` (ingen markør).
 - Scene: `levels` (`{"loft": {"dy": -52, "min": 112, "max": 296}}`), `hide`
-  (`{"barnLadder": betingelse}` skjuler en malet del; se rooms.js).
+  (`{"barnLadder": betingelse}` skjuler en malet del; se docs/rooms/).
 - NPC: `react` (svar på det Johannes bærer eller har gjort; `{"if", "lines", "actions"}`,
   hver siges én gang), `chatter` (hverdagssnak, én replik per samtale, på skift).
   Opfundet hverdagssnak må ikke påstå noget om de virkelige personer.

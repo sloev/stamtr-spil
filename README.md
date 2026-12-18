@@ -76,7 +76,7 @@ See [the product and technical plan](docs/PLAN.md) and [the adventure vertical-s
 
 ## Development
 
-The delivery baseline is a static Canvas 2D/PWA implementation in `docs/`: `sprites.js` + `rooms.js` (pixel art), `content.js` (generated chapters), `engine.js` (fullscreen adventure engine), and `tools/build_chapters.py` (the chapter pipeline). Validate new chapters against this baseline before considering any engine migration.
+The delivery baseline is a static Canvas 2D/PWA implementation in `docs/`: `sprites.js` + `rooms/` (pixel art), `content.js` (generated chapters), `engine/` (fullscreen adventure engine, ES modules without a build step), `audio/` (3D ambience), and `tools/build_chapters.py` (the chapter pipeline). `npm run check` and `node tools/smoke.js` guard changes; see [docs/README.md](docs/README.md#architecture). Validate new chapters against this baseline before considering any engine migration.
 
 ## License
 

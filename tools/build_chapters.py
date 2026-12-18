@@ -44,7 +44,7 @@ ACTION_KEYS = {"say", "puzzle", "note", "goto", "give", "take", "flag", "climb",
 COND_KEYS = {"has", "lacks", "flag", "noflag", "solved", "unsolved", "met",
              "worn", "not_worn", "tod", "weather", "present", "absent", "witness",
              "scene", "not_scene", "empty_hands"}
-ALLOWED_ICONS = {"knap", "stige", "ark", "sten", "aeg", "traad"}   # pixel icons in engine.js ICONS
+ALLOWED_ICONS = {"knap", "stige", "ark", "sten", "aeg", "traad"}   # pixel icons in docs/engine/story.js ICONS
 ALLOWED_FX = {"gust", "bell", "splash"}
 ATMOS_KINDS = {"tint", "rain"}   # visual presets for clock.styles / weather.styles
 ITEM_KEYS = {"name", "desc", "found_at", "wearable", "combine", "give_only_to", "uses", "consumed_on_use"}
@@ -79,24 +79,25 @@ PROVENANCE_RE = re.compile(
 )
 
 UI_FILE = CHAPTERS_DIR / "ui.json"    # every interface string the engine shows
-ENGINE_FILE = ROOT / "docs" / "engine.js"
+ENGINE_DIR = ROOT / "docs" / "engine"       # the engine modules (docs/engine/*.js)
 
 
 def load_ui() -> dict:
-    """Read docs/chapters/ui.json and check it covers every tr('key') in engine.js."""
+    """Read docs/chapters/ui.json and check it covers every tr('key') in the engine."""
     try:
         ui = json.loads(UI_FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
         fail(f"ui.json: {e}")
     if not isinstance(ui, dict) or not all(isinstance(v, str) and v.strip() for v in ui.values()):
         fail("ui.json must be an object of non-empty strings")
-    used = set(re.findall(r"\btr\('(\w+)'", ENGINE_FILE.read_text(encoding="utf-8")))
+    src = "\n".join(f.read_text(encoding="utf-8") for f in sorted(ENGINE_DIR.glob("*.js")))
+    used = set(re.findall(r"\btr\('(\w+)'", src))
     missing = sorted(used - set(ui))
     if missing:
-        fail(f"ui.json is missing keys used by engine.js: {missing}")
+        fail(f"ui.json is missing keys used by the engine: {missing}")
     unused = sorted(set(ui) - used)
     if unused:
-        warn(f"ui.json keys not used by engine.js: {unused}")
+        warn(f"ui.json keys not used by the engine: {unused}")
     return ui
 
 

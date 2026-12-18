@@ -2,13 +2,14 @@
    writes a colour and a greyscale contact sheet, plus a colour-count report.
    It also counts, for one frame, how many edge pixels of the people and
    animals were too close in value to the background (separateFigure in
-   rooms.js corrects those in the game). The greyscale sheet is the readability test: buildings, people and doors
+   docs/rooms/ corrects those in the game). The greyscale sheet is the readability test: buildings, people and doors
    should still separate from the background with the colour taken away.
 
    Usage (from the repo root, with docs/ served on a port):
      python3 -m http.server 8765 --directory docs &
      node tools/art_check.js http://localhost:8765/ shots/art-check
    Needs Playwright with Chromium (require('playwright')). */
+/* global SPOR_DEBUG, SPOR_CHAPTERS */
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
