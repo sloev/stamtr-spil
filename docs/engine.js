@@ -228,7 +228,7 @@
   /* ==== character atlas: real sprite sheet (atlas.png + atlas.json) ==== */
   /* The sheet is used when it loads; otherwise rendering falls back to the
      compiled pixel maps in sprites.js, so the game never breaks offline. */
-  const AT = { ready: false, sheet: null, fw: 12, fh: 20, n: 0 };
+  const AT = { ready: false, sheet: null, fw: 16, fh: 24, n: 0 };   // figure frame size; NPC bases share it
   (function loadAtlas() {
     function paintFromMaps(j) {
       try {
@@ -249,7 +249,7 @@
     if (typeof fetch !== 'function') return;
     fetch('atlas.json').then((r) => (r.ok ? r.json() : null)).then((j) => {
       if (!j || !j.meta) return;
-      AT.fw = j.meta.frameW || 12; AT.fh = j.meta.frameH || 20; AT.n = j.frames.length;
+      AT.fw = j.meta.frameW || 16; AT.fh = j.meta.frameH || 24; AT.n = j.frames.length;
       const img = new Image();
       img.onload = () => {
         if (img.naturalWidth !== j.meta.size.w || img.naturalHeight !== j.meta.size.h) return paintFromMaps(j);
@@ -885,6 +885,7 @@
     const c = { h: lk.hair || '#3a2c20', s: lk.skin || '#e0b090', e: '#1a1410', c: lk.cloth || '#5a5a6a', a: lk.accent || '#8a3a30', b: lk.boot || '#3a3228', w: '#e8f0f4' };
     c.C = lk.clothDark || shade(c.c, 0.78);
     c.d = shade(c.C, 0.72);
+    c.m = shade(c.s, 0.82);   // skin shade: ear, mouth
     return c;
   }
   function mkActor(n) {
@@ -1373,8 +1374,8 @@
     if (RM.footShadows) {   // everyone standing on the ground casts a shadow away from the scene's light
       const fs = [];
       for (const c of game.critters) if (!c.dy) { const z = RM.critterSize(c.type); fs.push({ x: c.x - cam, w: z.w, h: z.h }); }
-      for (const s of game.spots) if (s.type === 'npc') fs.push({ x: s.actor.x - cam, w: 8, h: 20 });
-      if (!p.y && !game.climb) fs.push({ x: p.x - cam, w: 8, h: 20 });
+      for (const s of game.spots) if (s.type === 'npc') fs.push({ x: s.actor.x - cam, w: 10, h: AT.fh });
+      if (!p.y && !game.climb) fs.push({ x: p.x - cam, w: 10, h: AT.fh });
       RM.footShadows(ctx, V, fs);
     }
     for (const c of game.critters) {
@@ -1422,7 +1423,8 @@
     for (const s of game.spots) {
       if (s.type !== 'npc') continue;
       const a = s.actor, base = SPR.bases[a.n.base] || SPR.bases.man, f = actorFrame(a);
-      drawLit(V, a.x - cam - 6, wl - 20, 12, 20, (ax, ay) => drawSpriteMap(base.frames[f], a.cols, f, ax, ay, a.face < 0));
+      const fm = base.frames[f];
+      drawLit(V, a.x - cam - (fm.w >> 1), wl - fm.h, fm.w, fm.h, (ax, ay) => drawSpriteMap(base.frames[f], a.cols, f, ax, ay, a.face < 0));
     }
     // player — sprite-sheet atlas first, compiled pixel maps as fallback
     const IX = johannes.idx || { idle: 0, blink: 6, reach: 5, walk: SPR.johannes.walkFrames };
@@ -1432,8 +1434,8 @@
     // one walk frame per WALK_STEP px travelled, so the feet don't slide
     else if (p.moving) frame = IX.walk[Math.floor(p.walkDist / WALK_STEP) % IX.walk.length];
     else frame = (Math.sin(T * 1.4) > 0.92) ? IX.blink : IX.idle;
-    const px = Math.round(p.x - cam - 6), py = wl - 20 + Math.round(p.y), flip = p.face < 0;
-    drawLit(V, px, py, Math.max(12, AT.fw || 12), Math.max(20, AT.fh || 20), (ax, ay) => {
+    const px = Math.round(p.x - cam - (AT.fw >> 1)), py = wl - AT.fh + Math.round(p.y), flip = p.face < 0;
+    drawLit(V, px, py, AT.fw, AT.fh, (ax, ay) => {
       if (!drawAtlasFrame(frame, ax, ay, flip)) drawSpriteMap(johannes.frames[frame], johannes.colors, frame, ax, ay, flip);
     });
     if (RM.lampPass) RM.lampPass(ctx, V);   // lamps and lit windows light the ground and passers-by
@@ -1445,7 +1447,7 @@
       for (const s of game.spots) {
         const sx = Math.round(s.x - cam);
         if (sx < -10 || sx > WW + 10 || !spotShown(s) || s.kind === 'secret' || s.kind === 'hidden' || spotDone(s)) continue;
-        const my = wl - 31 + levelDy(s.level) + Math.round(Math.sin(T * 3 + s.x) * 1.5);
+        const my = wl - AT.fh - 11 + levelDy(s.level) + Math.round(Math.sin(T * 3 + s.x) * 1.5);
         if (s.kind === 'door') {
           ctx.fillStyle = '#000'; ctx.fillRect(sx - 3, my - 2, 7, 5);
           ctx.fillStyle = '#e8e0d0';
@@ -1463,7 +1465,7 @@
       setFont(FONT_SMALL);
       const lw = Math.round(ui.measureText(label).width + 10);
       const lx = clamp(Math.round((near.x - cam) * k - lw / 2), 4, LOGW - lw - 4);
-      const ly = Math.max(19, Math.round((wl - 34 + levelDy(near.level)) * k) - 14);
+      const ly = Math.max(19, Math.round((wl - AT.fh - 14 + levelDy(near.level)) * k) - 14);
       ctx.fillStyle = '#000'; ctx.fillRect(lx - 1, ly - 1, lw + 2, 12);
       ctx.fillStyle = '#2a2410'; ctx.fillRect(lx, ly, lw, 10);
       text(label, lx + lw / 2, ly + 1, FONT_SMALL, '#f4d67c', 'center');

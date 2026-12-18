@@ -582,7 +582,24 @@
       for (let r = 0; r < (w >> 1) + 2; r++) band(ctx, cx - r - 1, dy - (w >> 1) - 2 + r, (r + 1) * 2, 1, r === 0 || r === (w >> 1) + 1 ? R.d : (R.snow && r < 3 ? '#e4e6ee' : R.c));
     }
   }
+  // People are 24 px tall (16x24 frames). A building whose door is lower
+  // than 28 px is grown once: wall and door gain the difference, windows
+  // move down in proportion to their height on the wall (lower ones keep
+  // their sill height, upper ones stay under the eaves), a lean-to grows too.
+  const FIG_H = 24, DOOR_MIN = FIG_H + 4, GROWN = new WeakMap();
+  function grown(P) {
+    let g = GROWN.get(P);
+    if (g) return g;
+    const G = P.door ? Math.max(0, DOOR_MIN - (P.door.h || 0)) : 0;
+    if (!G) { GROWN.set(P, P); return P; }
+    g = Object.assign({}, P, { h: P.h + G, door: Object.assign({}, P.door, { h: P.door.h + G }) });
+    if (P.win) g.win = P.win.map(w => Object.assign({}, w, { y: w.y + Math.round(G * (w.y + (w.h || 0)) / P.h) }));
+    if (P.lean && P.lean.h) g.lean = Object.assign({}, P.lean, { h: P.lean.h + G });
+    GROWN.set(P, g);
+    return g;
+  }
   function house(ctx, V, wx, P0) {
+    P0 = grown(P0);
     const x = Math.round(wx - V.cam), wl = V.wl, W = P0.w, H = P0.h;
     const lw = P0.lean ? P0.lean.w : 0;
     if (x - lw - 40 > V.w || x + W + lw + 40 < 0) return;
@@ -1801,11 +1818,11 @@
     for (let i = 0; i < 3; i++) {
       const x = X(V, 120 + i * 150), yb = V.wl - 2;
       if (x < -70 || x > V.w + 70) continue;
-      const w = 56 + (i % 2) * 10, h = 22 - (i % 2) * 3;
+      const w = 56 + (i % 2) * 10, h = 30 - (i % 2) * 3;
       band(ctx, x, yb - h, w, h, i % 2 ? '#8a8878' : '#7a7468');
       for (let c = 0; c < w; c += 5) band(ctx, x + c, yb - h, 1, h, '#6a6458');   // corrugated
       band(ctx, x - 3, yb - h - 5, w + 6, 5, '#5e584c'); band(ctx, x - 3, yb - h - 5, w + 6, 1, '#767062');
-      band(ctx, x + 8, yb - h + 5, 7, 8, '#2e2824');                              // doorway
+      band(ctx, x + 8, yb - 26, 10, 26, '#2e2824');                              // doorway
       band(ctx, x + w - 16, yb - h + 6, 6, 6, '#3e3a34'); band(ctx, x + w - 16, yb - h + 6, 6, 1, '#5e584c');
     }
   }
@@ -1958,8 +1975,8 @@
     const x = X(V, 430); if (x < -80 || x > V.w + 80) return;
     const yb = V.wl - 2;
     band(ctx, x, yb - 40, 64, 40, '#b8a878'); band(ctx, x, yb - 40, 64, 3, '#d0c290');
-    band(ctx, x + 26, yb - 26, 12, 26, '#3a3228');                // the workshop door
-    band(ctx, x + 26, yb - 26, 12, 1, '#c8b070');
+    band(ctx, x + 26, yb - 28, 12, 28, '#3a3228');                // the workshop door
+    band(ctx, x + 26, yb - 28, 12, 1, '#c8b070');
     band(ctx, x + 8, yb - 30, 10, 12, '#f2d88a'); band(ctx, x + 46, yb - 30, 10, 12, '#f2d88a');
     band(ctx, x + 8, yb - 30, 10, 1, '#6a5a3a'); band(ctx, x + 46, yb - 30, 10, 1, '#6a5a3a');
     // the wrought-iron sign bracket with a blank plate
@@ -1986,14 +2003,14 @@
   function thatchBarn(ctx, V) {
     const x = X(V, 620); if (x < -80 || x > V.w + 80) return;
     const yb = V.wl - 2;
-    band(ctx, x, yb - 20, 58, 20, '#d8c878');
-    for (let r = 0; r < 20; r += 2) band(ctx, x, yb - 20 + r, 58, 1, '#c2b060');
+    band(ctx, x, yb - 28, 58, 20, '#d8c878');
+    for (let r = 0; r < 28; r += 2) band(ctx, x, yb - 28 + r, 58, 1, '#c2b060');
     for (let r = 0; r < 12; r++) {
       const w = 58 + r * 2;
-      band(ctx, x - r, yb - 32 + r, w, 1, r % 2 ? '#c8a85a' : '#b8984e');
+      band(ctx, x - r, yb - 40 + r, w, 1, r % 2 ? '#c8a85a' : '#b8984e');
     }
-    band(ctx, x - 2, yb - 33, 62, 1, '#8a7440');
-    band(ctx, x + 10, yb - 12, 9, 12, '#5e4a34');  // barn door
+    band(ctx, x - 2, yb - 41, 62, 1, '#8a7440');
+    band(ctx, x + 10, yb - 27, 12, 27, '#5e4a34');  // barn door
     band(ctx, x, yb, 58, 3, '#8a8478');            // stone plinth
   }
   function hawthorn(ctx, V) {
@@ -2033,7 +2050,7 @@
       const w = 76 - r * 2;
       band(ctx, x - w / 2, yb - 48 + r, w, 1, r % 2 ? '#8a4434' : '#7a3828');
     }
-    band(ctx, x - 12, yb - 20, 9, 20, '#3a2c22');  // mill door
+    band(ctx, x - 12, yb - 27, 10, 27, '#3a2c22');  // mill door
     band(ctx, x + 18, yb - 26, 8, 9, '#f2d88a'); band(ctx, x + 18, yb - 26, 8, 1, '#4a3a2a');
     // the undershot wheel in the river band
     const wy = yb + 4;
@@ -2139,14 +2156,14 @@
     const x0 = X(V, 160);
     if (x0 > V.w || x0 < -280) return;
     for (let i = 0; i < 3; i++) {
-      const x = x0 + i * 92, yb = V.wl - 2, w = 64, h = 26 + (i % 2) * 4;
+      const x = x0 + i * 92, yb = V.wl - 2, w = 64, h = 32 + (i % 2) * 4;
       band(ctx, x, yb - h, w, h, i % 2 ? '#c2b088' : '#d8c898');
       for (let r = 0; r < 12; r++) {
         const rw = w + r * 2;
         band(ctx, x - r, yb - h - 12 + r, rw, 1, r % 2 ? '#c8a85a' : '#b8984e');
       }
       band(ctx, x - 2, yb - h - 13, w + 4, 1, '#8a7440');
-      band(ctx, x + 8, yb - 10, 8, 10, '#4e3a28');
+      band(ctx, x + 8, yb - 27, 10, 27, '#4e3a28');
       band(ctx, x + 40, yb - 14, 9, 9, '#f2e2b8'); band(ctx, x + 40, yb - 14, 9, 1, '#5e4a34');
       band(ctx, x, yb, w, 2, '#8a8478');
     }

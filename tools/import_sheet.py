@@ -3,14 +3,14 @@
 
 SPOR draws every sprite from pixel maps: arrays of strings where each
 character is one game pixel and names a palette colour ('.' = transparent).
-Image generators can't hit 12x20 exactly, so the prompts in
+Image generators can't hit 16x24 exactly, so the prompts in
 docs/SPRITESHEET_PROMPTS.md ask for the sheet drawn on a grid where one
 game pixel is an S x S block (default 8) on a flat magenta (#FF00FF)
 background. This script samples the centre of every block, snaps it to the
 nearest palette colour and prints the frames as JS, ready to paste into
 sprites.js (NPC bases), rooms.js CRIT (critters) or PROPS/set-pieces.
 
-  python3 tools/import_sheet.py sheet.png --cell 12x20 --grid 6x3 \
+  python3 tools/import_sheet.py sheet.png --cell 16x24 --grid 6x3 \
       --palette npc --names idle,blink,breathe,walk0,...  [--scale 8]
   python3 tools/import_sheet.py sheet.png --cell 16x9 --grid 4x1 \
       --palette "w=#a85a3c,W=#84442e,k=#141010" --names idle,walk,graze,chew
