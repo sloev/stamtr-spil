@@ -92,6 +92,9 @@ NOT add a Courland noble line to the tree.
   ikke påstår noget ny faktum.
 - Kurland vises kun som omtale (kort og brev) — ingen påstand om, hvor i
   Kurland hun var fra, for det er uafklaret.
+- Mekanikken (bindet som løftegenstand, oplæsningen, overgivelsen,
+  dekoyfundene og introduktions-reglen) er scenesat gameplay-furniture — se
+  kapitlets FORTOLKNING-noter.
 
 ## Open research question
 
@@ -130,8 +133,25 @@ læst.
    "[DOKUMENTERET] Kildestatus: den trykte kalender (Rigsarkivet 2002, red. Ole Degn) læst i Wikisources tekstlag 5.12.2026; siderne er endnu ikke korrekturlæst (pagequality 1); kopibøgerne (SkT 9, fol. 11, 12, 22; SjT 34, fol. 30) er ikke set.",
    "[DOKUMENTERET] Charlotte von Geidem fra Kurland: oplyst i generalmajor Hans Christopher Geddes brev til Bertouch 17.2.1782, citeret af A. Thiset 1882 fra Geheimearkivets genealogisk-heraldiske arkiv. Søgenavne: von Geidem, von Geidern, von Geldern, von Geijder/Geider/Geidern.",
    "[FORTOLKNING] At 1657-Knud er Ove Gieddes søn (død 1707) bygger på navn, år og officerstjenesten i 1657 — ikke kalenderen alene. At søsteren var Regitze Ovesdatter Giedde (død i Bergen 1.3.1657) er arbejdshypotese: datoen passer, men kalenderen beviser det ikke.",
-   "[FORTOLKNING] Trémoille-hypotesen (Charlotte Amalie de la Trémoille, 1652–1732, gift Aldenburg 1680) er en ubekræftet navnelighed fra en 2012-diskussion — ikke dokumentation."
+   "[FORTOLKNING] Trémoille-hypotesen (Charlotte Amalie de la Trémoille, 1652–1732, gift Aldenburg 1680) er en ubekræftet navnelighed fra en 2012-diskussion — ikke dokumentation.",
+   "[FORTOLKNING] Scenen er sat som spil: kalenderbindet som løftegenstand (udlånt, vist og overgivet til kommandanten), oplæsningen af 16. februar-brevet som lydhændelse, papirresten og voksresterne som dekoyfund uden falske fakta, brevkassenøglen, landmærkerne og introduktions-reglen (Charlotte lukker sporet, til Knud er hilst — motorens met-betingelse) er scenesat gameplay-furniture — ikke dokumenterede hændelser. Kalenderens ordlyd, folioerne og datoerne er uforandrede."
   ],
+  "items": {
+   "brevbogen": {
+    "name": "Kancelliets Brevbøger 1657, bindet",
+    "desc": [
+     "Den trykte kalender, læst i Wikisources tekstlag — her som udlånt bind på læsebordet.",
+     "Bindet følger med, til kommandanten har set opslagene. Kopien i journalen bliver, når bindet går."
+    ],
+    "found_at": "Læsesalsbordet, fra brevbogen",
+    "give_only_to": {
+     "npc": "christian-moen",
+     "lines": [
+      "Bindet er kommandantens at se — kalenderens opslag handler om hans far (måske) og hans egen garnison. Ingen andre hænder."
+     ]
+    }
+   }
+  },
   "npcs": [
    {
     "id": "knud-giedde",
@@ -147,6 +167,14 @@ læst.
     "after": [
      "Søsteren i Norge? Brevet navngiver hende ikke. Regitzes dødsdato passer — men en dato er ikke et navn.",
      "Og major Knud Giedde, død 1658? Vi er to mænd med samme navn. Forvekslingen er ældre end jer."
+    ],
+    "chatter": [
+     [
+      "Garnisonsgaden vågner med trommeslag og vågent bræk. Hvervningen skriver sig ind i kancelliet, ikke i gaden."
+     ],
+     [
+      "Kalenderbindet ligger åbent hele dagen. Siderne er ukorrekturlæste — det står i margen, ikke i teksten."
+     ]
     ],
     "routine": [
      { "wait": 3 }, { "walk": 290 }, { "face": -1, "t": 3 }, { "walk": 240 }, { "anim": "work", "t": 4, "face": 1 }
@@ -167,6 +195,21 @@ læst.
      "Vielsen? Møn, København — eller en garnison. Ingen af dem er læst endnu.",
      "Søg adelsmatriklerne med alle stavemåderne: Geidem, Geidern, Geldern, Geijder. Navne skifter hurtigere end kilder."
     ],
+    "chatter": [
+     [
+      "Kommandantens havestue lugter af voks og koldt jern. Brevposten læses højt her — skrift er for dem, der har tid."
+     ],
+     [
+      "Møns garnison holder reglerne i live: introduktioner, indførsler, orlover. Alt står i et register et sted."
+     ]
+    ],
+    "hear": {
+     "on_noise": "brev16-hoejt",
+     "lines": [
+      "Kommandanten følger ordene med pegefingeren: «…under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len…» — og så: «samme dag og folio: Christoffer Gieddes 50 mand til Helsingborg len.»",
+      "«Sit» til Knud, «hans» til Ove, Christoffer i et andet brev. Grammatikken holder tre mænd adskilt — læs den højt, så hører I selv grænserne."
+     ]
+    },
     "routine": [
      { "wait": 4 }, { "walk": 470 }, { "face": 1, "t": 3 }, { "walk": 430 }
     ]
@@ -186,6 +229,23 @@ læst.
      "Adelsmatrikler, Ritterbank, tyske kirkebøger — det er mine hylder. Søg dem alle, før I skriver mig i træet.",
      "Hvis I ikke finder mig der, så lad linjen stå åben. Et tomt felt er mere ærligt end et gættet navn."
     ],
+    "chatter": [
+     [
+      "Fremmede henvender sig hele dagen. De, der kommer med en hilsen fra Knud, får svar — de andre får ærlighed og ventetid."
+     ],
+     [
+      "Kurland er et hertugdømme med sine egne hylder. Gaden her bærer Møns kilde — mit spor bor et andet sted."
+     ]
+    ],
+    "react": [
+     {
+      "if": { "met": "knud-giedde" },
+      "repeat": true,
+      "lines": [
+       "Charlotte nikker mod gaden: «Knud har hilst. Nu kan brevet fra 1782 læses som en sag — ikke som en tilbedelse.»"
+      ]
+     }
+    ],
     "routine": [
      { "wait": 5 }, { "walk": 590 }, { "face": -1, "t": 4 }, { "walk": 550 }
     ]
@@ -203,6 +263,17 @@ læst.
     "x": 210,
     "label": "Kalenderens tre opslag",
     "prompt": "Læg de tre breve i rækkefølge",
+    "when": [
+     {
+      "if": { "lacks": "brevbogen", "unsolved": "brev-raekkefoelge" },
+      "prompt": "Kalenderbindet mangler",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Tre opslag i én kalender — men bindet ligger ved bordet endnu. Rækkefølgen sorteres i det bind, du har lånt.",
+        "Hent brevbogen fra læsesalsbordet først." ] } }
+      ]
+     }
+    ],
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "Trykt s. 45: 50 mand i Lund. Trykt s. 73: heste til kompagniet. Trykt s. 103: orlov til Norge.",
@@ -215,6 +286,17 @@ læst.
     "x": 300,
     "label": "Foliohenvisningerne",
     "prompt": "Match brev og arkivhenvisning",
+    "when": [
+     {
+      "if": { "lacks": "brevbogen", "unsolved": "folio-match" },
+      "prompt": "Bindet mangler",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Folioerne står i bindets egne margen — uden bindet matcher du husken. Hent brevbogen først.",
+        "Og husk: den fejlførte orlov blev rettet arkivvej — bindet viser den rettede vej." ] } }
+      ]
+     }
+    ],
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "SkT 9, 11. SkT 9, 22. SjT 34, 30 — den sidste var fejlført i ældre lister som SkT 9, fol. 30.",
@@ -227,6 +309,17 @@ læst.
     "x": 400,
     "label": "Grammatikken i brevet",
     "prompt": "Læs 16. februar-brevets ordlyd",
+    "when": [
+     {
+      "if": { "noflag": "brev16-laest-hoejt", "unsolved": "grammatik-slot" },
+      "prompt": "Brevet er ikke læst højt",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Grammatik er social her: kommandanten får brevet læst højt, før det deles op i ejere og len.",
+        "Læs 16. februar-brevet op ved hans post — så åbner aflæsningen." ] } }
+      ]
+     }
+    ],
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "«at Knud Giedde under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len».",
@@ -239,12 +332,23 @@ læst.
     "id": "kurland-sporet",
     "x": 510,
     "label": "Kurland-sporet",
-    "prompt": "Følg brevet fra 1782 til hertugdømmet",
+    "prompt": "Charlotte vender den udlånte ryg",
+    "when": [
+     {
+      "if": { "met": "knud-giedde" },
+      "prompt": "Følg brevet fra 1782 til hertugdømmet",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Hans Christopher Geddes brev til Bertouch, 17. februar 1782: Christian var gift med Charlotte von Geidem fra Kurland.",
+        "Fødested, forældre og slægtsnavn står ikke i brevet — de skal findes i hertugdømmets egne arkiver." ] } },
+       { "puzzle": "kurland-routing" }
+      ]
+     }
+    ],
     "actions": [
      { "say": { "who": "Johannes", "lines": [
-      "Hans Christopher Geddes brev til Bertouch, 17. februar 1782: Christian var gift med Charlotte von Geidem fra Kurland.",
-      "Fødested, forældre og slægtsnavn står ikke i brevet — de skal findes i hertugdømmets egne arkiver." ] } },
-     { "puzzle": "kurland-routing" }
+      "Charlotte vender den udlånte ryg mod brevbogen. Hun taler med fremmede, når Knud har hilst — introduktioner går foran kilder her.",
+      "Knud Giedde står længere oppe ad gaden. Hils på ham først; så åbner Kurland-sporet." ] } }
     ]
    },
    {
@@ -256,8 +360,115 @@ læst.
     "actions": [
      { "say": { "who": "Johannes", "lines": [ "En garnisonsbolig omkring 1700: kort over Møn på væggen, en kasse breve ved vinduet." ] } },
      { "goto": "boligen", "x": 40 }
-    ]
-   }
+   ]
+  },
+  {
+   "id": "brevbogen-paa-bordet",
+   "x": 180,
+   "label": "Brevbogen på bordet",
+   "prompt": "Lånt bindet op",
+   "when": [
+    {
+     "if": { "has": "brevbogen" },
+     "prompt": "Bindet er i armene",
+     "actions": [
+      { "say": { "who": "Johannes", "lines": [
+       "Bindet følger med fra bord til bord. Siderne er ukorrekturlæste — det ændrer ikke ordlyden, men det står altid ved opslaget." ] } }
+     ]
+    }
+   ],
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Kancelliets Brevbøger for 1657 ligger åbne: den trykte kalender, læst i Wikisources tekstlag — ikke kopibøgerne.",
+     "Bindet tages med til opslagene. Lånet bæres; kilden citeres." ] } },
+    { "give": "brevbogen" }
+   ]
+  },
+  {
+   "id": "oplaesningen",
+   "x": 440,
+   "label": "Oplæsningen ved kommandanten",
+   "prompt": "Læs brevet højt for kommandanten",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "16. februar-brevet læses højt ved kommandantens post: «at Knud Giedde under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len».",
+     "Og samme folio: Christoffer Gieddes 50 mand til Helsingborg len — to mænd, to breve, samme dag." ] } },
+    { "flag": "brev16-laest-hoejt" },
+    { "note": "[DOKUMENTERET] 16.2.1657 (SkT 9, 22) læst højt: «sit kompagni» = Knuds; «hans len» = Oves len; Christoffer Gieddes 50 mand er et separat brev samme dag." },
+    { "noise": { "id": "brev16-hoejt", "at": 450 } }
+   ]
+  },
+  {
+   "id": "bogen-til-kommandanten",
+   "x": 470,
+   "label": "Bindet overgives",
+   "prompt": "Vis bindet til kommandanten",
+   "when": [
+    {
+     "if": { "flag": "brevbogen-overgivet" },
+     "prompt": "Bindet er overgivet",
+     "actions": [
+      { "say": { "who": "Johannes", "lines": [
+       "Bindet står i kommandantens hænder — og journalen beholder uddraget. Kopien er nu det eneste, der går videre." ] } }
+     ]
+    }
+   ],
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Kommandanten åbner bindet ved siderne fra 1657: tre opslag, to navne, en orlov. Han læser langsomt — brevbøger læses som ordre, ikke som historie.",
+     "Journalen tager uddraget; bindet går til ham. Uddraget bliver i journalen, når bindet bliver hos kommandanten." ] } },
+    { "hand_over": { "item": "brevbogen", "to": "christian-moen", "flag": "brevbogen-overgivet" } },
+    { "note": "[DOKUMENTERET] Trykte sider 45, 73 og 103 — uddraget holdes i journalen, mens bindet overgives til kommandanten (§41, §153)." }
+   ]
+  },
+  {
+   "id": "kridtklinten-mod-oest",
+   "x": 100,
+   "kind": "vista",
+   "label": "Kridtklinten mod øst",
+   "prompt": "Se mod kridtklinten",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Kridtklinten står hvid over østkysten — den samme klint, som kalenderens garnison så fra voldene, uden at nogen af dem skrev om den.",
+     "Landskabet bærer ingen opslag. Derfor er det stemning — ikke kilde." ] } }
+   ]
+  },
+  {
+   "id": "galeasen-paa-reden",
+   "x": 620,
+   "kind": "vista",
+   "label": "Påskens galeas på reden",
+   "prompt": "Se mod galeasen",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Et galeas ligger på reden ved kajen — påskesejlads, sild og kancellipost på samme vand.",
+     "Brevene fra 1657 sejlede sådan her: ordre på papir, færge og våde slupper. Værket gemmer turen; ordlyden er tilbage." ] } }
+   ]
+  },
+  {
+   "id": "faestningens-volden",
+   "x": 660,
+   "kind": "ambience",
+   "label": "Fæstningens vold",
+   "prompt": "Se på volden",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Volden holder byen i én silhuet: kommandantboligen, kajen, kirken. En garnisons orden — kalenderen skriver dens ordre, ikke dens jord.",
+     "Kilder til jord og garnison ligger i andre arkiver. Volden mindes det." ] } }
+   ]
+  },
+  {
+   "id": "kridtvejen-ned-mod-kajen",
+   "x": 60,
+   "kind": "ambience",
+   "label": "Kridtvejen ned mod kajen",
+   "prompt": "Se på kridtvejen",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Kridtvejen går i sving ned mod kajen — kommende vogne, beslutninger og post op og ned ad samme spor.",
+     "Vejen er scenens rygrad. Brevbogen kører ikke selv — den bæres." ] } }
+   ]
+  }
   ],
   "scenes": {
    "boligen": {
@@ -280,6 +491,14 @@ læst.
        "Bestillingslisterne fra gamle dage fejlførte orloven til SkT 9, fol. 30. Ret altid vejviseren, før I bestiller.",
        "Kopibøgerne er endnu ikke set. Kalenderen kan have sætterfejl, indtil siderne er korrekturlæst."
       ],
+      "chatter": [
+       [
+        "Brevkassen ved vinduet får post én gang om måneden — mere aflæser man ikke af en fæstningsgade."
+       ],
+       [
+        "Voksen smeltes hver gang et segl skal trykkes. Resterne siger: her blev korrespondancen forseglet."
+       ]
+      ],
       "routine": [
        { "anim": "write", "t": 5, "face": -1 }, { "wait": 3 }, { "walk": 170 }, { "face": 1, "t": 3 }
       ]
@@ -301,6 +520,44 @@ læst.
         "Møn fæstningssamfund omkring 1700: kommandanten, købstaden, kridtklinten mod øst.",
         "Christian Gedde står som kommandant her til sin død i 1707 — det er hele hans arkivspor." ] } },
        { "note": "[DOKUMENTERET] Christian Gedde: kommandant på Møn, død 1707 — omtalt i 1782-brevet, gengivet af Thiset 1882." }
+      ]
+     },
+     {
+      "id": "papirresten",
+      "x": 90,
+      "kind": "ambience",
+      "label": "Papirresten fra kalenderbindingen",
+      "prompt": "Se på papirresten",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "En revet hjørnestripe med vandmærke — rest fra kalenderbindingens eget papir, ikke fra et af brevene.",
+        "Vandmærket er producentens, ikke kancelliets. Resten fortæller om indbindingen — intet om indholdet." ] } }
+      ]
+     },
+     {
+      "id": "voksresterne",
+      "x": 170,
+      "kind": "ambience",
+      "label": "Voksresterne ved seglpuden",
+      "prompt": "Se på voksresterne",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Stiver af voks ved seglpuden — grønne, brune, en rød. Garnisonens korrespondance forsegles her stadig.",
+        "Voksen beviser, at breve blev lukket. Den beviser ikke, hvad der stod i dem — det står i kalenderen." ] } }
+      ]
+     },
+     {
+      "id": "brevkasse-noeglen",
+      "x": 280,
+      "kind": "hidden",
+      "label": "En kobbernøgle bag skufferne",
+      "prompt": "Se bag skufferne",
+      "collectible": true,
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Bag skufferne: en lille kobbernøgle til brevkassen, mistet under en flytning og glemt af alle registre.",
+        "Nøglen åbner ingen kilde i dette kapitel — den er husstandens eget lille uafklarede." ] } },
+       { "note": "[FORTOLKNING] Brevkassenøglen er scenesat stemningsfund — intet dokumenteret objekt." }
       ]
      },
      {
@@ -365,11 +622,10 @@ læst.
     "title": "Hvem ejer brevets ord?",
     "brief": "Udfyld aflæsningen af 16. februar-brevet.",
     "wrongFeedback": "Læs sætningen igen: «sit» og «hans» peger på to forskellige mænd.",
-    "template": "Brevet er stilet til {0}; «sit kompagni» hører til {1}, og Christoffer Gieddes 50 mand er {2}.",
+    "template": "Brevet er stilet til {0}; «sit kompagni» hører til {1}.",
     "blanks": [
      { "options": ["Ove Giedde", "Knud Giedde", "von Kratz"], "correct": "Ove Giedde" },
-     { "options": ["Knud Giedde", "Ove Giedde", "Christoffer Giedde"], "correct": "Knud Giedde" },
-     { "options": ["et separat brev samme dag", "det samme brev", "en fejl i kalenderen"], "correct": "et separat brev samme dag" }
+     { "options": ["Knud Giedde", "Ove Giedde", "Christoffer Giedde"], "correct": "Knud Giedde" }
     ],
     "wrongFeedback": "Læs sætningen igen: «sit» og «hans» peger på to forskellige mænd.",
     "success": [
@@ -416,11 +672,24 @@ læst.
     "successWho": "Johannes"
    }
   },
+  "landmarks": [
+   "kridtklinten-mod-oest",
+   "galeasen-paa-reden",
+   "faestningens-volden"
+  ],
+  "hint": {
+   "nudge": [
+    "Bindet følger med fra bordet. Læs 16. februar-brevet højt ved kommandantens post, match folioerne i bindet, og overgiv det bagefter — journalen beholder uddraget. Charlotte taler først, når Knud har hilst."
+   ],
+   "help": [
+    "Tag brevbogen ved læsesalsbordet. Læg de tre breve i rækkefølge og match folioerne (SkT 9, 11 — SkT 9, 22 — SjT 34, 30). Læs brevet op ved kommandanten (og hør Christoffer-separat-fakta), aflæs grammatikken med to blanke, og overgiv bindet til kommandanten. Hils på Knud, så åbner Kurland-sporet ved Charlotte. Papirresten, voksresterne og nøglen bag skufferne er fund uden funktion."
+   ]
+  },
   "final": {
    "x": 670,
    "label": "Videre i arkivet",
-   "requires": ["brev-raekkefoelge", "folio-match", "grammatik-slot", "kurland-routing"],
-   "lockedSay": [ "Kalenderens tre opslag, grammatikken og Kurland-sporet venter." ],
+   "requires": ["brev-raekkefoelge", "folio-match", "grammatik-slot", "kurland-routing", "oplaesningen", "bogen-til-kommandanten"],
+   "lockedSay": [ "Kalenderens tre opslag, oplæsningen, grammatikken, overgivelsen og Kurland-sporet venter." ],
    "say": [
     "Kalenderen fra 1657 er nu læst, som den er: tre opslag, to mænd ved navn Giedde, en orlov og en begravelse uden navn.",
     "Kurland-sporet følger med — åbent, som det skal være, indtil originalbrevet, vielsen og hertugdømmets matrikler er læst."

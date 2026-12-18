@@ -88,6 +88,9 @@ them **forbliver uafklaret** until the original protocol page is read.
   register; their in-game words are invented framing and never assert facts
   beyond the register's own lines.
 - No living persons; no private sources.
+- The mechanics (the afskrift, the show-and-return sequence, the cover
+  stamp, the crawlspace and the fair rumor) are staged gameplay furniture —
+  see the chapter's FORTOLKNING notes.
 
 ## Open research question
 
@@ -126,7 +129,8 @@ until protokol 4b, side 528b is read.
     "[DOKUMENTERET] «Skiftet sluttet 08.12.1792»; kvittering i skiftet dat. 16.04.1793 — parentesen om skrivefejl er transskribentens, ikke protokollens.",
     "[DOKUMENTERET] Schøller: majoren død 23.9.1790; enken død 17.5.1793. Registreringsdatoen er ikke en dødsdato, og dødsstedet er ikke eksplicit Tønsberg.",
     "[FORTOLKNING] «? von Giedde» og «? Giedde», oberst: arbejdshypoteser om Hans Christopher Gedde (karakteriseret oberst 1785, gift 1789 med Øllegaard Sophie Fischer; første hustru Frederikke Christiane Fischer død i Fredrikstad 28.2.1787) — registret giver ingen fornavne.",
-    "[DOKUMENTERET] Rangstriden: registeret kalder Friderich Ferdinant von Fischer løytnant i 1790; Anker i Personalhistorisk Tidsskrift 1883 gengiver oberstløytnant fra 1788. Ingen af læsningerne er afgjort."
+    "[DOKUMENTERET] Rangstriden: registeret kalder Friderich Ferdinant von Fischer løytnant i 1790; Anker i Personalhistorisk Tidsskrift 1883 gengiver oberstløytnant fra 1788. Ingen af læsningerne er afgjort.",
+    "[FORTOLKNING] Scenen er sat som spil: registerudskriften (kontorets egen afskrift af posten), viser-læser-afleverer-sekvensen, omslagets depotstempel (proveniens på omslaget — transskriptionens egen materialbeskrivelse summarized), hyldernes rummelighed, tin-lysstagen, vindueslyset, landmærkerne og Olas rygter om markedet er scenesat gameplay-furniture — ikke dokumenterede hændelser. Skifteregistrets post, ti navne, tre datoer og rangstriden er uforandrede."
   ],
   "items": {
     "ark": {
@@ -135,6 +139,20 @@ until protokol 4b, side 528b is read.
         "En kort seddel i enke-håndskrift: navn, adresse og en anmodning om at blive ført ind til skifteregistret.",
         "Reglerne er reglerne: uden en, der introducerer, kommer ingen ind."
       ]
+    },
+    "registerposten": {
+      "name": "Afskriften af registerposten",
+      "desc": [
+        "Sekretærens egen hånd, sekretærens egen blæk: posten fra 24. september 1790 kopiert til en løs seddel — ti navne, protokol 4b, side 528b.",
+        "En afskrift, ikke originalen. Den vises til den, der er nævnt i den — og går tilbage til registret bagefter."
+      ],
+      "found_at": "Kontoret, fra registerbordet",
+      "give_only_to": {
+        "npc": "sekretaeren",
+        "lines": [
+          "Registrets afskrifter går ikke i lommen på gæster. Seddelen tilbage til sekretæren — papiret bor i arkivet."
+        ]
+      }
     }
   },
   "npcs": [
@@ -153,6 +171,14 @@ until protokol 4b, side 528b is read.
       "after": [
         "Du har set posten nu. Ti navne i registerets orden — glem ingen af dem.",
         "Og når nogen en dag læser side 528b i Kongsberg: så skriv, hvad stjernen betyder."
+      ],
+      "chatter": [
+        [
+          "Bordet står ved vinduet, fordi det sidste lys på dagen er skrivernes lys. Blæk kræver øjne, ikke hastværk."
+        ],
+        [
+          "Fjorden spejler skyerne om efteråret. Byen tæller skibe som andre tæller år."
+        ]
       ]
     },
     {
@@ -175,6 +201,12 @@ until protokol 4b, side 528b is read.
         ],
         [
           "Byen lugter af tjære og tørrede kroker. Det er lugten af, at folk bliver."
+        ],
+        [
+          "Rygtet på kajen sier markedet flytter inn over bryggen i år — silderøgter, heste og folk oppe fra Kongsberg. Rygter roter; kilderne står stille."
+        ],
+        [
+          "Bryggeplankene skifter hver tredje vinter. Regnskaberne skifter sjeldnere — derfor leser vi dem."
         ]
       ]
     }
@@ -202,6 +234,38 @@ until protokol 4b, side 528b is read.
       ]
     },
     {
+      "id": "posten-for-enken",
+      "x": 340,
+      "label": "Posten vises til enken",
+      "prompt": "Vis afskriften til enken",
+      "when": [
+        {
+          "if": { "flag": "posten-laest-af-enken" },
+          "prompt": "Navnene er læst",
+          "actions": [
+            { "say": { "who": "enken", "lines": [
+              "«Ti navne i registerets orden — jeg har læst dem alle. To svigersønner uden fornavn, og stjernen efter Fridericha. Sådan står vi i papir.»" ] } }
+          ]
+        },
+        {
+          "if": { "lacks": "registerposten" },
+          "prompt": "Afskriften findes først",
+          "actions": [
+            { "say": { "who": "enken", "lines": [
+              "Posten vises fra en afskrift, sekretæren skriver i sin egen hånd. Hent den på kontoret — og kom tilbage med navnene.",
+              "Ingen viser mig en seddel, der ikke findes endnu." ] } }
+          ]
+        }
+      ],
+      "actions": [
+        { "say": { "who": "enken", "lines": [
+          "Hun læser afskriften langsomt, navn for navn, i registerets egen stavemåde: ektefelle først, så sønnene, så døtrene — og de to svigersønner uden fornavn.",
+          "«Ti navne,» sier hun. «Ikke ét fornavn på de to mænd, mine døtre giftede sig med. Vis seddelen tilbage til sekretæren, når du er færdig — den bor i registret.»" ] } },
+        { "flag": "posten-laest-af-enken" },
+        { "note": "[DOKUMENTERET] Arvingerne i registerets orden (Øllegaard Sophie Giedde ektefelle; Samuel Christian Fischer; Friderich Ferdinant von Fischer; Gerhard Falch Fischer; Fridericha Fischer*; ? von Giedde; Øllegaard Sophie Fischer; ? Giedde; Mette Margrethe Fischer; Elias Holst) — læst højt fra afskriften." }
+      ]
+    },
+    {
       "id": "kajen",
       "x": 500,
       "kind": "ambience",
@@ -220,6 +284,42 @@ until protokol 4b, side 528b is read.
       "actions": [
         { "say": { "who": "Johannes", "lines": ["Trappen op til kontoret er slidt i midten. Reglerne hænger på døren — i praksis, ikke på skilt."] } },
         { "goto": "kontoret", "x": 40 }
+      ]
+    },
+    {
+      "id": "havnen-med-netene",
+      "x": 120,
+      "kind": "vista",
+      "label": "Havnen med netene",
+      "prompt": "Se mod havnen",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": [
+          "Netene tørrer langs kajen, og silden står tæt på kysten — havnen er byens egne regnskaber, før nogen skrev dem ned.",
+          "Skifter og sildefangst: begge registreres. Kun det ene har et register." ] } }
+      ]
+    },
+    {
+      "id": "kirkespiret-paa-bakken",
+      "x": 380,
+      "kind": "vista",
+      "label": "Kirkespiret på bakken",
+      "prompt": "Se op mod kirkespiret",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": [
+          "Kirkespiret står lavt på bakken — byens mindste tårn og ældste kalender. Dåbs- og begravelsesindførsler strækker sig længere end skifteregistret.",
+          "Spiret rammer ikke ind i posten fra 1790. Det står bare der og husker ældre." ] } }
+      ]
+    },
+    {
+      "id": "den-groenne-doeren",
+      "x": 600,
+      "kind": "vista",
+      "label": "Skiftekontorets grønne dør",
+      "prompt": "Se mod den grønne dør",
+      "actions": [
+        { "say": { "who": "Johannes", "lines": [
+          "Kontorets dør er malet grøn mod gaden — malingen skræller i kanten, hvor reglerne er slået op og taget ned hundrede gange.",
+          "Døren har intet skilt om introduktioner. Reglen bor i praksis — og i den seddel, enken skriver." ] } }
       ]
     }
   ],
@@ -277,7 +377,7 @@ until protokol 4b, side 528b is read.
     "kontoret": {
       "title": "Byfogedkontoret",
       "room": "office",
-      "worldWidth": 320,
+      "worldWidth": 420,
       "npcs": [
         {
           "id": "sekretaeren",
@@ -294,11 +394,25 @@ until protokol 4b, side 528b is read.
             "Ti navne, tre datoer og en stjerne. Det er en god dags arbejde for et register.",
             "Originalen i Kongsberg er stadig den, der afgør tingene."
           ],
+          "chatter": [
+            [
+              "Afskrifter laves med egne øjne og andres hænder — aldrig omvendt. Sådan holder transskriptioner på at være afskrifter."
+            ],
+            [
+              "Peisen holder sviddet nede om efteråret. Blæk og koldt jern: kontorets to faste lugte."
+            ]
+          ],
           "react": [
             {
               "if": { "flag": "indfoert" },
               "lines": [
                 "Du er indført nu. Posten står åben for dig — og stjernen skal du også have set."
+              ]
+            },
+            {
+              "if": { "flag": "posten-arkiveret" },
+              "lines": [
+                "Afskritten ligger i registeret igen, som den skal. Enken har læst navnene — nu læser papiret dem, til Kongsberg kalder."
               ]
             }
           ]
@@ -327,8 +441,121 @@ until protokol 4b, side 528b is read.
           ]
         },
         {
+          "id": "peisen-i-krogen",
+          "x": 45,
+          "kind": "ambience",
+          "label": "Peisen i krogen",
+          "prompt": "Se på peisen",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": [
+              "Peisen holder sviddet nede, og kurvet røg hænger i krogen — kontorets varme bor her, ikke i registeret.",
+              "Papir hader varme; voks hader den mere. Derfor står bordene nær vinduet, og peisen står alene." ] } }
+          ]
+        },
+        {
+          "id": "kancelliluften",
+          "x": 70,
+          "kind": "ambience",
+          "label": "Kancelliluften",
+          "prompt": "Lyt til kontoret",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": [
+              "Blæk, koldt jern og svidet peistræk — kontorets faste blanding. Reglerne hænger i luften her, selv når de ikke hænger på skilt.",
+              "Et kontor, der skriver skift, lugter af både papir og afslutninger." ] } }
+          ]
+        },
+        {
+          "id": "vinduet-mod-fjorden",
+          "x": 120,
+          "kind": "vista",
+          "label": "Vinduet mod fjorden",
+          "prompt": "Se ud af vinduet",
+          "when": [
+            {
+              "if": { "flag": "vindueslyset" },
+              "prompt": "Lysvinkeln",
+              "actions": [
+                { "say": { "who": "Johannes", "lines": [
+                  "Lysvinkeln fra fjorden står stadig vinkelret på bordene — eftermiddagens undersøgelselys, som kildebehandling bruger den." ] } }
+              ]
+            }
+          ],
+          "actions": [
+            { "say": { "who": "Johannes", "lines": [
+              "Fjorden ligger lavt og gråt under vinduet — netene på kajen, træerne på bakken, og i det sidste af eftermiddagslyset: en vinkel, der rammer bordpladerne skråt og læsbart.",
+              "Lysvinkeln huskes. Voks og tryk skal ses under den rigtige vinkel — det er en del af at læse." ] } },
+            { "flag": "vindueslyset" }
+          ]
+        },
+        {
+          "id": "registerudskriften",
+          "x": 230,
+          "label": "Registerudskriften",
+          "prompt": "Bed om en afskrift af posten",
+          "when": [
+            {
+              "if": { "noflag": "indfoert" },
+              "prompt": "Posten kommer først",
+              "actions": [
+                { "say": { "who": "sekretaeren", "lines": [
+                  "Afskrifter laves ikke til gæster, før gæsten er indført. Visitsedlen først — så posten, så afskriften.",
+                  "Reglerne er reglerne: introduktion, indførsel, kopiering. I den rækkefølge." ] } }
+              ]
+            },
+            {
+              "if": { "has": "registerposten" },
+              "prompt": "Afskriften er i lommen",
+              "actions": [
+                { "say": { "who": "Johannes", "lines": [
+                  "Afskriften ligger i lommen — ti navne i registerets egen stavemåde. Vis den til den, der er nævnt i den." ] } }
+              ]
+            }
+          ],
+          "actions": [
+            { "say": { "who": "Johannes", "lines": [
+              "Sekretæren skriver posten av i sin egen hånd: ti navne, protokol 4b, side 528b, nr. 10790 — en afskrift på en løs seddel.",
+              "«Vis den til dem, der står i den,» sier han. «Og bring den tilbake. Registrets papir bor i arkivet — ikke i gæstens lomme.»" ] } },
+            { "give": "registerposten" }
+          ]
+        },
+        {
+          "id": "protokol-ryggene",
+          "x": 260,
+          "kind": "ambience",
+          "label": "Protokolryggene på hylden",
+          "prompt": "Se på hylderækken",
+          "actions": [
+            { "say": { "who": "Johannes", "lines": [
+              "Protokolryggene står i række: 4a, 4b — registerbindene, som posten fra 1790 hører hjemme i. Ryggene bærer årgangene.",
+              "Hyldernes orden er kontorets hukommelse. En seddel mellem dem er fejl; en seddel bag dem er en anden historie." ] } }
+          ]
+        },
+        {
+          "id": "registrets-omslag",
+          "x": 290,
+          "label": "Transskriptionens omslag",
+          "prompt": "Se på omslaget",
+          "when": [
+            {
+              "if": { "noflag": "vindueslyset" },
+              "prompt": "Aftrykket er mørkt",
+              "actions": [
+                { "say": { "who": "Johannes", "lines": [
+                  "Omslagets rundt aftryk er presset fladt og mørkt — et stempel uden læsbarhed, i den vinkel gæsten kommer fra.",
+                  "Vinkel og lys hører til aflæsningen. Vinduet mod fjorden rammer bordene skråt — prøv omslaget dér." ] } }
+              ]
+            }
+          ],
+          "actions": [
+            { "say": { "who": "Johannes", "lines": [
+              "I vindueslyset træder aftrykket frem: depotets stempel med årstallet — trykt på omslaget i 2008, ikke skrevet i 1790.",
+              "Selv en afskrift har et omslag, og omslaget har proveniens. Materialetbeskrivelsen hører med til kilden — også når den er ny." ] } },
+            { "note": "[FORTOLKNING] Depotstempelet på transskriptionens omslag er scenesat furniture — transskriptionens egen materialbeskrivelse (2008) er dokumenteret, stempelet på spillets omslag er stemning." }
+          ]
+        },
+        {
           "id": "kronologi-bordet",
-          "x": 250,
+          "x": 340,
           "label": "Datoerne",
           "prompt": "Læg datoerne i orden",
           "when": [
@@ -343,6 +570,60 @@ until protokol 4b, side 528b is read.
           "actions": [
             { "say": { "who": "Johannes", "lines": ["Jeg lægger skiftets datoer ud i trækket fra peisen — registrering, slutning, kvittering."] } },
             { "puzzle": "kronologi" }
+          ]
+        },
+        {
+          "id": "afleveringen",
+          "x": 390,
+          "label": "Afskriften afleveres",
+          "prompt": "Aflever afskriften til sekretæren",
+          "when": [
+            {
+              "if": { "flag": "posten-arkiveret" },
+              "prompt": "Afskriften er arkiveret",
+              "actions": [
+                { "say": { "who": "sekretaeren", "lines": [
+                  "Seddelen ligger i registeret igen — kopien bor i kontoret, navnene bor i journalen. Sådan deler en afskrift." ] } }
+              ]
+            },
+            {
+              "if": { "lacks": "registerposten" },
+              "prompt": "Afskriften findes først",
+              "actions": [
+                { "say": { "who": "sekretaeren", "lines": [
+                  "Der er ingenting at aflevere endnu. Afskriften skrives ved registerbordet — efter indførslen." ] } }
+              ]
+            },
+            {
+              "if": { "has": "registerposten", "noflag": "posten-laest-af-enken" },
+              "prompt": "Enken har ikke læst den endnu",
+              "actions": [
+                { "say": { "who": "sekretaeren", "lines": [
+                  "Posten vises til dem, der står i den — i registerets orden. Enken læser navnene først; seddelen går ikke i skuffen over en ubrugt visning.",
+                  "Sådan er rækkefølgen: skrive, vise, aflevere." ] } }
+              ]
+            }
+          ],
+          "actions": [
+            { "say": { "who": "Johannes", "lines": [
+              "Seddelen glider tilbage over bordet til sekretæren — viset, læst og færdigbehandlet. Registret lukker sin seddel igen.",
+              "Journalen beholder det, den så: ti navne i orden, to uden fornavn, en stjerne og tre datoer." ] } },
+            { "hand_over": { "item": "registerposten", "to": "sekretaeren", "flag": "posten-arkiveret" } },
+            { "note": "[DOKUMENTERET] Afskriften af posten (ti navne i registerets orden) vist til enken og afleveret tilbage til registret — sekvensen er spillets; postens indhold er uforandret." }
+          ]
+        },
+        {
+          "id": "hyldernes-rummeligheden",
+          "x": 410,
+          "kind": "hidden",
+          "label": "Rummeligheden bag hylderne",
+          "prompt": "Se bag hylderne",
+          "collectible": true,
+          "actions": [
+            { "say": { "who": "Johannes", "lines": [
+              "Bag protokolryggene: en tin-lysstage med gammel væge, skubbet bag bindene af en ryddelig hånd for længst.",
+              "Kontorer samler ting i rummeligheder. Denne stage lyser ikke sager — den lyser bare sit eget hjørne." ] } },
+            { "note": "[FORTOLKNING] Tin-lysstagen bag hylderne er scenesat stemningsfund — intet dokumenteret objekt." }
           ]
         },
         {
@@ -369,11 +650,24 @@ until protokol 4b, side 528b is read.
       ]
     }
   },
+  "landmarks": [
+    "havnen-med-netene",
+    "kirkespiret-paa-bakken",
+    "den-groenne-doeren"
+  ],
+  "hint": {
+    "nudge": [
+      "Efter indførslen: bed om afskriften ved registerbordet, vis den til enken på gaden, og aflever den tilbage til sekretæren. Omslaget aflæses i vindueslyset — og hylderne har en rummelighed."
+    ],
+    "help": [
+      "Gå ind med visitsedlen (enkens bord), få posten frem og match arvingerne og datoerne. Bed sekretæren skrive afskriften af registerposten, vis den til enken ved hendes bord, og aflever den tilbage til kontoret. Se omslagets aftryk i vindueslyset fra vinduet mod fjorden, og se bag protokolhylderne. Havnen, kirkespiret og den grønne dør bærer byens silhuet. Ola kjenner et rygt om markedet — lyt til kajen."
+    ]
+  },
   "final": {
     "x": 645,
     "label": "Vejen videre",
-    "requires": ["heirs-match", "kronologi", "register-bogen", "stjernen", "enkens-bord"],
-    "lockedSay": ["Sekretæren lukker registret: «Ti navne og tre datoer først, Johannes. Og stjernen — den skal du også have set.»"],
+    "requires": ["heirs-match", "kronologi", "register-bogen", "stjernen", "enkens-bord", "registerudskriften", "posten-for-enken", "afleveringen"],
+    "lockedSay": ["Sekretæren lukker registret: «Afskritten skrives, vises og afleveres først, Johannes. Og omslaget skal du have set i vindueslyset.»"],
     "say": [
       "Fjorden ligger stille, og netene tørrer videre i efterårslyset.",
       "«Ti navne,» siger enken, «og ikke ét fornavn på de to mænd, mine døtre giftede sig med. Det er registrets slags humør.»",

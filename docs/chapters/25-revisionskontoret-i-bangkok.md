@@ -85,6 +85,9 @@ Jankit.
 - NPC-dialogerne gengiver kun dokumenterede oplysninger; hverdagssnakken er
   opfundet stemning og påstår intet om de virkelige personer ud over
   kilderne.
+- Mekanikken (gongens tids-skift, bogskabet, trappen, skuffen, postbakken,
+  klippene og 1909-årgangen) er scenesat gameplay-furniture — se
+  kapitlets FORTOLKNING-noter.
 - Boon Jankit optræder kun med bogens fakta (fødselsdato, vielsesdato,
   sted). Privatliv: ingen efterkommere nævnes — de er levende eller kan
   være det, og navne på levende personer må ikke publiceres.
@@ -126,8 +129,36 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
    "[DOKUMENTERET] A. Kann Rasmussen, Danske i Siam 1858–1942 (1986), s. 135: Vilhelm — ankomst 21.7.1900, titel Luang Amnuay Sarabhan, gift 4.9.1926 i Bangkok med Boon Jankit (f. 12.11.1892), død 22.5.1931, begravet på den protestantiske kirkegård; bogens kilder: Danmarksposten august 1931 og Danske i Udlandet (1935), s. 342. S. 175: Oluf — Siam Electric 1908–14, Java, Japan til ca. 1930, grosserer i København, død 5.7.1961.",
    "[DOKUMENTERET] Kobe 1918–1922, samme opslagsværk: «WINKEL & GEDDE, LTD., Importers and Exporters — 84B (1922: 94) Yedo-machi … Tel. Ad: Gedde. Head Office: Copenhagen … O. Gedde, manager». Bogen nævner et elektricitetsselskab, ikke et handelshus — forbogstavet O. identificerer ikke manden.",
    "[DOKUMENTERET] Modstridende dødsdatoer: familiematerialet og træets personpost siger 22.11.1931; bogen og nekrologen i Danmarksposten august 1931 passer kun med 22.5.1931. Oluf: træet 4.7.1961, bogen 5.7.1961. Datoerne er ikke ændret i træet.",
-   "[FORTOLKNING] Shanghai 1904: udvandrerkontrakten angiver Shanghai som rejsemål, men ingen samtidig Shanghai-indførsel er fundet. Det første samtidige spor i Asien er Bangkok 1908/1912. Shanghai kan have været en mellemstation — hypotese, ikke dokumenteret."
+   "[FORTOLKNING] Shanghai 1904: udvandrerkontrakten angiver Shanghai som rejsemål, men ingen samtidig Shanghai-indførsel er fundet. Det første samtidige spor i Asien er Bangkok 1908/1912. Shanghai kan have været en mellemstation — hypotese, ikke dokumenteret.",
+   "[FORTOLKNING] Scenen er sat som spil: gongen og tids-skiftet (motoren farver ikke selv — varmen fortælles gennem lukkede veranda-grene, gongen og npc-reaktioner), bogskabet, trappen, ekspeditionsskuffen, postbakken under viften, årgangsbindene som løftegenstande, register- og nekrolog-klippene, 1909-decoy-årgangen, de to bark-only-ekspedienter, landmærkerne og kopanen er scenesat gameplay-furniture — ikke dokumenterede hændelser. Nekrolog-klippet forestiller bogens kilde (Danmarksposten august 1931), som stadig skal læses i original. Alle directory-opslag og datoer er uforandrede."
   ],
+  "clock": { "tods": ["morgen", "middag", "eftermiddag"], "start": "morgen" },
+  "items": {
+   "vaerket-aargangene": {
+    "name": "Directory & Chronicle, årgangene 1912 og 1918",
+    "desc": [
+     "To tykke årgangsbind under armen: 1912 med kontorets opslag, 1918 med Kobes.",
+     "Værket henter du selv — hylde for hylde. Årgangen er karrierens kalender."
+    ],
+    "found_at": "Kontoret, fra bogskabets øverste hylde"
+   },
+   "register-klippet": {
+    "name": "Klippet fra personregistret 1912",
+    "desc": [
+     "Ekspeditionskuffens klip: «Gedde, O. C. K., accountant, Siam Electricity Co., Bangkok» — og «Gedde, V, accountant» på næste linje.",
+     "Personregistret skelner skarpt mellem V. og O. C. K. — forbogstavernes bevismateriale."
+    ],
+    "found_at": "Kontoret, fra ekspeditionsskuffen"
+   },
+   "nekrolog-klippet": {
+    "name": "Nekrolog-klippet, Danmarksposten august 1931",
+    "desc": [
+     "Et avisudklip i kontorets postbakke: dødsannonce for V. Gedde, dateret august 1931 — bogens egen kilde til maj-datoen.",
+     "Konflikten rider med: familien siger november, avisen og bogen siger maj. Originalen afgør — ikke klippet."
+    ],
+    "found_at": "Kontoret, fra postbakken under viften"
+   }
+  },
   "npcs": [
    {
     "id": "vilhelm",
@@ -143,6 +174,23 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "after": [
      "Tinminen? Direktørkollegiet mødes i Hongkong Bank Lane. Det står i værket år for år — det er mere, end en nekrolog kan.",
      "Min dødsdag? I 1931. Bogen siger maj, familien november. Nekrologen og kirkegården må afgøre det — ikke vi."
+    ],
+    "chatter": [
+     [
+      "Varmen ligger tungt over floden før middag. Papiret tåler den — blækket tørrer hurtigere end rygtet."
+     ],
+     [
+      "Værket udkommer i Hongkong og sejler hertil. En årgang er en kalender, der har sejlet."
+     ]
+    ],
+    "react": [
+     {
+      "if": { "tod": "middag" },
+      "repeat": true,
+      "lines": [
+       "Vilhelm blæser på fingrene: «Middagsslaget. Verandaen lukker for varmen — arbejdet flytter ind på kontoret, til skyggen vender.»"
+      ]
+     }
     ],
     "routine": [
      { "wait": 3 }, { "walk": 340 }, { "face": 1, "t": 3 },
@@ -164,6 +212,23 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
      "Hvis det er mig, skal hovedkontorets ejere vise det. Hvis det ikke er mig, skal en anden O. Gedde have sit eget spor.",
      "Shanghai 1904? Kontrakten siger Shanghai. Værkerne siger intet. Mellemstationen forbliver tegnet med stiplet linje."
     ],
+    "chatter": [
+     [
+      "Kontorets døre står åbne fra solopgang. Ekspeditionen lukker for sig selv, når varmen kommer."
+     ],
+     [
+      "Yedo-machi 84B. Jeg kan gaden i værket uden at have set den — det er både meget og intet."
+     ]
+    ],
+    "react": [
+     {
+      "if": { "tod": "middag" },
+      "repeat": true,
+      "lines": [
+       "Oluf vender bladet med to fingre: «Varmen krummer hjørnerne. Værket tåler den — rygter ikke.»"
+      ]
+     }
+    ],
     "routine": [
      { "wait": 4 }, { "walk": 540 }, { "face": -1, "t": 3 },
      { "walk": 500 }, { "anim": "reach", "t": 3, "face": 1 }
@@ -184,6 +249,19 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
      "Kirkegården her er protestantisk og lille. De bøger, der skriver om os, er tykkere end den.",
      "Familien i Danmark husker en dag i november. Bogen og avisen siger maj. Kilderne stritter imod hinanden — og begge taler."
     ],
+    "chatter": [
+     [
+      "Værket ligger åbent hele dagen herude. Indendørs står det bag glas — glas holder støv, ikke nysgerrighed."
+     ],
+     [
+      "Bangkok vokser langs floden. Værket skriver årstallene ned, mens gaden stadig bygger dem."
+     ]
+    ],
+    "bark": [
+     "Årgangene! Bær dem her — jeg vil se Kobe-opslaget med egne øjne, mens bindet er åbent.",
+     "Du bærer to årgange og går som de bar ris. Sæt dem på bordet — jeg læser med."
+    ],
+    "follow_if_item": "vaerket-aargangene",
     "routine": [
      { "wait": 5 }, { "walk": 190 }, { "face": 1, "t": 4 }, { "walk": 150 }
     ]
@@ -201,6 +279,17 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "x": 250,
     "label": "Opslagsværket",
     "prompt": "Slå op i Directory & Chronicle 1912",
+    "when": [
+     {
+      "if": { "lacks": "register-klippet" },
+      "prompt": "Personregistret mangler",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Opslaget i Accountant's Office er halvt bevis uden personregistret — klippet ligger i kontorets ekspeditionsskuffe.",
+        "Værket siger kontoret; personregistret siger navnene. Hent begge, før du matcher." ] } }
+      ]
+     }
+    ],
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "«Siam Electricity Co., Accountant's Office: Accountant — V. Gedde; Do. — O. C. K. Gedde.»",
@@ -214,6 +303,17 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "x": 330,
     "label": "Karriereårene",
     "prompt": "Læg Vilhelms stillinger i rækkefølge",
+    "when": [
+     {
+      "if": { "lacks": "vaerket-aargangene" },
+      "prompt": "Årgangene mangler",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Rækkefølgen står i årgangene selv — og de står på bogskabets øverste hylde på kontoret.",
+        "Karriere uden årgang er gætteri. Hent bindene først." ] } }
+      ]
+     }
+    ],
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "Værket udkommer hvert år. Hvert årgangsbind er et kryds i kalenderen: tramway, vandværk, tinmine.",
@@ -226,6 +326,17 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "x": 480,
     "label": "Kobe-sporet",
     "prompt": "Undersøg Winkel & Gedde i Kobe",
+    "when": [
+     {
+      "if": { "lacks": "vaerket-aargangene" },
+      "prompt": "1918-årgangen mangler",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Kobe-opslaget står i 1918-årgangen — samme bind-pakke som 1912, samme hylde på kontoret.",
+        "Boon venter på at se opslaget, mens bindet er åbent. Hent dem." ] } }
+      ]
+     }
+    ],
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "«WINKEL & GEDDE, LTD., Importers and Exporters — 84B Yedo-machi … Head Office: Copenhagen … O. Gedde, manager.»",
@@ -239,6 +350,17 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "x": 620,
     "label": "De to datoer",
     "prompt": "Sammenhold dødsdatoens kilder",
+    "when": [
+     {
+      "if": { "lacks": "nekrolog-klippet" },
+      "prompt": "Nekrologen mangler",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Nekrolog-klippet ligger i kontorets postbakke — bag viftens træk, hvor varmen har lagt det.",
+        "Datoer afgøres ikke ved pæneste lyd, men ved originaler. Hent klippet først." ] } }
+      ]
+     }
+    ],
     "actions": [
      { "say": { "who": "Johannes", "lines": [
       "Familien skrev 22. november 1931. Bogen og nekrologen i Danmarksposten august 1931 passer kun med 22. maj.",
@@ -255,20 +377,114 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "actions": [
      { "say": { "who": "Johannes", "lines": [ "Døren er åben — køen af klienter venter udenfor med konvolutter." ] } },
      { "goto": "kontoret", "x": 40 }
-    ]
-   }
+   ]
+  },
+  {
+   "id": "middags-gongen",
+   "x": 40,
+   "kind": "ambience",
+   "label": "Værkets gong",
+   "prompt": "Vent ved værkkens gong",
+   "when": [
+    {
+     "if": { "tod": "morgen" },
+     "prompt": "Vent på middagsslaget",
+     "actions": [
+      { "say": { "who": "Johannes", "lines": [
+       "Gongen fra Siam Electric slår middagsslaget over gaden: varmen står lodret, og kontoret lukker verandaen for dagen.",
+       "Kontorets skuffer, bogskab og postbakke står klart, mens solen er i zenit." ] } },
+      { "fx": "bell", "to": 40 },
+      { "set_tod": "middag" }
+     ]
+    },
+    {
+     "if": { "tod": "middag" },
+     "prompt": "Vent på eftermiddagsslaget",
+     "actions": [
+      { "say": { "who": "Johannes", "lines": [
+       "Eftermiddagsslaget — skyggen falder den lange vej fra templetaget, og verandaen åbner for arbejdet igen." ] } },
+      { "fx": "bell", "to": 40 },
+      { "set_tod": "eftermiddag" }
+     ]
+    },
+    {
+     "if": { "tod": "eftermiddag" },
+     "prompt": "Vent på morgenslaget",
+     "actions": [
+      { "say": { "who": "Johannes", "lines": [
+       "Morgenslaget: elledningerne summer, tramwayen begynder, og værket ligger åbent på verandaen." ] } },
+      { "fx": "bell", "to": 40 },
+      { "set_tod": "morgen" }
+     ]
+    }
+   ],
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Gongen slår for kontorets regning — ikke for gæster. Dagen står stille et øjeblik." ] } }
+   ]
+  },
+  {
+   "id": "elledningerne-over-gaden",
+   "x": 120,
+   "kind": "ambience",
+   "label": "Elledningerne over gaden",
+   "prompt": "Se op på elledningerne",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Ledningerne går fra pæl til pæl over gaden — Siam Electric skriver sin egen infrastruktur op i bybilledet, årstal for årstal i værket.",
+     "Et selskab, der leverer strøm, kan også levere revisorer. Værket beviser det sidste." ] } }
+   ]
+  },
+  {
+   "id": "templetaget-mod-oest",
+   "x": 560,
+   "kind": "vista",
+   "label": "Templetaget mod øst",
+   "prompt": "Se mod templetaget",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Templetaget lægger sig i lag mod øst — tagkonstruktioner, verket aldrig beskriver, men gaden lever omkring dem.",
+     "Scenografien viser byens lag; værket viser karrierens. Begge står ved siden af hinanden — kun det ene kan citeres." ] } }
+   ]
+  },
+  {
+   "id": "flodkajen-med-prammerne",
+   "x": 680,
+   "kind": "vista",
+   "label": "Flodkajen med risprammerne",
+   "prompt": "Se ned mod flodkajen",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Risprammerne dulter mod kajen, mens dampskibene ligger længst ude. Chao Phraya bærer byens handel forbi Siam Electrics dør.",
+     "Handelshuse, vandværker, tinminer — floden er det, værket blot skriver som adresser." ] } }
+   ]
+  },
+  {
+   "id": "kopanen-i-spraekken",
+   "x": 60,
+   "kind": "hidden",
+   "label": "En kopan i sprækken under kassen",
+   "prompt": "Se i sprækken",
+   "collectible": true,
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "I sprækken under lastekassen: en lille kopan fra risprammerne, slidt blank af tommelfingre og glemt af alle regnskaber.",
+     "Ikke alt kan føres op. Værket registrerer kontorer — kajen registrerer resten." ] } },
+    { "note": "[FORTOLKNING] Kopanen er scenesat stemningsfund — intet dokumenteret objekt, ingen påstand om kilderne." }
+   ]
+  }
   ],
   "scenes": {
    "kontoret": {
     "title": "Siam Electric — Accountant's Office",
     "room": "office",
-    "worldWidth": 320,
+    "worldWidth": 460,
     "npcs": [
      {
       "id": "revisor",
       "base": "man",
       "name": "Kontorets chefrevisor",
-      "x": 220,
+      "x": 350,
       "look": { "hair": "#3a3a3a", "cloth": "#e8e2d0", "accent": "#2a4a38", "boot": "#2a2622", "skin": "#e0b090" },
       "dialog": [
        "Kontoret deler opgaverne som værket deler navnene: «Accountant — V. Gedde; Do. — O. C. K. Gedde».",
@@ -279,8 +495,38 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
        "Værket fra Hongkong når os en måned efter trykket. Her er det stadig nyere end nogen erindring.",
        "Børnene? Det er ikke en del af værket — og ikke en del af vores kapitel."
       ],
+      "chatter": [
+       [
+        "Ekspeditionen deler papirerne som værket deler navnene: én stak til V., én til resten."
+       ],
+       [
+        "Middagsvarmen driver kunderne ud. Skufferne bliver — de er kontorets hukommelse."
+       ]
+      ],
       "routine": [
        { "anim": "write", "t": 5, "face": -1 }, { "wait": 3 }, { "walk": 180 }, { "face": 1, "t": 3 }
+      ]
+     },
+     {
+      "id": "ekspedienten",
+      "base": "man",
+      "name": "Ekspedienten ved skufferne",
+      "x": 120,
+      "look": { "hair": "#2a2018", "cloth": "#d8d2c0", "accent": "#8a4a2a", "boot": "#2a2622", "skin": "#d8a070" },
+      "bark": [
+       "Skuffen går på led — først den øverste. Papirerne har deres orden, og jeg har min.",
+       "Varmen før middag: skufferne sveller, og træet stritter. Efter middagen går alt igen."
+      ]
+     },
+     {
+      "id": "kopisten",
+      "base": "maid",
+      "name": "Kopisten ved antegnelserne",
+      "x": 260,
+      "look": { "hair": "#1a1210", "cloth": "#6a7a5a", "accent": "#d8b060", "boot": "#3a2c22", "skin": "#d8a070" },
+      "bark": [
+       "Antegnelserne skrives to gange: én til brevet, én til skuffen. Værket glemmer intet, fordi vi skriver alt.",
+       "Viften går først, når varmen står lodret — indtil da puster vi papiret selv."
       ]
      }
     ],
@@ -300,6 +546,131 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
         "Tramway på den ene stak, vandværket på den anden. Siamese Tramway Co.: «V. Gedde, accountant».",
         "Hver stak er et opslag i værket — og værket udkommer årligt i Hongkong." ] } },
        { "note": "[DOKUMENTERET] Directory & Chronicle 1912: Siamese Tramway Co. — «V. Gedde, accountant»; Water Works Section 1917–18 — «Chief Accountant — V. Gedde»." }
+      ]
+     },
+     {
+      "id": "kontoret-trappen",
+      "x": 240,
+      "label": "Trappen ved bogskabet",
+      "prompt": "Flyt trappen til hylden",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "En foldet trappe står ved ekspeditionen — kontorets svar på en boghylde, ingen voksen når stående.",
+        "Trappen rykkes hen under bogskabets øverste hylde. Årgangene venter deroppe." ] } },
+       { "flag": "trappen-flyttet" }
+      ]
+     },
+     {
+      "id": "bogskabet",
+      "x": 300,
+      "label": "Bogskabets øverste hylde",
+      "prompt": "Se op på hylden",
+      "when": [
+       {
+        "if": { "noflag": "trappen-flyttet" },
+        "prompt": "Hylden er for høj",
+        "actions": [
+         { "say": { "who": "Johannes", "lines": [
+          "Årgangene står over hovedhøjde — ryggene i rækkefølge, og ingen af dem vipper ned af sig selv.",
+          "Trappen ved ekspeditionen er kontorets rangstige. Flyt den, før du flytter bindene." ] } }
+        ]
+       },
+       {
+        "if": { "flag": "trappen-flyttet", "lacks": "vaerket-aargangene" },
+        "prompt": "Tag årgangene ned",
+        "actions": [
+         { "say": { "who": "Johannes", "lines": [
+          "1912 og 1918 kommer ned under armen: kontorets opslag med begge brødre, og Kobes handelshus med et forbogstav.",
+          "To årgange, ét firmanavn, to spørgsmål. Bindene åbnes ved bordet — Boon følger dem som fluerne følger lyset." ] } },
+         { "give": "vaerket-aargangene" }
+        ]
+       }
+      ],
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Hyldebordet er tomt, hvor årgangene stod — trappen står tilbage mod væggen." ] } }
+      ]
+     },
+     {
+      "id": "aargangen-1909",
+      "x": 340,
+      "kind": "ambience",
+      "label": "En årgang af 1909",
+      "prompt": "Træk 1909-årgangen frem",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "1909-årgangen er den mest indbindingsfinesserede på hylden: guldtryk, marmoreret snit — og to år for tidligt.",
+        "Oluf er i værket fra 1908, men kontorets fælles opslag med fulde forbogstaver står i 1912. Den smukkeste bind er ikke den rigtige kilde — årgangen er." ] } }
+      ]
+     },
+     {
+      "id": "vinduet-mod-floden",
+      "x": 440,
+      "kind": "vista",
+      "label": "Vinduet mod floden",
+      "prompt": "Se ud af kontorets vindue",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Fra kontoret ser du kajen og flodbøjningen — den samme flod, som bærer værket fra Hongkong op til disse skriveborde.",
+        "Kontorets blik er handelens blik. Værkets blik er regnskabets. Vinduet deler dem." ] } }
+      ]
+     },
+     {
+      "id": "viftebrummen",
+      "x": 400,
+      "kind": "ambience",
+      "label": "Loftsviften over bordet",
+      "prompt": "Lyt til viften",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Loftsviften brummer over arbejdsbordet og rider på varmens søjle — den holder papirerne nede, når gaden holder andet.",
+        "Under den hænger postbakken. Det, der ligger der, ligger der af en grund." ] } }
+      ]
+     },
+     {
+      "id": "postbakken",
+      "x": 430,
+      "label": "Postbakken under viften",
+      "prompt": "Nå postbakken",
+      "when": [
+       {
+        "if": { "flag": "postbakken-naaet" },
+        "prompt": "Bakken er tømt",
+        "actions": [
+         { "say": { "who": "Johannes", "lines": [
+          "Postbakken hænger tom i viftens træk — klippet er i lommen, og konflikten rider med." ] } }
+        ]
+       }
+      ],
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Viften rider lige over postbakken, og trækket løfter bakkelåget hver gang en hånd nærmer sig.",
+        "Stoppet: en hånd flad mod vingens fane, bakkelåget vægtet med albuen — og klippet er reddet ud i lys og luft." ] } },
+       { "flag": "postbakken-naaet" },
+       { "give": "nekrolog-klippet" }
+      ]
+     },
+     {
+      "id": "ekspeditionsskuffen",
+      "x": 160,
+      "label": "Ekspeditionsskuffen",
+      "prompt": "Åbn ekspeditionsskuffen",
+      "when": [
+       {
+        "if": { "flag": "skuffen-laaset-op" },
+        "prompt": "Skuffen ligger åben",
+        "actions": [
+         { "say": { "who": "Johannes", "lines": [
+          "Skuffen ligger åben på sine led — klippet er løs, og stakkene står i deres orden." ] } }
+        ]
+       }
+      ],
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Ekspeditionsskuffen går på led, som ekspedienten lover: personregistrets klip fra 1912 ligger øverst — «Gedde, O. C. K.» og «Gedde, V» på samme side.",
+        "Forbogstavernes bevismateriale tages ud, hvor det ligger — resten af stakkene bliver i skuffens orden." ] } },
+       { "flag": "skuffen-laaset-op" },
+       { "give": "register-klippet" }
       ]
      },
      {
@@ -415,11 +786,24 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
     "successWho": "Johannes"
    }
   },
+  "landmarks": [
+   "elledningerne-over-gaden",
+   "templetaget-mod-oest",
+   "flodkajen-med-prammerne"
+  ],
+  "hint": {
+   "nudge": [
+    "Alt hentes i kontoret: trappen til hylden giver årgangene, ekspeditionsskuffen giver personregister-klippet, og postbakken under viften giver nekrologen. Gongen slår dagen videre."
+   ],
+   "help": [
+    "Gå ind på kontoret: flyt trappen og tag årgangene (Boon følger dem), åbn ekspeditionsskuffen for personregister-klippet, og stop loftsviften kort for at nå nekrolog-klippet i postbakken. Ved gongen kan du vente dagen videre — verandaens bord lukker ved middag, kontoret arbejder videre. 1909-årgangen er den smukkeste — ikke den rigtige. Match kontoret, sortér karrieren, aflæs Kobes forbogstav og rut dødsdatoens konflikt. En kopan ligger i sprækken under lastekassen — fund uden funktion."
+   ]
+  },
   "final": {
    "x": 710,
    "label": "Videre i arkivet",
-   "requires": ["kontor-match", "karriere-raekkefoelge", "kobe-slot", "dato-routing"],
-   "lockedSay": [ "Opslagsværket er stadig åbent på bordet — fire opgaver venter." ],
+   "requires": ["kontor-match", "karriere-raekkefoelge", "kobe-slot", "dato-routing", "bogskabet"],
+   "lockedSay": [ "Opslagsværket er åbent, men årgangene og klippene ligger endnu i kontoret — fire opgaver venter." ],
    "say": [
     "Brødrene fra Provstlund står nu i værket år for år: tramway, vandværk, tinmine — og det delte kontor i 1912.",
     "Kobe-sporet og maj/november-konflikten følger med — uafklaret, som det skal være, indtil registret og nekrologen er læst i original."

@@ -89,6 +89,9 @@ editorial notes as 1665 text.
   til gårde og jordparter.
 - Transskriptionens forord og noter gengives som kildekritik — ikke som
   1665-fakta.
+- Mekanikken (folio-sedlen, wiren, laaget, M10-dekojen, vistaen og
+  registerkortet) er scenesat gameplay-furniture — se kapitlets
+  FORTOLKNING-noter.
 
 ## Open research question
 
@@ -129,8 +132,20 @@ fæsteprotokollen og kirkebogen er sammenholdt.
    "[DOKUMENTERET] Fæstekataloget 1719, M10 katalogposter 67–68: Thomas Nielsen overtager gård efter Jens Skomager; Jens Nielsen Skomager overtager hus efter Rasmus Hansen; Rasmus Larsen Smed på hus. Tilnavnene er ikke bevis for slægtskab.",
    "[DOKUMENTERET] DAISY, Grevskabet Langelands Gods: matrikelprotokol 1680–1687; skifteprotokol 1683–1850 (navneregister 1683–1960); fæsteprotokol 1699–1917; særskilte fæstebreve 1699–1837; register til fæsteprotokollen 1699–1990; landmålingsprotokol + register 1702–1746.",
    "[FORTOLKNING] 1682–1706-familier rekonstruktionen er en sekundær sammenstilling: hver foreslået relation skal kontrolleres mod originale dåbs-, vielses- og begravelsesindførsler, før personer føjes til træet.",
-   "[FORTOLKNING] De sjældne tilnavne Fynboe, Egertsen og Smid bruges som identifikationsnøgler — ikke som slægtskab."
+   "[FORTOLKNING] De sjældne tilnavne Fynboe, Egertsen og Smid bruges som identifikationsnøgler — ikke som slægtskab.",
+   "[FORTOLKNING] Tre læsninger af samme stof, alle bevarede og tilskrevne: gårdbrugerens (nye initialer, samme jordpart), indvandringslæsningen (tilnavn som slægtsnavn der fulgte manden) og erhvervslæsningen (erhverv der går igen i forskellige familier). Ingen læsning er valgt — matriklen dømmer ikke, før originalen er sammenholdt.",
+   "[FORTOLKNING] Scenen er sat som spil: folio-sedlen som vidensnøgle, arkivarens wire, det falske laaghåndtag (etiketsiden), M10-kortet som dekoy, lauridz-gården som vista (konverteringen er fortalt i teksten — motoren har ikke scene-fra-vista), registerkortet bag skuffen og landmærkerne er scenesat gameplay-furniture — ikke dokumenterede hændelser. Matrikelens navne, landgilde, TN-noten og DAISY-registraturen er uforandrede."
   ],
+  "items": {
+   "arkiv-traaden": {
+    "name": "Arkivarens wire",
+    "desc": [
+     "En bukket stålwire fra arkivarens skuffe — læsesalens svar på en knibtang.",
+     "Laaghåndtag på etiketsiden åbner ikke af sig selv. Wire gør."
+    ],
+    "found_at": "Læsesalen, fra arkivarens skuffe"
+   }
+  },
   "npcs": [
    {
     "id": "lauridz",
@@ -141,11 +156,20 @@ fæsteprotokollen og kirkebogen er sammenholdt.
     "dialog": [
      "Lauridz Jensen — det er hele min post i matriklen. Navn, gårdens jord, landgilden i øre og daler.",
      "Amtstuen skrev sognet op fra folio 76 og frem. Stavemåden er amtskrivernes — ikke min egen.",
-     "Fødselsdag? Det har amtstuen ikke spurgt om. Matriklen døber ikke og begraver ikke."
+     "Fødselsdag? Det har amtstuen ikke spurgt om. Matriklen døber ikke og begraver ikke.",
+     "«Nu TN»? På min jordpart ville jeg læse det sådan: nye initialer, samme gård — amtskriverens korte led. Det er min læsning, fra plogen. Ikke matriklens."
     ],
     "after": [
      "Min gård i 1719? Følg jordparterne og hartkornet — navne skifter, gårde består.",
      "Og sammenhold med originalen: transskriptionen er en afskrift, ikke et billede."
+    ],
+    "chatter": [
+     [
+      "Stråtagerne holder lavt mod øst. Byens gade er den samme, som amtstuen gik gennem i 1665 — uden amtstuen."
+     ],
+     [
+      "Læsesalen lugter af gammelt papir og ny kaffe. Afskrifter bliver til i begge dufte."
+     ]
     ],
     "routine": [
      { "wait": 4 }, { "walk": 280 }, { "face": 1, "t": 3 }, { "walk": 230 }, { "anim": "work", "t": 4, "face": -1 }
@@ -160,11 +184,20 @@ fæsteprotokollen og kirkebogen er sammenholdt.
     "dialog": [
      "Hans Hansen Fynboe. Fynboe — et sjældent tilnavn i sognet. Det er en søgenøgle, ikke en slægtsbog.",
      "Matrikelnavne kan være navnebrødre adskilt af århundreder. Ingen af dem beviser, at vi er i familie.",
-     "Følg tilnavnet gennem kirkebogen fra 1682 og godsarkivet — så ser du, om navnet følger en gård eller to familier."
+     "Følg tilnavnet gennem kirkebogen fra 1682 og godsarkivet — så ser du, om navnet følger en gård eller to familier.",
+     "Min læsning af Fynboe: et slægtsnavn der fulgte manden fra Fyn. En anden vil sige gårdsnavn. Begge læsninger står tilskrevne — matriklen dømmer ikke."
     ],
     "after": [
      "Egertsen og Smid er også sjældne tilnavne. Prioritér dem — sjældne navne leder bedst.",
      "Og skriv aldrig et matrikelnavn ind i træet uden originalen ved hånden."
+    ],
+    "chatter": [
+     [
+      "Amtsvejen løber nord for byen. Den førte amtstuens skriver hertil i 1665 — den fører forskere hertil nu."
+     ],
+     [
+      "Kirken ved marken er nyere end sognets regnskaber og ældre end dens kirkebog. Regnskaber måler jord; kirkebøger måler mennesker."
+     ]
     ],
     "routine": [
      { "wait": 3 }, { "walk": 470 }, { "face": -1, "t": 4 }, { "walk": 420 }
@@ -179,11 +212,20 @@ fæsteprotokollen og kirkebogen er sammenholdt.
     "dialog": [
      "Troels Smid. Smid — navnet på et erhverv. I 1719 står der både Jens Skomager og Jens Nielsen Skomager i fæstekataloget.",
      "To poster med samme tilnavn er ikke én familie. Erhvervsnavne kan gå igen i helt forskellige familier.",
-     "Ingen forældre-barn-relation udledes af et tilnavn. Kun kirkebog, fæsteprotokol og skifter kan knytte husstande sammen."
+     "Ingen forældre-barn-relation udledes af et tilnavn. Kun kirkebog, fæsteprotokol og skifter kan knytte husstande sammen.",
+     "Min læsning af Smid og Skomager: erhverv, der går igen i forskellige familier. En anden læser slægtsnavne i dem. Ingen af os har originalen med — begge læsninger bliver stående."
     ],
     "after": [
      "M10, katalogposter 67 og 68: Thomas Nielsen på gård efter Jens Skomager — Jens Nielsen Skomager på hus efter Rasmus Hansen.",
      "Originalfæstebrevet er stadig at bestille. Katalogen er en forside — protokollen er teksten."
+    ],
+    "chatter": [
+     [
+      "Fæstekataloget er trykt til at flækkes: forsiden på bordet, teksten i protokollen. Forsiden lukker ingen skuffe."
+     ],
+     [
+      "En gård overtages med jord og pligt. Kataloget skriver årstal; protokollen skriver betingelser."
+     ]
     ],
     "routine": [
      { "wait": 5 }, { "walk": 610 }, { "face": -1, "t": 4 }, { "walk": 560 }
@@ -256,14 +298,50 @@ fæsteprotokollen og kirkebogen er sammenholdt.
     "actions": [
      { "say": { "who": "Johannes", "lines": [ "I nutiden ligger transskriptionen og Daisy-registraturen side om side: en afskrift og et arkivkort." ] } },
      { "goto": "arkivet", "x": 40 }
-    ]
-   }
+   ]
+  },
+  {
+   "id": "straatagene-lavt",
+   "x": 120,
+   "kind": "vista",
+   "label": "Stråtagene lavt langs gaden",
+   "prompt": "Se langs stråtagene",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Stråtagene ligger lavt langs byens gade i samme hældninger, som amtstuen kan have skrevet dem ind under — taghældninger skatter ikke, landgilde gør.",
+     "Tagene er stemningsmalede baggrunde. Landgilden står i matriklen — i øre og daler, ikke i halm." ] } }
+   ]
+  },
+  {
+   "id": "kirken-ved-marken",
+   "x": 350,
+   "kind": "vista",
+   "label": "Kirken ved marken",
+   "prompt": "Se mod kirken",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Kirken står borte ved marken — sytten år yngre end matriklen og femogtredive år ældre end sin egen kirkebog.",
+     "Bøger begynder. Matriklen begyndte først. Mellem dem ligger sognets regnskaber — og ingen af dem døber." ] } }
+   ]
+  },
+  {
+   "id": "amtsvejen-mod-nord",
+   "x": 600,
+   "kind": "vista",
+   "label": "Amtsvejen mod nord",
+   "prompt": "Se mod amtsvejen",
+   "actions": [
+    { "say": { "who": "Johannes", "lines": [
+     "Amtsvejen går nordpå mod Nyborg og amtstuen — den vej, matrikelens ordre kom ad i 1665, og transskriptionens kopier kom tilbage ad.",
+     "Kilder rejser begge veje. Originalen venter stadig den anden vej." ] } }
+   ]
+  }
   ],
   "scenes": {
    "arkivet": {
     "title": "Læsesalen — transskription og registratur",
     "room": "archive",
-    "worldWidth": 320,
+    "worldWidth": 460,
     "npcs": [
      {
       "id": "arkivaren",
@@ -279,6 +357,14 @@ fæsteprotokollen og kirkebogen er sammenholdt.
       "after": [
        "Registret til fæsteprotokollen 1699–1990 er et selvstændigt søgemiddel — brug det ved siden af M10-kataloget.",
        "Kantede parenteser i transskriptionen er moderne redaktionelle noter. De må ikke læses som original tekst."
+      ],
+      "chatter": [
+       [
+        "Godsserien står i række efter årstal. Folk stiller sig foran skuffene og gætter — wiren hjælper kun de opmærksomme."
+       ],
+       [
+        "Matrikelprotokollen fra 1680'erne ligger til side for reparation. Arkiver holder også ferie — i bind."
+       ]
       ],
       "routine": [
        { "anim": "write", "t": 5, "face": 1 }, { "wait": 3 }, { "walk": 170 }, { "face": -1, "t": 3 }
@@ -301,6 +387,123 @@ fæsteprotokollen og kirkebogen er sammenholdt.
         "Forordet: Magleby-sognet begynder ved folio 76; navne gengives i original stavemåde; transskription ved Finn R. Hansen og Jytte Grevsen.",
         "Kopien erklæres sammenholdt med originalen i Rentekammeret — men det er stadig en afskrift, ikke et billede." ] } },
        { "note": "[DOKUMENTERET] Transskriptionens forord og kolofon: folio 76 frem; original stavemåde; redaktionelle noter adskilt fra 1665-teksten." }
+      ]
+     },
+     {
+      "id": "folio-sedlen",
+      "x": 190,
+      "kind": "ambience",
+      "label": "Folio-sedlen i forordet",
+      "prompt": "Læs foliooplysningen",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Forordet på folio-sedlen: «Magleby sogn begynder ved folio 76». Et folionummer — læsesalens valutasort.",
+        "Skuffe i godsserien låser ikke med håndkraft; den låser med at vide, hvor sognet begynder. Folio 76 er nøglen." ] } },
+       { "flag": "folio-76-kendt" },
+       { "note": "[DOKUMENTERET] Transskriptionens forord: Magleby sogn begynder ved folio 76; navne i original stavemåde." }
+      ]
+     },
+     {
+      "id": "arkivarens-skuffe",
+      "x": 100,
+      "label": "Arkivarens skuffe",
+      "prompt": "Bed om arkivarens wire",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Arkivarens skuffe: bomuldshandsker, blyantsstumper — og en bukket stålwire, der har løftet flere laag end nogen hånd.",
+        "Wiren lånes. Skuffens laag på etiketsiden lader sig ikke narre med fingerspitzengefühl." ] } },
+       { "give": "arkiv-traaden" }
+      ]
+     },
+     {
+      "id": "protokol-laaget",
+      "x": 260,
+      "label": "Protokollens laag",
+      "prompt": "Se på laaget",
+      "when": [
+       {
+        "if": { "noflag": "folio-76-kendt" },
+        "prompt": "Skuffen giver ikke sig",
+        "actions": [
+         { "say": { "who": "Johannes", "lines": [
+          "Laaget sidder fast — og skuffens folionummer står ikke på noget håndtag. Det står i matriklens indledning: Magleby fra folio 76.",
+          "Administrative nøgler er viden. Læs forordet først." ] } }
+        ]
+       },
+       {
+        "if": { "lacks": "arkiv-traaden" },
+        "prompt": "Håndtaget sidder på etiketsiden",
+        "actions": [
+         { "say": { "who": "Johannes", "lines": [
+          "Håndtaget er monteret på etiketsiden — en klassisk falsk-åbner. Arkivaren har wire til den slags håndværkerarv.",
+          "Lånes wiren i arkivarens skuffe, går laaget på den første bukning." ] } }
+        ]
+       },
+       {
+        "if": { "flag": "folio-76-kendt", "has": "arkiv-traaden", "noflag": "protokollen-fremme" },
+        "prompt": "Flip laaget med wiren",
+        "actions": [
+         { "say": { "who": "Johannes", "lines": [
+          "Wiren bukkes om laagarmen, trykket går den rigtige vej — og skuffen glider op: fæsteprotokollen 1699–1917 med særskilte fæstebreve 1699–1837 bag ved.",
+          "Folio-viden og håndværk sammen: kendskabet valgte skuffen, wiren åbnede den." ] } },
+         { "flag": "protokollen-fremme" },
+         { "note": "[DOKUMENTERET] DAISY, Grevskabet Langelands Gods: fæsteprotokol 1699–1917; særskilte fæstebreve 1699–1837; register til fæsteprotokollen 1699–1990." }
+        ]
+       }
+      ],
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Skuffen står åben på sine skinner — fæsteprotokollens ryg mod læsesalen. Successionerne venter i teksten." ] } }
+      ]
+     },
+     {
+      "id": "lauridz-gaarden-fra-salen",
+      "x": 320,
+      "kind": "vista",
+      "label": "Lauridz' gård — set hen over læsesalen",
+      "prompt": "Se hen over læsesalen",
+      "when": [
+       {
+        "if": { "flag": "protokollen-fremme" },
+        "prompt": "Se gården med protokollens øjne",
+        "actions": [
+         { "say": { "who": "Johannes", "lines": [
+          "Hen over læsesalens længde tegner gården sig — Wraastrup- og Bøsseballe-linjerne, som protokollens successioner nu kan følges årstal for årstal.",
+          "Matriklen gav gården et navn og landgilde; fæsteprotokollen giver den videre løb. Vista er stemningsmalet — rekonstruktionen bor i originalerne." ] } },
+         { "note": "[FORTOLKNING] Vistaen af Lauridz' gård er stemningsmalet baggrund, ikke rekonstruktion; gården er ikke en scene i spillet." }
+        ]
+       }
+      ],
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Hen over læsesalens lange rum kan man se de små gårdsmodeller på væggen — Wraastrup, Bøsseballe, Hvidbjerggård, matrikelens stedmarkører.",
+        "Gården er synlig på afstand og lukket ved ankomst — den åbner for læseren, når protokollens linje er fremme." ] } }
+      ]
+     },
+     {
+      "id": "m10-kortet",
+      "x": 380,
+      "kind": "ambience",
+      "label": "M10-kortet ved kataloget",
+      "prompt": "Se på M10-kortet",
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "M10, katalogposter 67–68: Thomas Nielsen efter Jens Skomager på gård; Jens Nielsen Skomager efter Rasmus Hansen på hus. Kortet er trykt, hjørnestivet og velduftende.",
+        "Kortet åbner ingen skuffe — folioet i matriklen gjorde. Katalogen er en forside; protokollen er teksten. Den smukkeste seddel er ikke den rigtige nøgle." ] } }
+      ]
+     },
+     {
+      "id": "kortet-bag-skuffen",
+      "x": 420,
+      "kind": "hidden",
+      "label": "Et løst registerkort bag skuffen",
+      "prompt": "Se bag skuffen",
+      "collectible": true,
+      "actions": [
+       { "say": { "who": "Johannes", "lines": [
+        "Bag skuffen: et løst kort fra registeret til fæsteprotokollen 1699–1990 — faldet bag skinnerne og glemt af alle indeks.",
+        "Registeret er dokumenteret i DAISY; kortet på gulvet er dets egen lille fejl. Fund uden funktion." ] } },
+       { "note": "[FORTOLKNING] Registerkortet bag skuffen er scenesat stemningsfund — intet dokumenteret objekt." }
       ]
      },
      {
@@ -417,11 +620,24 @@ fæsteprotokollen og kirkebogen er sammenholdt.
     "successWho": "Johannes"
    }
   },
+  "landmarks": [
+   "straatagene-lavt",
+   "kirken-ved-marken",
+   "amtsvejen-mod-nord"
+  ],
+  "hint": {
+   "nudge": [
+    "Læs foliooplysningen i læsesalens forord, lån arkivarens wire, og flip protokol-laaget — skuffen låser med viden og wire, ikke med håndkraft. Gården ses på afstand, til protokollen er fremme."
+   ],
+   "help": [
+    "På læsesalen: læs folio-sedlen (Magleby fra folio 76), bed om wiren i arkivarens skuffe, og flip laaget på protokol-skuffen — først viden, så wire. Se gården hen over salen, når protokollen står fremme, og lad M10-kortet være en forside. Matcher kilderne, sortér årene, aflæs TN-noten og følg sporingsvejen fra gaden. Registerkortet bag skuffen er fund uden funktion."
+   ]
+  },
   "final": {
    "x": 680,
    "label": "Videre i arkivet",
-   "requires": ["kilde-match", "aarene-order", "tn-slot", "spor-ruten"],
-   "lockedSay": [ "Kildeklassen, tidsordenen, afgiftsnoten og sporingsvejen venter." ],
+   "requires": ["kilde-match", "aarene-order", "tn-slot", "spor-ruten", "protokol-laaget"],
+   "lockedSay": [ "Kildeklassen, tidsordenen, afgiftsnoten, sporingsvejen og protokollens laag venter." ],
    "say": [
     "Matriklen fra 1665 står nu som den er: en jordebog med navne og landgilde — ikke en slægtsbog.",
     "Skomager-spørgsmålet fra 1719 følger med — åbent, som det skal være, indtil originalfæstebrevene og kirkebogen er sammenholdt."
