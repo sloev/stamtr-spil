@@ -188,14 +188,28 @@
     poly(ctx, pts);
   }
 
+  // The ground plane between the horizon and the path, drawn in perspective:
+  // bands that get taller toward the viewer, the far ground hazed toward the
+  // sky, and texture marks in world space that grow, spread out and move
+  // faster (parallax) the nearer they are.
   function ground(ctx, V, top, base, dark, pathColor, pathY) {
-    band(ctx, 0, V.horizon, V.w, V.wl - V.horizon, base);
-    // texture noise
-    for (let i = 0; i < V.w * 1.4; i++) {
-      const n1 = V.noise(i * 3.3 + 7), n2 = V.noise(i * 9.1 + 3);
-      const x = Math.floor(n1 * V.w), y = V.horizon + Math.floor(n2 * (V.wl - V.horizon));
-      ctx.fillStyle = n1 > 0.5 ? dark : top;
-      ctx.fillRect(x, y, 1, 1);
+    const y0 = V.horizon, y1 = V.wl, H = Math.max(1, y1 - y0), haze = hexLerp(top, '#d8dcd4', 0.45);
+    band(ctx, 0, y0, V.w, H, base);
+    for (let y = y0, k = 0; y < y1; k++) {
+      const d = (y - y0) / H, bh = Math.max(1, Math.round(1 + d * d * 7));
+      const c = hexLerp(hexLerp(haze, base, Math.min(1, d * 1.6)), k & 1 ? dark : top, 0.12 + d * 0.1);
+      band(ctx, 0, y, V.w, Math.min(bh, y1 - y), c);
+      // marks: clods, tufts and stones, nearer ones bigger and further apart
+      const sp = Math.round(7 + d * 26), mw = 1 + Math.floor(d * 2.5), p = 0.25 + 0.75 * d, off = V.cam * p;
+      const mDark = hexLerp(c, dark, 0.35 + 0.65 * d), mTop = hexLerp(c, top, 0.35 + 0.65 * d);   // far marks fade into the haze
+      for (let i = Math.floor(off / sp) - 1; i < (off + V.w) / sp + 1; i++) {
+        const n = V.noise(i * 7.13 + k * 3.71);
+        if (V.noise(i * 2.31 + k * 5.3) > 0.45 + d * 0.55) continue;   // sparser far away
+        const x = Math.round(i * sp + n * sp - off), yy = y + Math.floor(V.noise(i * 1.7 + k) * bh);
+        ctx.fillStyle = n > 0.5 ? mDark : mTop;
+        ctx.fillRect(x, yy, n > 0.8 ? mw + 1 : mw, 1);
+      }
+      y += bh;
     }
     if (pathColor) {
       band(ctx, 0, pathY, V.w, 9, pathColor);
@@ -204,7 +218,42 @@
       for (let i = 0; i < V.w * 0.5; i++) {
         const n1 = V.noise(i * 5.7 + 13), n2 = V.noise(i * 3.1 + 29);
         ctx.fillStyle = top;
-        ctx.fillRect(Math.floor(n1 * V.w), pathY + 10 + Math.floor(n2 * Math.max(1, V.h - pathY - 11)), 1, 1);
+        ctx.fillRect(Math.floor(mod(n1 * V.w * 3 - V.cam, V.w)), pathY + 10 + Math.floor(n2 * Math.max(1, V.h - pathY - 11)), 1, 1);
+      }
+    }
+  }
+  // A town seen across the square: a hazy row of roofs, gables, chimneys and
+  // a spire on the horizon, moving slowly (it is far away); the depth cue a
+  // town street needs instead of an empty plain.
+  function townFar(ctx, V, T) {
+    const c = T.c || '#7a8088', d = T.d || hexLerp(c, '#000000', 0.15), lit = T.lit, p = 0.3, off = V.cam * p;
+    const base = V.horizon + 3;
+    for (let i = Math.floor(off / 14) - 1; i < (off + V.w) / 14 + 1; i++) {
+      const n = V.noise(i * 4.37 + 11), x = Math.round(i * 14 - off + V.noise(i * 3.3) * 5), w = 8 + Math.floor(n * 10), h = 4 + Math.floor(V.noise(i * 2.9) * 8);
+      band(ctx, x, base - h, w, h, c);
+      const hw = w >> 1, roofC = n > 0.5 ? d : c;
+      if (n > 0.35) for (let r = 0; r < hw; r++) band(ctx, x + hw - r - 1, base - h - hw + r, (r + 1) * 2, 1, roofC);   // gable end
+      else band(ctx, x - 1, base - h - 3, w + 2, 3, roofC);                                                              // long roof, eaves on
+      if (n > 0.6) band(ctx, x + 2, base - h - 5, 2, 4, d);   // chimney
+      if (lit && V.noise(i * 7.7) > 0.55) band(ctx, x + 3, base - h + 2, 1, 1, '#f2c86a');
+      if (V.noise(i * 9.1 + 3) > 0.94) {   // a church spire now and then
+        band(ctx, x + 4, base - h - 12, 3, 12, d); for (let r = 0; r < 6; r++) band(ctx, x + 5, base - h - 18 + r, 1, 1, d);
+      }
+    }
+    band(ctx, 0, base, V.w, 1, d);
+  }
+  // Ploughed furrows running away from the viewer: lines from the near
+  // edge to a vanishing point on the horizon, darker and wider up close.
+  function furrows(ctx, V, yTop, yBot, c, gap) {
+    const vx = Math.round(V.w * 0.5 - V.cam * 0.25), H = yBot - yTop, g = gap || 14;
+    const x0 = Math.floor((V.cam - V.w) / g) * g;
+    for (let wx = x0; wx < V.cam + V.w * 2; wx += g) {
+      const bx = wx - V.cam, idx = Math.round(wx / g);
+      for (let y = yTop; y < yBot; y++) {
+        const t = (y - yTop) / H, x = Math.round(vx + (bx - vx) * t);
+        if ((t < 0.35 && (idx & 1)) || (t < 0.15 && (idx & 3))) continue;   // far off the furrows merge
+        if (x < -2 || x > V.w + 2) continue;
+        band(ctx, x, y, t > 0.6 ? 2 : 1, 1, c);
       }
     }
   }
@@ -1222,7 +1271,7 @@
     const x = Math.round(wx - V.cam * par), b = V.horizon + 1;
     if (x < -90 || x > V.w + 90) return;
     band(ctx, x, b - 10, 60, 10, '#262a40');
-    for (let r = 0; r < 4; r++) band(ctx, x - 2 + r, b - 14 + r, 64 - r * 2, 1, '#1e2236');
+    for (let r = 0; r < 4; r++) band(ctx, x - 2 + (3 - r) * 3, b - 14 + r, 64 - (3 - r) * 6, 1, '#1e2236');   // roof, eaves at the bottom
     [[10, 34], [44, 26]].forEach(([o, h]) => { band(ctx, x + o, b - h, 4, h, '#22263a'); band(ctx, x + o - 1, b - h, 6, 2, '#1a1e30'); });
     band(ctx, x + 16, b - 6, 3, 2, '#c8a060'); band(ctx, x + 30, b - 6, 3, 2, '#c8a060');
     ctx.save(); ctx.globalAlpha = 0.25;
@@ -1236,7 +1285,7 @@
     const x = Math.round(wx - V.cam * par), b = V.horizon - 3;
     if (x < -60 || x > V.w + 60) return;
     band(ctx, x, b - 9, 30, 9, '#e4e0d6');          // nave
-    for (let r = 0; r < 6; r++) band(ctx, x - 1 + r, b - 15 + r, 32 - r * 2, 1, r < 1 ? '#6a2a24' : '#9a4a38');
+    for (let r = 0; r < 6; r++) band(ctx, x - 1 + (5 - r) * 2, b - 15 + r, 32 - (5 - r) * 4, 1, r < 1 ? '#6a2a24' : '#9a4a38');
     band(ctx, x - 12, b - 22, 12, 22, '#ece8de');     // tower
     for (let s = 0; s < 3; s++) band(ctx, x - 12 + s * 2, b - 25 - s * 2, 12 - s * 4, 2, '#ece8de');  // steps
     band(ctx, x - 7, b - 31, 2, 3, '#ece8de');
@@ -1253,6 +1302,26 @@
       band(ctx, x, y - 3, 1, 3, c2);
       ctx.fillStyle = n > 0.5 ? c1 : c2;
       disc(ctx, x, y - 3 - r, r);
+    }
+  }
+
+  // Land seen a kilometre or more away across water: a low strip hazed
+  // toward the sky, patchwork fields, small tree clumps, white farms with
+  // red roofs and a church tower, all tiny and moving slowly.
+  function farShore(ctx, V, y, par, haze, seed) {
+    const off = V.cam * par, g = hexLerp('#6a8a5a', haze, 0.45), gd = hexLerp('#4e6a4a', haze, 0.4);
+    band(ctx, 0, y - 3, V.w, 4, g);
+    for (let i = Math.floor(off / 23) - 1; i < (off + V.w) / 23 + 1; i++) {
+      const n = V.noise(seed + i * 3.71), x = Math.round(i * 23 - off);
+      band(ctx, x, y - 2, 13 + Math.floor(n * 9), 1, n > 0.5 ? hexLerp('#b0a868', haze, 0.4) : hexLerp('#7a9a5a', haze, 0.4));
+      if (n > 0.35) { ctx.fillStyle = gd; disc(ctx, x + 6, y - 5, 2 + (n > 0.7 ? 1 : 0)); disc(ctx, x + 10, y - 4, 2); }
+      if (V.noise(seed + i * 5.9) > 0.7) {   // a farm: white walls, red roof
+        band(ctx, x + 14, y - 4, 5, 2, hexLerp('#f0ece0', haze, 0.25)); band(ctx, x + 14, y - 5, 5, 1, hexLerp('#a8503a', haze, 0.35));
+      }
+      if (V.noise(seed + i * 8.3) > 0.95) {  // a village church
+        band(ctx, x + 2, y - 5, 7, 3, hexLerp('#f0ece0', haze, 0.25)); band(ctx, x + 2, y - 6, 7, 1, hexLerp('#a8503a', haze, 0.35));
+        band(ctx, x + 8, y - 9, 3, 7, hexLerp('#f0ece0', haze, 0.25)); band(ctx, x + 8, y - 10, 3, 1, hexLerp('#a8503a', haze, 0.35));
+      }
     }
   }
 
@@ -1633,14 +1702,14 @@
       sky: ['#4a6a92', '#6a8aac', '#92b0c4', '#bcd0da', '#e0e6e2'],
       sea: true, seaC: '#2e6284', seaHi: '#9cc8dc',
       ground: ['#8a846c', '#7c7662', '#605c4c'], path: '#a89e7e',
-      hillC: '#4c6a56', cloud: '#f4f6f4', marks: ['fortressTowerFar', 'bastion', 'galeas'] },
+      hillC: '#4c6a56', cloud: '#f4f6f4', marks: ['fortressTowerFar', 'bastion', 'galeas'], town: { c: '#8a8e8c' } },
     ch22: { // Fredrikstad 1801: census day 1 February in the garrison street
       weather: 'snow', noWorks: true, noLamps: true,
       homeB: 'fredrikstadGaar', officeB: 'fredrikstadExer',
       sky: ['#6a8aaa', '#8aa4bc', '#aebfd0', '#d2dde2', '#e8e8e0'],
       sea: true, seaC: '#3e6a86', seaHi: '#b0d2e0',
       ground: ['#90907c', '#82826e', '#666656'], path: '#b0a88e',
-      hillC: '#526e58', cloud: '#f4f6f4', marks: ['bastion', 'fortressTowerFar'] },
+      hillC: '#526e58', cloud: '#f4f6f4', marks: ['bastion', 'fortressTowerFar'], town: { c: '#8e9088' } },
     ch23: { // Herlufmagle 1755-1843: the manor park and its avenues
       day: true,
       sky: ['#5e88ac', '#80a2bc', '#a6c2d0', '#cce0e0', '#eceeec'],
@@ -1696,7 +1765,7 @@
       sea: true, seaC: '#3a5a70', seaHi: '#9ab4bc', foam: '#e2e8e6',
       ground: ['#6e6a60', '#5e5c52', '#4a4a42'], path: '#8a8272',
       hillC: '#4a5248', cloud: '#e2e4e4', marks: ['galeas', 'bareTrees', 'hawthorn'],
-      coastB: 'tonsbergTrek', coastX: 196 }
+      coastB: 'tonsbergTrek', coastX: 196, town: { c: '#7a7c7a' } }
   };
   // Far manor wing for the manor chapters (Vosnæsgaard, Herlufmagle).
   function manorFar(ctx, V) {
@@ -1832,7 +1901,7 @@
     const yb = V.wl - 2;
     for (let i = 0; i < 3; i++) {
       const mx = x + (i - 1) * 40, w = 34 + i * 8;
-      for (let r = 0; r < 9; r++) band(ctx, mx - w / 2 + r, yb - 9 + r, w - r * 2, 1, r % 2 ? '#8a8074' : '#7a7268');
+      for (let r = 0; r < 9; r++) band(ctx, mx - w / 2 + (8 - r) * 2, yb - 9 + r, w - (8 - r) * 4, 1, r % 2 ? '#8a8074' : '#7a7268');
     }
     // the open pit: a grey bowl cut into red ground
     const px = x + 8, pw = 46;
@@ -2029,8 +2098,8 @@
       const wx = 30 + i * 65, x = Math.round(wx - V.cam * 0.9);
       if (x < -30 || x > V.w + 30) continue;
       const y = V.horizon + 6 + (i % 3) * 8, w = 30 + (i % 3) * 10;
-      for (let r = 0; r < 5; r++) band(ctx, x + r, y + r, w - r * 2, 1, r % 2 ? '#6e5e6a' : '#7e6e76');
-      band(ctx, x + 2, y, w - 4, 1, '#8e7e86');
+      for (let r = 0; r < 5; r++) band(ctx, x + (4 - r) * 3, y + r, w - (4 - r) * 6, 1, r % 2 ? '#6e5e6a' : '#7e6e76');
+      band(ctx, x + 12, y, w - 24, 1, '#8e7e86');   // grass-grown crown
     }
   }
   function peatStack(ctx, V) {
@@ -2047,7 +2116,7 @@
     band(ctx, x - 34, yb - 34, 68, 34, '#5e4634');
     for (let c = 0; c < 68; c += 6) band(ctx, x - 34 + c, yb - 34, 1, 34, '#4e3a2a');
     for (let r = 0; r < 14; r++) {
-      const w = 76 - r * 2;
+      const w = 50 + r * 2;   // the roof widens down to its eaves
       band(ctx, x - w / 2, yb - 48 + r, w, 1, r % 2 ? '#8a4434' : '#7a3828');
     }
     band(ctx, x - 12, yb - 27, 10, 27, '#3a2c22');  // mill door
@@ -2256,6 +2325,7 @@
       hills(ctx, V, L.hillC || '#232c48', 8, 5, 0.3);
       const g = L.ground || ['#b8b6c4', '#9a98ac', '#7e7c92'];
       ground(ctx, V, g[0], g[1], g[2], L.path || '#c8c4d0', V.wl - 2);
+      if (L.town) townFar(ctx, V, L.town);
       // snow patches
       if (!L.noSnow) for (let i = 0; i < 26; i++) {
         const n1 = V.noise(i * 3.9 + 21), n2 = V.noise(i * 7.1 + 9);
@@ -2289,6 +2359,7 @@
       const g = L.ground || ['#5e7a4a', '#527044', '#3e5a36'];
       ground(ctx, V, g[0], g[1], g[2], L.path || '#8a7c60', V.wl - 2);
       grassTufts(ctx, V, 61, L.tuftC || '#4e6a3e', L.tuftC2 || '#6a8a54', V.horizon + 4, V.wl - 10);
+      if (L.town) townFar(ctx, V, L.town);
       if (!L.noHouse) house(ctx, V, L.coastX || 420, B[L.coastB] || B.snogbaek);   // the court notice hangs by its door (x 470)
       // gulls
       for (let i = 0; i < 2; i++) {
@@ -2306,38 +2377,44 @@
       sky(ctx, V, ['#6e8eac', '#8aa6be', '#a8bed0', '#c6d4dc', '#dfe4e0']);
       daySun(ctx, V, true);
       clouds(ctx, V, 52, Math.floor(V.horizon * 0.15), Math.floor(V.horizon * 0.7), '#f4f6f4', 0.1, 0.75);
-      // Langeland's far shore with Kædeby's trees
-      hills(ctx, V, '#5e7a62', 3, 4, 0.25);
-      treeRow(ctx, V, 0, 1400, V.horizon - 2, 0.25, '#4e6a52', '#3e5a46', 7);
+      // Langeland's far shore, a kilometre off across the nor: hazy, low and
+      // small, so it reads as land in the distance and not as a hedge
+      farShore(ctx, V, V.horizon - 1, 0.2, '#a8bed0', 7);
       const seaH = Math.max(10, Math.floor((V.wl - V.horizon) * 0.5)), seaB = V.horizon + seaH;
       ground(ctx, V, '#6a8a52', '#5e7e4a', '#4a6a3c', '#a8987a', V.wl - 2);
       band(ctx, 0, V.horizon - 1, V.w, seaH + 1, '#4a7a96');
       band(ctx, 0, V.horizon - 1, V.w, 2, '#3e6a86');
-      for (let i = 0; i < 34; i++) {
-        const n1 = V.noise(i * 5.3 + 8), n2 = V.noise(i * 2.7 + 5);
-        const x = Math.floor(n1 * V.w), y = V.horizon + 1 + Math.floor(n2 * (seaH - 2));
+      band(ctx, 0, V.horizon + 1, V.w, Math.floor(seaH * 0.3), '#6a94ac');   // far water mirrors the sky
+      for (let i = 0; i < 44; i++) {
+        const n1 = V.noise(i * 5.3 + 8), n2 = V.noise(i * 2.7 + 5), d = n2 * n2;  // more ripples far off
+        const p = 0.2 + d * 0.6, x = Math.floor(mod(n1 * V.w * 2 - V.cam * p, V.w + 8)) - 4, y = V.horizon + 1 + Math.floor(d * (seaH - 2));
         ctx.fillStyle = Math.sin(V.t * 2.4 + i * 2) > 0.2 ? '#cfe6ee' : '#5e8ca6';
-        ctx.fillRect(x, y, 2 + (i % 3), 1);
+        ctx.fillRect(x, y, 1 + Math.floor(d * 4), 1);
       }
       // reed and sand at the waterline
       band(ctx, 0, seaB, V.w, 2, '#c8b88a');
       for (let wx = Math.floor(V.cam / 3) * 3; wx < V.cam + V.w; wx += 3) {
         if (V.noise(wx * 0.91) > 0.6) band(ctx, Math.round(wx - V.cam), seaB - 3, 1, 4, V.noise(wx) > 0.5 ? '#8a8a4a' : '#6a7a3e');
       }
-      // the causeway: an earth bank faced with stones, receding from the
-      // island shore (world x ~372) across the water to the far shore
-      for (let y = seaB + 1; y >= V.horizon; y--) {
-        const k = (seaB + 1 - y) / (seaB + 1 - V.horizon);          // 0 near, 1 far
-        const par = 1 - k * 0.7, wx = 372 + k * 260, w = Math.max(3, Math.round(22 - k * 19));
-        const x = Math.round(wx - V.cam * par - w / 2);
+      // the causeway (1911): an earth bank faced with stones, its gravel
+      // road receding from the island shore (world x ~372) across the nor to
+      // the far shore. Drawn far to near, each row with its stone face below
+      // it, so the bank stays solid and narrows with distance.
+      const rows = seaB + 1 - V.horizon, nx = 372 - V.cam, fxx = nx + 46 + V.cam * 0.08;   // nearly straight away from us: little sideways swing
+      for (let y = V.horizon; y <= seaB + 1; y++) {
+        const k = (seaB + 1 - y) / rows, k2 = k * k;                   // 0 near, 1 far
+        const cx = Math.round(nx + (fxx - nx) * k);
+        const w = Math.max(2, Math.round(20 - 18 * k)), face = Math.max(1, Math.round(4 - k * 4));
+        const x = cx - (w >> 1);
         if (x > V.w + 20 || x + w < -20) continue;
-        band(ctx, x - 1, y + 1, w + 2, 1, '#355a72');                // its shadow on the water
-        band(ctx, x, y, w, 1, '#b8a478');
-        band(ctx, x, y, 1, 1, '#7a7a70'); band(ctx, x + w - 1, y, 1, 1, '#6a6a62');
-        if (k < 0.5 && (y & 1)) band(ctx, x + (w >> 1), y, 1, 1, '#c8b488');
+        band(ctx, x - 1, y + face, w + 3, 1, k > 0.6 ? '#5e8ca6' : '#cfe6ee');   // water lapping at its foot
+        band(ctx, x - 1, y + 1, w + 2, face, hexLerp('#6e6e66', '#9aaab4', k)); // stone face
+        if (face > 1) for (let sx = x; sx < x + w; sx += 3) band(ctx, sx + ((y >> 1) & 1), y + 1 + ((sx >> 1) & 1), 1, 1, '#8a8a7e');
+        band(ctx, x, y, w, 1, hexLerp('#c0ac80', '#b8c4c4', k2));       // the gravel road on top
+        if (w > 8 && (y & 1)) band(ctx, cx, y, 1, 1, '#a8946a');        // wheel ruts
       }
-      const fx = Math.round(372 - V.cam);   // where the bank meets the island path
-      band(ctx, fx - 10, seaB, 20, V.wl - seaB, '#b8a478');
+      const fx = Math.round(nx);   // where the bank meets the island path
+      band(ctx, fx - 10, seaB, 20, V.wl - seaB, '#c0ac80');
       band(ctx, fx - 11, seaB, 2, V.wl - seaB, '#6a6a60'); band(ctx, fx + 9, seaB, 2, V.wl - seaB, '#6a6a60');
       grassTufts(ctx, V, 63, '#4e6a3e', '#7a9a5a', seaB + 3, V.wl - 10);
       house(ctx, V, 500, B.lango);
@@ -2362,7 +2439,7 @@
       hills(ctx, V, '#4a5640', 4, 6, 0.55);
       ground(ctx, V, '#7a6a4a', '#6a5a3e', '#544630', '#8a7a5a', V.wl - 2);
       // ploughed furrows in the field behind
-      for (let r = V.horizon + 3; r < V.wl - 14; r += 4) band(ctx, 0, r, V.w, 1, '#5a4a32');
+      furrows(ctx, V, V.horizon + 2, V.wl - 12, '#5a4a32', 12);
       grassTufts(ctx, V, 41, '#5a6a3e', '#7a7a4a', V.wl - 14, V.wl - 4);
       house(ctx, V, 165, B.fredmose);
       house(ctx, V, 470, B.fredmose2);

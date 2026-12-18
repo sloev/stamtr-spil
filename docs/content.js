@@ -17954,13 +17954,14 @@ window.SPOR_CHAPTERS = [
     "id": "charlotte",
     "base": "frue",
     "name": "Charlotte Frederikke Christine Møller",
-    "x": 450,
+    "x": 415,
     "look": {
-     "hair": "#4a3a2a",
-     "cloth": "#6a4a5a",
-     "accent": "#d8c8a8",
-     "boot": "#3a2c22",
-     "skin": "#e8b088"
+     "hair": "#5a3e26",
+     "cloth": "#3e5a6e",
+     "accent": "#efe6d2",
+     "boot": "#2a2a30",
+     "skin": "#f0c0a0",
+     "wear": []
     },
     "dialog": [
      "Charlotte Frederikke Christine Møller — viet til gården og dens jurist. Født 12. marts 1815 i Garnisons sogn, København.",
@@ -18146,13 +18147,17 @@ window.SPOR_CHAPTERS = [
     "id": "enken",
     "base": "woman",
     "name": "Enken på den anden side af klikken",
-    "x": 470,
+    "x": 490,
     "look": {
-     "hair": "#6a4a2a",
-     "cloth": "#5a4a5a",
-     "accent": "#c8b898",
-     "boot": "#3a2c22",
-     "skin": "#e8b088"
+     "hair": "#8a8276",
+     "cloth": "#2e2a2a",
+     "accent": "#7a6a4e",
+     "boot": "#4a3a2a",
+     "skin": "#d09468",
+     "wear": [
+      "shawl",
+      "cane"
+     ]
     },
     "bark": [
      "Tørve-sliddet er mit; skuret er fæstebondens. Nøglen regulerer begge dele.",
