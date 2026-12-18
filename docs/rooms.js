@@ -1469,6 +1469,46 @@
     }
     ctx.putImageData(img, x0, y0);
   }
+  /* Readability: a figure must stand apart from whatever is behind it. Where
+     an edge pixel of the figure is close in value to the pixel next to it
+     outside, the edge pixel is pushed away from it: darker against a light
+     background, lighter against a dark one. The sprite keeps its size; only
+     its own outline gains contrast. Low-contrast edges are counted in
+     window.SPOR_SEP (when set) for tools/art_check.js. */
+  const SEP_MIN = 40;
+  function lum(d, k) { return 0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]; }
+  function separateFigure(ctx, V, X, Y, W, H, m) {
+    const x0 = Math.max(0, X), y0 = Math.max(0, Y), x1 = Math.min(V.w, X + W), y1 = Math.min(V.h, Y + H);
+    if (x1 - x0 < 3 || y1 - y0 < 3) return;
+    const w = x1 - x0, h = y1 - y0, img = ctx.getImageData(x0, y0, w, h), d = img.data;
+    const IN = (x, y) => { const mx = x + x0 - X, my = y + y0 - Y; return mx >= 0 && my >= 0 && mx < W && my < H && m[(my * W + mx) * 4 + 3] > 128; };
+    const LT = lightOf(V), dark = LT ? [LT.sr, LT.sg, LT.sb] : [26, 20, 32], light = LT ? [LT.lr, LT.lg, LT.lb] : [240, 232, 216];
+    const stat = window.SPOR_SEP, changes = [];
+    let edges = 0, low = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!IN(x, y)) continue;
+      let bg = -1;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h || IN(nx, ny)) continue;
+        const L = lum(d, (ny * w + nx) * 4);
+        if (bg < 0 || Math.abs(L - lum(d, (y * w + x) * 4)) < Math.abs(bg - lum(d, (y * w + x) * 4))) bg = L;
+      }
+      if (bg < 0) continue;
+      edges++;
+      const k = (y * w + x) * 4, e = lum(d, k);
+      if (Math.abs(e - bg) >= SEP_MIN) continue;
+      low++;
+      changes.push(k, e >= bg ? 1 : 0);
+    }
+    if (stat) { stat.edges = (stat.edges || 0) + edges; stat.low = (stat.low || 0) + low; }
+    if (!changes.length) return;
+    for (let i = 0; i < changes.length; i += 2) {
+      const k = changes[i], T = changes[i + 1] ? light : dark, t = 0.45;
+      d[k] = Math.round(d[k] + (T[0] - d[k]) * t); d[k + 1] = Math.round(d[k + 1] + (T[1] - d[k + 1]) * t); d[k + 2] = Math.round(d[k + 2] + (T[2] - d[k + 2]) * t);
+    }
+    ctx.putImageData(img, x0, y0);
+  }
   function critterSize(type) {
     const C = CRIT[type];
     if (!C) return { w: 8, h: 6 };
@@ -3387,5 +3427,5 @@
     band(ctx, 0, V.wl - 8, V.w, 2, '#17101c');
   }
 
-  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, litFigure: litFigure, lightOf: lightOf, lampPass: lampPass, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
+  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, litFigure: litFigure, lightOf: lightOf, lampPass: lampPass, separateFigure: separateFigure, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
 })();
