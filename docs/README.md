@@ -80,7 +80,7 @@ Write a new chapter from source material in four steps:
 CI-style check only: `python3 tools/build_chapters.py --check`.
 
 Interface text (menus, buttons, toasts, puzzle hints) lives in `docs/chapters/ui.json`;
-`engine.js` reads it through `tr('key')`, and the build fails if a key it uses is missing.
+the engine reads it through `tr('key')`, and the build fails if a key it uses is missing.
 
 ## Proofreading and fact-checking
 
@@ -103,16 +103,79 @@ Needs `openpyxl` (and optionally `python-docx` for the Word copy).
 
 ```
 docs/
-  index.html      minimal fullscreen shell (no DOM UI)
+  index.html      minimal fullscreen shell (no DOM UI); loads engine/main.js as an ES module
   style.css       fullscreen canvas, pixelated, no scroll
   sprites.js      hand-drawn pixel sprite maps (Johannes + NPC bases)
-  rooms.js        procedural pixel-art room painters + props
-  content.js      AUTO-GENERATED chapters + hand-maintained UI strings
-  engine.js       scaling, input, walk, dialogs, puzzles, journal, save
+  content.js      AUTO-GENERATED chapters + UI strings (from chapters/)
+  rooms/          procedural pixel-art painters (ES modules, no build step)
+    index.js        wires the parts together; default export = window.SPOR_ROOMS
+    pixels.js       bands, colour blends, pixel-exact discs/polygons, X/inView/mod
+    light.js        light direction, ramps, foot shadows, lit figures, lamps
+    scenery.js      sky, stars, clouds, hills, ground, sign font
+    housekit.js     house(): walls, roofs, windows, doors, chimneys, dormers, snow
+    buildings.js    B: per-chapter building configs
+    props.js        PROPS: prop painters chapters place by type
+    looks.js        LOOKS: per-chapter sky/ground/landmark identity
+    outdoor.js      ROOMS: outdoor room painters
+    interiors.js    INTERIORS: interior painters
+    cutaways.js     CUT: house cutaways around interiors
+    critters.js     CRIT: animals
+    fx.js           foreground effects + title painting
+  engine/         the adventure engine (ES modules)
+    main.js         frame loop, SPOR_DEBUG test hook, boot
+    state.js        S: shared mutable state (S.mode, S.game, S.T, S.dlg ...), tr(), CHAPTERS
+    screen.js       canvases, integer scaling, landscape lock
+    draw.js         UI text/panel/button helpers
+    save.js         localStorage save
+    figures.js      sprite maps, atlas, drawLit (figure lighting, cached masks)
+    chapters.js     chapter lifecycle;  story.js  actions, conditions, items, icons
+    dialog.js       dialogs;  puzzles.js  puzzle logic + drawing
+    input.js        pointer/keyboard, hotspot use
+    scenes.js       scene changes, fades, camera, walkline
+    actors.js       NPC and animal life;  update.js  per-frame update
+    hud.js          control bar, toast, cursor;  screens.js  title/select/cards
+    play.js         the play screen;  journal.js  journal + menu
+  audio/          3D ambience (ES modules on Howler.js, vendor/)
+    engine.js       emitters with HRTF (binaural) panners, bed rings, muffle filter, master bus
+    sounds.js       SOUNDS: the catalogue (file, loudness, distance)
+    ambience.js     per scene: surveys painters for sound marks, picks beds, follows Johannes
+    sfx/            mono loops (tools/make_loop.py); CREDITS.md has sources + licence
+  vendor/         howler.min.js + howler.spatial.min.js (2.2.4, MIT)
   chapters/       research + game data per chapter (source of truth)
-  sw.js           offline cache (spor-v2)
+  sw.js           offline cache — must list every module (the smoke test checks)
 tools/
-  build_chapters.py   the pipeline (validate + generate, pure stdlib)
+  build_chapters.py   the chapter pipeline (validate + generate, pure stdlib)
+  smoke.js            headless test: renders every scene (pixel hashes) + plays every hotspot
+```
+
+### Sound
+
+Every sound is placed in 3D and heard through an HRTF panner, so on headphones it
+is binaural: left/right, height and in front. The listener stands at Johannes'
+ears facing into the scene (screen left = left ear); 14 world px = 1 m. Painters
+mark what makes a sound with `hear(V, kind, wx, h)` from `rooms/sounds.js`
+(stoves, hearths, wall clocks, Copenhagen's fires); the ambience module paints
+each scene once on entry to collect the marks. Beds (birdsong, night, wind,
+shore) are four decorrelated copies of a loop in a slowly turning ring around
+the listener; indoors the outdoor bed carries on, low-passed and quieter. To add
+a sound: cut a loop with `python3 tools/make_loop.py SOURCE out.mp3`, add it to
+`audio/sounds.js`, credit it in `audio/CREDITS.md`, list it in `sw.js`, and call
+`hear()` where it is painted. Sound is atmosphere only; the menu has LYD TIL/FRA.
+
+Modules import what they use from each other; anything that changes at run time
+and is shared lives on `S` from `engine/state.js`. ES modules need a web server
+(`npm run serve`, or `python3 -m http.server 8765 -d docs`) — opening
+`index.html` from disk does not work.
+
+### Checks before a push
+
+```
+npm install                     # once: ESLint (dev only, the game has no dependencies)
+npm run check                   # chapter validator + ESLint (undefined names, dead code)
+npm run serve &                 # then, in another shell:
+node tools/smoke.js             # every scene renders, every hotspot plays, no page errors
+node tools/smoke.js --save /tmp/base.json      # before a refactor ...
+node tools/smoke.js --compare /tmp/base.json   # ... and after: lists scenes whose pixels changed
 ```
 
 - Save: `localStorage` key `spor-adventure-v2` (versioned, no accounts).

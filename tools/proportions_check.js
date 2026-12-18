@@ -1,7 +1,7 @@
 /* SPOR proportions check: people are 24 px tall (16x24 frames, about
    13.7 px per metre). Flags building parts and animals that no longer fit
    that scale. Reads the building configs (as house() grows them) and the
-   animal maps straight from rooms.js in the running game.
+   animal maps straight from docs/rooms/critters.js in the running game.
 
    Usage (docs/ served on a port):
      node tools/proportions_check.js http://localhost:8765/

@@ -8,7 +8,7 @@ docs/SPRITESHEET_PROMPTS.md ask for the sheet drawn on a grid where one
 game pixel is an S x S block (default 8) on a flat magenta (#FF00FF)
 background. This script samples the centre of every block, snaps it to the
 nearest palette colour and prints the frames as JS, ready to paste into
-sprites.js (NPC bases), rooms.js CRIT (critters) or PROPS/set-pieces.
+sprites.js (NPC bases), docs/rooms/critters.js CRIT (critters) or docs/rooms/props.js PROPS/set-pieces.
 
   python3 tools/import_sheet.py sheet.png --cell 16x24 --grid 6x3 \
       --palette npc --names idle,blink,breathe,walk0,...  [--scale 8]

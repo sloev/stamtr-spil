@@ -2,7 +2,7 @@
 """SPOR animal maps at the 16x24 people scale (about 13.7 px per metre).
 
 Draws hen, cat, cow, sheep and horse from simple shapes on a grid and
-prints the frame maps as JavaScript for CRIT in docs/rooms.js (dog and
+prints the frame maps as JavaScript for CRIT in docs/rooms/critters.js (dog and
 goose already fit the scale and are kept by hand). Every frame of an
 animal has the same width; all face right (the engine flips them).
 
