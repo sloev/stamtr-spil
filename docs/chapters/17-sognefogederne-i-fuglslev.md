@@ -141,7 +141,7 @@ sognefoged appointment and military rolls are missing; the 1784 versus
     },
     {
       "id": "rasmus-foged",
-      "base": "elder",
+      "base": "oldman",
       "name": "Rasmus Jensen Rousing",
       "x": 320,
       "look": { "hair": "#9a9aa0", "cloth": "#3c4048", "accent": "#5a4a3a", "boot": "#22242a", "skin": "#d8b090" },

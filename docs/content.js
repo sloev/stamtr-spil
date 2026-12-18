@@ -1307,7 +1307,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "lygtemanden",
-    "base": "elder",
+    "base": "oldman",
     "name": "Lygtetænderen på vej hjem",
     "x": 332,
     "look": {
@@ -3150,7 +3150,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "marius",
-    "base": "elder",
+    "base": "oldman",
     "name": "Marius Michelsen Christensen",
     "x": 150,
     "look": {
@@ -4993,7 +4993,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "edvard",
-    "base": "elder",
+    "base": "oldman",
     "name": "Edvard Hammer Gedde",
     "x": 430,
     "look": {
@@ -5589,7 +5589,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "claus",
-    "base": "elder",
+    "base": "oldman",
     "name": "Claus Gaardsted",
     "x": 440,
     "look": {
@@ -7370,7 +7370,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "eduard",
-    "base": "elder",
+    "base": "oldman",
     "name": "Eduard Gedde, plantageejer",
     "x": 220,
     "look": {
@@ -7841,7 +7841,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "arends",
-    "base": "elder",
+    "base": "oldman",
     "name": "Otto Frederik Arends",
     "x": 260,
     "look": {
@@ -8194,7 +8194,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "hans-christopher",
-    "base": "elder",
+    "base": "oldman",
     "name": "Generalmajor Hans Christopher Gedde",
     "x": 210,
     "look": {
@@ -9295,7 +9295,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "hans-christopher-kort",
-    "base": "elder",
+    "base": "oldman",
     "name": "Hans Christopher Gedde, korttegner",
     "x": 230,
     "look": {
@@ -10230,7 +10230,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "rasmus-foged",
-    "base": "elder",
+    "base": "oldman",
     "name": "Rasmus Jensen Rousing",
     "x": 320,
     "look": {
@@ -10670,7 +10670,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "mads",
-    "base": "elder",
+    "base": "oldman",
     "name": "Mads Christensen",
     "x": 300,
     "look": {
@@ -11771,7 +11771,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "ove-samuel",
-    "base": "elder",
+    "base": "oldman",
     "name": "Major Ove Samuel Gedde",
     "x": 420,
     "look": {
@@ -12814,7 +12814,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "hans-christopher",
-    "base": "elder",
+    "base": "oldman",
     "name": "Generalmajor Hans Christopher Gedde",
     "x": 270,
     "look": {
@@ -14639,7 +14639,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "vilhelm",
-    "base": "elder",
+    "base": "oldman",
     "name": "Vilhelm Gedde",
     "x": 300,
     "look": {
@@ -15289,7 +15289,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "christian-moen",
-    "base": "elder",
+    "base": "oldman",
     "name": "Christian Gedde, kommandant på Møn",
     "x": 430,
     "look": {
@@ -15495,7 +15495,7 @@ window.SPOR_CHAPTERS = [
     "npcs": [
      {
       "id": "brevskriver",
-      "base": "elder",
+      "base": "oldman",
       "name": "Brevskriveren fra 1782",
       "x": 210,
       "look": {
@@ -16463,7 +16463,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "fe-vice",
-    "base": "elder",
+    "base": "oldman",
     "name": "Frederik Ejler Gedde, viceadmiral (1641–1717)",
     "x": 220,
     "look": {
@@ -16712,7 +16712,7 @@ window.SPOR_CHAPTERS = [
     "npcs": [
      {
       "id": "lind",
-      "base": "elder",
+      "base": "oldman",
       "name": "H. D. Lind",
       "x": 210,
       "look": {
@@ -17055,7 +17055,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "lauridz",
-    "base": "elder",
+    "base": "oldman",
     "name": "Lauridz Jensen, gårdbruger i 1665",
     "x": 230,
     "look": {

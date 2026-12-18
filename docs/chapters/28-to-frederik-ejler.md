@@ -118,7 +118,7 @@ og originalbrevet fra 1782 er læst.
   "npcs": [
    {
     "id": "fe-vice",
-    "base": "elder",
+    "base": "oldman",
     "name": "Frederik Ejler Gedde, viceadmiral (1641–1717)",
     "x": 220,
     "look": { "hair": "#8a8a8a", "cloth": "#2e3440", "accent": "#b09040", "boot": "#2a2622", "skin": "#e0b090" },
@@ -250,7 +250,7 @@ og originalbrevet fra 1782 er læst.
     "npcs": [
      {
       "id": "lind",
-      "base": "elder",
+      "base": "oldman",
       "name": "H. D. Lind",
       "x": 210,
       "look": { "hair": "#5a5a5a", "cloth": "#3a3230", "accent": "#8a6a3a", "boot": "#2a2622", "skin": "#e0b090" },

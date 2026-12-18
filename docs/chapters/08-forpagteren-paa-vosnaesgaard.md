@@ -132,7 +132,7 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
   "npcs": [
     {
       "id": "claus",
-      "base": "elder",
+      "base": "oldman",
       "name": "Claus Gaardsted",
       "x": 440,
       "look": {

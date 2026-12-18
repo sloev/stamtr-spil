@@ -89,7 +89,7 @@ itself is handled honestly in chapters 3 and 4.
     },
     {
       "id": "lygtemanden",
-      "base": "elder",
+      "base": "oldman",
       "name": "Lygtetænderen på vej hjem",
       "x": 332,
       "look": {

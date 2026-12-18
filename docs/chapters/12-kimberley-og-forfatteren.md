@@ -128,7 +128,7 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
   "npcs": [
     {
       "id": "arends",
-      "base": "elder",
+      "base": "oldman",
       "name": "Otto Frederik Arends",
       "x": 260,
       "look": {

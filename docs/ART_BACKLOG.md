@@ -94,7 +94,14 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
 
 ## P2 — Remaining work (not yet done)
 
-1. **NPC base redesign.** The 3 bases (man/woman/elder) at 12×20 are clean
+1. **[PARTLY FIXED] Old men drawn as old women.** The `elder` base is an old
+   woman (bun, glasses, skirt), yet 18 old men used it (Rasmus, Mads, the
+   generals, the viceadmiral, H. D. Lind, ...). A fourth base `oldman`
+   (grey hair round a balding crown, side-whiskers, trousers; same 18
+   frames) was added in `tools/make_actors.py`, allowed in
+   `build_chapters.py`, and those NPCs moved to it. `elder` now means an old
+   woman only; the archivists and the women keep it.
+   **NPC base redesign.** The 3 bases (man/woman/elder) at 12×20 are clean
    but generic; faces are 1-px eyes. A meaningful upgrade wants either
    larger frames (16×24 — requires engine frame-size plumbing,
    `atlas.json` meta and every dependent call checked) or 2-3 new bases
