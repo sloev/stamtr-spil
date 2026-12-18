@@ -117,7 +117,8 @@ uafklaret in the research.
   "intro": [
     "Herlufmagle, Sydsjælland. Viborggaard ligger med avlsladen ned mod marken. Gården bestyres — og ejes til sidst — af en jurist, der blev født på Fredensborg som søn af kaptajnen ved Kronens Regiment.",
     "Ove Frederik Christopher Gedde: født 27. juni 1808, student 1827, cand.jur. 1833, tiendekommissær i Vordingborg distrikt 1845, formand for nordre tiendekommission 1854. Danske Jurister 1736–1936 skriver forløbet — og slutter 13. oktober 1864 «paa Oringe».",
-    "Oringe er stedet, hvor Østifternes Sindssygeanstalt åbnede i 1858. Men kilden siger kun «paa Oringe». Grænsen mellem sted og indlæggelse er kapitlets skarpeste linje — og den skal holdes."
+    "Oringe er stedet, hvor Østifternes Sindssygeanstalt åbnede i 1858. Men kilden siger kun «paa Oringe». Grænsen mellem sted og indlæggelse er kapitlets skarpeste linje — og den skal holdes.",
+    "Tiendekommissionen tager ikke imod sager uden attest — fødselsognets linje først. Og gården holder sit eget småsamfund: to fæstere bytter, hvad den ene har og den anden trænger."
   ],
   "epilogue": [
     "Karrieren står nu i orden: student (privat) 1827 — cand.jur. 30. oktober 1833 — tiendekommissær 1845 — formand 1854 — Viborggaard, bestyrer og siden ejer. Hver linje med årstal, fra én trykt side.",
@@ -135,7 +136,8 @@ uafklaret in the research.
     "[FORTOLKNING] Oringe-forbeholdet: Oringe var stedet for Østifternes Sindssygeanstalt, som åbnede i 1858 (Psykiatrihistorisk Museum Oringe). Kilden siger kun «paa Oringe». Den siger ikke, at han var patient — og det skal ikke skrives som et faktum, før en begravelsesindførsel eller en patientprotokol er set (claim ove-frederik-christopher-gedde-1864-oringe).",
     "[DOKUMENTERET] Overgangen fra «Bestyrer» til «Ejer» af Viborggaard er ikke dateret. Personposten siger fortsat, at han bestyrede gården for mosteren 1840–50.",
     "[DOKUMENTERET] Manglende kilder: begravelsen i Vordingborg Landsogns kirkebog, oktober 1864, og en eventuel dødsattest; Charlottes dåb i Garnisons Kirke, marts 1815; Charlottes begravelse i Herlufmagle, januar 1893; Magnus Cornelius Møllers levetid og stilling i Hof- og Statscalenderen. Det tidligere hint på myerichsen.net (dødsdatoen) er nu afløst af håndbogsopslaget selv.",
-    "[DOKUMENTERET] Næste trin (forskningsnotens egen liste): 1) Vordingborg Landsogn, ministerialbog, døde mænd 1864 (Arkivalieronline); 2) Garnisons sogn, fødte/døbte 1815 omkring 12. marts; 3) Herlufmagle, døde kvinder 1893; 4) Østifternes Sindssygeanstalts indlæggelsesprotokol (Rigsarkivet) — kun hvis begravelsen peger på anstalten."
+    "[DOKUMENTERET] Næste trin (forskningsnotens egen liste): 1) Vordingborg Landsogn, ministerialbog, døde mænd 1864 (Arkivalieronline); 2) Garnisons sogn, fødte/døbte 1815 omkring 12. marts; 3) Herlufmagle, døde kvinder 1893; 4) Østifternes Sindssygeanstalts indlæggelsesprotokol (Rigsarkivet) — kun hvis begravelsen peger på anstalten.",
+    "[FORTOLKNING] Scenen er sat som spil: tiendekommissionens bord på gården (attestlinjen først), fæsternes nøgle-for-sten-bytte, postvognens kusk, opslaget i Danske Jurister som tre blikke og tin-koppen er scenesat gameplay-furniture — ikke dokumenterede hændelser. Kommissionsprotokoller, skifter og skøder venter i arkiverne. Alle dokumenterede fakta (fødslen, karrieren, Charlotte, Oringe-forbeholdet) er uforandrede."
   ],
   "npcs": [
     {
@@ -152,6 +154,10 @@ uafklaret in the research.
       "after": [
         "Håndbogen slutter 13. oktober 1864, «paa Oringe». Den skriver stedet — ikke mere.",
         "Og stedet er kendt: der åbnede en sindssygeanstalt i 1858. Men en stedsangivelse er ikke en diagnose. Begravelsesindførslen afgør, hvad Oringe betyder — eller også gør den ikke."
+      ],
+      "chatter": [
+        "Tiende er kornets tiende del på papir — kommissionerne fører protokoller; juristen læser dem med cand.jur.-øjne.",
+        "Bestyrer før ejer: overgangen uden årstal er opslagets mest pacificerede linje. Skøderne venter."
       ],
       "routine": [
         { "wait": 4 },
@@ -176,6 +182,10 @@ uafklaret in the research.
         "«Sandsynlig» er ikke et svar — det er en ventestilling. Én dåbslinje i Garnisons sogn vil gøre mere end tre trykte sider.",
         "Gården? Bestyrer først, ejer siden — men overgangen står uden årstal. Skøderne venter."
       ],
+      "chatter": [
+        "Herlufmagle kirke har min begravelse i januar 1893 — linjen venter stadig, som min dåb i Garnisons venter.",
+        "Fæsterne på loddene regner med gården mere end vi: tiende og fæste er deres årstid."
+      ],
       "routine": [
         { "wait": 5 },
         { "walk": 510 },
@@ -198,12 +208,97 @@ uafklaret in the research.
       "after": [
         "Én side, et helt liv — Danske Jurister er et fint kort. Men kortet skal tolkes på jorden: kirkebøgerne er jorden her."
       ],
+      "chatter": [
+        "Tiendekommissioner fører to protokoller: sager og indberetninger. Kommissæren fra 1845 og formanden fra 1854 står i begge.",
+        "En attest fra fødselsognet er sagens første linje — uden den er bordet kun et bord."
+      ],
+      "react": [
+        {
+          "if": { "noflag": "fredensborg-attesten" },
+          "repeat": true,
+          "lines": [
+            "Skriveren skubber bordet en tredjedel til: «Tiendekommissionen tager ikke imod sager uden attest fra fødselsognet. Fredensborg først — hjemmedåben indført 24. juli 1808 er linjen, der åbner bordet.»",
+            "«Attesten er ikke formalia: den siger, hvem sagen handler om — født hvor og hvornår. Fødselslinjen først, embedslinjerne siden.»"
+          ]
+        }
+      ],
       "routine": [
         { "wait": 3 },
         { "walk": 185 },
         { "anim": "write", "t": 4, "face": -1 },
         { "walk": 140 },
         { "wait": 2 }
+      ]
+    },
+    {
+      "id": "kusken",
+      "base": "man",
+      "name": "Kusken fra postvognen",
+      "x": 590,
+      "look": { "hair": "#3a2c22", "cloth": "#5e5648", "accent": "#e0d2b0", "boot": "#2a2622", "skin": "#dcae8c" },
+      "bark": [
+        "Fredensborg — Vordingborg — Herlufmagle: postvognen kører alle tre stop, men papirerne bytter ikke sogn undervejs.",
+        "Posten kommer hver uge; arkivsvaret tager længere. Hesten slår alle protokoller på tålmodighed."
+      ]
+    },
+    {
+      "id": "faestebonden",
+      "base": "man",
+      "name": "Fæstebonden på lod 3",
+      "x": 150,
+      "look": { "hair": "#1c1a18", "cloth": "#5e6156", "accent": "#c9b98a", "boot": "#2a2622", "skin": "#b98a68" },
+      "bark": [
+        "Tiende af kornet, fæste af jorden — vi regner begge dele i småruter, når kommissæren kommer.",
+        "Nøglen til tørveskuret ligger hos mig, til enken skal hente tørv. Stenene på klikken holder loddene adskilt — mest."
+      ],
+      "react": [
+        {
+          "if": { "has": "graensestenen" },
+          "lines": [
+            "Fæstebonden vejer stenen i hånden og sætter den tilbage i klikken: «Fra enkens side — frost løfter dem; mennesker lægger dem tilbage. Det er hele fæstets ret.»",
+            "«Byttet er byttet værd: nøgle mod sten. Arkiverne gemmer ruterne, ikke skavanken.»"
+          ],
+          "actions": [
+            { "hand_over": { "item": "graensestenen", "to": "faestebonden", "flag": "stenen-sat-tilbage", "note": "[FORTOLKNING] Nøgle-for-sten-byttet mellem fæsterne er scenesat spil; tiendekommissionens sager og fæstevæsenet venter i arkiverne." } }
+          ]
+        },
+        {
+          "if": { "noflag": "noeglen-i-lommen" },
+          "repeat": true,
+          "lines": [
+            "Fæstebonden finder dørnøglen under klædebindet: «Tørveskuret står åbent for enken — tag nøglen, så hun slipper for slæbet. Og ser du sten på klikken, der er rykket: bonden sætter dem tilbage.»"
+          ],
+          "actions": [
+            { "give": "noeglen-til-torveskuret" },
+            { "flag": "noeglen-i-lommen" }
+          ]
+        }
+      ],
+      "routine": [
+        { "wait": 4 },
+        { "walk": 170 },
+        { "anim": "work", "t": 3, "face": -1 },
+        { "walk": 150 },
+        { "wait": 2 }
+      ]
+    },
+    {
+      "id": "enken",
+      "base": "woman",
+      "name": "Enken på den anden side af klikken",
+      "x": 470,
+      "look": { "hair": "#6a4a2a", "cloth": "#5a4a5a", "accent": "#c8b898", "boot": "#3a2c22", "skin": "#e8b088" },
+      "bark": [
+        "Tørve-sliddet er mit; skuret er fæstebondens. Nøglen regulerer begge dele.",
+        "Grændsestenene rykker i frost. Vi henter og lægger tilbage — klikken er også en protokol."
+      ],
+      "react": [
+        {
+          "if": { "flag": "stenen-sat-tilbage" },
+          "lines": [
+            "Enken nikker over klikken: «Stenen tilbage, tørven i gang. Byttet holder loddene i god ro — og tiendemanden udenom slagsmål.»"
+          ]
+        }
       ]
     }
   ],
@@ -217,6 +312,229 @@ uafklaret in the research.
   ],
   "hotspots": [
     {
+      "id": "tiendekommissionens-bord",
+      "x": 60,
+      "label": "Tiendekommissionens bord",
+      "prompt": "Se på kommissionsbordet",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Tiendekommissionens bord: sagsmapper i søjle, indberetninger i bunker — og en skriver, der sorterer efter attest.",
+              "Sager uden attest fra fødselsognet vender tilbage. Bordet er kommissionens front: fødselslinjen først."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "flag": "fredensborg-attesten", "noflag": "sagen-optaget" },
+          "prompt": "Læg attesten frem",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Attestlinjen fra Fredensborg glider over bordet: født 27.6.1808, hjemmedåben indført 24.7.1808, forældrene Giedde og Kleist i kirkebogens stavning.",
+                  "Skriveren nikker og lægger sagen op: tiendekommissær 1845, formand 1854 — og protokollerne, der venter i landsarkivet, når spørgeren er reel."
+                ]
+              }
+            },
+            { "flag": "sagen-optaget" },
+            {
+              "note": "[DOKUMENTERET] Karriereprotokollerne (tiendekommissær 1845, formand 1854) er dokumenteret i Danske Jurister bind II, s. 13; kommissionsarkiverne selv (landsarkiv/Rigsarkivet) er ikke gennemgået i den læste forskning."
+            }
+          ]
+        },
+        {
+          "if": { "flag": "sagen-optaget" },
+          "prompt": "Se på sagen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Sagen ligger åben: attest, embedslinjer, kommissionsmøder. Papirerne beviser embede og årstal — hvor manden boede i sit sidste år, beviser de ikke."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opslaget",
+      "x": 245,
+      "label": "Opslaget i Danske Jurister",
+      "prompt": "Slå opslaget op",
+      "collectible": true,
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Opslaget er læst i tre blikke — ramme, linjer, forbehold. Danske Jurister bærer det hele; sognets bøger bekræfter det, linje for linje."
+            ]
+          }
+        }
+      ],
+      "look_stages": [
+        [
+          "Bindet åbner ved trykt s. 13: «Gedde, Ove Frederik Christopher, f. 27. Juni 1808 i Fredensborg, d. 13. Okt. 1864 paa Oringe (Vordingborg Landsogn)».",
+          "Én håndbogslinje bærer hele rammen: født, død, sted."
+        ],
+        [
+          "Forældrelinjen: «Kaptajn, senere Oberst Ove Samuel G. og Frederikke Louise Dorothea Kleist» — kaptajnen fra kapitlerne bag os, slægtslinjen fra kapitel ni og tyve.",
+          "Karrierelinjerne: student (privat) 1827, cand.jur. 30.10.1833, tiendekommissær 19.2.1845, formand 19.4.1854, «Bestyrer, senere Ejer af Viborggaard»."
+        ],
+        [
+          "Og den sidste linje — «paa Oringe» — er opslagets tyngste og letteste på én gang: et sted, ikke en diagnose.",
+          "Håndbogen siger, hvad den siger. Begravelsesindførslen afgør, hvad Oringe betyder — eller også ikke. Fundet tæller med: opslaget er nu læst i tre blikke."
+        ]
+      ]
+    },
+    {
+      "id": "torveskuret",
+      "x": 300,
+      "label": "Tørveskuret på klikken",
+      "prompt": "Se på tørveskuret",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Tørveskuret på klikkens anden side: tørv i lag, fugt i taget, dør med jernlås.",
+              "Skuret tjener enken — nøglen bor hos fæstebonden på lod 3, til sliddet kalder."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "flag": "stenen-sat-tilbage" },
+          "prompt": "Se i tørveskuret",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Skuret står åbent i dag — tørv i lag, sten tilbage på klikken. Byttet er byttet."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": { "has": "noeglen-til-torveskuret" },
+          "prompt": "Åbn tørveskuret",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Nøglen knirkende, lågen ombord: i skuret ligger tørv i lag — og i dørkarmen, en randsten fra klikken, frost-løftet.",
+                  "Stenene mellem loddene er fæstets sprog. Jeg samler den op — den skal sættes tilbage fra den rigtige side."
+                ]
+              }
+            },
+            { "give": "graensestenen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avlsladen",
+      "x": 385,
+      "kind": "vista",
+      "label": "Avlsladen ved Viborggaard",
+      "prompt": "Se på avlsladen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Avlsladen står med straa ned mod marken — bestyrerens gård fra opslaget, tegnet som spillets eneste bygning.",
+              "Gården er dokumenteret i en linje: «Bestyrer, senere Ejer». Ladens strå tæller ikke årstal; skøderne gør — når de er fundet."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "klikken-med-stenene",
+      "x": 505,
+      "kind": "vista",
+      "label": "Klikken med grændsestenene",
+      "prompt": "Se på klikken",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Klikken mellem loddene: grøften er natur, stenene er protokol — fæstets egen grænseliste, skrevet i sten.",
+              "Frost løfter stenene hver vinter; mennesker lægger dem tilbage. Arkiverne gemmer ruterne — ikke frosten."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "koppen-i-klikken",
+      "x": 530,
+      "kind": "hidden",
+      "label": "En tin-kop i klikken",
+      "prompt": "Se i klikken",
+      "collectible": true,
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "I klikkens grøft: en tin-kop, dentslået, men hel. Tiendemanden og tørvebønderne har drukket af den samme — tin er demokratisk.",
+              "Fund uden funktion: koppen tæller med og bærer ingenting. Arkiverne skriver, hvad koppen drak af — ikke hvem den hørte til."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "klikke-kratten",
+      "x": 585,
+      "kind": "ambience",
+      "label": "Fuglekratten langs klikken",
+      "prompt": "Se på fuglekratten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Fuglekratten langs klikken: sangerne tæller hvert strå i februarlynen — naturen fører sit eget register.",
+              "Et register uden kilder er stadig et register: fuglene tæller, som matrikler tæller — med deres egne enheder."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kirken-i-herlufmagle",
+      "x": 610,
+      "kind": "vista",
+      "label": "Kirken i Herlufmagle",
+      "prompt": "Se mod kirken",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kirken i Herlufmagle: sognets bog venter dér — Charlottes begravelse januar 1893 er en af de linjer, ingen har læst endnu.",
+              "Dødsangivelsen siger Vordingborg Landsogn; sognets bog i Herlufmagle venter på Charlottes linje. To sogn, to bøger, ét ægteskab."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "dabsindfoerslen",
       "x": 100,
       "label": "Hjemmedåben fra Fredensborg",
@@ -228,7 +546,8 @@ uafklaret in the research.
             "lines": [
               "Fredensborg kirkebog: hjemmedåben indført 24. juli 1808 — forældrene «Ove Samuel Giedde» og «Frederikke Lovise Birthe født Kleist».",
               "Indførslen giver måneden, ikke dagen. Dagen — 27. juni — står i PHT 1882 og i Danske Jurister: to trykte kilder, samme dato.",
-              "Personposten stod længe med «1808-07» — indførslens måned, fejllæst som præcision. Rettelsen er lærerig: måneden fra kirkebogen, dagen fra trykkene, hver del mærket."
+              "Personposten stod længe med «1808-07» — indførslens måned, fejllæst som præcision. Rettelsen er lærerig: måneden fra kirkebogen, dagen fra trykkene, hver del mærket.",
+              "Og det er attesten, kommissionen efterspørger: fødselslinjen — hvem, hvor, hvornår. Med den i lommen åbner tiendekommissionens bord."
             ]
           }
         },
@@ -237,7 +556,8 @@ uafklaret in the research.
         },
         {
           "note": "[FORTOLKNING] Kirkebogens stavninger «Giedde» og «Birthe» afviger fra trykkene og bevares som kildeafhængige læsninger — ikke normaliseret."
-        }
+        },
+        { "flag": "fredensborg-attesten" }
       ]
     },
     {
@@ -481,6 +801,43 @@ uafklaret in the research.
     { "type": "horse", "x": 300, "range": 40 },
     { "type": "hen", "x": 480, "range": 20 },
     { "type": "dog", "x": 170, "range": 30 }
-  ]
+  ],
+  "items": {
+    "noeglen-til-torveskuret": {
+      "name": "Nøglen til tørveskuret",
+      "desc": [
+        "En knirkende dørnøgle — fæstebonden på lod 3 låner den ud, mens tørven er talt.",
+        "Skuret tjener enken på den anden side af klikken; hun henter tørv, når sliddet tager hendes krafter."
+      ],
+      "found_at": "Fæstebonden på lod 3"
+    },
+    "graensestenen": {
+      "name": "Randstenen fra klikken",
+      "desc": [
+        "En lille randsten fra klikken mellem loddene — løftet af frost, fundet i tørveskurets dørkarm.",
+        "Skal tilbage til fæstebondens lod: stenene mellem loddene er fæstets sprog, og fæstebonden skriver det sprog."
+      ],
+      "found_at": "Tørveskuret",
+      "give_only_to": {
+        "npc": "faestebonden",
+        "lines": [
+          "Stenen hører til lod 3's side af klikken — fæstebondens regnskab, ingen andens. Enken henter; bonden sætter tilbage."
+        ]
+      }
+    }
+  },
+  "landmarks": [
+    "avlsladen",
+    "klikken-med-stenene",
+    "kirken-i-herlufmagle"
+  ],
+  "hint": {
+    "nudge": [
+      "Tiendekommissionens bord åbner med en attest — fødselsognets linje står i hjemmedåben fra Fredensborg. Og fæsterne bytter: nøgle mod sten."
+    ],
+    "help": [
+      "Læs hjemmedåben (attestlinjen), læg attesten frem ved kommissionsbordet, tag nøglen af fæstebonden, åbn tørveskuret og sæt stenen tilbage hos ham. Opslaget i Danske Jurister læses i tre blikke. Postvognens kusk kender de tre stop. Sortér karrieren, matcher kilderne og hold Oringe-adskillelsen til sidst. En tin-kop ligger i klikken: fund uden funktion."
+    ]
+  }
 }
 ```

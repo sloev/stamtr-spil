@@ -108,7 +108,8 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
   "intro": [
     "København, efter 1807. Byen står med sår fra bombardementet, og papirerne begynder at hobe sig op. En krigskommission er nedsat på grund af kapitulationen — og Ingeniørkorpsets chef sidder i husarrest.",
     "Generalmajor Hans Christopher Gedde, 69 år, chef for Ingeniørkorpset siden 1806. I september fastholdt han ved krigsrådet, at fæstningen ikke kunne holdes. I november 1808 dømmer kommissionen ham til døden.",
-    "Historien lever videre i resolutioner og pensioner. I dag følger jeg papirsporet — og lader de tavse kilder forblive tavse."
+    "Historien lever videre i resolutioner og pensioner. I dag følger jeg papirsporet — og lader de tavse kilder forblive tavse.",
+    "Kommissionen skriver bag lukkede døre, men byen læser op mellem husene: en bekendtgørelse kræver tilhørere, og protokollen følger ordonnansens runde."
   ],
   "epilogue": [
     "Rækkefølgen er dokumenteret: chef fra 1806, kapitulationen september 1807, arresteret samme år, dødsdommen 16. november 1808 — og nåden i januar 1809: afsked uden pension.",
@@ -127,7 +128,8 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
     "[DOKUMENTERET] Nåden: 'Dommen af Kongen ændret til Afsked i Naade uden Pension 18/j 1809' (Tychsen — OCR-læsning). Parallel: samme kommission dømte generalmajor C. F. Bielefeldt 16.11.1808, og hans dom blev formildet 18.1.1809 (DBL/Bielefeldt) — en slutning, fordi artiklen ikke nævner Gedde.",
     "[DOKUMENTERET] Pensionen: hustruen fik ved kgl. resolution af 12.2.1809 en årlig pension af 1.200 rigsdaler (Tychsen). Hustruen i 1809 var formodentlig hans anden hustru Øllegaard Sophie Fischer (gift 1789, død 1821) — slutning ud fra ægteskabsdatoerne; Tychsen nævner hende ikke ved navn.",
     "[FORTOLKNING] Hvad der mangler: selve dommen, anklageskriftet og kommissionens protokol; Tychsen siger ikke, hvad Gedde blev anklaget for, eller hvilken rolle han havde under belejringen august–september 1807. Om andre officerer blev dømt sammen med ham: ikke undersøgt — må ikke antages. Hans eget forsvarsskrift er trykt af J. S. Munch i Saga II (Kristiania 1819).",
-    "[DOKUMENTERET] Næste arkivmål: Overkrigskommissionen 1807–09 angående Københavns overgivelse (Rigsarkivet) for dom og forhør; Meddelelser fra Krigsarkiverne I–III (1883–88); københavnske begravelser marts 1817 (Garnisons og Holmens sogne først — hustruen døde i København 1821)."
+    "[DOKUMENTERET] Næste arkivmål: Overkrigskommissionen 1807–09 angående Københavns overgivelse (Rigsarkivet) for dom og forhør; Meddelelser fra Krigsarkiverne I–III (1883–88); københavnske begravelser marts 1817 (Garnisons og Holmens sogne først — hustruen døde i København 1821).",
+    "[FORTOLKNING] Scenen er sat som spil: bekendtgørelsen ved brønden (læst op, først når tre står ved), ordonnansens runde i kommissionsrummet, vagten og kuréren på gaden, blækhuset som papirvægt og løsbladet bag hegnet er scenesat gameplay-furniture — ikke dokumenterede hændelser i København 1807–09. Den op læste dom er genfortælling af Tychsens trykte linje, ikke en fundet oplæsning. Alle dokumenterede fakta (krigsrådet september 1807, dommen 16.11.1808, nåden og pensionen 1809, døden 9.3.1817, Bielefeldt-parallellen) er uforandrede."
   ],
   "npcs": [
     {
@@ -149,6 +151,10 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
       ],
       "after": [
         "Afsked i nåde, uden pension. Hustruen fik 1.200 rigsdaler om året — resolutionen er dateret 12. februar 1809. Papirer kan mildne, hvad de først idømte."
+      ],
+      "chatter": [
+        "Tredive år med fæstninger på tegnebrættet — og én sætning om én af dem fylder nu mere end alle planerne.",
+        "Papirer tåler vinter; mennesker tøver. Læs dem i den rækkefølge, de blev skrevet i."
       ],
       "routine": [
         {
@@ -191,6 +197,32 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
       "after": [
         "To generaler, to domme, to nåder — og én ulæst protokol, der kan skille de to sager ad."
       ],
+      "chatter": [
+        "En kommission med to generaler på anklagebænken — Tychsen må have haft sine datoer fra protokollen, som ingen har citeret siden.",
+        "OCR-tegn læses bedst med to sager på bordet. Min sag gør «16/n» og «18/j» læsbare."
+      ],
+      "react": [
+        {
+          "if": { "noflag": "protokollen-set" },
+          "repeat": true,
+          "lines": [
+            "Bielefeldt strammer kappen: «Samme kommission, samme dag — vi blev dømt sammen, er min regning. Sådan regnede perioden.»",
+            "«Min nåde er dateret til dagen. Hans er en slutning — men regnestykket føles sikkert, ikk'?»"
+          ]
+        },
+        {
+          "if": { "flag": "protokollen-set" },
+          "lines": [
+            "Bielefeldt kigger mod rummet bag døren: «Ordonnansen lukkede bordet op, ser jeg. Ingen fælles forhandling i det, protokollen rækker — min regning står nu som det, den er: en antagelse fra perioden.»",
+            "«To sager, to domme, to nåder — og en protokol, der ikke viser os sammen. Sådan holder vi det, til arkivet siger andet.»"
+          ],
+          "actions": [
+            {
+              "note": "[FORTOLKNING] Bielefeldts antagelse om fælles dom er periodens regnemåde — ikke dokumenteret. Om andre officerer blev dømt sammen med Gedde er ikke undersøgt og må ikke antages; kommissionens protokol er ikke citeret i nogen trykt kilde."
+            }
+          ]
+        }
+      ],
       "routine": [
         {
           "anim": "reach",
@@ -211,6 +243,44 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
           "t": 3
         }
       ]
+    },
+    {
+      "id": "vagten",
+      "base": "man",
+      "name": "Vagten fra Kastellet",
+      "x": 180,
+      "look": { "hair": "#1c1a18", "cloth": "#3a4252", "accent": "#b8342c", "boot": "#22242a", "skin": "#c89a78" },
+      "bark": [
+        "Kastellet tager imod arrestanter, ikke besøg. Generalen bag voldene har sin egen ur-visning.",
+        "Bekendtgørelser læses, hvor folk står — ved brønden, ved porten, ved ruinerne. Tre par ører, og det er en forsamling."
+      ],
+      "routine": [
+        { "walk": 260 },
+        { "anim": "work", "t": 4, "face": -1 },
+        { "walk": 240 },
+        { "wait": 3 },
+        { "walk": 150 },
+        { "wait": 2 }
+      ]
+    },
+    {
+      "id": "kureeren",
+      "base": "man",
+      "name": "Kuréren fra krigskancelliet",
+      "x": 320,
+      "look": { "hair": "#3a2c22", "cloth": "#5e5648", "accent": "#e0d2b0", "boot": "#2a2622", "skin": "#dcae8c" },
+      "bark": [
+        "Papirer går hurtigere end tropper — jeg har kørt resolutioner, før blækket var tørt i kancelliet.",
+        "Rigsarkivet, krigskancelliet, kommissionen: tre steder, én sag. Jeg kører dem alle tre."
+      ],
+      "routine": [
+        { "walk": 380 },
+        { "wait": 2 },
+        { "walk": 320 },
+        { "anim": "reach", "t": 4, "face": 1 },
+        { "walk": 300 },
+        { "wait": 3 }
+      ]
     }
   ],
   "props": [
@@ -228,6 +298,10 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
       "x": 400
     },
     {
+      "type": "well",
+      "x": 270
+    },
+    {
       "type": "papers",
       "x": 540
     },
@@ -238,6 +312,135 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
     }
   ],
   "hotspots": [
+    {
+      "id": "brandruinerne",
+      "x": 150,
+      "kind": "vista",
+      "label": "Ruinerne efter bombardementet",
+      "prompt": "Se mod ruinerne",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Gavle uden tage står i række mod øst, branden i dem slukket for længst — ruinerne er blevet byens nye skygge.",
+              "Kapitlet viser aldrig bombardementet; det viser papiret bagefter. Ruinerne er scenografi for det, kilderne siger — ikke en scene fra natten."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kirketaarnene",
+      "x": 330,
+      "kind": "vista",
+      "label": "Kirketårnene over byen",
+      "prompt": "Se op mod kirketårnene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kirketårnene står over tagryggene, hvor de stod før — byen regner sig selv i tårne, når den skal findes igen.",
+              "Begravelsesstedet 1817 står ikke i nogen kilde. Tårnene gemmer sogne og begravelser — Garnisons og Holmens først, siger næste arkivmål."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "voldenes-reparation",
+      "x": 500,
+      "kind": "vista",
+      "label": "Voldenes reparation",
+      "prompt": "Se på voldenes reparation",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Voldene repareres i det tempo, resolutionerne tillader — stillingen, der kostede en karriere, ses stadig i murens falde.",
+              "«Fæstningsværkernes mangelfulde tilstand»: DBL's grund for dommen. Muren udsiger det samme; den kan bare ikke dateres."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vognen-med-murbrokker",
+      "x": 430,
+      "kind": "ambience",
+      "label": "Vognen med murbrokker",
+      "prompt": "Se på vognen med murbrokker",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "En vogn losser murbrokker ved det nederste hjørne — byen bygger sig op igen, sten for sten, resolution for resolution.",
+              "Murbrokker i vognen, papirer i arkivet: to slags efterkrig. Den ene slags har sit lager med mål og datoer; den anden har trækkene."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "loesbladet",
+      "x": 605,
+      "kind": "hidden",
+      "label": "Et løsblad bag hegnet",
+      "prompt": "Se bag hegnet",
+      "collectible": true,
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Bag hegnslatten: et løsblad af et trykt annonceark, blækket udvasket af regnen. Nogen har læst det, foldet det og glemt det her.",
+              "Jeg lægger det i lommen som fund — det tæller med og beviser ingenting. Det er hele pointen med et fund uden funktion."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bekendtgorelsen",
+      "x": 300,
+      "label": "Kommissionens bekendtgørelse",
+      "prompt": "Se på bekendtgørelsen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kommissionens bekendtgørelse er slået op ved brønden — men den læses kun op, hvor folk står. Én læser er ikke en forsamling.",
+              "Vent med ved brønden, til gaden fyldes: vagten, kuréren, generalen. Tre til stede — og dommen lyder i luften."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "witness": 2 },
+          "prompt": "Hør bekendtgørelsen læst op",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Tre til stede ved brønden — en forsamling, sådan som gaden regner den. Stemmen læser: «dømt til at have sit Liv forbrudt, 16/n 1808».",
+                  "En dødsdom, læst op mellem husene. OCR-tegnet «16/n» bliver til november, når tilhørerne bekræfter, hvad siden siger."
+                ]
+              }
+            },
+            { "flag": "dommen-offentliggjort" },
+            {
+              "note": "[DOKUMENTERET] Dommen læst op som sceneset genfortælling af Tychsen 1893: «dømt til at have sit Liv forbrudt 16/n 1808», kommissionen nedsat på grund af kapitulationen. Selve dommen og anklageskriftet er ikke set."
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "krigsraadet",
       "x": 110,
@@ -494,6 +697,28 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
       "title": "Kommissionsrummet",
       "room": "office",
       "worldWidth": 320,
+      "npcs": [
+        {
+          "id": "ordonnansen",
+          "base": "man",
+          "name": "Ordonnansen",
+          "x": 250,
+          "look": { "hair": "#2e2a26", "cloth": "#4a4438", "accent": "#6a6a5a", "boot": "#2a2622", "skin": "#dcab8a" },
+          "bark": [
+            "Protokollen følger mig — ellers følger nysgerrige den. Kaptajnens ordre, ikke min.",
+            "Rummet er kommissionens; bordet er mit pas. Jeg går min runde, og bordet ånder."
+          ],
+          "routine": [
+            { "walk": 240 },
+            { "anim": "reach", "t": 3, "face": -1 },
+            { "wait": 2 },
+            { "walk": 110 },
+            { "anim": "work", "t": 6, "face": 1 },
+            { "walk": 140 },
+            { "wait": 1 }
+          ]
+        }
+      ],
       "hotspots": [
         {
           "id": "kommissionen-door",
@@ -511,7 +736,6 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
         {
           "id": "kommissionen-protokol",
           "x": 140,
-          "kind": "ambience",
           "label": "Protokollen",
           "prompt": "Se på protokollen",
           "actions": [
@@ -519,10 +743,31 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
               "say": {
                 "who": "Johannes",
                 "lines": [
-                  "Kommissionens protokol — den del af sagen, ingen trykt kilde har citeret i sin helhed.",
-                  "Rigsarkivet gemmer Overkrigskommissionen 1807–09 angående Københavns overgivelse. Dom og forhør venter der. Rummet her er spillets illustration; protokollen er dokumentet."
+                  "Ordonnansen passer bordet med protokollen — hans runde er bordets lås: han står ved det, indtil runden går ham forbi vinduet.",
+                  "Rummet fylder ikke meget. Vent på hans runde — protokollen åbner sig kun, når bordet står alene."
                 ]
               }
+            }
+          ],
+          "when": [
+            {
+              "if": { "absent": "ordonnansen" },
+              "prompt": "Se i den ulæste protokol",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Kommissionens protokol — den del af sagen, ingen trykt kilde har citeret i sin helhed. Siderne ligger i datoorden; rummet her er spillets illustration, protokollen er dokumentet.",
+                      "Ingen fælles forhandling i det, bordet rækker — Bielefeldts antagelse om fælles dom står nu som antagelse. Rigsarkivet gemmer Overkrigskommissionen 1807–09; dom og forhør venter der."
+                    ]
+                  }
+                },
+                { "flag": "protokollen-set" },
+                {
+                  "note": "[DOKUMENTERET] Kommissionens protokol og anklageskrift er ikke citeret i nogen læst kilde; Overkrigskommissionen 1807–09 i Rigsarkivet er arkivmålet (claim hans-christopher-gedde-1808-doedsdom)."
+                }
+              ]
             }
           ]
         },
@@ -539,6 +784,24 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
                 "lines": [
                   "'18/j 1809' — et OCR-tegn, der kan læses som januar, fordi datoerne i Bielefeldt-sagen passer.",
                   "En mærket slutning i en datolinje: småt, men ærligt. Sådan holder en tidslinje sig hel, selv hvor papirerne er tavse."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kommissionen-blaekhuset",
+          "x": 90,
+          "kind": "ambience",
+          "label": "Blækhuset",
+          "prompt": "Se på blækhuset",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Blækhuset er lukket med skruer — det er ikke blevet fyldt, siden kommissionen begyndte.",
+                  "Det holder nu kun lampebrættet nede: en papirvægt med plads til blæk. Domme, der kan formildes, skrives med blyant."
                 ]
               }
             }
@@ -564,6 +827,19 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
         }
       ]
     }
+  },
+  "landmarks": [
+    "brandruinerne",
+    "kirketaarnene",
+    "voldenes-reparation"
+  ],
+  "hint": {
+    "nudge": [
+      "Kommissionen læser ikke op for én tilhører — gaden skal fyldes ved brønden. Og protokollen i kommissionsrummet åbner sig kun, når ordonnansen er på sin runde."
+    ],
+    "help": [
+      "Vent ved bekendtgørelsen, til vagten og kuréren står ved brønden (tre til stede) — så læses dommen op. I kommissionsrummet: vent på ordonnansens runde, se i den ulæste protokol og vend tilbage til Bielefeldt, der regner for hurtigt. Sortér papirsporet og matcher kilderne ved dommen og nåden. Et løsblad ligger bag hegnet — fund uden funktion."
+    ]
   }
 }
 ```

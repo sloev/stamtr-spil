@@ -108,7 +108,8 @@ remains a working hypothesis. Both stay uafklaret in the research.
   "objective": "Læg nekrologens dokumenterede karriere i rækkefølge — og hold de tre brødres roller adskilt.",
   "intro": [
     "Helsingør, 1829. Kronborg ligger i horisonten, og Kronens Regiment til Fods har hovedkvarter i byen. Hof- og Stats-Calenderen ligger åben på skrivebordet i regimentets kontor.",
-    "I kalenderen står et navn: major Ove Samuel v. Gedde. Nekrologen fra 1843 fortæller, hvordan en norskfødt kadet blev dansk major — og Kartverkets katalog forsøger stadig at gøre ham til korttegner. Tre brødre, to våbenarter, ét åbent spørgsmål."
+    "I kalenderen står et navn: major Ove Samuel v. Gedde. Nekrologen fra 1843 fortæller, hvordan en norskfødt kadet blev dansk major — og Kartverkets katalog forsøger stadig at gøre ham til korttegner. Tre brødre, to våbenarter, ét åbent spørgsmål.",
+    "Kasernegården har sin egen klokke og sin egen regel: skriveren tager ikke imod folk uden jacket. Kappen hænger på knagen — lånt, båret, lagt tilbage."
   ],
   "epilogue": [
     "Fra kadet 1788 til major 1818: hver grad står i nekrologen med årstal og regiment. Overførslen 1803 — fra den norske til den danske armé — er vejen fra Fredrikstad til Helsingør.",
@@ -125,7 +126,8 @@ remains a working hypothesis. Both stay uafklaret in the research.
     "[DOKUMENTERET] Vielsen 24.6.1806 med Frederikke Louise Dorthea von Kleist (PHT 1882 stamtavle; p216). Hendes slægtslinje til Sophie Rosenkrantz er kapitel 14's emne.",
     "[DOKUMENTERET] Nicolai Wilhelm Gedde (1779–1833): fænrik 3.12.1790, ingeniørpremierløjtnant 20.4.1804, Trondheim fra 1808. Frederik Christopher Gedde (1781–1840): dessinateur 23.5.1794, sekondløjtnant 2.10.1796, kaptajn 19.6.1806, kanal- og havneinspektør 1813 (Norsk kunstnerleksikon; PHT 1882 s. 170–171; NVE-rapport 32, 2014).",
     "[FORTOLKNING] Kartverkets katalog tilskriver Ove Samuel Gedde to kort (Smålenenes amt nr. 204, 1796; 32C-6-øst, Hedmark, 1805), men hans kendte tjeneste var infanteri, nekrologen nævner ingen korttegning, og ingen originalsignatur er kontrolleret. Brødrene er dokumenterede alternative kandidater. Attributionen holdes adskilt — som i kapitel 15 (claim ove-samuel-gedde-cartography-lead).",
-    "[FORTOLKNING] Folketællingen 1801: «Ove Gedde», 24 år, ugift, premierløjtnant, Borgerskandsen på Fredriksten. Ingen anden Ove Gedde kendes — men aldersoplysningen passer ikke helt med fødselsåret 1778. Arbejdshypotese (p216)."
+    "[FORTOLKNING] Folketællingen 1801: «Ove Gedde», 24 år, ugift, premierløjtnant, Borgerskandsen på Fredriksten. Ingen anden Ove Gedde kendes — men aldersoplysningen passer ikke helt med fødselsåret 1778. Arbejdshypotese (p216).",
+    "[FORTOLKNING] Scenen er sat som spil: regimentskappen på knagen (lånt af vagtmanden, båret, lagt tilbage), kasernegårdens klokke med klokkeslæt (morgen, frokost, eftermiddag), skriverens frokostfravær (fortalt, ikke simuleret), klokkestøberen og svenden, knapfundet og redskabspladsen er scenesat gameplay-furniture — ikke dokumenterede hændelser ved Kronens Regiment. Klokken holder aldrig spilleren tilbage. Alle dokumenterede fakta (nekrologens karriere, kalenderen 1829, brødrenes roller) er uforandrede."
   ],
   "npcs": [
     {
@@ -142,6 +144,10 @@ remains a working hypothesis. Both stay uafklaret in the research.
       "after": [
         "Byens råd? Det også: borgerrepræsentant fra 1823. En officers papirspor er langt — men hver grad har sit dokument.",
         "Kortene, du spørger om? Kartverket skriver mit navn. Min nekrolog gør det ikke. Ingen af os har set en signatur. Lad sporet stå åbent — det er mere ærligt."
+      ],
+      "chatter": [
+        "Nekrologen er ikke en levnedsbeskrivelse — den er en tjenesteliste, trykt to år før døden. Den husker graderne; den glemmer hverdagen.",
+        "Kronens Regiment i 1807: Kronborg. Siden kalenderen: Helsingør. Soldaten bor, hvor papiret placerer ham."
       ],
       "routine": [
         { "wait": 4 },
@@ -165,6 +171,10 @@ remains a working hypothesis. Both stay uafklaret in the research.
       "after": [
         "Majorens grad står i nekrologen; vores hjem står i folketællingerne. To kilder, to slags hverdage."
       ],
+      "chatter": [
+        "«von Gedde» står i folketællingen 1834 — et navn med von, skrevet af en folketællers hånd. Dokumenterne bestemmer navnet, ikke omvendt.",
+        "Henriette er født 1819 — hun står i tællingen som husets datter. Det er hele hendes kilde, denne gang."
+      ],
       "routine": [
         { "wait": 5 },
         { "walk": 580 },
@@ -187,12 +197,72 @@ remains a working hypothesis. Both stay uafklaret in the research.
       "after": [
         "En kalender registrerer en stilling. En nekrolog registrerer et liv. Et kort registrerer en hånd. Tre kilder — tre forskellige sandheder."
       ],
+      "chatter": [
+        "Klokkeslæt er regimentets gæld til tiden: morgen, frokost, eftermiddag — klokken slår, og blyanten følger.",
+        "En kalender er trykt med regimentet som centrum. Læs den sådan — rang og sted, intet mere."
+      ],
+      "react": [
+        {
+          "if": { "not_worn": "regimentskappen", "noflag": "kalenderen-laest" },
+          "repeat": true,
+          "lines": [
+            "Skriveren måler dig med blikket: «Skriveren tager ikke imod folk uden jacket. Kappen hænger på knagen ved kasernegården — lånt, båret, lagt tilbage.»",
+            "«Rang er ikke pynt her. Kalenderen læses med regimentets regler — eller slet ikke.»"
+          ]
+        },
+        {
+          "if": { "tod": "frokost" },
+          "repeat": true,
+          "lines": [
+            "Skriveren står ved murkanten med sin madpakke: «Frokostslaget er slået — bordet er mit, men frokosten er miraklets. Klokken kalder; blyanten venter.»"
+          ]
+        }
+      ],
       "routine": [
         { "wait": 3 },
         { "walk": 180 },
         { "anim": "write", "t": 4, "face": -1 },
         { "walk": 130 },
         { "wait": 2 }
+      ]
+    },
+    {
+      "id": "klokkestoeberen",
+      "base": "man",
+      "name": "Klokkestøberen fra gadekæret",
+      "x": 350,
+      "look": { "hair": "#4a3524", "cloth": "#5e4a3a", "accent": "#c9b98a", "boot": "#2a2622", "skin": "#dcae8c" },
+      "bark": [
+        "En klokke er bare bronze, til den hænger. Nu hænger kasernegårdens — slå i den, og tiden går derpå.",
+        "Vi støber klokken én gang; regimentet ringer den hver dag. Det ene arbejde bærer det andet."
+      ],
+      "routine": [
+        { "walk": 310 },
+        { "anim": "work", "t": 4, "face": 1 },
+        { "walk": 350 },
+        { "wait": 2 }
+      ]
+    },
+    {
+      "id": "svenden",
+      "base": "man",
+      "name": "Støberens svend",
+      "x": 390,
+      "look": { "hair": "#1c1a18", "cloth": "#4a4438", "accent": "#8a7a5a", "boot": "#2a2622", "skin": "#c89a78" },
+      "bark": [
+        "Frokostslaget er det eneste slag, alle kender på forhånd. Morgen og eftermiddag — det er regimentets, ikke vores.",
+        "Bronze strækker sig, når den køler. Klokke-tungen fik én justering mere end regnet; nu slår den rent."
+      ]
+    },
+    {
+      "id": "vagtmanden",
+      "base": "man",
+      "name": "Vagtmanden ved knagen",
+      "x": 260,
+      "look": { "hair": "#2e2a26", "cloth": "#3a4252", "accent": "#b03030", "boot": "#2a2622", "skin": "#dcab8a" },
+      "bark": [
+        "Kappen er kasernegårdens, ikke min. Lånet går: på med den, ind til skriveren, tilbage på knagen.",
+        "Skriveren tager ikke imod folk uden jacket — reglen står ikke på skiltet; den står i ham."
       ]
     }
   ],
@@ -205,6 +275,268 @@ remains a working hypothesis. Both stay uafklaret in the research.
   ],
   "hotspots": [
     {
+      "id": "skriverens-bord",
+      "x": 60,
+      "label": "Skriverens bord",
+      "prompt": "Se på skriverens bord",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Skriverens bord: kalenderens opslag, blyant, linjal — og en tæge af glas med regimentets mærke.",
+              "Bordet følger skriveren; frokoststunden følger klokken. Kun frokostslaget efterlader bordet alene."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "tod": "frokost" },
+          "prompt": "Se på bordet i frokoststunden",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Frokoststunden: bordet står alene. Kalenderens opslag ligger åbent ved «Kronens Regiment til Fods» — major og bataljonskommandør fra 1. august 1829.",
+                  "Ét bord i én frokost — papiret venter på sin læser, som kilderne venter på arkivet."
+                ]
+              }
+            },
+            { "flag": "bordet-frokost" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klokken-i-kasernaegaarden",
+      "x": 160,
+      "label": "Kasernegårdens klokke",
+      "prompt": "Se på klokken",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kasernegårdens klokke: kastaniepost, bronze, og en tagrenne som opsving. Regimentet deler dagen i morgen, frokost, eftermiddag.",
+              "Klokken holder aldrig nogen tilbage — den ringer kun, til man har hørt tiden."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "tod": "morgen" },
+          "prompt": "Ring frokostslaget",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Ét langt slag — frokostslaget over kasernegården. Skriveren lægger blyanten på bordet og går til murkanten; kalenderen bliver hængende på skrivebordet."
+                ]
+              }
+            },
+            { "fx": "bell", "to": 160 },
+            { "set_tod": "frokost" }
+          ]
+        },
+        {
+          "if": { "tod": "frokost" },
+          "prompt": "Ring eftermiddagsslaget",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "To slag — eftermiddagen tager over. Skriveren vender tilbage til bordet, og kalenderen åbnes, hvor den blev lagt."
+                ]
+              }
+            },
+            { "fx": "bell", "to": 160 },
+            { "set_tod": "eftermiddag" }
+          ]
+        },
+        {
+          "if": { "tod": "eftermiddag" },
+          "prompt": "Ring dagen i gang igen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Klokken kan slå dagen i ring: morgen igen. Ingen slag straffer — kalenderen venter, til folkene er tilbage."
+                ]
+              }
+            },
+            { "fx": "bell", "to": 160 },
+            { "set_tod": "morgen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kappen-paa-knagen",
+      "x": 240,
+      "label": "Regimentskappen på knagen",
+      "prompt": "Se på kappen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Knagen ved kasernegårdens mur: en regimentskappe, mørk med gul kant — lagt der til lån af den, der skal ind til skriveren.",
+              "Lånt, båret, lagt tilbage: det er kappens tre stadier. Skriveren kender dem alle."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "not_worn": "regimentskappen" },
+          "prompt": "Tag regimentskappen på",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kappen over skuldrene: jacket, som skriveren kræver det. Nu tager han imod folk — og kalenderen er at læse."
+                ]
+              }
+            },
+            { "give": "regimentskappen" },
+            { "wear": "regimentskappen" }
+          ]
+        },
+        {
+          "if": { "worn": "regimentskappen" },
+          "prompt": "Hæng kappen tilbage på knagen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kappen af og på knagen igen — lagt tilbage, som lånet lød. Skriverens regler holder begge veje."
+                ]
+              }
+            },
+            { "unwear": "regimentskappen" },
+            { "hand_over": { "item": "regimentskappen", "to": "vagtmanden", "flag": "kappen-tilbage" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kronborg-silhuetten",
+      "x": 285,
+      "kind": "vista",
+      "label": "Kronborg i silhuet",
+      "prompt": "Se mod Kronborg",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kronborg ligger i horisonten som en lav sort streng over øresundet — tårnets dagsform afhænger af vejet.",
+              "Nekrologen placerer regimentet dér i 1807 — på papiret. Himmelbilledet her er scenografi; tjenesten står i nekrologen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kasematmurene",
+      "x": 385,
+      "kind": "vista",
+      "label": "Kasematmurene mod nord",
+      "prompt": "Se på kasematmurene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kasematmurene tager ruset af øresundsvinden — soldaten føler dem i ryggen, når han står vagt.",
+              "Murene er scenografi; regimentets adresse står i kalenderen: hovedkvarter Helsingør. Byen er spillets illustration af den linje."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "skibene-paa-redten",
+      "x": 495,
+      "kind": "vista",
+      "label": "Skibene på redten",
+      "prompt": "Se på skibene på redten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Skibene ligger på redten i vente-position — trafikken er øresundets ur, og den slår aldrig frokost.",
+              "Handel tælles i tønder og overgange; officerer i grader. Begge dele står i trykte kilder — kalenderen og klartegnerne."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "toemmerstakken",
+      "x": 605,
+      "kind": "ambience",
+      "label": "Tømmerstakken ved arnen",
+      "prompt": "Se på tømmerstakken",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Tømmerstakken ved arnen: kasernens vinter regnes i favne, ikke i grader.",
+              "Brænde rignes op som papirer: portion for portion. Regimentet fører regnskab i alt."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vandposten",
+      "x": 620,
+      "kind": "ambience",
+      "label": "Vandposten ved porten",
+      "prompt": "Se på vandposten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Vandposten ved porteplænen: regimentets heste drikker efter tjeneste, ikke efter tørst.",
+              "Heste tælles ved trug; folk tælles i kalendere. Byen gemmer begge dele."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "knapfundet",
+      "x": 575,
+      "kind": "hidden",
+      "label": "En knap af regimentsmetal i græsset",
+      "prompt": "Se i græsset",
+      "collectible": true,
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "I græsset ved redten: en knap af regimentsmetal, slået med kronen, ugravet af vejet og aldrig meldt.",
+              "Fund uden funktion: den tæller med og beviser ingenting. Knapper hører til jorden, indtil arkæologien siger andet."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "kalenderen",
       "x": 100,
       "label": "Kalenderen 1829",
@@ -214,13 +546,45 @@ remains a working hypothesis. Both stay uafklaret in the research.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Kongelig Dansk Hof- og Stats-Calender for Aar 1829, «Land-Militair-Etaten»: Ove Samuel v. Gedde, major ved Kronens Regiment til Fods — hovedkvarter Helsingør.",
-              "Kalenderen registrerer også udnævnelsen: major og bataljonskommandør fra 1. august 1829. Rang og sted — det er det, en kalender kan bevise."
+              "Skriveren holder kalenderen under armen: «Jacket først — kalenderen siden.» Kappen hænger på knagen ved kasernegården: lånt, båret, lagt tilbage."
             ]
           }
+        }
+      ],
+      "when": [
+        {
+          "if": { "flag": "kalenderen-laest" },
+          "prompt": "Læs kalenderens opslag igen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kongelig Dansk Hof- og Stats-Calender for Aar 1829, «Land-Militair-Etaten»: Ove Samuel v. Gedde, major ved Kronens Regiment til Fods — hovedkvarter Helsingør.",
+                  "Rang og sted — det er det, en kalender kan bevise. Resten af livet bor i nekrologen og folketællingerne."
+                ]
+              }
+            }
+          ]
         },
         {
-          "note": "[DOKUMENTERET] Hof- og Stats-Calender 1829 (s. 233–234): major ved Kronens Regiment til Fods; major og bataljonskommandør fra 1.8.1829; hovedkvarter Helsingør (claim ove-samuel-gedde-cartography-lead)."
+          "if": { "worn": "regimentskappen" },
+          "prompt": "Læs Hof- og Stats-Calenderen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Med jacket tager skriveren imod: Kongelig Dansk Hof- og Stats-Calender for Aar 1829, «Land-Militair-Etaten» — Ove Samuel v. Gedde, major ved Kronens Regiment til Fods, hovedkvarter Helsingør.",
+                  "Kalenderen registrerer også udnævnelsen: major og bataljonskommandør fra 1. august 1829. Rang og sted — det er det, en kalender kan bevise."
+                ]
+              }
+            },
+            { "flag": "kalenderen-laest" },
+            {
+              "note": "[DOKUMENTERET] Hof- og Stats-Calender 1829 (s. 233–234): major ved Kronens Regiment til Fods; major og bataljonskommandør fra 1.8.1829; hovedkvarter Helsingør (claim ove-samuel-gedde-cartography-lead)."
+            }
+          ]
         }
       ]
     },
@@ -383,6 +747,31 @@ remains a working hypothesis. Both stay uafklaret in the research.
   "critters": [
     { "type": "horse", "x": 160, "range": 40 },
     { "type": "cat", "x": 520, "range": 14 }
-  ]
+  ],
+  "clock": { "tods": ["morgen", "frokost", "eftermiddag"], "start": "morgen" },
+  "items": {
+    "regimentskappen": {
+      "name": "Regimentskappen",
+      "desc": [
+        "Kronens Regiment til Fods: mørk kappe med gul kant — regimentets farver bæres på skuldrene.",
+        "Tages på for at blive taget imod: skriveren fører kalenderen, men kun for folk med jacket."
+      ],
+      "found_at": "Kasernegården, fra knagen",
+      "wearable": true
+    }
+  },
+  "landmarks": [
+    "kronborg-silhuetten",
+    "kasematmurene",
+    "skibene-paa-redten"
+  ],
+  "hint": {
+    "nudge": [
+      "Skriveren tager ikke imod folk uden jacket — kappen lånes på knagen, og frokostslaget ringes på kasernegårdens klokke."
+    ],
+    "help": [
+      "Tag regimentskappen på (knagen), læs kalenderen, ring klokken gennem morgen, frokost og eftermiddag, og se skriverens bord i frokoststunden. Sortér karrieren og matcher brødrenes roller. Kappen lægges tilbage på knagen til sidst. En knap ligger i græsset ved redten — fund uden funktion."
+    ]
+  }
 }
 ```

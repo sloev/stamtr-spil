@@ -112,7 +112,8 @@ corpus is documented, but handwriting and style checks are still open.
   "intro": [
     "En havneby ved elven, fæstningen på den anden side. I tre generationer tegnede denne slægt det, de så: voldene, havnene, elvmundingerne.",
     "Samuel Christopher Gedde tegnede Fredrikstads fæstning i 1740'erne — og leverede i 1753–55 også forslag til Københavns og Christianshavns befæstning. Sønnen Hans Christopher tegnede fæstningen igen i 1775 og 1793 og ledede Norges geografiske opmåling fra 1796.",
-    "Og barnebarnet Frederik Christopher? Han tegnede havne og elvmundinger ned gennem hele Norge, 1807–1829. Tre generationer, ét håndværk — og ét kortspor, der endnu ikke er opklaret."
+    "Og barnebarnet Frederik Christopher? Han tegnede havne og elvmundinger ned gennem hele Norge, 1807–1829. Tre generationer, ét håndværk — og ét kortspor, der endnu ikke er opklaret.",
+    "Tegnehuset holder sine egne regler: skuffen kræver en kile, planen kræver begge hænder, og havnearbejderen passer bordet ved kranen, til hans losserunde trækker sig tilbage."
   ],
   "epilogue": [
     "Katalogerne har dem alle tre: fjorten og flere poster for Samuel Christopher i Fredrikstad 1740–1753 — plus Kalvebod Bastion og Christianshavn i København 1753–55. Fem blade med Sibrand og Zernickow i 1775; den store 1793-plan, 115,5 gange 138 centimeter.",
@@ -130,7 +131,8 @@ corpus is documented, but handwriting and style checks are still open.
     "[DOKUMENTERET] Hans Christopher Gedde (1738–1817): 1775, KHB m2–4 — fæstningsplan over Fredrikstad og Kongsten med J. H. Sibrand og Hans Jacob Zernickow, fem blade; 1793, KBK XVIII 11a — 'Plan over Fæstningen Friderichstad og det Fort Kongsten samt en Deel af dens omkringliggende Egn', 115,5 × 138 cm. Direktør for Norges geografiske opmåling fra 1796; kommandør for det norske ingeniørdetachement (NVE; biografiske kilder; Norsk kunstnerleksikon).",
     "[DOKUMENTERET] Frederik Christopher Gedde (1781–1840), søn af Hans Christopher (NVE-rapport 32/2014, s. 25–28): 1807 batterier og befæstninger ved Brevig–Stathelle; 1815 Plan af Drams-Elvens Udløb; 1816 Croquie af Arendal havn og løb; 1820 Cart over Bremsnæs L ved Christiansund; 1824 Cart over mundingen af Nidelven; 1829 Plan af Drams Elvens Udløb og Plan Af Krahnbryggen i Holmestrand. Direkte katalogtilskrivninger — originale ark bør inspiceres, før håndskrift/tegnestil bruges til nye tilskrivninger.",
     "[FORTOLKNING] Det adskilte kortspor: Ove Samuel Gedde (1778–1843), søn af Hans Christopher ifølge nekrologen 1843, optræder som kartograf i metadata til Kartverkets 1796-kort ('Ove Samuel') og 1805-kort (fuldt navn). Hans militære biografi placerer ham i infanteriet; ingen originalsignatur eller tjenesteordre er kontrolleret. Attributionen bevares som separat, åbent spor — og må ikke bruges som bevis for familiens øvrige kortarbejde.",
-    "[DOKUMENTERET] Norsk kunstnerleksikon har en post for Hans Christopher Gedde — en korttegner i et kunstnerleksikon. Kunst og ingeniørarbejde mødes i det samme arkivmateriale."
+    "[DOKUMENTERET] Norsk kunstnerleksikon har en post for Hans Christopher Gedde — en korttegner i et kunstnerleksikon. Kunst og ingeniørarbejde mødes i det samme arkivmateriale.",
+    "[FORTOLKNING] Scenen er sat som spil: målstokken (kile mod planskuffen, én måling af vinduesnicen), den fastklemte planskuffe, tegnstuekopien af 1793-planen (båret med begge hænder og overgivet ved bordet ved kranen), havenarbejderens losserunde, passerfundet og gavlenes farve er scenesat gameplay-furniture — ikke dokumenterede hændelser. Originalen (KBK XVIII 11a, 115,5 × 138 cm) findes i Riksarkivet. Alle dokumenterede katalogposter er uforandrede."
   ],
   "npcs": [
     {
@@ -152,6 +154,18 @@ corpus is documented, but handwriting and style checks are still open.
       ],
       "after": [
         "Tre generationer i kataloget — og mit eget livs store vending venter i kapitel tretten. Kortet slutter aldrig; det skifter bare målestok."
+      ],
+      "chatter": [
+        "Målstokkene i den her tegnstue har slået følge med tre generationer. De er slidte dér, hvor hænderne holder.",
+        "En plan bæres fladt og tæt på kroppen — ellers vinder vinden den. Giv den til mig, når du har den over bordet."
+      ],
+      "react": [
+        {
+          "if": { "has": "planen-1793" },
+          "lines": [
+            "Hans Christopher ser kopien i dine arme: «Bordet ved kranen er fladt og udsat for træk — læg den der, så læser jeg den i fuldt format. Begge hænder om papiret, hele vejen.»"
+          ]
+        }
       ],
       "routine": [
         {
@@ -195,6 +209,10 @@ corpus is documented, but handwriting and style checks are still open.
       "after": [
         "Fra voldene til vandet — tre generationer, næsten et århundrede med opmåling. Resten af historien står i arkivkatalogerne, post for post."
       ],
+      "chatter": [
+        "Havne og elvmundinger tegnes fra både og bræer — ikke fra skriveborde. Min del af slægten lugter af tjære.",
+        "Passere, linealer, vinkler: tegnstuens værktøj er anonymt. Kataloget registrerer værker — ikke hænder."
+      ],
       "routine": [
         {
           "wait": 2
@@ -214,6 +232,34 @@ corpus is documented, but handwriting and style checks are still open.
           "face": 1,
           "t": 3
         }
+      ]
+    },
+    {
+      "id": "havenarbejderen",
+      "base": "man",
+      "name": "Havnearbejderen",
+      "x": 160,
+      "look": { "hair": "#1c1a18", "cloth": "#5e6156", "accent": "#c9b98a", "boot": "#2a2622", "skin": "#b98a68" },
+      "bark": [
+        "Kasser op, kasser ned — bordet ved kranen er mit lossebord, til lasten er talt.",
+        "Planer og papirer på lossebordet? Kun når tængen er tør, og jeg står i den anden ende."
+      ],
+      "routine": [
+        { "walk": 280 },
+        { "anim": "work", "t": 5, "face": -1 },
+        { "walk": 150 },
+        { "wait": 2 }
+      ]
+    },
+    {
+      "id": "skibsdrengen",
+      "base": "man",
+      "name": "Skibsdrengen på kajkanten",
+      "x": 360,
+      "look": { "hair": "#3a2c22", "cloth": "#6a5a46", "accent": "#e0d2b0", "boot": "#2a2622", "skin": "#dcae8c" },
+      "bark": [
+        "Masten kan måles med stokken — men kataloget registrerer den aldrig. Skibets mål bor i skibsbyggeriets papirer, ikke i mine.",
+        "Skibene tegnes andre steder; her losser vi. Tegnestuen lugter ikke af tjære, siger de — de lugter af blæk."
       ]
     }
   ],
@@ -246,6 +292,169 @@ corpus is documented, but handwriting and style checks are still open.
     }
   ],
   "hotspots": [
+    {
+      "id": "kranen",
+      "x": 90,
+      "kind": "vista",
+      "label": "Havnekranen",
+      "prompt": "Se på havnekranen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Havnekranen læner sig over lossepladsen — arm og kontraarm, periodens simple regning i træ og jern.",
+              "Kranen løfter kasser; kataloget løfter navne. Begge dele skal være målt, før noget slippes."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "planbordet",
+      "x": 205,
+      "label": "Bordet ved kranen",
+      "prompt": "Se på bordet ved kranen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Lossebordet ved kranen: fladt, tørt, udsat for træk — netop derfor egnet til papir i fuld størrelse.",
+              "Havnearbejderen passer bordet, når han losser. Vent til hans runde trækker sig til den anden ende af kajkanten."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "absent": "havenarbejderen", "has": "planen-1793" },
+          "prompt": "Læg planen på bordet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Planen glider fladt ud på bordet — 115,5 gange 138 centimeter, målt med stokken, læst med øjnene.",
+                  "Hans Christopher kommer over; kopien er hans at læse, originalen arkivets at bevare."
+                ]
+              }
+            },
+            {
+              "hand_over": {
+                "item": "planen-1793",
+                "to": "hans-christopher-kort",
+                "flag": "planen-leveret",
+                "note": "[FORTOLKNING] Tegnstuekopien af 1793-planen er scenesat spil; originalen (KBK XVIII 11a) findes i Riksarkivet. Overdragelsen ved bordet er gameplay-furniture."
+              }
+            }
+          ]
+        },
+        {
+          "if": { "has": "planen-1793" },
+          "prompt": "Læg planen på bordet",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Havnearbejderen losser kasser over bordet — planen vinder intet på at møde en tauekasse. Vent til hans runde går den anden vej."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tegnehus-gavlen",
+      "x": 430,
+      "kind": "vista",
+      "label": "Den gule tegnehusgavl",
+      "prompt": "Se på tegnehusgavlen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Den gule gavl vender sig mod havnen — tegnestuens ene væg er vist som farve, fordi gavle skal findes igen fra vandet.",
+              "Fæstningen tegnes på den ene side af muren, havnene på den anden. Gavlen er slægtens vendepunkt, malet på huset."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "masten",
+      "x": 505,
+      "kind": "vista",
+      "label": "Masten på kajkanten",
+      "prompt": "Se på masten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Masten står lodret over kajkanten — den måles med stokken, registreres aldrig og står der alligevel.",
+              "Nogle mål bor i arkiver; andre bor i mennesker. Skibsdrengen ved, hvor højt den er. Kataloget gør ikke."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebene",
+      "x": 545,
+      "kind": "ambience",
+      "label": "Rebene ved masten",
+      "prompt": "Se på rebene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Reb trillene i kranens kontraarm, våde af havluft — lossepladsens måleenhed er favne, ikke centimeter.",
+              "Opmåling sker med det, hånden har: stok, reb, skridt. Kataloget registrerer resultatet — aldrig den rejse, målet tog."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "passerfundet",
+      "x": 575,
+      "kind": "hidden",
+      "label": "En rusten passer mellem stenene",
+      "prompt": "Se mellem stenene",
+      "collectible": true,
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Mellem havnestenene: en passer, rusten fast i leddet. Ingen etiket, ingen signatur — bare et redskab, gledet ud af en tegnstuelomme.",
+              "Fund uden funktion: jeg tæller det med og beviser ingenting. Katalogen registrerer værker — ikke værktøj."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "has": "planen-1793" },
+          "prompt": "Se mellem stenene",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Begge hænder er fulde af plan — 1793-planen bæres fladt med hele overkroppen. Finder i stenene venter, til planen er overgivet ved bordet."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "katalogerne",
       "x": 150,
@@ -427,6 +636,30 @@ corpus is documented, but handwriting and style checks are still open.
       "range": 10
     }
   ],
+  "items": {
+    "maalstokken": {
+      "name": "Målstokken",
+      "desc": [
+        "Sammenfoldelig målestok i messing — tegnehusets faste redskab, slidt af tre generationers fingre.",
+        "To jobs: den kiler en fastklemt skuffe op og måler en niche én gang. Redskaber med to jobs er tegnestuens valuta."
+      ],
+      "found_at": "Tegnehuset, fra tegnebordet"
+    },
+    "planen-1793": {
+      "name": "Planen over Fredrikstad og Kongsten, 1793",
+      "desc": [
+        "Tegnstuens fulde kopi af den store plan — 115,5 gange 138 centimeter papir, mere end bordet holder.",
+        "Bæres med begge hænder: lommen er effektivt lukket, til planen er overgivet ved bordet ved kranen."
+      ],
+      "found_at": "Tegnehuset, fra planskuffen",
+      "give_only_to": {
+        "npc": "hans-christopher-kort",
+        "lines": [
+          "Planen er en tegnstuekopi, der skal tilbage til den, der tegnede originalen — Hans Christopher ved bordet ved kranen. Ingen andre hænder."
+        ]
+      }
+    }
+  },
   "scenes": {
     "tegnehuset": {
       "title": "Tegnehuset",
@@ -458,10 +691,12 @@ corpus is documented, but handwriting and style checks are still open.
                 "who": "Johannes",
                 "lines": [
                   "Lineal, griffel, målestok — og en foldet plan af Fredrikstad og Kongsten. Papiret er større end bordet: 115,5 gange 138 centimeter.",
-                  "Tegnebordet er spillets illustration. Planen findes i Riksarkivet, katalogpost KBK XVIII 11a."
+                  "Tegnebordet er spillets illustration. Planen findes i Riksarkivet, katalogpost KBK XVIII 11a.",
+                  "Målstokken ligger øverst på bordet, sammenfoldet som en harmonika. Jeg tager den med — tegnstuens redskab, lån uden lånebog."
                 ]
               }
-            }
+            },
+            { "give": "maalstokken" }
           ]
         },
         {
@@ -483,6 +718,55 @@ corpus is documented, but handwriting and style checks are still open.
           ]
         },
         {
+          "id": "planskuffen",
+          "x": 250,
+          "label": "Planskuffen under bordet",
+          "prompt": "Træk i planskuffen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Skuffen sidder fast — planer i fuldt format klemmer skuffebunden, når fugt trækker i træet.",
+                  "Den trænger til en kile: flad, tynd, med mål på. Noget, en tegnstue alligevel har liggende."
+                ]
+              }
+            }
+          ],
+          "when": [
+            {
+              "if": { "has": "planen-1793" },
+              "prompt": "Se i planskuffen",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Skuffen er tom — planen ligger i dine arme og venter på bordet ved kranen."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "if": { "has": "maalstokken" },
+              "prompt": "Kil skuffen op med målstokken",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Målstokken glider ind som kile, skuffen giver sig med et suk — og der ligger den: tegnstuens kopi af 1793-planen, fuldt format.",
+                      "115,5 gange 138 centimeter. Den løftes med begge hænder — og lommen er effektivt lukket, til den er overgivet ved bordet ved kranen."
+                    ]
+                  }
+                },
+                { "give": "planen-1793" }
+              ]
+            }
+          ]
+        },
+        {
           "id": "tegnehuset-vindue",
           "x": 290,
           "kind": "ambience",
@@ -498,10 +782,41 @@ corpus is documented, but handwriting and style checks are still open.
                 ]
               }
             }
+          ],
+          "when": [
+            {
+              "if": { "has": "maalstokken" },
+              "prompt": "Mål vinduesnicen",
+              "actions": [
+                {
+                  "say": {
+                    "who": "Johannes",
+                    "lines": [
+                      "Målstokken folder ud i vinduesnicen: bredde, højde, dybde — opmåling som husarbejde, én måling, én gang.",
+                      "Planer bevises med mål. 115,5 gange 138 centimeter var netop sådan en måling — blot af papir, ikke af mur."
+                    ]
+                  }
+                },
+                { "flag": "nicen-maalt" }
+              ]
+            }
           ]
         }
       ]
     }
+  },
+  "landmarks": [
+    "kranen",
+    "tegnehus-gavlen",
+    "masten"
+  ],
+  "hint": {
+    "nudge": [
+      "Skuffen i tegnehuset kræver en kile — tegnebordet har målstokken. Og planen bæres med begge hænder, til den er over bordet ved kranen."
+    ],
+    "help": [
+      "Se på tegnebordet (tag målstokken), kil planskuffen op og løft planen, og vent på, at havenarbejderens runde går den anden vej — læg planen på bordet ved kranen. Mål vinduesnicen med stokken undervejs. Matcher generationerne ved katalogerne. En rusten passer ligger mellem havnestenene — fund uden funktion, men først når planen er leveret."
+    ]
   }
 }
 ```

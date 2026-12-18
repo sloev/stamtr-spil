@@ -162,7 +162,8 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
   "intro": [
     "Fredrikstad, 1. februar 1801. Vinter i garnisonsbyen. På gården nr. 18 i tredje kvartal skal husstanden optælles — husbonden er general og interim kommandant, og protokollen skal vise hver stilling, hver civilstand, hver alder.",
     "Generalmajor Hans Christopher Gedde, 63 år, gift anden gang. Hans kone, Øllegaard Sophie Fischer, 49 år — gift første gang, for det er hendes første ægteskab og hans andet. To voksne børn i huset og fire tjenestefolk, der ikke hører til slægten.",
-    "Seks børn blev døbt i denne by 1778–1786. Tre af navnene står ikke i den gængse stamtavle. Tællingen skal vise, hvem der kan følges videre — og hvem der er forsvundet ud af papirerne."
+    "Seks børn blev døbt i denne by 1778–1786. Tre af navnene står ikke i den gængse stamtavle. Tællingen skal vise, hvem der kan følges videre — og hvem der er forsvundet ud af papirerne.",
+    "Tællemanden går sin runde, sluddet driver over vollene — og navne, der står stumme på papir, bliver til sprog, først når nogen læser dem op for huset."
   ],
   "epilogue": [
     "Huset er optalt: husbonden — «General major, commanderende ingenieur major og interim commandant» — hans kone, sønnen, premierløjtnant ved det søndenfjeldske regiment, og datteren, 18 år.",
@@ -182,7 +183,8 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
     "[DOKUMENTERET] Anden vielse 15.12.1789 i Fredrikstad (Histreg pv00000002801218): brud frøken Øllegaard Fischer, partner Hans Christopher von Gedde. Harbou trykker februar, Anker/DBL december — udtrækket afgør det til fordel for december, indtil selve vielseslinjen er læst. DBL: Øllegaard Sophie Fischer født 5.8.1752 i Ullensaker, død 9.12.1821 i København (Garnisons); en norsk officersbiografi skriver 5.8.1753; tællingens alder 49 passer med ca. 1752. Ullensaker-dåben er ikke læst (claim fredrikstad-1789-gedde-fischer-vielse).",
     "[DOKUMENTERET] To Fischer-søstre var de to hustruer — ikke samme person: Frederikke Christiane Fischer (døbt Toten 4.11.1745, død 28.2.1787) var første hustru (gift 1776 ifølge DBL); Øllegaard Sophie Fischer var anden hustru 1789. Nekrologen 1843 nævner Frederikke som Ove Samuels moder, og NVE-rapport 32 (2014) siger det samme om Frederik Christopher — Øllegaard er ikke deres moder (claim gedde-fischer-two-wives-parentage).",
     "[FORTOLKNING] DBL gør den første hustru til datter af Nicolai Daniel Fischer og Øllegaard Sophie Gedde (død 1793); Tønsberg-skiftet 1790 (transkription; protokol 4b s. 528b ikke læst som billede — kapitel 19's åbne punkt) gør bedstemoderen til født Gedde/Giedde. Skifteindeks 1790/1793 (SKRG 0702/0705) nævner Øllegaard Sophie Fischer som arving i Fredrikstad; forældrene navngives ikke i det udtræk. «Kusine»-koblingen indsættes ikke, før Toten-dåben og bedstemoderens egne forældre er læst.",
-    "[DOKUMENTERET] Manglende kilder: linjeafskrifter af de fem søskendedåb og af begravelsen 1787; Glemmen sogns bog 1771–1803 er ikke gennemsøgt; begravelse af Benedicte Christiana og Christian Carl i Fredrikstad eller Glemmen 1782–1801 er ikke fundet; Øllegaard Sophie Elisabeths skæbne efter 1801 er ukendt."
+    "[DOKUMENTERET] Manglende kilder: linjeafskrifter af de fem søskendedåb og af begravelsen 1787; Glemmen sogns bog 1771–1803 er ikke gennemsøgt; begravelse af Benedicte Christiana og Christian Carl i Fredrikstad eller Glemmen 1782–1801 er ikke fundet; Øllegaard Sophie Elisabeths skæbne efter 1801 er ukendt.",
+    "[FORTOLKNING] Scenen er sat som spil: tællemandens runde og middagsslaget fra vagtposten, sluddrivet, lånet af skrivekistens nøgle (kopieret linje overgivet Øllegaard Sophie Elisabeth), nabokonen og kirkebetjenten, gaasen og tin-soldaten er scenesat gameplay-furniture — ikke dokumenterede hændelser i Fredrikstad 1801. Tællemandens middagsfravær er fortalt, ikke simuleret; oplæsningen er spillets udgave af at læse primærkilde. Alle dokumenterede fakta (tællingen 1.2.1801, de seks dåb, fraværsvurderingerne, datoerne og vielsen) er uforandrede."
   ],
   "npcs": [
     {
@@ -199,6 +201,19 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
       "after": [
         "Aldrene? Som folketællingsaldre ofte er: afrundede. Datteren står som 18 — hendes dåb siger januar 1784. Ét år ved siden af. Det er protokol, ikke fejl.",
         "Og de fraværende? En tælling kan kun sige, hvem der stod her. Hvorfor nogen mangler, skal kilderne udenfor huset fortælle."
+      ],
+      "chatter": [
+        "Runden er herskabet: gården nr. 18 først, protokollen tørres ved pejsen, når sluddet tætner.",
+        "Civilstand tælles med — «gift anden gang», «gift første gang». En tælling tæller ting, stamtavler glemmer."
+      ],
+      "react": [
+        {
+          "if": { "tod": "middag" },
+          "repeat": true,
+          "lines": [
+            "Tællemanden slår kappen tættere om halsen: «Middagsslaget — sluddet driver nu i vandret. Protokollen tørres inde; husstanden læses videre, når vejet slipper.»"
+          ]
+        }
       ],
       "routine": [
         { "wait": 3 },
@@ -223,6 +238,10 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
         "Sønnen står i protokollen: Nicolay Wilhelm, 22, premierløjtnant ved det søndenfjeldske regiment. Datteren også: Øllegaard Sophie Elisabeth, 18.",
         "De andre? Tællingen kan kun optælle det, der står i gården. Resten venter på kirkebøger og andre protokoller — ikke på stamtavlers regnestykker."
       ],
+      "chatter": [
+        "Folketællinger optæller husstanden én dag i året — kirkebøgerne optæller den hele året. Begge dele er kilder; ingen af dem er slægtstavler.",
+        "«Interim commandant»: stillingen står der, præcis sådan. En tælling tæller titler, som stamtavler glemmer."
+      ],
       "routine": [
         { "wait": 4 },
         { "walk": 320 },
@@ -246,6 +265,43 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
         "Min søster var hans første hustru. To søstre, to ægteskaber — det står i kilderne. Det gør os ikke til én person.",
         "Skifteindeksene fra 1790 og 1793 nævner mig som arving her i Fredrikstad. Mine forældre står ikke i det udtræk. Det venter på et læst skifte."
       ],
+      "chatter": [
+        "Skrivekisten er husets hukommelse — låst, ikke fordi den gemmer hemmeligheder, men fordi den gemmer papirer.",
+        "Sluddet går ind ad vinduerne her i februar. Nøglen er jern; papir er skrøbeligere end jern."
+      ],
+      "react": [
+        {
+          "if": { "noflag": "noeglen-i-lommen" },
+          "repeat": true,
+          "lines": [
+            "Øllegaard Fischer finder nøglen i klæderingen: «Kisten står på gaardspladsen under overdækket. Åbn den, kopiér hvad der skal til, og læg nøglen tilbage, hvor den kommer fra.»",
+            "Min mand skriver; jeg husker. De seks navne kender jeg udad — men kopieringen sker med blyant, ikke med hukommelse."
+          ],
+          "actions": [
+            { "give": "laagenoeglen" },
+            { "flag": "noeglen-i-lommen" }
+          ]
+        },
+        {
+          "if": { "flag": "kisten-laest", "has": "laagenoeglen" },
+          "lines": [
+            "Nøglen vender tilbage til klæderingen: «Godt skift — papirer beholdes, nøgler returneres. Sådan holder husstanden regnskab med sig selv.»"
+          ],
+          "actions": [
+            { "hand_over": { "item": "laagenoeglen", "to": "oellegaard-fischer" } }
+          ]
+        }
+      ],
+      "hear": {
+        "on_noise": "baptismer-hoejt",
+        "lines": [
+          "Øllegaard Fischer tæller navnene på sine fingre, som de siger over gaardspladsen: «Fem har jeg set denne dag. Den sjette — Benedicte — ingen har set i dette hus.»",
+          "«Læs dem op igen, når du når til fraværerne. Navne, der læses højt, huskes af flere end den, der skriver dem.»"
+        ],
+        "actions": [
+          { "flag": "baptismer-laest-hoejt" }
+        ]
+      },
       "routine": [
         { "wait": 5 },
         { "walk": 480 },
@@ -269,12 +325,61 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
         "Efter denne dag kender ingen kilde mig endnu. Min skæbne efter tællingen er et tomt felt — ikke en fejl, et felt.",
         "Benedicte? Hun skulle have stået her ved min side. Det er det skarpeste spor, huset har givet forskningen."
       ],
+      "chatter": [
+        "Papirer holder, hvis hænderne er tørre. Sluddet her i februar er papirets værste fjendestand.",
+        "Benedicte — hendes navn lærte jeg, før jeg kunne læse. Nu står det kun i udtrækket og i nogenlunde samme rækkefølge."
+      ],
+      "react": [
+        {
+          "if": { "has": "daabsudtraekket" },
+          "lines": [
+            "Øllegaard Sophie Elisabeth folder udklippet ind i sit lommetørklæde: «Seks navne, som jeg nu bærer med mig. Christian Carl og Benedicte — hvor de blev af, siger ingen linje endnu.»",
+            "«Et udklip er ikke et bevis — det er en påmindelse. Påmindelser holder slægten vågen.»"
+          ],
+          "actions": [
+            { "hand_over": { "item": "daabsudtraekket", "to": "oellegaard-elisabeth", "flag": "linjen-i-husstanden" } }
+          ]
+        },
+        {
+          "if": { "flag": "linjen-i-husstanden" },
+          "lines": [
+            "Øllegaard Sophie Elisabeth nikker mod ministerialbogens retning: «Kopien bor nu i husstanden, originalen i bogen. Begge dele siger de samme seks navne — og begge tavse om de to.»"
+          ],
+          "actions": [
+            {
+              "note": "[FORTOLKNING] Udklippet af dåbsudtrækket er scenesat spil; de seks dåbslinjer står i ministerialbogen (Histreg + udtræk). Christian Carls og Benedictes skæbne forbliver uafklaret."
+            }
+          ]
+        }
+      ],
       "routine": [
         { "wait": 4 },
         { "walk": 590 },
         { "anim": "reach", "t": 3, "face": -1 },
         { "walk": 545 },
         { "wait": 3 }
+      ]
+    },
+    {
+      "id": "nabokonen",
+      "base": "woman",
+      "name": "Nabokonen fra gården nr. 17",
+      "x": 480,
+      "look": { "hair": "#4a3a2a", "cloth": "#6a5a4a", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e0ab88" },
+      "bark": [
+        "Tællemanden tæller nr. 18 først — generalens husstand optælles, før garnisonens spisehus ryger.",
+        "Vi i nr. 17 tælles til sidst. Rækkefølgen er i sagens natur: huse tælles ét ad gangen."
+      ]
+    },
+    {
+      "id": "kirkebetjenten",
+      "base": "man",
+      "name": "Kirkebetjenten med krogene",
+      "x": 180,
+      "look": { "hair": "#3a322c", "cloth": "#4a4438", "accent": "#8a7a5a", "boot": "#2a2622", "skin": "#dcab8a" },
+      "bark": [
+        "Ministerialbogen holder tør februar — jeg bærer krogene, præsten bærer blyanten.",
+        "Dåbslinjer læses bedst højt: navnene finder deres egen vægt, når de siger i luften."
       ]
     }
   ],
@@ -286,6 +391,300 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
     { "type": "sign", "x": 630, "text": "FREDRIKSTAD" }
   ],
   "hotspots": [
+    {
+      "id": "broenden",
+      "x": 45,
+      "kind": "ambience",
+      "label": "Brønden ved portkanten",
+      "prompt": "Se i brønden",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Brønden ved portkanten: isslag i randen, vand i midten — husstandens drik tælles ikke i protokollen.",
+              "Brønden og kirkebogen har ét til fælles: begge gemmer det, husstanden drikker og døber, uden at spørge stamtavler."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tinsoldaten",
+      "x": 95,
+      "kind": "hidden",
+      "label": "En tin-soldat i brøndkanten",
+      "prompt": "Se i brøndkanten",
+      "collectible": true,
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "I brøndkanten: en tin-soldat, støbt groft, hel endnu. Nogen her i kvarteret har mistet sin garnison.",
+              "Fund uden funktion: han tæller med og kommanderer ingenting. Soldater af tin venter på deres regiment — ligesom spor venter på kilder."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "taellemandens-runde",
+      "x": 165,
+      "kind": "ambience",
+      "label": "Tællemandens runde",
+      "prompt": "Se tællemandens runde",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Tællemandens runde er læsbar: fra protokollen ned ad gaardspladsen, tilbage med protokollen tørret mod kappen.",
+              "Følg ham et stykke: ruten tælles i samme orden som husstanden — husbonden først, så kone, børn, tjenestefolk."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "present": "taellemanden" },
+          "prompt": "Gå et stykke af runden med ham",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Et stykke af runden, side om side: gården nr. 18, tellingskrets 002, tredje kvartal — ruten er arkivets adresse, læst i gangart.",
+                  "«Før arkivet, siden huset»: runden og ruten er samme ordning — én gang til fods, én gang til bords."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "olaesningen",
+      "x": 195,
+      "label": "Navnene læst op",
+      "prompt": "Se på oplæsningen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Navnene på seks dåb er kun blæk, til nogen siger dem i luften — literacy i 1801 er en social øvelse.",
+              "Kirkebetjenten bærer krogene; husfruen bærer hukommelsen. Læs dem op mod huset — højt."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "noflag": "baptismer-laest-hoejt" },
+          "prompt": "Læs de seks dåb op",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Ove Samuel. Necolai Wilhelm. Friderich Christopher. Christian Carl. Øllegaard Sophia Elisabet. Benedicte Christiana.",
+                  "Seks navne, i luften over gaardspladsen — og ved forkælelset står husfruen og tæller med på fingrene."
+                ]
+              }
+            },
+            { "noise": { "id": "baptismer-hoejt", "at": 430 } }
+          ]
+        },
+        {
+          "if": { "flag": "baptismer-laest-hoejt" },
+          "prompt": "Læs navnene op igen",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Navnene siger igen — gaasen hører dem, naboerne hører dem, husstanden husker dem.",
+                  "Én læsning er linjerne; flere læsninger er slægtens erindring. Fraværerne venter nu på at blive vejet."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skrivekisten",
+      "x": 275,
+      "label": "Skrivekisten på gaardspladsen",
+      "prompt": "Se på skrivekisten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Skrivekisten på gaardspladsen under overdækket: lås i jern, papirer i tørhold — husets hukommelse står i kistens sprog.",
+              "Lågen er låst med nøgle; nøglen båres af husfruen. Børnene får se, hvad der kopieres — slægtens papir er husstandens papir."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "has": "laagenoeglen", "flag": "kisten-laest" },
+          "prompt": "Se i skrivekisten",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Kisten er læst, kopien er væk — overgivet til den, den er skrevet til. Nøglen vender tilbage til klæderingen til sidst."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": { "has": "laagenoeglen" },
+          "prompt": "Åbn skrivekisten og kopiér linjerne",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Nøglen vender, lågen giver slip: udtrækkets linjer ligger i hæfte — de seks dåb 1778–1786, afskrevet med husets blyant.",
+                  "Jeg kopiér navnerækken over på et løsblad — kopiering er husstandens deling: én holder originalen, én holder afskriften."
+                ]
+              }
+            },
+            { "give": "daabsudtraekket" },
+            { "flag": "kisten-laest" }
+          ]
+        },
+        {
+          "if": { "noflag": "noeglen-i-lommen" },
+          "prompt": "Se på skrivekisten",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Lågen rører ikke på sig — nøglen bor i Øllegaard Fischers klædering. Lån sker med ord i dette hus: gå til hende og spørg."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vagtposten",
+      "x": 395,
+      "label": "Vagtposten ved garnisonsporten",
+      "prompt": "Se på vagtposten",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Vagtposten ved garnisonsporten: bajonetten på skrå, klokken i postens side. Fredrikstads dag deles i morgen og middag — vagten slår.",
+              "Slud i februar er garnisonens mest vedholdende vagt. Klokken slår, når middagen kalder — aldrig før, aldrig straffende."
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "if": { "tod": "morgen" },
+          "prompt": "Vent på middagsslaget",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Middagsslaget fra vagtposten — klokken tæller dagens midte, og sluddet tætner over vollene.",
+                  "Tællemanden slår kappen tættere om sig: protokollen vinder ikke på vejr; husstanden gør det heller ikke. Men runden gør."
+                ]
+              }
+            },
+            { "fx": "bell", "to": 395 },
+            { "set_tod": "middag" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vollene-mod-oest",
+      "x": 505,
+      "kind": "vista",
+      "label": "Vollene mod øst",
+      "prompt": "Se på vollene",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Vollene mod øst: glacis og palisader i vinterskinnet — fæstningen, der gør Fredrikstad til garnison.",
+              "Fæstningen tælles af ingeniører; husstanden af tællemanden. To regnskaber, samme dag."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kirkespiret-over-byen",
+      "x": 575,
+      "kind": "vista",
+      "label": "Kirkespiret over byen",
+      "prompt": "Se op mod kirkespiret",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Kirkespiret over byen: ministerialbogens hus — dåbene, begravelserne, vielserne står alle under det spir.",
+              "Tællingen siger, hvem der stod i huset 1. februar 1801. Spirret siger, hvem der blev født, gift og jordfæstet. Kilderne supplerer; de erstatter ikke hinanden."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "elven-med-overfartet",
+      "x": 600,
+      "kind": "vista",
+      "label": "Elven med overfartet",
+      "prompt": "Se mod elven",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Elven med overfartet: iskanter driver langs broerne, og færgemanden holder landgang, til sluddet slipper.",
+              "Elven deler kvartaler, som protokollen deler husstande — i bosted, med nummer og præcist mål."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gaasen",
+      "x": 635,
+      "kind": "ambience",
+      "label": "Gaasen på gaardspladsen",
+      "prompt": "Se på gaasen",
+      "actions": [
+        {
+          "say": {
+            "who": "Johannes",
+            "lines": [
+              "Gaasen på gaardspladsen: hvæsner mod tællemanden, rygger mod nabokonen, og tager imod korn fra enhver, der byder.",
+              "Gæs tælles med i husstanden, når de gør — men slægten er en anden opgave. Det gælder både for gæs og tjenestefolk."
+            ]
+          }
+        }
+      ]
+    },
     {
       "id": "protokollen",
       "x": 110,
@@ -337,13 +736,30 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
           "say": {
             "who": "Johannes",
             "lines": [
-              "Hvem manglede i huset, og hvad betyder det? Frederik Christopher på 19–20 var konfirmeret 1795 og sekondløjtnant 1796 — hans fravær er ventet.",
-              "Ove Samuel på 22? «Ove Gedde», 24, premierløjtnant, står i Fredrikstens-tællingen samme år — men koblingen er en arbejdshypotese.",
-              "Benedicte på 14–15 er det skarpe spor: en datter på den alder burde stå i huset, når søsteren på 17–18 gør det. Christian Carl på 18 kan være kadet — et svagere spor."
+              "Fraværerne venter på deres vægt — men navnene er kun blæk på papir, til de er læst op for huset.",
+              "Kirkebetjenten siger det hele dagen: dåbslinjer læses bedst højt. Læs de seks navne op fra oplæsningen — Øllegaard Fischer hører dem fra forkælelset."
             ]
           }
-        },
-        { "puzzle": "fravaerendene" }
+        }
+      ],
+      "when": [
+        {
+          "if": { "flag": "baptismer-laest-hoejt" },
+          "prompt": "Match de fraværendes spor",
+          "actions": [
+            {
+              "say": {
+                "who": "Johannes",
+                "lines": [
+                  "Hvem manglede i huset, og hvad betyder det? Frederik Christopher på 19–20 var konfirmeret 1795 og sekondløjtnant 1796 — hans fravær er ventet.",
+                  "Ove Samuel på 22? «Ove Gedde», 24, premierløjtnant, står i Fredrikstens-tællingen samme år — men koblingen er en arbejdshypotese.",
+                  "Benedicte på 14–15 er det skarpe spor: en datter på den alder burde stå i huset, når søsteren på 17–18 gør det. Christian Carl på 18 kan være kadet — et svagere spor."
+                ]
+              }
+            },
+            { "puzzle": "fravaerendene" }
+          ]
+        }
       ]
     },
     {
@@ -569,7 +985,53 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
   },
   "critters": [
     { "type": "hen", "x": 500, "range": 22 },
-    { "type": "cat", "x": 260, "range": 14 }
-  ]
+    { "type": "cat", "x": 260, "range": 14 },
+    { "type": "goose", "x": 600, "range": 18 }
+  ],
+  "clock": { "tods": ["morgen", "middag"], "start": "morgen" },
+  "weather": {
+    "states": ["slud", "klart"],
+    "start": "slud",
+    "styles": {
+      "slud": { "kind": "rain", "color": "rgba(120,132,150,0.14)" }
+    }
+  },
+  "items": {
+    "laagenoeglen": {
+      "name": "Nøglen til skrivekisten",
+      "desc": [
+        "Lågenøgle i jern, båret på klæderingen — skrivekistens eneste lås i huset.",
+        "Lånt af Øllegaard Sophie Fischer med én betingelse: kisten åbnes, og nøglen vender tilbage."
+      ],
+      "found_at": "Øllegaard Fischer, fra sin klædering"
+    },
+    "daabsudtraekket": {
+      "name": "Udklippet af dåbsudtrækket",
+      "desc": [
+        "En afskrift af de seks dåbslinjer 1778–1786 — kopieret med husets blyant fra udtrækkets hæfte.",
+        "Skal til Øllegaard Sophie Elisabeth: den ene af navnene, der kan følges videre, får linjerne at holde."
+      ],
+      "found_at": "Skrivekisten på gaardspladsen",
+      "give_only_to": {
+        "npc": "oellegaard-elisabeth",
+        "lines": [
+          "Udklippet er kopieret til hende, der står i huset — Øllegaard Sophie Elisabeth. Andre hænder får høre navnene, ikke holde dem."
+        ]
+      }
+    }
+  },
+  "landmarks": [
+    "vollene-mod-oest",
+    "kirkespiret-over-byen",
+    "elven-med-overfartet"
+  ],
+  "hint": {
+    "nudge": [
+      "Navne på papir lyder først, når de læses op — kirkebetjenten siger det, og Øllegaard Fischer hører det fra forkælelset. Og slud tætter: vagtposten slår middag, når du venter."
+    ],
+    "help": [
+      "Læs de seks dåb op ved oplæsningen (Øllegaard Fischer hører dem), lån skrivekistens nøgle af hende, kopiér udtrækket og giv det til Øllegaard Sophie Elisabeth. Gå et stykke af tællemandens runde, ring middagsslaget ved vagtposten — og match til sidst fraværerne og tællemandens rute. En tin-soldat ligger i brøndkanten: fund uden funktion."
+    ]
+  }
 }
 ```
