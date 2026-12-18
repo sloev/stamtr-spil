@@ -132,7 +132,7 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
   "npcs": [
     {
       "id": "hans-christopher",
-      "base": "elder",
+      "base": "oldman",
       "name": "Generalmajor Hans Christopher Gedde",
       "x": 210,
       "look": {

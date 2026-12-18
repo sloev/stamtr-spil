@@ -154,7 +154,7 @@ læst.
    },
    {
     "id": "christian-moen",
-    "base": "elder",
+    "base": "oldman",
     "name": "Christian Gedde, kommandant på Møn",
     "x": 430,
     "look": { "hair": "#8a8a8a", "cloth": "#3a4048", "accent": "#b03030", "boot": "#2a2622", "skin": "#e0b090" },
@@ -267,7 +267,7 @@ læst.
     "npcs": [
      {
       "id": "brevskriver",
-      "base": "elder",
+      "base": "oldman",
       "name": "Brevskriveren fra 1782",
       "x": 210,
       "look": { "hair": "#6a6a6a", "cloth": "#3a4048", "accent": "#d8c8a8", "boot": "#2a2622", "skin": "#e0b090" },

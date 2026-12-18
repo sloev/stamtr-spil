@@ -183,7 +183,7 @@ and an Argentine death record.
     },
     {
       "id": "edvard",
-      "base": "elder",
+      "base": "oldman",
       "name": "Edvard Hammer Gedde",
       "x": 430,
       "look": {

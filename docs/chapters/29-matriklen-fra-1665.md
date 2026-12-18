@@ -134,7 +134,7 @@ fæsteprotokollen og kirkebogen er sammenholdt.
   "npcs": [
    {
     "id": "lauridz",
-    "base": "elder",
+    "base": "oldman",
     "name": "Lauridz Jensen, gårdbruger i 1665",
     "x": 230,
     "look": { "hair": "#8a8a8a", "cloth": "#5e5240", "accent": "#8a6a3a", "boot": "#2a2622", "skin": "#e0b090" },

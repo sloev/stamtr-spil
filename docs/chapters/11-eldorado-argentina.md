@@ -143,7 +143,7 @@ him remains uafklaret until the municipal naming decision is found.
   "npcs": [
     {
       "id": "eduard",
-      "base": "elder",
+      "base": "oldman",
       "name": "Eduard Gedde, plantageejer",
       "x": 220,
       "look": {

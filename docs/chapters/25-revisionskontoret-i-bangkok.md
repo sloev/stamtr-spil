@@ -131,7 +131,7 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
   "npcs": [
    {
     "id": "vilhelm",
-    "base": "elder",
+    "base": "oldman",
     "name": "Vilhelm Gedde",
     "x": 300,
     "look": { "hair": "#4a3828", "cloth": "#e8e2d0", "accent": "#2a4a38", "boot": "#2a2622", "skin": "#e8b088" },

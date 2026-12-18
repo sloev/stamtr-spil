@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SPOR NPC actor generator (side view, 12x20, facing right — flipped for left).
 
-Every NPC base (man, woman, elder) shares one frame layout so the engine can
+Every NPC base (man, woman, elder = old woman, oldman) shares one frame layout so the engine can
 animate any of them the same way:
 
    0 idle   1 blink   2 breathe   3..10 walk (8, distance-synced)
@@ -64,6 +64,16 @@ HEADS = {
         '...hsssss...',
         '...cccccc...',
     ],
+    'oldman': [
+        '...hhhh.....',
+        '..hhhhsss...',   # grey hair round a balding crown
+        '..hhhsssss..',
+        '..hhhsssss..',
+        '..hhsssess..',
+        '..hhhssssss.',
+        '...hhhsss...',   # grey side-whiskers along the jaw
+        '...cccccc...',
+    ],
 }
 
 TORSO = {
@@ -96,7 +106,7 @@ SKIRT = {
     'up': ['..cccccccc..', '..cccccccc..', '.ccccccccc..', 'cccccccccc..', '.cccccccccc.', '..bb....bbb.'],
 }
 SKIRT.update({'contactB': SKIRT['contact'], 'downB': SKIRT['down'], 'passB': SKIRT['pass'], 'upB': SKIRT['up']})
-LOWER = {'man': LEGS, 'woman': SKIRT, 'elder': SKIRT}
+LOWER = {'man': LEGS, 'woman': SKIRT, 'elder': SKIRT, 'oldman': LEGS}
 
 WALK = [('back', 'contact'), ('mid', 'down'), ('mid', 'pass'), ('fwd', 'up'),
         ('fwd', 'contactB'), ('mid', 'downB'), ('mid', 'passB'), ('back', 'upB')]
@@ -160,6 +170,7 @@ def validate(base, frames):
 SAMPLE = {
     'man': {'h': '#3a2c20', 's': '#e0b090', 'e': '#1a1410', 'c': '#4a5a44', 'C': '#36432f', 'a': '#5a4a3a', 'b': '#2a2018', 'w': '#d8d0c0'},
     'woman': {'h': '#6b3a20', 's': '#e8b088', 'e': '#1a1410', 'c': '#7a4a52', 'C': '#5c3640', 'a': '#d8c8a8', 'b': '#3a2c22', 'w': '#d8d0c0'},
+    'oldman': {'h': '#c8c4bc', 's': '#dca88e', 'e': '#1a1410', 'c': '#3e4656', 'C': '#2e3440', 'a': '#5a4a3a', 'b': '#1e1a18', 'w': '#d8d0c0'},
     'elder': {'h': '#b8b0a8', 's': '#e0b098', 'e': '#1a1410', 'c': '#5a6a7a', 'C': '#44525e', 'a': '#8a3a30', 'b': '#2a2a30', 'w': '#e8f0f4'},
 }
 
@@ -228,7 +239,7 @@ def patch_sprites(all_frames):
 
 
 if __name__ == '__main__':
-    all_frames = {b: frames_for(b) for b in ('man', 'woman', 'elder')}
+    all_frames = {b: frames_for(b) for b in ('man', 'woman', 'elder', 'oldman')}
     for b, fr in all_frames.items():
         validate(b, fr)
     patch_sprites(all_frames)

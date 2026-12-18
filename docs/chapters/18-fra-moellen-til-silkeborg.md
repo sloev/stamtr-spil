@@ -134,7 +134,7 @@ Karen Jensen's 1901 census date remains a preserved source conflict.
   "npcs": [
     {
       "id": "mads",
-      "base": "elder",
+      "base": "oldman",
       "name": "Mads Christensen",
       "x": 300,
       "look": { "hair": "#9a9aa0", "cloth": "#3c4048", "accent": "#5a4a3a", "boot": "#22242a", "skin": "#d8b090" },

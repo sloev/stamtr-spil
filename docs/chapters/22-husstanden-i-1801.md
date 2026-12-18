@@ -210,7 +210,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
     },
     {
       "id": "hans-christopher",
-      "base": "elder",
+      "base": "oldman",
       "name": "Generalmajor Hans Christopher Gedde",
       "x": 270,
       "look": { "hair": "#8a8a8a", "cloth": "#3a4048", "accent": "#b03030", "boot": "#2a2622", "skin": "#e0b090" },

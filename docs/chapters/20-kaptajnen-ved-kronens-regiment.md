@@ -130,7 +130,7 @@ remains a working hypothesis. Both stay uafklaret in the research.
   "npcs": [
     {
       "id": "ove-samuel",
-      "base": "elder",
+      "base": "oldman",
       "name": "Major Ove Samuel Gedde",
       "x": 420,
       "look": { "hair": "#8a8a8a", "cloth": "#3a4048", "accent": "#b03030", "boot": "#2a2622", "skin": "#e0b090" },

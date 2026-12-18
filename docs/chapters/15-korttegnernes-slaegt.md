@@ -135,7 +135,7 @@ corpus is documented, but handwriting and style checks are still open.
   "npcs": [
     {
       "id": "hans-christopher-kort",
-      "base": "elder",
+      "base": "oldman",
       "name": "Hans Christopher Gedde, korttegner",
       "x": 230,
       "look": {

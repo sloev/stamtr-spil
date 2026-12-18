@@ -111,7 +111,7 @@ does not reproduce the resolution. The chapter ends with that uncertainty.
   "npcs": [
     {
       "id": "marius",
-      "base": "elder",
+      "base": "oldman",
       "name": "Marius Michelsen Christensen",
       "x": 150,
       "look": {
