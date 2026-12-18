@@ -70,11 +70,10 @@
     // with its chimney, ~102 px tall, still fits under the top bar); never
     // narrower than 200 px.
     const playDev = (LOGH - CTRL) * SCALE;
-    // Inside a cutaway house, the zoom steps out to >= 134 px so the whole
-    // house (chimney tops up to 119 px above the floor, floor and
-    // foundation 15 px below) fits.
+    // Inside a cutaway house, the zoom fits the whole house: 134 px for
+    // the barn with its hay loft, 104-110 px for the low dwellings.
     const cut = game && game.sc && INTERIORS[game.sc.room];
-    WS = Math.max(SCALE, Math.floor(playDev / (cut ? 134 : 116)));
+    WS = Math.max(SCALE, Math.floor(playDev / Math.max(cut || 0, 116)));   // never closer than outdoors
     while (WS > SCALE && vwD / WS < 200) WS--;
     WW = Math.ceil(LOGW * SCALE / WS);
     WH = Math.ceil(playDev / WS);
@@ -1057,7 +1056,8 @@
   }
 
   /* ================= layout helpers ================= */
-  const INTERIORS = { parlour: 1, barn: 1, birthroom: 1, office: 1, fishhouse: 1, langohouse: 1, husmandshus: 1, storstue: 1 };  // cutaway houses
+  // cutaway houses, with the world px each needs on screen: roof, room, floor and foundation
+  const INTERIORS = { parlour: 104, barn: 134, birthroom: 104, office: 110, fishhouse: 104, langohouse: 104, husmandshus: 104, storstue: 104 };
   function walkline() {
     // World px. The ground sits 12 px above the control bar.
     return WH - 12;
