@@ -1,13 +1,13 @@
 /* SPOR rooms — outdoor room painters. Each gets V = {w,h,wl,horizon,cam,t,noise}
    and paints the visible strip. */
 
-import { B, brickworks, churchFar, treeRow } from './buildings.js';
+import { B, brickworks, churchFar, farShore, treeRow } from './buildings.js';
 import { house, lampPost } from './housekit.js';
 import { glow } from './interiors.js';
 import { daySun } from './light.js';
 import { LMARK, LOOKS } from './looks.js';
-import { band, disc, hexLerp, poly } from './pixels.js';
-import { clouds, grassTufts, ground, hills, sky, stars } from './scenery.js';
+import { band, disc, hexLerp, mod, poly } from './pixels.js';
+import { clouds, furrows, grassTufts, ground, hills, sky, stars, townFar } from './scenery.js';
 
 /* ---------- room painters ---------- */
 
@@ -60,6 +60,7 @@ export const ROOMS = {
     hills(ctx, V, L.hillC || '#232c48', 8, 5, 0.3);
     const g = L.ground || ['#b8b6c4', '#9a98ac', '#7e7c92'];
     ground(ctx, V, g[0], g[1], g[2], L.path || '#c8c4d0', V.wl - 2);
+    if (L.town) townFar(ctx, V, L.town);
     // snow patches
     if (!L.noSnow) for (let i = 0; i < 26; i++) {
       const n1 = V.noise(i * 3.9 + 21), n2 = V.noise(i * 7.1 + 9);
@@ -93,6 +94,7 @@ export const ROOMS = {
     const g = L.ground || ['#5e7a4a', '#527044', '#3e5a36'];
     ground(ctx, V, g[0], g[1], g[2], L.path || '#8a7c60', V.wl - 2);
     grassTufts(ctx, V, 61, L.tuftC || '#4e6a3e', L.tuftC2 || '#6a8a54', V.horizon + 4, V.wl - 10);
+    if (L.town) townFar(ctx, V, L.town);
     if (!L.noHouse) house(ctx, V, L.coastX || 420, B[L.coastB] || B.snogbaek);   // the court notice hangs by its door (x 470)
     // gulls
     for (let i = 0; i < 2; i++) {
@@ -110,38 +112,44 @@ export const ROOMS = {
     sky(ctx, V, ['#6e8eac', '#8aa6be', '#a8bed0', '#c6d4dc', '#dfe4e0']);
     daySun(ctx, V, true);
     clouds(ctx, V, 52, Math.floor(V.horizon * 0.15), Math.floor(V.horizon * 0.7), '#f4f6f4', 0.1, 0.75);
-    // Langeland's far shore with Kædeby's trees
-    hills(ctx, V, '#5e7a62', 3, 4, 0.25);
-    treeRow(ctx, V, 0, 1400, V.horizon - 2, 0.25, '#4e6a52', '#3e5a46', 7);
+    // Langeland's far shore, a kilometre off across the nor: hazy, low and
+    // small, so it reads as land in the distance and not as a hedge
+    farShore(ctx, V, V.horizon - 1, 0.2, '#a8bed0', 7);
     const seaH = Math.max(10, Math.floor((V.wl - V.horizon) * 0.5)), seaB = V.horizon + seaH;
     ground(ctx, V, '#6a8a52', '#5e7e4a', '#4a6a3c', '#a8987a', V.wl - 2);
     band(ctx, 0, V.horizon - 1, V.w, seaH + 1, '#4a7a96');
     band(ctx, 0, V.horizon - 1, V.w, 2, '#3e6a86');
-    for (let i = 0; i < 34; i++) {
-      const n1 = V.noise(i * 5.3 + 8), n2 = V.noise(i * 2.7 + 5);
-      const x = Math.floor(n1 * V.w), y = V.horizon + 1 + Math.floor(n2 * (seaH - 2));
+    band(ctx, 0, V.horizon + 1, V.w, Math.floor(seaH * 0.3), '#6a94ac');   // far water mirrors the sky
+    for (let i = 0; i < 44; i++) {
+      const n1 = V.noise(i * 5.3 + 8), n2 = V.noise(i * 2.7 + 5), d = n2 * n2;  // more ripples far off
+      const p = 0.2 + d * 0.6, x = Math.floor(mod(n1 * V.w * 2 - V.cam * p, V.w + 8)) - 4, y = V.horizon + 1 + Math.floor(d * (seaH - 2));
       ctx.fillStyle = Math.sin(V.t * 2.4 + i * 2) > 0.2 ? '#cfe6ee' : '#5e8ca6';
-      ctx.fillRect(x, y, 2 + (i % 3), 1);
+      ctx.fillRect(x, y, 1 + Math.floor(d * 4), 1);
     }
     // reed and sand at the waterline
     band(ctx, 0, seaB, V.w, 2, '#c8b88a');
     for (let wx = Math.floor(V.cam / 3) * 3; wx < V.cam + V.w; wx += 3) {
       if (V.noise(wx * 0.91) > 0.6) band(ctx, Math.round(wx - V.cam), seaB - 3, 1, 4, V.noise(wx) > 0.5 ? '#8a8a4a' : '#6a7a3e');
     }
-    // the causeway: an earth bank faced with stones, receding from the
-    // island shore (world x ~372) across the water to the far shore
-    for (let y = seaB + 1; y >= V.horizon; y--) {
-      const k = (seaB + 1 - y) / (seaB + 1 - V.horizon);          // 0 near, 1 far
-      const par = 1 - k * 0.7, wx = 372 + k * 260, w = Math.max(3, Math.round(22 - k * 19));
-      const x = Math.round(wx - V.cam * par - w / 2);
+    // the causeway (1911): an earth bank faced with stones, its gravel
+    // road receding from the island shore (world x ~372) across the nor to
+    // the far shore. Drawn far to near, each row with its stone face below
+    // it, so the bank stays solid and narrows with distance.
+    const rows = seaB + 1 - V.horizon, nx = 372 - V.cam, fxx = nx + 46 + V.cam * 0.08;   // nearly straight away from us: little sideways swing
+    for (let y = V.horizon; y <= seaB + 1; y++) {
+      const k = (seaB + 1 - y) / rows, k2 = k * k;                   // 0 near, 1 far
+      const cx = Math.round(nx + (fxx - nx) * k);
+      const w = Math.max(2, Math.round(20 - 18 * k)), face = Math.max(1, Math.round(4 - k * 4));
+      const x = cx - (w >> 1);
       if (x > V.w + 20 || x + w < -20) continue;
-      band(ctx, x - 1, y + 1, w + 2, 1, '#355a72');                // its shadow on the water
-      band(ctx, x, y, w, 1, '#b8a478');
-      band(ctx, x, y, 1, 1, '#7a7a70'); band(ctx, x + w - 1, y, 1, 1, '#6a6a62');
-      if (k < 0.5 && (y & 1)) band(ctx, x + (w >> 1), y, 1, 1, '#c8b488');
+      band(ctx, x - 1, y + face, w + 3, 1, k > 0.6 ? '#5e8ca6' : '#cfe6ee');   // water lapping at its foot
+      band(ctx, x - 1, y + 1, w + 2, face, hexLerp('#6e6e66', '#9aaab4', k)); // stone face
+      if (face > 1) for (let sx = x; sx < x + w; sx += 3) band(ctx, sx + ((y >> 1) & 1), y + 1 + ((sx >> 1) & 1), 1, 1, '#8a8a7e');
+      band(ctx, x, y, w, 1, hexLerp('#c0ac80', '#b8c4c4', k2));       // the gravel road on top
+      if (w > 8 && (y & 1)) band(ctx, cx, y, 1, 1, '#a8946a');        // wheel ruts
     }
-    const fx = Math.round(372 - V.cam);   // where the bank meets the island path
-    band(ctx, fx - 10, seaB, 20, V.wl - seaB, '#b8a478');
+    const fx = Math.round(nx);   // where the bank meets the island path
+    band(ctx, fx - 10, seaB, 20, V.wl - seaB, '#c0ac80');
     band(ctx, fx - 11, seaB, 2, V.wl - seaB, '#6a6a60'); band(ctx, fx + 9, seaB, 2, V.wl - seaB, '#6a6a60');
     grassTufts(ctx, V, 63, '#4e6a3e', '#7a9a5a', seaB + 3, V.wl - 10);
     house(ctx, V, 500, B.lango);
@@ -166,7 +174,7 @@ export const ROOMS = {
     hills(ctx, V, '#4a5640', 4, 6, 0.55);
     ground(ctx, V, '#7a6a4a', '#6a5a3e', '#544630', '#8a7a5a', V.wl - 2);
     // ploughed furrows in the field behind
-    for (let r = V.horizon + 3; r < V.wl - 14; r += 4) band(ctx, 0, r, V.w, 1, '#5a4a32');
+    furrows(ctx, V, V.horizon + 2, V.wl - 12, '#5a4a32', 12);
     grassTufts(ctx, V, 41, '#5a6a3e', '#7a7a4a', V.wl - 14, V.wl - 4);
     house(ctx, V, 165, B.fredmose);
     house(ctx, V, 470, B.fredmose2);

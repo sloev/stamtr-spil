@@ -2,7 +2,7 @@
    distant structures. */
 
 import { bench, breadOven, bucket, churnStand, clogs, fishLine, hollyhocks, houseWindow, rainBarrel, storkNest, woodpile } from './housekit.js';
-import { band, disc, mod } from './pixels.js';
+import { band, disc, hexLerp, mod } from './pixels.js';
 import { pixelText, pixelTextWidth } from './scenery.js';
 
 /* ---------- the buildings of each chapter ---------- */
@@ -414,7 +414,7 @@ export function brickworks(ctx, V, wx, par) {
   const x = Math.round(wx - V.cam * par), b = V.horizon + 1;
   if (x < -90 || x > V.w + 90) return;
   band(ctx, x, b - 10, 60, 10, '#262a40');
-  for (let r = 0; r < 4; r++) band(ctx, x - 2 + r, b - 14 + r, 64 - r * 2, 1, '#1e2236');
+  for (let r = 0; r < 4; r++) band(ctx, x - 2 + (3 - r) * 3, b - 14 + r, 64 - (3 - r) * 6, 1, '#1e2236');   // roof, eaves at the bottom
   [[10, 34], [44, 26]].forEach(([o, h]) => { band(ctx, x + o, b - h, 4, h, '#22263a'); band(ctx, x + o - 1, b - h, 6, 2, '#1a1e30'); });
   band(ctx, x + 16, b - 6, 3, 2, '#c8a060'); band(ctx, x + 30, b - 6, 3, 2, '#c8a060');
   ctx.save(); ctx.globalAlpha = 0.25;
@@ -428,7 +428,7 @@ export function churchFar(ctx, V, wx, par) {
   const x = Math.round(wx - V.cam * par), b = V.horizon - 3;
   if (x < -60 || x > V.w + 60) return;
   band(ctx, x, b - 9, 30, 9, '#e4e0d6');          // nave
-  for (let r = 0; r < 6; r++) band(ctx, x - 1 + r, b - 15 + r, 32 - r * 2, 1, r < 1 ? '#6a2a24' : '#9a4a38');
+  for (let r = 0; r < 6; r++) band(ctx, x - 1 + (5 - r) * 2, b - 15 + r, 32 - (5 - r) * 4, 1, r < 1 ? '#6a2a24' : '#9a4a38');
   band(ctx, x - 12, b - 22, 12, 22, '#ece8de');     // tower
   for (let s = 0; s < 3; s++) band(ctx, x - 12 + s * 2, b - 25 - s * 2, 12 - s * 4, 2, '#ece8de');  // steps
   band(ctx, x - 7, b - 31, 2, 3, '#ece8de');
@@ -445,5 +445,25 @@ export function treeRow(ctx, V, wx0, wx1, y, par, c1, c2, seed) {
     band(ctx, x, y - 3, 1, 3, c2);
     ctx.fillStyle = n > 0.5 ? c1 : c2;
     disc(ctx, x, y - 3 - r, r);
+  }
+}
+
+// Land seen a kilometre or more away across water: a low strip hazed
+// toward the sky, patchwork fields, small tree clumps, white farms with
+// red roofs and a church tower, all tiny and moving slowly.
+export function farShore(ctx, V, y, par, haze, seed) {
+  const off = V.cam * par, g = hexLerp('#6a8a5a', haze, 0.45), gd = hexLerp('#4e6a4a', haze, 0.4);
+  band(ctx, 0, y - 3, V.w, 4, g);
+  for (let i = Math.floor(off / 23) - 1; i < (off + V.w) / 23 + 1; i++) {
+    const n = V.noise(seed + i * 3.71), x = Math.round(i * 23 - off);
+    band(ctx, x, y - 2, 13 + Math.floor(n * 9), 1, n > 0.5 ? hexLerp('#b0a868', haze, 0.4) : hexLerp('#7a9a5a', haze, 0.4));
+    if (n > 0.35) { ctx.fillStyle = gd; disc(ctx, x + 6, y - 5, 2 + (n > 0.7 ? 1 : 0)); disc(ctx, x + 10, y - 4, 2); }
+    if (V.noise(seed + i * 5.9) > 0.7) {   // a farm: white walls, red roof
+      band(ctx, x + 14, y - 4, 5, 2, hexLerp('#f0ece0', haze, 0.25)); band(ctx, x + 14, y - 5, 5, 1, hexLerp('#a8503a', haze, 0.35));
+    }
+    if (V.noise(seed + i * 8.3) > 0.95) {  // a village church
+      band(ctx, x + 2, y - 5, 7, 3, hexLerp('#f0ece0', haze, 0.25)); band(ctx, x + 2, y - 6, 7, 1, hexLerp('#a8503a', haze, 0.35));
+      band(ctx, x + 8, y - 9, 3, 7, hexLerp('#f0ece0', haze, 0.25)); band(ctx, x + 8, y - 10, 3, 1, hexLerp('#a8503a', haze, 0.35));
+    }
   }
 }

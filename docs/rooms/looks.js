@@ -78,14 +78,14 @@ export const LOOKS = {
     sky: ['#4a6a92', '#6a8aac', '#92b0c4', '#bcd0da', '#e0e6e2'],
     sea: true, seaC: '#2e6284', seaHi: '#9cc8dc',
     ground: ['#8a846c', '#7c7662', '#605c4c'], path: '#a89e7e',
-    hillC: '#4c6a56', cloud: '#f4f6f4', marks: ['fortressTowerFar', 'bastion', 'galeas'] },
+    hillC: '#4c6a56', cloud: '#f4f6f4', marks: ['fortressTowerFar', 'bastion', 'galeas'], town: { c: '#8a8e8c' } },
   ch22: { // Fredrikstad 1801: census day 1 February in the garrison street
     weather: 'snow', noWorks: true, noLamps: true,
     homeB: 'fredrikstadGaar', officeB: 'fredrikstadExer',
     sky: ['#6a8aaa', '#8aa4bc', '#aebfd0', '#d2dde2', '#e8e8e0'],
     sea: true, seaC: '#3e6a86', seaHi: '#b0d2e0',
     ground: ['#90907c', '#82826e', '#666656'], path: '#b0a88e',
-    hillC: '#526e58', cloud: '#f4f6f4', marks: ['bastion', 'fortressTowerFar'] },
+    hillC: '#526e58', cloud: '#f4f6f4', marks: ['bastion', 'fortressTowerFar'], town: { c: '#8e9088' } },
   ch23: { // Herlufmagle 1755-1843: the manor park and its avenues
     day: true,
     sky: ['#5e88ac', '#80a2bc', '#a6c2d0', '#cce0e0', '#eceeec'],
@@ -141,7 +141,7 @@ export const LOOKS = {
     sea: true, seaC: '#3a5a70', seaHi: '#9ab4bc', foam: '#e2e8e6',
     ground: ['#6e6a60', '#5e5c52', '#4a4a42'], path: '#8a8272',
     hillC: '#4a5248', cloud: '#e2e4e4', marks: ['galeas', 'bareTrees', 'hawthorn'],
-    coastB: 'tonsbergTrek', coastX: 196 }
+    coastB: 'tonsbergTrek', coastX: 196, town: { c: '#7a7c7a' } }
 };
 // Far manor wing for the manor chapters (Vosnæsgaard, Herlufmagle).
 function manorFar(ctx, V) {
@@ -277,7 +277,7 @@ function mullock(ctx, V) {
   const yb = V.wl - 2;
   for (let i = 0; i < 3; i++) {
     const mx = x + (i - 1) * 40, w = 34 + i * 8;
-    for (let r = 0; r < 9; r++) band(ctx, mx - w / 2 + r, yb - 9 + r, w - r * 2, 1, r % 2 ? '#8a8074' : '#7a7268');
+    for (let r = 0; r < 9; r++) band(ctx, mx - w / 2 + (8 - r) * 2, yb - 9 + r, w - (8 - r) * 4, 1, r % 2 ? '#8a8074' : '#7a7268');
   }
   // the open pit: a grey bowl cut into red ground
   const px = x + 8, pw = 46;
@@ -475,8 +475,8 @@ function heathMounds(ctx, V) {
     const wx = 30 + i * 65, x = Math.round(wx - V.cam * 0.9);
     if (x < -30 || x > V.w + 30) continue;
     const y = V.horizon + 6 + (i % 3) * 8, w = 30 + (i % 3) * 10;
-    for (let r = 0; r < 5; r++) band(ctx, x + r, y + r, w - r * 2, 1, r % 2 ? '#6e5e6a' : '#7e6e76');
-    band(ctx, x + 2, y, w - 4, 1, '#8e7e86');
+    for (let r = 0; r < 5; r++) band(ctx, x + (4 - r) * 3, y + r, w - (4 - r) * 6, 1, r % 2 ? '#6e5e6a' : '#7e6e76');
+    band(ctx, x + 12, y, w - 24, 1, '#8e7e86');   // grass-grown crown
   }
 }
 function peatStack(ctx, V) {
@@ -493,7 +493,7 @@ function waterMill(ctx, V) {
   band(ctx, x - 34, yb - 34, 68, 34, '#5e4634');
   for (let c = 0; c < 68; c += 6) band(ctx, x - 34 + c, yb - 34, 1, 34, '#4e3a2a');
   for (let r = 0; r < 14; r++) {
-    const w = 76 - r * 2;
+    const w = 50 + r * 2;   // the roof widens down to its eaves
     band(ctx, x - w / 2, yb - 48 + r, w, 1, r % 2 ? '#8a4434' : '#7a3828');
   }
   band(ctx, x - 12, yb - 27, 10, 27, '#3a2c22');  // mill door

@@ -1,7 +1,7 @@
 /* SPOR rooms — shared scenery painters: sky, stars, clouds, hills, ground,
    grass, and the tiny pixel font for painted signs. */
 
-import { band, hexLerp, poly } from './pixels.js';
+import { band, hexLerp, mod, poly } from './pixels.js';
 
 export function sky(ctx, V, colors) {
   const bot = V.horizon + 4;
@@ -51,14 +51,28 @@ export function hills(ctx, V, color, height, seed, parallax) {
   poly(ctx, pts);
 }
 
+// The ground plane between the horizon and the path, drawn in perspective:
+// bands that get taller toward the viewer, the far ground hazed toward the
+// sky, and texture marks in world space that grow, spread out and move
+// faster (parallax) the nearer they are.
 export function ground(ctx, V, top, base, dark, pathColor, pathY) {
-  band(ctx, 0, V.horizon, V.w, V.wl - V.horizon, base);
-  // texture noise
-  for (let i = 0; i < V.w * 1.4; i++) {
-    const n1 = V.noise(i * 3.3 + 7), n2 = V.noise(i * 9.1 + 3);
-    const x = Math.floor(n1 * V.w), y = V.horizon + Math.floor(n2 * (V.wl - V.horizon));
-    ctx.fillStyle = n1 > 0.5 ? dark : top;
-    ctx.fillRect(x, y, 1, 1);
+  const y0 = V.horizon, y1 = V.wl, H = Math.max(1, y1 - y0), haze = hexLerp(top, '#d8dcd4', 0.45);
+  band(ctx, 0, y0, V.w, H, base);
+  for (let y = y0, k = 0; y < y1; k++) {
+    const d = (y - y0) / H, bh = Math.max(1, Math.round(1 + d * d * 7));
+    const c = hexLerp(hexLerp(haze, base, Math.min(1, d * 1.6)), k & 1 ? dark : top, 0.12 + d * 0.1);
+    band(ctx, 0, y, V.w, Math.min(bh, y1 - y), c);
+    // marks: clods, tufts and stones, nearer ones bigger and further apart
+    const sp = Math.round(7 + d * 26), mw = 1 + Math.floor(d * 2.5), p = 0.25 + 0.75 * d, off = V.cam * p;
+    const mDark = hexLerp(c, dark, 0.35 + 0.65 * d), mTop = hexLerp(c, top, 0.35 + 0.65 * d);   // far marks fade into the haze
+    for (let i = Math.floor(off / sp) - 1; i < (off + V.w) / sp + 1; i++) {
+      const n = V.noise(i * 7.13 + k * 3.71);
+      if (V.noise(i * 2.31 + k * 5.3) > 0.45 + d * 0.55) continue;   // sparser far away
+      const x = Math.round(i * sp + n * sp - off), yy = y + Math.floor(V.noise(i * 1.7 + k) * bh);
+      ctx.fillStyle = n > 0.5 ? mDark : mTop;
+      ctx.fillRect(x, yy, n > 0.8 ? mw + 1 : mw, 1);
+    }
+    y += bh;
   }
   if (pathColor) {
     band(ctx, 0, pathY, V.w, 9, pathColor);
@@ -67,7 +81,42 @@ export function ground(ctx, V, top, base, dark, pathColor, pathY) {
     for (let i = 0; i < V.w * 0.5; i++) {
       const n1 = V.noise(i * 5.7 + 13), n2 = V.noise(i * 3.1 + 29);
       ctx.fillStyle = top;
-      ctx.fillRect(Math.floor(n1 * V.w), pathY + 10 + Math.floor(n2 * Math.max(1, V.h - pathY - 11)), 1, 1);
+      ctx.fillRect(Math.floor(mod(n1 * V.w * 3 - V.cam, V.w)), pathY + 10 + Math.floor(n2 * Math.max(1, V.h - pathY - 11)), 1, 1);
+    }
+  }
+}
+// A town seen across the square: a hazy row of roofs, gables, chimneys and
+// a spire on the horizon, moving slowly (it is far away); the depth cue a
+// town street needs instead of an empty plain.
+export function townFar(ctx, V, T) {
+  const c = T.c || '#7a8088', d = T.d || hexLerp(c, '#000000', 0.15), lit = T.lit, p = 0.3, off = V.cam * p;
+  const base = V.horizon + 3;
+  for (let i = Math.floor(off / 14) - 1; i < (off + V.w) / 14 + 1; i++) {
+    const n = V.noise(i * 4.37 + 11), x = Math.round(i * 14 - off + V.noise(i * 3.3) * 5), w = 8 + Math.floor(n * 10), h = 4 + Math.floor(V.noise(i * 2.9) * 8);
+    band(ctx, x, base - h, w, h, c);
+    const hw = w >> 1, roofC = n > 0.5 ? d : c;
+    if (n > 0.35) for (let r = 0; r < hw; r++) band(ctx, x + hw - r - 1, base - h - hw + r, (r + 1) * 2, 1, roofC);   // gable end
+    else band(ctx, x - 1, base - h - 3, w + 2, 3, roofC);                                                              // long roof, eaves on
+    if (n > 0.6) band(ctx, x + 2, base - h - 5, 2, 4, d);   // chimney
+    if (lit && V.noise(i * 7.7) > 0.55) band(ctx, x + 3, base - h + 2, 1, 1, '#f2c86a');
+    if (V.noise(i * 9.1 + 3) > 0.94) {   // a church spire now and then
+      band(ctx, x + 4, base - h - 12, 3, 12, d); for (let r = 0; r < 6; r++) band(ctx, x + 5, base - h - 18 + r, 1, 1, d);
+    }
+  }
+  band(ctx, 0, base, V.w, 1, d);
+}
+// Ploughed furrows running away from the viewer: lines from the near
+// edge to a vanishing point on the horizon, darker and wider up close.
+export function furrows(ctx, V, yTop, yBot, c, gap) {
+  const vx = Math.round(V.w * 0.5 - V.cam * 0.25), H = yBot - yTop, g = gap || 14;
+  const x0 = Math.floor((V.cam - V.w) / g) * g;
+  for (let wx = x0; wx < V.cam + V.w * 2; wx += g) {
+    const bx = wx - V.cam, idx = Math.round(wx / g);
+    for (let y = yTop; y < yBot; y++) {
+      const t = (y - yTop) / H, x = Math.round(vx + (bx - vx) * t);
+      if ((t < 0.35 && (idx & 1)) || (t < 0.15 && (idx & 3))) continue;   // far off the furrows merge
+      if (x < -2 || x > V.w + 2) continue;
+      band(ctx, x, y, t > 0.6 ? 2 : 1, 1, c);
     }
   }
 }
