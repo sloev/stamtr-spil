@@ -303,8 +303,16 @@ apart in luminance it pushes the edge pixel away, darker against a light
 background, lighter against a dark one. The sprite keeps its size. The art
 check reports the share of low-contrast edges per chapter before the fix.
 
-Still open: ch13's burnt gables are near-black on a dark ground; the
-buildings of one type could get a distinct roof outline and accent colour.
+**ch13 [FIXED].** The burnt gables of Copenhagen 1807 were near-black on a
+dark ground. They now stand against a ragged plume of firelight from the
+fires behind them, with brick courses, ember-lit broken tops, fire still in
+the window mouths, glowing rubble at their feet that lights the street
+(a low `lampPass` pool), and smoke lit from below.
+
+Not pursued: a fixed accent colour and roof outline per building *type*.
+That advice was for a city builder full of near-identical buildings; SPOR
+shows one or two unique buildings per scene, and the greyscale sheet
+already separates them by roof shape and material.
 
 ## Rules this work follows
 
