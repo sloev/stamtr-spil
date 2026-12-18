@@ -18059,8 +18059,43 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] A. Kann Rasmussen, Danske i Siam 1858–1942 (1986), s. 135: Vilhelm — ankomst 21.7.1900, titel Luang Amnuay Sarabhan, gift 4.9.1926 i Bangkok med Boon Jankit (f. 12.11.1892), død 22.5.1931, begravet på den protestantiske kirkegård; bogens kilder: Danmarksposten august 1931 og Danske i Udlandet (1935), s. 342. S. 175: Oluf — Siam Electric 1908–14, Java, Japan til ca. 1930, grosserer i København, død 5.7.1961.",
    "[DOKUMENTERET] Kobe 1918–1922, samme opslagsværk: «WINKEL & GEDDE, LTD., Importers and Exporters — 84B (1922: 94) Yedo-machi … Tel. Ad: Gedde. Head Office: Copenhagen … O. Gedde, manager». Bogen nævner et elektricitetsselskab, ikke et handelshus — forbogstavet O. identificerer ikke manden.",
    "[DOKUMENTERET] Modstridende dødsdatoer: familiematerialet og træets personpost siger 22.11.1931; bogen og nekrologen i Danmarksposten august 1931 passer kun med 22.5.1931. Oluf: træet 4.7.1961, bogen 5.7.1961. Datoerne er ikke ændret i træet.",
-   "[FORTOLKNING] Shanghai 1904: udvandrerkontrakten angiver Shanghai som rejsemål, men ingen samtidig Shanghai-indførsel er fundet. Det første samtidige spor i Asien er Bangkok 1908/1912. Shanghai kan have været en mellemstation — hypotese, ikke dokumenteret."
+   "[FORTOLKNING] Shanghai 1904: udvandrerkontrakten angiver Shanghai som rejsemål, men ingen samtidig Shanghai-indførsel er fundet. Det første samtidige spor i Asien er Bangkok 1908/1912. Shanghai kan have været en mellemstation — hypotese, ikke dokumenteret.",
+   "[FORTOLKNING] Scenen er sat som spil: gongen og tids-skiftet (motoren farver ikke selv — varmen fortælles gennem lukkede veranda-grene, gongen og npc-reaktioner), bogskabet, trappen, ekspeditionsskuffen, postbakken under viften, årgangsbindene som løftegenstande, register- og nekrolog-klippene, 1909-decoy-årgangen, de to bark-only-ekspedienter, landmærkerne og kopanen er scenesat gameplay-furniture — ikke dokumenterede hændelser. Nekrolog-klippet forestiller bogens kilde (Danmarksposten august 1931), som stadig skal læses i original. Alle directory-opslag og datoer er uforandrede."
   ],
+  "clock": {
+   "tods": [
+    "morgen",
+    "middag",
+    "eftermiddag"
+   ],
+   "start": "morgen"
+  },
+  "items": {
+   "vaerket-aargangene": {
+    "name": "Directory & Chronicle, årgangene 1912 og 1918",
+    "desc": [
+     "To tykke årgangsbind under armen: 1912 med kontorets opslag, 1918 med Kobes.",
+     "Værket henter du selv — hylde for hylde. Årgangen er karrierens kalender."
+    ],
+    "found_at": "Kontoret, fra bogskabets øverste hylde"
+   },
+   "register-klippet": {
+    "name": "Klippet fra personregistret 1912",
+    "desc": [
+     "Ekspeditionskuffens klip: «Gedde, O. C. K., accountant, Siam Electricity Co., Bangkok» — og «Gedde, V, accountant» på næste linje.",
+     "Personregistret skelner skarpt mellem V. og O. C. K. — forbogstavernes bevismateriale."
+    ],
+    "found_at": "Kontoret, fra ekspeditionsskuffen"
+   },
+   "nekrolog-klippet": {
+    "name": "Nekrolog-klippet, Danmarksposten august 1931",
+    "desc": [
+     "Et avisudklip i kontorets postbakke: dødsannonce for V. Gedde, dateret august 1931 — bogens egen kilde til maj-datoen.",
+     "Konflikten rider med: familien siger november, avisen og bogen siger maj. Originalen afgør — ikke klippet."
+    ],
+    "found_at": "Kontoret, fra postbakken under viften"
+   }
+  },
   "npcs": [
    {
     "id": "vilhelm",
@@ -18082,6 +18117,25 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Tinminen? Direktørkollegiet mødes i Hongkong Bank Lane. Det står i værket år for år — det er mere, end en nekrolog kan.",
      "Min dødsdag? I 1931. Bogen siger maj, familien november. Nekrologen og kirkegården må afgøre det — ikke vi."
+    ],
+    "chatter": [
+     [
+      "Varmen ligger tungt over floden før middag. Papiret tåler den — blækket tørrer hurtigere end rygtet."
+     ],
+     [
+      "Værket udkommer i Hongkong og sejler hertil. En årgang er en kalender, der har sejlet."
+     ]
+    ],
+    "react": [
+     {
+      "if": {
+       "tod": "middag"
+      },
+      "repeat": true,
+      "lines": [
+       "Vilhelm blæser på fingrene: «Middagsslaget. Verandaen lukker for varmen — arbejdet flytter ind på kontoret, til skyggen vender.»"
+      ]
+     }
     ],
     "routine": [
      {
@@ -18125,6 +18179,25 @@ window.SPOR_CHAPTERS = [
      "Hvis det er mig, skal hovedkontorets ejere vise det. Hvis det ikke er mig, skal en anden O. Gedde have sit eget spor.",
      "Shanghai 1904? Kontrakten siger Shanghai. Værkerne siger intet. Mellemstationen forbliver tegnet med stiplet linje."
     ],
+    "chatter": [
+     [
+      "Kontorets døre står åbne fra solopgang. Ekspeditionen lukker for sig selv, når varmen kommer."
+     ],
+     [
+      "Yedo-machi 84B. Jeg kan gaden i værket uden at have set den — det er både meget og intet."
+     ]
+    ],
+    "react": [
+     {
+      "if": {
+       "tod": "middag"
+      },
+      "repeat": true,
+      "lines": [
+       "Oluf vender bladet med to fingre: «Varmen krummer hjørnerne. Værket tåler den — rygter ikke.»"
+      ]
+     }
+    ],
     "routine": [
      {
       "wait": 4
@@ -18167,6 +18240,19 @@ window.SPOR_CHAPTERS = [
      "Kirkegården her er protestantisk og lille. De bøger, der skriver om os, er tykkere end den.",
      "Familien i Danmark husker en dag i november. Bogen og avisen siger maj. Kilderne stritter imod hinanden — og begge taler."
     ],
+    "chatter": [
+     [
+      "Værket ligger åbent hele dagen herude. Indendørs står det bag glas — glas holder støv, ikke nysgerrighed."
+     ],
+     [
+      "Bangkok vokser langs floden. Værket skriver årstallene ned, mens gaden stadig bygger dem."
+     ]
+    ],
+    "bark": [
+     "Årgangene! Bær dem her — jeg vil se Kobe-opslaget med egne øjne, mens bindet er åbent.",
+     "Du bærer to årgange og går som de bar ris. Sæt dem på bordet — jeg læser med."
+    ],
+    "follow_if_item": "vaerket-aargangene",
     "routine": [
      {
       "wait": 5
@@ -18209,6 +18295,25 @@ window.SPOR_CHAPTERS = [
     "x": 250,
     "label": "Opslagsværket",
     "prompt": "Slå op i Directory & Chronicle 1912",
+    "when": [
+     {
+      "if": {
+       "lacks": "register-klippet"
+      },
+      "prompt": "Personregistret mangler",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Opslaget i Accountant's Office er halvt bevis uden personregistret — klippet ligger i kontorets ekspeditionsskuffe.",
+          "Værket siger kontoret; personregistret siger navnene. Hent begge, før du matcher."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -18232,6 +18337,25 @@ window.SPOR_CHAPTERS = [
     "x": 330,
     "label": "Karriereårene",
     "prompt": "Læg Vilhelms stillinger i rækkefølge",
+    "when": [
+     {
+      "if": {
+       "lacks": "vaerket-aargangene"
+      },
+      "prompt": "Årgangene mangler",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Rækkefølgen står i årgangene selv — og de står på bogskabets øverste hylde på kontoret.",
+          "Karriere uden årgang er gætteri. Hent bindene først."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -18252,6 +18376,25 @@ window.SPOR_CHAPTERS = [
     "x": 480,
     "label": "Kobe-sporet",
     "prompt": "Undersøg Winkel & Gedde i Kobe",
+    "when": [
+     {
+      "if": {
+       "lacks": "vaerket-aargangene"
+      },
+      "prompt": "1918-årgangen mangler",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Kobe-opslaget står i 1918-årgangen — samme bind-pakke som 1912, samme hylde på kontoret.",
+          "Boon venter på at se opslaget, mens bindet er åbent. Hent dem."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -18275,6 +18418,25 @@ window.SPOR_CHAPTERS = [
     "x": 620,
     "label": "De to datoer",
     "prompt": "Sammenhold dødsdatoens kilder",
+    "when": [
+     {
+      "if": {
+       "lacks": "nekrolog-klippet"
+      },
+      "prompt": "Nekrologen mangler",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Nekrolog-klippet ligger i kontorets postbakke — bag viftens træk, hvor varmen har lagt det.",
+          "Datoer afgøres ikke ved pæneste lyd, men ved originaler. Hent klippet først."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -18310,19 +18472,184 @@ window.SPOR_CHAPTERS = [
       "x": 40
      }
     ]
+   },
+   {
+    "id": "middags-gongen",
+    "x": 40,
+    "kind": "ambience",
+    "label": "Værkets gong",
+    "prompt": "Vent ved værkkens gong",
+    "when": [
+     {
+      "if": {
+       "tod": "morgen"
+      },
+      "prompt": "Vent på middagsslaget",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Gongen fra Siam Electric slår middagsslaget over gaden: varmen står lodret, og kontoret lukker verandaen for dagen.",
+          "Kontorets skuffer, bogskab og postbakke står klart, mens solen er i zenit."
+         ]
+        }
+       },
+       {
+        "fx": "bell",
+        "to": 40
+       },
+       {
+        "set_tod": "middag"
+       }
+      ]
+     },
+     {
+      "if": {
+       "tod": "middag"
+      },
+      "prompt": "Vent på eftermiddagsslaget",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Eftermiddagsslaget — skyggen falder den lange vej fra templetaget, og verandaen åbner for arbejdet igen."
+         ]
+        }
+       },
+       {
+        "fx": "bell",
+        "to": 40
+       },
+       {
+        "set_tod": "eftermiddag"
+       }
+      ]
+     },
+     {
+      "if": {
+       "tod": "eftermiddag"
+      },
+      "prompt": "Vent på morgenslaget",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Morgenslaget: elledningerne summer, tramwayen begynder, og værket ligger åbent på verandaen."
+         ]
+        }
+       },
+       {
+        "fx": "bell",
+        "to": 40
+       },
+       {
+        "set_tod": "morgen"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Gongen slår for kontorets regning — ikke for gæster. Dagen står stille et øjeblik."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "elledningerne-over-gaden",
+    "x": 120,
+    "kind": "ambience",
+    "label": "Elledningerne over gaden",
+    "prompt": "Se op på elledningerne",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Ledningerne går fra pæl til pæl over gaden — Siam Electric skriver sin egen infrastruktur op i bybilledet, årstal for årstal i værket.",
+        "Et selskab, der leverer strøm, kan også levere revisorer. Værket beviser det sidste."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "templetaget-mod-oest",
+    "x": 560,
+    "kind": "vista",
+    "label": "Templetaget mod øst",
+    "prompt": "Se mod templetaget",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Templetaget lægger sig i lag mod øst — tagkonstruktioner, verket aldrig beskriver, men gaden lever omkring dem.",
+        "Scenografien viser byens lag; værket viser karrierens. Begge står ved siden af hinanden — kun det ene kan citeres."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "flodkajen-med-prammerne",
+    "x": 680,
+    "kind": "vista",
+    "label": "Flodkajen med risprammerne",
+    "prompt": "Se ned mod flodkajen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Risprammerne dulter mod kajen, mens dampskibene ligger længst ude. Chao Phraya bærer byens handel forbi Siam Electrics dør.",
+        "Handelshuse, vandværker, tinminer — floden er det, værket blot skriver som adresser."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kopanen-i-spraekken",
+    "x": 60,
+    "kind": "hidden",
+    "label": "En kopan i sprækken under kassen",
+    "prompt": "Se i sprækken",
+    "collectible": true,
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "I sprækken under lastekassen: en lille kopan fra risprammerne, slidt blank af tommelfingre og glemt af alle regnskaber.",
+        "Ikke alt kan føres op. Værket registrerer kontorer — kajen registrerer resten."
+       ]
+      }
+     },
+     {
+      "note": "[FORTOLKNING] Kopanen er scenesat stemningsfund — intet dokumenteret objekt, ingen påstand om kilderne."
+     }
+    ]
    }
   ],
   "scenes": {
    "kontoret": {
     "title": "Siam Electric — Accountant's Office",
     "room": "office",
-    "worldWidth": 320,
+    "worldWidth": 460,
     "npcs": [
      {
       "id": "revisor",
       "base": "man",
       "name": "Kontorets chefrevisor",
-      "x": 220,
+      "x": 350,
       "look": {
        "hair": "#3a3a3a",
        "cloth": "#e8e2d0",
@@ -18338,6 +18665,14 @@ window.SPOR_CHAPTERS = [
       "after": [
        "Værket fra Hongkong når os en måned efter trykket. Her er det stadig nyere end nogen erindring.",
        "Børnene? Det er ikke en del af værket — og ikke en del af vores kapitel."
+      ],
+      "chatter": [
+       [
+        "Ekspeditionen deler papirerne som værket deler navnene: én stak til V., én til resten."
+       ],
+       [
+        "Middagsvarmen driver kunderne ud. Skufferne bliver — de er kontorets hukommelse."
+       ]
       ],
       "routine": [
        {
@@ -18355,6 +18690,40 @@ window.SPOR_CHAPTERS = [
         "face": 1,
         "t": 3
        }
+      ]
+     },
+     {
+      "id": "ekspedienten",
+      "base": "man",
+      "name": "Ekspedienten ved skufferne",
+      "x": 120,
+      "look": {
+       "hair": "#2a2018",
+       "cloth": "#d8d2c0",
+       "accent": "#8a4a2a",
+       "boot": "#2a2622",
+       "skin": "#d8a070"
+      },
+      "bark": [
+       "Skuffen går på led — først den øverste. Papirerne har deres orden, og jeg har min.",
+       "Varmen før middag: skufferne sveller, og træet stritter. Efter middagen går alt igen."
+      ]
+     },
+     {
+      "id": "kopisten",
+      "base": "maid",
+      "name": "Kopisten ved antegnelserne",
+      "x": 260,
+      "look": {
+       "hair": "#1a1210",
+       "cloth": "#6a7a5a",
+       "accent": "#d8b060",
+       "boot": "#3a2c22",
+       "skin": "#d8a070"
+      },
+      "bark": [
+       "Antegnelserne skrives to gange: én til brevet, én til skuffen. Værket glemmer intet, fordi vi skriver alt.",
+       "Viften går først, når varmen står lodret — indtil da puster vi papiret selv."
       ]
      }
     ],
@@ -18390,6 +18759,218 @@ window.SPOR_CHAPTERS = [
        },
        {
         "note": "[DOKUMENTERET] Directory & Chronicle 1912: Siamese Tramway Co. — «V. Gedde, accountant»; Water Works Section 1917–18 — «Chief Accountant — V. Gedde»."
+       }
+      ]
+     },
+     {
+      "id": "kontoret-trappen",
+      "x": 240,
+      "label": "Trappen ved bogskabet",
+      "prompt": "Flyt trappen til hylden",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "En foldet trappe står ved ekspeditionen — kontorets svar på en boghylde, ingen voksen når stående.",
+          "Trappen rykkes hen under bogskabets øverste hylde. Årgangene venter deroppe."
+         ]
+        }
+       },
+       {
+        "flag": "trappen-flyttet"
+       }
+      ]
+     },
+     {
+      "id": "bogskabet",
+      "x": 300,
+      "label": "Bogskabets øverste hylde",
+      "prompt": "Se op på hylden",
+      "when": [
+       {
+        "if": {
+         "noflag": "trappen-flyttet"
+        },
+        "prompt": "Hylden er for høj",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Årgangene står over hovedhøjde — ryggene i rækkefølge, og ingen af dem vipper ned af sig selv.",
+            "Trappen ved ekspeditionen er kontorets rangstige. Flyt den, før du flytter bindene."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "flag": "trappen-flyttet",
+         "lacks": "vaerket-aargangene"
+        },
+        "prompt": "Tag årgangene ned",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "1912 og 1918 kommer ned under armen: kontorets opslag med begge brødre, og Kobes handelshus med et forbogstav.",
+            "To årgange, ét firmanavn, to spørgsmål. Bindene åbnes ved bordet — Boon følger dem som fluerne følger lyset."
+           ]
+          }
+         },
+         {
+          "give": "vaerket-aargangene"
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Hyldebordet er tomt, hvor årgangene stod — trappen står tilbage mod væggen."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "aargangen-1909",
+      "x": 340,
+      "kind": "ambience",
+      "label": "En årgang af 1909",
+      "prompt": "Træk 1909-årgangen frem",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "1909-årgangen er den mest indbindingsfinesserede på hylden: guldtryk, marmoreret snit — og to år for tidligt.",
+          "Oluf er i værket fra 1908, men kontorets fælles opslag med fulde forbogstaver står i 1912. Den smukkeste bind er ikke den rigtige kilde — årgangen er."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "vinduet-mod-floden",
+      "x": 440,
+      "kind": "vista",
+      "label": "Vinduet mod floden",
+      "prompt": "Se ud af kontorets vindue",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Fra kontoret ser du kajen og flodbøjningen — den samme flod, som bærer værket fra Hongkong op til disse skriveborde.",
+          "Kontorets blik er handelens blik. Værkets blik er regnskabets. Vinduet deler dem."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "viftebrummen",
+      "x": 400,
+      "kind": "ambience",
+      "label": "Loftsviften over bordet",
+      "prompt": "Lyt til viften",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Loftsviften brummer over arbejdsbordet og rider på varmens søjle — den holder papirerne nede, når gaden holder andet.",
+          "Under den hænger postbakken. Det, der ligger der, ligger der af en grund."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "postbakken",
+      "x": 430,
+      "label": "Postbakken under viften",
+      "prompt": "Nå postbakken",
+      "when": [
+       {
+        "if": {
+         "flag": "postbakken-naaet"
+        },
+        "prompt": "Bakken er tømt",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Postbakken hænger tom i viftens træk — klippet er i lommen, og konflikten rider med."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Viften rider lige over postbakken, og trækket løfter bakkelåget hver gang en hånd nærmer sig.",
+          "Stoppet: en hånd flad mod vingens fane, bakkelåget vægtet med albuen — og klippet er reddet ud i lys og luft."
+         ]
+        }
+       },
+       {
+        "flag": "postbakken-naaet"
+       },
+       {
+        "give": "nekrolog-klippet"
+       }
+      ]
+     },
+     {
+      "id": "ekspeditionsskuffen",
+      "x": 160,
+      "label": "Ekspeditionsskuffen",
+      "prompt": "Åbn ekspeditionsskuffen",
+      "when": [
+       {
+        "if": {
+         "flag": "skuffen-laaset-op"
+        },
+        "prompt": "Skuffen ligger åben",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Skuffen ligger åben på sine led — klippet er løs, og stakkene står i deres orden."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Ekspeditionsskuffen går på led, som ekspedienten lover: personregistrets klip fra 1912 ligger øverst — «Gedde, O. C. K.» og «Gedde, V» på samme side.",
+          "Forbogstavernes bevismateriale tages ud, hvor det ligger — resten af stakkene bliver i skuffens orden."
+         ]
+        }
+       },
+       {
+        "flag": "skuffen-laaset-op"
+       },
+       {
+        "give": "register-klippet"
        }
       ]
      },
@@ -18619,6 +19200,19 @@ window.SPOR_CHAPTERS = [
     "successWho": "Johannes"
    }
   },
+  "landmarks": [
+   "elledningerne-over-gaden",
+   "templetaget-mod-oest",
+   "flodkajen-med-prammerne"
+  ],
+  "hint": {
+   "nudge": [
+    "Alt hentes i kontoret: trappen til hylden giver årgangene, ekspeditionsskuffen giver personregister-klippet, og postbakken under viften giver nekrologen. Gongen slår dagen videre."
+   ],
+   "help": [
+    "Gå ind på kontoret: flyt trappen og tag årgangene (Boon følger dem), åbn ekspeditionsskuffen for personregister-klippet, og stop loftsviften kort for at nå nekrolog-klippet i postbakken. Ved gongen kan du vente dagen videre — verandaens bord lukker ved middag, kontoret arbejder videre. 1909-årgangen er den smukkeste — ikke den rigtige. Match kontoret, sortér karrieren, aflæs Kobes forbogstav og rut dødsdatoens konflikt. En kopan ligger i sprækken under lastekassen — fund uden funktion."
+   ]
+  },
   "final": {
    "x": 710,
    "label": "Videre i arkivet",
@@ -18626,10 +19220,11 @@ window.SPOR_CHAPTERS = [
     "kontor-match",
     "karriere-raekkefoelge",
     "kobe-slot",
-    "dato-routing"
+    "dato-routing",
+    "bogskabet"
    ],
    "lockedSay": [
-    "Opslagsværket er stadig åbent på bordet — fire opgaver venter."
+    "Opslagsværket er åbent, men årgangene og klippene ligger endnu i kontoret — fire opgaver venter."
    ],
    "say": [
     "Brødrene fra Provstlund står nu i værket år for år: tramway, vandværk, tinmine — og det delte kontor i 1912.",
@@ -18667,8 +19262,25 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Kildestatus: den trykte kalender (Rigsarkivet 2002, red. Ole Degn) læst i Wikisources tekstlag 5.12.2026; siderne er endnu ikke korrekturlæst (pagequality 1); kopibøgerne (SkT 9, fol. 11, 12, 22; SjT 34, fol. 30) er ikke set.",
    "[DOKUMENTERET] Charlotte von Geidem fra Kurland: oplyst i generalmajor Hans Christopher Geddes brev til Bertouch 17.2.1782, citeret af A. Thiset 1882 fra Geheimearkivets genealogisk-heraldiske arkiv. Søgenavne: von Geidem, von Geidern, von Geldern, von Geijder/Geider/Geidern.",
    "[FORTOLKNING] At 1657-Knud er Ove Gieddes søn (død 1707) bygger på navn, år og officerstjenesten i 1657 — ikke kalenderen alene. At søsteren var Regitze Ovesdatter Giedde (død i Bergen 1.3.1657) er arbejdshypotese: datoen passer, men kalenderen beviser det ikke.",
-   "[FORTOLKNING] Trémoille-hypotesen (Charlotte Amalie de la Trémoille, 1652–1732, gift Aldenburg 1680) er en ubekræftet navnelighed fra en 2012-diskussion — ikke dokumentation."
+   "[FORTOLKNING] Trémoille-hypotesen (Charlotte Amalie de la Trémoille, 1652–1732, gift Aldenburg 1680) er en ubekræftet navnelighed fra en 2012-diskussion — ikke dokumentation.",
+   "[FORTOLKNING] Scenen er sat som spil: kalenderbindet som løftegenstand (udlånt, vist og overgivet til kommandanten), oplæsningen af 16. februar-brevet som lydhændelse, papirresten og voksresterne som dekoyfund uden falske fakta, brevkassenøglen, landmærkerne og introduktions-reglen (Charlotte lukker sporet, til Knud er hilst — motorens met-betingelse) er scenesat gameplay-furniture — ikke dokumenterede hændelser. Kalenderens ordlyd, folioerne og datoerne er uforandrede."
   ],
+  "items": {
+   "brevbogen": {
+    "name": "Kancelliets Brevbøger 1657, bindet",
+    "desc": [
+     "Den trykte kalender, læst i Wikisources tekstlag — her som udlånt bind på læsebordet.",
+     "Bindet følger med, til kommandanten har set opslagene. Kopien i journalen bliver, når bindet går."
+    ],
+    "found_at": "Læsesalsbordet, fra brevbogen",
+    "give_only_to": {
+     "npc": "christian-moen",
+     "lines": [
+      "Bindet er kommandantens at se — kalenderens opslag handler om hans far (måske) og hans egen garnison. Ingen andre hænder."
+     ]
+    }
+   }
+  },
   "npcs": [
    {
     "id": "knud-giedde",
@@ -18690,6 +19302,14 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Søsteren i Norge? Brevet navngiver hende ikke. Regitzes dødsdato passer — men en dato er ikke et navn.",
      "Og major Knud Giedde, død 1658? Vi er to mænd med samme navn. Forvekslingen er ældre end jer."
+    ],
+    "chatter": [
+     [
+      "Garnisonsgaden vågner med trommeslag og vågent bræk. Hvervningen skriver sig ind i kancelliet, ikke i gaden."
+     ],
+     [
+      "Kalenderbindet ligger åbent hele dagen. Siderne er ukorrekturlæste — det står i margen, ikke i teksten."
+     ]
     ],
     "routine": [
      {
@@ -18733,6 +19353,21 @@ window.SPOR_CHAPTERS = [
      "Vielsen? Møn, København — eller en garnison. Ingen af dem er læst endnu.",
      "Søg adelsmatriklerne med alle stavemåderne: Geidem, Geidern, Geldern, Geijder. Navne skifter hurtigere end kilder."
     ],
+    "chatter": [
+     [
+      "Kommandantens havestue lugter af voks og koldt jern. Brevposten læses højt her — skrift er for dem, der har tid."
+     ],
+     [
+      "Møns garnison holder reglerne i live: introduktioner, indførsler, orlover. Alt står i et register et sted."
+     ]
+    ],
+    "hear": {
+     "on_noise": "brev16-hoejt",
+     "lines": [
+      "Kommandanten følger ordene med pegefingeren: «…under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len…» — og så: «samme dag og folio: Christoffer Gieddes 50 mand til Helsingborg len.»",
+      "«Sit» til Knud, «hans» til Ove, Christoffer i et andet brev. Grammatikken holder tre mænd adskilt — læs den højt, så hører I selv grænserne."
+     ]
+    },
     "routine": [
      {
       "wait": 4
@@ -18769,6 +19404,25 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Adelsmatrikler, Ritterbank, tyske kirkebøger — det er mine hylder. Søg dem alle, før I skriver mig i træet.",
      "Hvis I ikke finder mig der, så lad linjen stå åben. Et tomt felt er mere ærligt end et gættet navn."
+    ],
+    "chatter": [
+     [
+      "Fremmede henvender sig hele dagen. De, der kommer med en hilsen fra Knud, får svar — de andre får ærlighed og ventetid."
+     ],
+     [
+      "Kurland er et hertugdømme med sine egne hylder. Gaden her bærer Møns kilde — mit spor bor et andet sted."
+     ]
+    ],
+    "react": [
+     {
+      "if": {
+       "met": "knud-giedde"
+      },
+      "repeat": true,
+      "lines": [
+       "Charlotte nikker mod gaden: «Knud har hilst. Nu kan brevet fra 1782 læses som en sag — ikke som en tilbedelse.»"
+      ]
+     }
     ],
     "routine": [
      {
@@ -18812,6 +19466,26 @@ window.SPOR_CHAPTERS = [
     "x": 210,
     "label": "Kalenderens tre opslag",
     "prompt": "Læg de tre breve i rækkefølge",
+    "when": [
+     {
+      "if": {
+       "lacks": "brevbogen",
+       "unsolved": "brev-raekkefoelge"
+      },
+      "prompt": "Kalenderbindet mangler",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Tre opslag i én kalender — men bindet ligger ved bordet endnu. Rækkefølgen sorteres i det bind, du har lånt.",
+          "Hent brevbogen fra læsesalsbordet først."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -18832,6 +19506,26 @@ window.SPOR_CHAPTERS = [
     "x": 300,
     "label": "Foliohenvisningerne",
     "prompt": "Match brev og arkivhenvisning",
+    "when": [
+     {
+      "if": {
+       "lacks": "brevbogen",
+       "unsolved": "folio-match"
+      },
+      "prompt": "Bindet mangler",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Folioerne står i bindets egne margen — uden bindet matcher du husken. Hent brevbogen først.",
+          "Og husk: den fejlførte orlov blev rettet arkivvej — bindet viser den rettede vej."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -18852,6 +19546,26 @@ window.SPOR_CHAPTERS = [
     "x": 400,
     "label": "Grammatikken i brevet",
     "prompt": "Læs 16. februar-brevets ordlyd",
+    "when": [
+     {
+      "if": {
+       "noflag": "brev16-laest-hoejt",
+       "unsolved": "grammatik-slot"
+      },
+      "prompt": "Brevet er ikke læst højt",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Grammatik er social her: kommandanten får brevet læst højt, før det deles op i ejere og len.",
+          "Læs 16. februar-brevet op ved hans post — så åbner aflæsningen."
+         ]
+        }
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
@@ -18874,19 +19588,38 @@ window.SPOR_CHAPTERS = [
     "id": "kurland-sporet",
     "x": 510,
     "label": "Kurland-sporet",
-    "prompt": "Følg brevet fra 1782 til hertugdømmet",
+    "prompt": "Charlotte vender den udlånte ryg",
+    "when": [
+     {
+      "if": {
+       "met": "knud-giedde"
+      },
+      "prompt": "Følg brevet fra 1782 til hertugdømmet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Hans Christopher Geddes brev til Bertouch, 17. februar 1782: Christian var gift med Charlotte von Geidem fra Kurland.",
+          "Fødested, forældre og slægtsnavn står ikke i brevet — de skal findes i hertugdømmets egne arkiver."
+         ]
+        }
+       },
+       {
+        "puzzle": "kurland-routing"
+       }
+      ]
+     }
+    ],
     "actions": [
      {
       "say": {
        "who": "Johannes",
        "lines": [
-        "Hans Christopher Geddes brev til Bertouch, 17. februar 1782: Christian var gift med Charlotte von Geidem fra Kurland.",
-        "Fødested, forældre og slægtsnavn står ikke i brevet — de skal findes i hertugdømmets egne arkiver."
+        "Charlotte vender den udlånte ryg mod brevbogen. Hun taler med fremmede, når Knud har hilst — introduktioner går foran kilder her.",
+        "Knud Giedde står længere oppe ad gaden. Hils på ham først; så åbner Kurland-sporet."
        ]
       }
-     },
-     {
-      "puzzle": "kurland-routing"
      }
     ]
    },
@@ -18908,6 +19641,190 @@ window.SPOR_CHAPTERS = [
      {
       "goto": "boligen",
       "x": 40
+     }
+    ]
+   },
+   {
+    "id": "brevbogen-paa-bordet",
+    "x": 180,
+    "label": "Brevbogen på bordet",
+    "prompt": "Lånt bindet op",
+    "when": [
+     {
+      "if": {
+       "has": "brevbogen"
+      },
+      "prompt": "Bindet er i armene",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bindet følger med fra bord til bord. Siderne er ukorrekturlæste — det ændrer ikke ordlyden, men det står altid ved opslaget."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kancelliets Brevbøger for 1657 ligger åbne: den trykte kalender, læst i Wikisources tekstlag — ikke kopibøgerne.",
+        "Bindet tages med til opslagene. Lånet bæres; kilden citeres."
+       ]
+      }
+     },
+     {
+      "give": "brevbogen"
+     }
+    ]
+   },
+   {
+    "id": "oplaesningen",
+    "x": 440,
+    "label": "Oplæsningen ved kommandanten",
+    "prompt": "Læs brevet højt for kommandanten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "16. februar-brevet læses højt ved kommandantens post: «at Knud Giedde under sit kompagni må bekomme de forordnede præste- og fogedheste i hans len».",
+        "Og samme folio: Christoffer Gieddes 50 mand til Helsingborg len — to mænd, to breve, samme dag."
+       ]
+      }
+     },
+     {
+      "flag": "brev16-laest-hoejt"
+     },
+     {
+      "note": "[DOKUMENTERET] 16.2.1657 (SkT 9, 22) læst højt: «sit kompagni» = Knuds; «hans len» = Oves len; Christoffer Gieddes 50 mand er et separat brev samme dag."
+     },
+     {
+      "noise": {
+       "id": "brev16-hoejt",
+       "at": 450
+      }
+     }
+    ]
+   },
+   {
+    "id": "bogen-til-kommandanten",
+    "x": 470,
+    "label": "Bindet overgives",
+    "prompt": "Vis bindet til kommandanten",
+    "when": [
+     {
+      "if": {
+       "flag": "brevbogen-overgivet"
+      },
+      "prompt": "Bindet er overgivet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bindet står i kommandantens hænder — og journalen beholder uddraget. Kopien er nu det eneste, der går videre."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kommandanten åbner bindet ved siderne fra 1657: tre opslag, to navne, en orlov. Han læser langsomt — brevbøger læses som ordre, ikke som historie.",
+        "Journalen tager uddraget; bindet går til ham. Uddraget bliver i journalen, når bindet bliver hos kommandanten."
+       ]
+      }
+     },
+     {
+      "hand_over": {
+       "item": "brevbogen",
+       "to": "christian-moen",
+       "flag": "brevbogen-overgivet"
+      }
+     },
+     {
+      "note": "[DOKUMENTERET] Trykte sider 45, 73 og 103 — uddraget holdes i journalen, mens bindet overgives til kommandanten (§41, §153)."
+     }
+    ]
+   },
+   {
+    "id": "kridtklinten-mod-oest",
+    "x": 100,
+    "kind": "vista",
+    "label": "Kridtklinten mod øst",
+    "prompt": "Se mod kridtklinten",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kridtklinten står hvid over østkysten — den samme klint, som kalenderens garnison så fra voldene, uden at nogen af dem skrev om den.",
+        "Landskabet bærer ingen opslag. Derfor er det stemning — ikke kilde."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "galeasen-paa-reden",
+    "x": 620,
+    "kind": "vista",
+    "label": "Påskens galeas på reden",
+    "prompt": "Se mod galeasen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Et galeas ligger på reden ved kajen — påskesejlads, sild og kancellipost på samme vand.",
+        "Brevene fra 1657 sejlede sådan her: ordre på papir, færge og våde slupper. Værket gemmer turen; ordlyden er tilbage."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "faestningens-volden",
+    "x": 660,
+    "kind": "ambience",
+    "label": "Fæstningens vold",
+    "prompt": "Se på volden",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Volden holder byen i én silhuet: kommandantboligen, kajen, kirken. En garnisons orden — kalenderen skriver dens ordre, ikke dens jord.",
+        "Kilder til jord og garnison ligger i andre arkiver. Volden mindes det."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kridtvejen-ned-mod-kajen",
+    "x": 60,
+    "kind": "ambience",
+    "label": "Kridtvejen ned mod kajen",
+    "prompt": "Se på kridtvejen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kridtvejen går i sving ned mod kajen — kommende vogne, beslutninger og post op og ned ad samme spor.",
+        "Vejen er scenens rygrad. Brevbogen kører ikke selv — den bæres."
+       ]
+      }
      }
     ]
    }
@@ -18938,6 +19855,14 @@ window.SPOR_CHAPTERS = [
       "after": [
        "Bestillingslisterne fra gamle dage fejlførte orloven til SkT 9, fol. 30. Ret altid vejviseren, før I bestiller.",
        "Kopibøgerne er endnu ikke set. Kalenderen kan have sætterfejl, indtil siderne er korrekturlæst."
+      ],
+      "chatter": [
+       [
+        "Brevkassen ved vinduet får post én gang om måneden — mere aflæser man ikke af en fæstningsgade."
+       ],
+       [
+        "Voksen smeltes hver gang et segl skal trykkes. Resterne siger: her blev korrespondancen forseglet."
+       ]
       ],
       "routine": [
        {
@@ -18990,6 +19915,64 @@ window.SPOR_CHAPTERS = [
        },
        {
         "note": "[DOKUMENTERET] Christian Gedde: kommandant på Møn, død 1707 — omtalt i 1782-brevet, gengivet af Thiset 1882."
+       }
+      ]
+     },
+     {
+      "id": "papirresten",
+      "x": 90,
+      "kind": "ambience",
+      "label": "Papirresten fra kalenderbindingen",
+      "prompt": "Se på papirresten",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "En revet hjørnestripe med vandmærke — rest fra kalenderbindingens eget papir, ikke fra et af brevene.",
+          "Vandmærket er producentens, ikke kancelliets. Resten fortæller om indbindingen — intet om indholdet."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "voksresterne",
+      "x": 170,
+      "kind": "ambience",
+      "label": "Voksresterne ved seglpuden",
+      "prompt": "Se på voksresterne",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Stiver af voks ved seglpuden — grønne, brune, en rød. Garnisonens korrespondance forsegles her stadig.",
+          "Voksen beviser, at breve blev lukket. Den beviser ikke, hvad der stod i dem — det står i kalenderen."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "brevkasse-noeglen",
+      "x": 280,
+      "kind": "hidden",
+      "label": "En kobbernøgle bag skufferne",
+      "prompt": "Se bag skufferne",
+      "collectible": true,
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bag skufferne: en lille kobbernøgle til brevkassen, mistet under en flytning og glemt af alle registre.",
+          "Nøglen åbner ingen kilde i dette kapitel — den er husstandens eget lille uafklarede."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] Brevkassenøglen er scenesat stemningsfund — intet dokumenteret objekt."
        }
       ]
      },
@@ -19104,7 +20087,7 @@ window.SPOR_CHAPTERS = [
     "title": "Hvem ejer brevets ord?",
     "brief": "Udfyld aflæsningen af 16. februar-brevet.",
     "wrongFeedback": "Læs sætningen igen: «sit» og «hans» peger på to forskellige mænd.",
-    "template": "Brevet er stilet til {0}; «sit kompagni» hører til {1}, og Christoffer Gieddes 50 mand er {2}.",
+    "template": "Brevet er stilet til {0}; «sit kompagni» hører til {1}.",
     "blanks": [
      {
       "options": [
@@ -19121,14 +20104,6 @@ window.SPOR_CHAPTERS = [
        "Christoffer Giedde"
       ],
       "correct": "Knud Giedde"
-     },
-     {
-      "options": [
-       "et separat brev samme dag",
-       "det samme brev",
-       "en fejl i kalenderen"
-      ],
-      "correct": "et separat brev samme dag"
      }
     ],
     "success": [
@@ -19214,6 +20189,19 @@ window.SPOR_CHAPTERS = [
     "successWho": "Johannes"
    }
   },
+  "landmarks": [
+   "kridtklinten-mod-oest",
+   "galeasen-paa-reden",
+   "faestningens-volden"
+  ],
+  "hint": {
+   "nudge": [
+    "Bindet følger med fra bordet. Læs 16. februar-brevet højt ved kommandantens post, match folioerne i bindet, og overgiv det bagefter — journalen beholder uddraget. Charlotte taler først, når Knud har hilst."
+   ],
+   "help": [
+    "Tag brevbogen ved læsesalsbordet. Læg de tre breve i rækkefølge og match folioerne (SkT 9, 11 — SkT 9, 22 — SjT 34, 30). Læs brevet op ved kommandanten (og hør Christoffer-separat-fakta), aflæs grammatikken med to blanke, og overgiv bindet til kommandanten. Hils på Knud, så åbner Kurland-sporet ved Charlotte. Papirresten, voksresterne og nøglen bag skufferne er fund uden funktion."
+   ]
+  },
   "final": {
    "x": 670,
    "label": "Videre i arkivet",
@@ -19221,10 +20209,12 @@ window.SPOR_CHAPTERS = [
     "brev-raekkefoelge",
     "folio-match",
     "grammatik-slot",
-    "kurland-routing"
+    "kurland-routing",
+    "oplaesningen",
+    "bogen-til-kommandanten"
    ],
    "lockedSay": [
-    "Kalenderens tre opslag, grammatikken og Kurland-sporet venter."
+    "Kalenderens tre opslag, oplæsningen, grammatikken, overgivelsen og Kurland-sporet venter."
    ],
    "say": [
     "Kalenderen fra 1657 er nu læst, som den er: tre opslag, to mænd ved navn Giedde, en orlov og en begravelse uden navn.",
@@ -20475,8 +21465,20 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] Fæstekataloget 1719, M10 katalogposter 67–68: Thomas Nielsen overtager gård efter Jens Skomager; Jens Nielsen Skomager overtager hus efter Rasmus Hansen; Rasmus Larsen Smed på hus. Tilnavnene er ikke bevis for slægtskab.",
    "[DOKUMENTERET] DAISY, Grevskabet Langelands Gods: matrikelprotokol 1680–1687; skifteprotokol 1683–1850 (navneregister 1683–1960); fæsteprotokol 1699–1917; særskilte fæstebreve 1699–1837; register til fæsteprotokollen 1699–1990; landmålingsprotokol + register 1702–1746.",
    "[FORTOLKNING] 1682–1706-familier rekonstruktionen er en sekundær sammenstilling: hver foreslået relation skal kontrolleres mod originale dåbs-, vielses- og begravelsesindførsler, før personer føjes til træet.",
-   "[FORTOLKNING] De sjældne tilnavne Fynboe, Egertsen og Smid bruges som identifikationsnøgler — ikke som slægtskab."
+   "[FORTOLKNING] De sjældne tilnavne Fynboe, Egertsen og Smid bruges som identifikationsnøgler — ikke som slægtskab.",
+   "[FORTOLKNING] Tre læsninger af samme stof, alle bevarede og tilskrevne: gårdbrugerens (nye initialer, samme jordpart), indvandringslæsningen (tilnavn som slægtsnavn der fulgte manden) og erhvervslæsningen (erhverv der går igen i forskellige familier). Ingen læsning er valgt — matriklen dømmer ikke, før originalen er sammenholdt.",
+   "[FORTOLKNING] Scenen er sat som spil: folio-sedlen som vidensnøgle, arkivarens wire, det falske laaghåndtag (etiketsiden), M10-kortet som dekoy, lauridz-gården som vista (konverteringen er fortalt i teksten — motoren har ikke scene-fra-vista), registerkortet bag skuffen og landmærkerne er scenesat gameplay-furniture — ikke dokumenterede hændelser. Matrikelens navne, landgilde, TN-noten og DAISY-registraturen er uforandrede."
   ],
+  "items": {
+   "arkiv-traaden": {
+    "name": "Arkivarens wire",
+    "desc": [
+     "En bukket stålwire fra arkivarens skuffe — læsesalens svar på en knibtang.",
+     "Laaghåndtag på etiketsiden åbner ikke af sig selv. Wire gør."
+    ],
+    "found_at": "Læsesalen, fra arkivarens skuffe"
+   }
+  },
   "npcs": [
    {
     "id": "lauridz",
@@ -20493,11 +21495,20 @@ window.SPOR_CHAPTERS = [
     "dialog": [
      "Lauridz Jensen — det er hele min post i matriklen. Navn, gårdens jord, landgilden i øre og daler.",
      "Amtstuen skrev sognet op fra folio 76 og frem. Stavemåden er amtskrivernes — ikke min egen.",
-     "Fødselsdag? Det har amtstuen ikke spurgt om. Matriklen døber ikke og begraver ikke."
+     "Fødselsdag? Det har amtstuen ikke spurgt om. Matriklen døber ikke og begraver ikke.",
+     "«Nu TN»? På min jordpart ville jeg læse det sådan: nye initialer, samme gård — amtskriverens korte led. Det er min læsning, fra plogen. Ikke matriklens."
     ],
     "after": [
      "Min gård i 1719? Følg jordparterne og hartkornet — navne skifter, gårde består.",
      "Og sammenhold med originalen: transskriptionen er en afskrift, ikke et billede."
+    ],
+    "chatter": [
+     [
+      "Stråtagerne holder lavt mod øst. Byens gade er den samme, som amtstuen gik gennem i 1665 — uden amtstuen."
+     ],
+     [
+      "Læsesalen lugter af gammelt papir og ny kaffe. Afskrifter bliver til i begge dufte."
+     ]
     ],
     "routine": [
      {
@@ -20535,11 +21546,20 @@ window.SPOR_CHAPTERS = [
     "dialog": [
      "Hans Hansen Fynboe. Fynboe — et sjældent tilnavn i sognet. Det er en søgenøgle, ikke en slægtsbog.",
      "Matrikelnavne kan være navnebrødre adskilt af århundreder. Ingen af dem beviser, at vi er i familie.",
-     "Følg tilnavnet gennem kirkebogen fra 1682 og godsarkivet — så ser du, om navnet følger en gård eller to familier."
+     "Følg tilnavnet gennem kirkebogen fra 1682 og godsarkivet — så ser du, om navnet følger en gård eller to familier.",
+     "Min læsning af Fynboe: et slægtsnavn der fulgte manden fra Fyn. En anden vil sige gårdsnavn. Begge læsninger står tilskrevne — matriklen dømmer ikke."
     ],
     "after": [
      "Egertsen og Smid er også sjældne tilnavne. Prioritér dem — sjældne navne leder bedst.",
      "Og skriv aldrig et matrikelnavn ind i træet uden originalen ved hånden."
+    ],
+    "chatter": [
+     [
+      "Amtsvejen løber nord for byen. Den førte amtstuens skriver hertil i 1665 — den fører forskere hertil nu."
+     ],
+     [
+      "Kirken ved marken er nyere end sognets regnskaber og ældre end dens kirkebog. Regnskaber måler jord; kirkebøger måler mennesker."
+     ]
     ],
     "routine": [
      {
@@ -20572,11 +21592,20 @@ window.SPOR_CHAPTERS = [
     "dialog": [
      "Troels Smid. Smid — navnet på et erhverv. I 1719 står der både Jens Skomager og Jens Nielsen Skomager i fæstekataloget.",
      "To poster med samme tilnavn er ikke én familie. Erhvervsnavne kan gå igen i helt forskellige familier.",
-     "Ingen forældre-barn-relation udledes af et tilnavn. Kun kirkebog, fæsteprotokol og skifter kan knytte husstande sammen."
+     "Ingen forældre-barn-relation udledes af et tilnavn. Kun kirkebog, fæsteprotokol og skifter kan knytte husstande sammen.",
+     "Min læsning af Smid og Skomager: erhverv, der går igen i forskellige familier. En anden læser slægtsnavne i dem. Ingen af os har originalen med — begge læsninger bliver stående."
     ],
     "after": [
      "M10, katalogposter 67 og 68: Thomas Nielsen på gård efter Jens Skomager — Jens Nielsen Skomager på hus efter Rasmus Hansen.",
      "Originalfæstebrevet er stadig at bestille. Katalogen er en forside — protokollen er teksten."
+    ],
+    "chatter": [
+     [
+      "Fæstekataloget er trykt til at flækkes: forsiden på bordet, teksten i protokollen. Forsiden lukker ingen skuffe."
+     ],
+     [
+      "En gård overtages med jord og pligt. Kataloget skriver årstal; protokollen skriver betingelser."
+     ]
     ],
     "routine": [
      {
@@ -20722,13 +21751,67 @@ window.SPOR_CHAPTERS = [
       "x": 40
      }
     ]
+   },
+   {
+    "id": "straatagene-lavt",
+    "x": 120,
+    "kind": "vista",
+    "label": "Stråtagene lavt langs gaden",
+    "prompt": "Se langs stråtagene",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Stråtagene ligger lavt langs byens gade i samme hældninger, som amtstuen kan have skrevet dem ind under — taghældninger skatter ikke, landgilde gør.",
+        "Tagene er stemningsmalede baggrunde. Landgilden står i matriklen — i øre og daler, ikke i halm."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kirken-ved-marken",
+    "x": 350,
+    "kind": "vista",
+    "label": "Kirken ved marken",
+    "prompt": "Se mod kirken",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kirken står borte ved marken — sytten år yngre end matriklen og femogtredive år ældre end sin egen kirkebog.",
+        "Bøger begynder. Matriklen begyndte først. Mellem dem ligger sognets regnskaber — og ingen af dem døber."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "amtsvejen-mod-nord",
+    "x": 600,
+    "kind": "vista",
+    "label": "Amtsvejen mod nord",
+    "prompt": "Se mod amtsvejen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Amtsvejen går nordpå mod Nyborg og amtstuen — den vej, matrikelens ordre kom ad i 1665, og transskriptionens kopier kom tilbage ad.",
+        "Kilder rejser begge veje. Originalen venter stadig den anden vej."
+       ]
+      }
+     }
+    ]
    }
   ],
   "scenes": {
    "arkivet": {
     "title": "Læsesalen — transskription og registratur",
     "room": "archive",
-    "worldWidth": 320,
+    "worldWidth": 460,
     "npcs": [
      {
       "id": "arkivaren",
@@ -20750,6 +21833,14 @@ window.SPOR_CHAPTERS = [
       "after": [
        "Registret til fæsteprotokollen 1699–1990 er et selvstændigt søgemiddel — brug det ved siden af M10-kataloget.",
        "Kantede parenteser i transskriptionen er moderne redaktionelle noter. De må ikke læses som original tekst."
+      ],
+      "chatter": [
+       [
+        "Godsserien står i række efter årstal. Folk stiller sig foran skuffene og gætter — wiren hjælper kun de opmærksomme."
+       ],
+       [
+        "Matrikelprotokollen fra 1680'erne ligger til side for reparation. Arkiver holder også ferie — i bind."
+       ]
       ],
       "routine": [
        {
@@ -20802,6 +21893,207 @@ window.SPOR_CHAPTERS = [
        },
        {
         "note": "[DOKUMENTERET] Transskriptionens forord og kolofon: folio 76 frem; original stavemåde; redaktionelle noter adskilt fra 1665-teksten."
+       }
+      ]
+     },
+     {
+      "id": "folio-sedlen",
+      "x": 190,
+      "kind": "ambience",
+      "label": "Folio-sedlen i forordet",
+      "prompt": "Læs foliooplysningen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Forordet på folio-sedlen: «Magleby sogn begynder ved folio 76». Et folionummer — læsesalens valutasort.",
+          "Skuffe i godsserien låser ikke med håndkraft; den låser med at vide, hvor sognet begynder. Folio 76 er nøglen."
+         ]
+        }
+       },
+       {
+        "flag": "folio-76-kendt"
+       },
+       {
+        "note": "[DOKUMENTERET] Transskriptionens forord: Magleby sogn begynder ved folio 76; navne i original stavemåde."
+       }
+      ]
+     },
+     {
+      "id": "arkivarens-skuffe",
+      "x": 100,
+      "label": "Arkivarens skuffe",
+      "prompt": "Bed om arkivarens wire",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Arkivarens skuffe: bomuldshandsker, blyantsstumper — og en bukket stålwire, der har løftet flere laag end nogen hånd.",
+          "Wiren lånes. Skuffens laag på etiketsiden lader sig ikke narre med fingerspitzengefühl."
+         ]
+        }
+       },
+       {
+        "give": "arkiv-traaden"
+       }
+      ]
+     },
+     {
+      "id": "protokol-laaget",
+      "x": 260,
+      "label": "Protokollens laag",
+      "prompt": "Se på laaget",
+      "when": [
+       {
+        "if": {
+         "noflag": "folio-76-kendt"
+        },
+        "prompt": "Skuffen giver ikke sig",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Laaget sidder fast — og skuffens folionummer står ikke på noget håndtag. Det står i matriklens indledning: Magleby fra folio 76.",
+            "Administrative nøgler er viden. Læs forordet først."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "lacks": "arkiv-traaden"
+        },
+        "prompt": "Håndtaget sidder på etiketsiden",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Håndtaget er monteret på etiketsiden — en klassisk falsk-åbner. Arkivaren har wire til den slags håndværkerarv.",
+            "Lånes wiren i arkivarens skuffe, går laaget på den første bukning."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "flag": "folio-76-kendt",
+         "has": "arkiv-traaden",
+         "noflag": "protokollen-fremme"
+        },
+        "prompt": "Flip laaget med wiren",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Wiren bukkes om laagarmen, trykket går den rigtige vej — og skuffen glider op: fæsteprotokollen 1699–1917 med særskilte fæstebreve 1699–1837 bag ved.",
+            "Folio-viden og håndværk sammen: kendskabet valgte skuffen, wiren åbnede den."
+           ]
+          }
+         },
+         {
+          "flag": "protokollen-fremme"
+         },
+         {
+          "note": "[DOKUMENTERET] DAISY, Grevskabet Langelands Gods: fæsteprotokol 1699–1917; særskilte fæstebreve 1699–1837; register til fæsteprotokollen 1699–1990."
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Skuffen står åben på sine skinner — fæsteprotokollens ryg mod læsesalen. Successionerne venter i teksten."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "lauridz-gaarden-fra-salen",
+      "x": 320,
+      "kind": "vista",
+      "label": "Lauridz' gård — set hen over læsesalen",
+      "prompt": "Se hen over læsesalen",
+      "when": [
+       {
+        "if": {
+         "flag": "protokollen-fremme"
+        },
+        "prompt": "Se gården med protokollens øjne",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Hen over læsesalens længde tegner gården sig — Wraastrup- og Bøsseballe-linjerne, som protokollens successioner nu kan følges årstal for årstal.",
+            "Matriklen gav gården et navn og landgilde; fæsteprotokollen giver den videre løb. Vista er stemningsmalet — rekonstruktionen bor i originalerne."
+           ]
+          }
+         },
+         {
+          "note": "[FORTOLKNING] Vistaen af Lauridz' gård er stemningsmalet baggrund, ikke rekonstruktion; gården er ikke en scene i spillet."
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Hen over læsesalens lange rum kan man se de små gårdsmodeller på væggen — Wraastrup, Bøsseballe, Hvidbjerggård, matrikelens stedmarkører.",
+          "Gården er synlig på afstand og lukket ved ankomst — den åbner for læseren, når protokollens linje er fremme."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "m10-kortet",
+      "x": 380,
+      "kind": "ambience",
+      "label": "M10-kortet ved kataloget",
+      "prompt": "Se på M10-kortet",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "M10, katalogposter 67–68: Thomas Nielsen efter Jens Skomager på gård; Jens Nielsen Skomager efter Rasmus Hansen på hus. Kortet er trykt, hjørnestivet og velduftende.",
+          "Kortet åbner ingen skuffe — folioet i matriklen gjorde. Katalogen er en forside; protokollen er teksten. Den smukkeste seddel er ikke den rigtige nøgle."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kortet-bag-skuffen",
+      "x": 420,
+      "kind": "hidden",
+      "label": "Et løst registerkort bag skuffen",
+      "prompt": "Se bag skuffen",
+      "collectible": true,
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bag skuffen: et løst kort fra registeret til fæsteprotokollen 1699–1990 — faldet bag skinnerne og glemt af alle indeks.",
+          "Registeret er dokumenteret i DAISY; kortet på gulvet er dets egen lille fejl. Fund uden funktion."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] Registerkortet bag skuffen er scenesat stemningsfund — intet dokumenteret objekt."
        }
       ]
      },
@@ -21031,6 +22323,19 @@ window.SPOR_CHAPTERS = [
     "successWho": "Johannes"
    }
   },
+  "landmarks": [
+   "straatagene-lavt",
+   "kirken-ved-marken",
+   "amtsvejen-mod-nord"
+  ],
+  "hint": {
+   "nudge": [
+    "Læs foliooplysningen i læsesalens forord, lån arkivarens wire, og flip protokol-laaget — skuffen låser med viden og wire, ikke med håndkraft. Gården ses på afstand, til protokollen er fremme."
+   ],
+   "help": [
+    "På læsesalen: læs folio-sedlen (Magleby fra folio 76), bed om wiren i arkivarens skuffe, og flip laaget på protokol-skuffen — først viden, så wire. Se gården hen over salen, når protokollen står fremme, og lad M10-kortet være en forside. Matcher kilderne, sortér årene, aflæs TN-noten og følg sporingsvejen fra gaden. Registerkortet bag skuffen er fund uden funktion."
+   ]
+  },
   "final": {
    "x": 680,
    "label": "Videre i arkivet",
@@ -21038,10 +22343,11 @@ window.SPOR_CHAPTERS = [
     "kilde-match",
     "aarene-order",
     "tn-slot",
-    "spor-ruten"
+    "spor-ruten",
+    "protokol-laaget"
    ],
    "lockedSay": [
-    "Kildeklassen, tidsordenen, afgiftsnoten og sporingsvejen venter."
+    "Kildeklassen, tidsordenen, afgiftsnoten, sporingsvejen og protokollens laag venter."
    ],
    "say": [
     "Matriklen fra 1665 står nu som den er: en jordebog med navne og landgilde — ikke en slægtsbog.",
@@ -23131,7 +24437,8 @@ window.SPOR_CHAPTERS = [
    "[DOKUMENTERET] «Skiftet sluttet 08.12.1792»; kvittering i skiftet dat. 16.04.1793 — parentesen om skrivefejl er transskribentens, ikke protokollens.",
    "[DOKUMENTERET] Schøller: majoren død 23.9.1790; enken død 17.5.1793. Registreringsdatoen er ikke en dødsdato, og dødsstedet er ikke eksplicit Tønsberg.",
    "[FORTOLKNING] «? von Giedde» og «? Giedde», oberst: arbejdshypoteser om Hans Christopher Gedde (karakteriseret oberst 1785, gift 1789 med Øllegaard Sophie Fischer; første hustru Frederikke Christiane Fischer død i Fredrikstad 28.2.1787) — registret giver ingen fornavne.",
-   "[DOKUMENTERET] Rangstriden: registeret kalder Friderich Ferdinant von Fischer løytnant i 1790; Anker i Personalhistorisk Tidsskrift 1883 gengiver oberstløytnant fra 1788. Ingen af læsningerne er afgjort."
+   "[DOKUMENTERET] Rangstriden: registeret kalder Friderich Ferdinant von Fischer løytnant i 1790; Anker i Personalhistorisk Tidsskrift 1883 gengiver oberstløytnant fra 1788. Ingen af læsningerne er afgjort.",
+   "[FORTOLKNING] Scenen er sat som spil: registerudskriften (kontorets egen afskrift af posten), viser-læser-afleverer-sekvensen, omslagets depotstempel (proveniens på omslaget — transskriptionens egen materialbeskrivelse summarized), hyldernes rummelighed, tin-lysstagen, vindueslyset, landmærkerne og Olas rygter om markedet er scenesat gameplay-furniture — ikke dokumenterede hændelser. Skifteregistrets post, ti navne, tre datoer og rangstriden er uforandrede."
   ],
   "items": {
    "ark": {
@@ -23140,6 +24447,20 @@ window.SPOR_CHAPTERS = [
      "En kort seddel i enke-håndskrift: navn, adresse og en anmodning om at blive ført ind til skifteregistret.",
      "Reglerne er reglerne: uden en, der introducerer, kommer ingen ind."
     ]
+   },
+   "registerposten": {
+    "name": "Afskriften af registerposten",
+    "desc": [
+     "Sekretærens egen hånd, sekretærens egen blæk: posten fra 24. september 1790 kopiert til en løs seddel — ti navne, protokol 4b, side 528b.",
+     "En afskrift, ikke originalen. Den vises til den, der er nævnt i den — og går tilbage til registret bagefter."
+    ],
+    "found_at": "Kontoret, fra registerbordet",
+    "give_only_to": {
+     "npc": "sekretaeren",
+     "lines": [
+      "Registrets afskrifter går ikke i lommen på gæster. Seddelen tilbage til sekretæren — papiret bor i arkivet."
+     ]
+    }
    }
   },
   "npcs": [
@@ -23164,6 +24485,14 @@ window.SPOR_CHAPTERS = [
     "after": [
      "Du har set posten nu. Ti navne i registerets orden — glem ingen af dem.",
      "Og når nogen en dag læser side 528b i Kongsberg: så skriv, hvad stjernen betyder."
+    ],
+    "chatter": [
+     [
+      "Bordet står ved vinduet, fordi det sidste lys på dagen er skrivernes lys. Blæk kræver øjne, ikke hastværk."
+     ],
+     [
+      "Fjorden spejler skyerne om efteråret. Byen tæller skibe som andre tæller år."
+     ]
     ]
    },
    {
@@ -23192,6 +24521,12 @@ window.SPOR_CHAPTERS = [
      ],
      [
       "Byen lugter af tjære og tørrede kroker. Det er lugten af, at folk bliver."
+     ],
+     [
+      "Rygtet på kajen sier markedet flytter inn over bryggen i år — silderøgter, heste og folk oppe fra Kongsberg. Rygter roter; kilderne står stille."
+     ],
+     [
+      "Bryggeplankene skifter hver tredje vinter. Regnskaberne skifter sjeldnere — derfor leser vi dem."
      ]
     ]
    }
@@ -23251,6 +24586,64 @@ window.SPOR_CHAPTERS = [
     ]
    },
    {
+    "id": "posten-for-enken",
+    "x": 340,
+    "label": "Posten vises til enken",
+    "prompt": "Vis afskriften til enken",
+    "when": [
+     {
+      "if": {
+       "flag": "posten-laest-af-enken"
+      },
+      "prompt": "Navnene er læst",
+      "actions": [
+       {
+        "say": {
+         "who": "enken",
+         "lines": [
+          "«Ti navne i registerets orden — jeg har læst dem alle. To svigersønner uden fornavn, og stjernen efter Fridericha. Sådan står vi i papir.»"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "lacks": "registerposten"
+      },
+      "prompt": "Afskriften findes først",
+      "actions": [
+       {
+        "say": {
+         "who": "enken",
+         "lines": [
+          "Posten vises fra en afskrift, sekretæren skriver i sin egen hånd. Hent den på kontoret — og kom tilbage med navnene.",
+          "Ingen viser mig en seddel, der ikke findes endnu."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "say": {
+       "who": "enken",
+       "lines": [
+        "Hun læser afskriften langsomt, navn for navn, i registerets egen stavemåde: ektefelle først, så sønnene, så døtrene — og de to svigersønner uden fornavn.",
+        "«Ti navne,» sier hun. «Ikke ét fornavn på de to mænd, mine døtre giftede sig med. Vis seddelen tilbage til sekretæren, når du er færdig — den bor i registret.»"
+       ]
+      }
+     },
+     {
+      "flag": "posten-laest-af-enken"
+     },
+     {
+      "note": "[DOKUMENTERET] Arvingerne i registerets orden (Øllegaard Sophie Giedde ektefelle; Samuel Christian Fischer; Friderich Ferdinant von Fischer; Gerhard Falch Fischer; Fridericha Fischer*; ? von Giedde; Øllegaard Sophie Fischer; ? Giedde; Mette Margrethe Fischer; Elias Holst) — læst højt fra afskriften."
+     }
+    ]
+   },
+   {
     "id": "kajen",
     "x": 500,
     "kind": "ambience",
@@ -23286,6 +24679,60 @@ window.SPOR_CHAPTERS = [
      {
       "goto": "kontoret",
       "x": 40
+     }
+    ]
+   },
+   {
+    "id": "havnen-med-netene",
+    "x": 120,
+    "kind": "vista",
+    "label": "Havnen med netene",
+    "prompt": "Se mod havnen",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Netene tørrer langs kajen, og silden står tæt på kysten — havnen er byens egne regnskaber, før nogen skrev dem ned.",
+        "Skifter og sildefangst: begge registreres. Kun det ene har et register."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "kirkespiret-paa-bakken",
+    "x": 380,
+    "kind": "vista",
+    "label": "Kirkespiret på bakken",
+    "prompt": "Se op mod kirkespiret",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kirkespiret står lavt på bakken — byens mindste tårn og ældste kalender. Dåbs- og begravelsesindførsler strækker sig længere end skifteregistret.",
+        "Spiret rammer ikke ind i posten fra 1790. Det står bare der og husker ældre."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "den-groenne-doeren",
+    "x": 600,
+    "kind": "vista",
+    "label": "Skiftekontorets grønne dør",
+    "prompt": "Se mod den grønne dør",
+    "actions": [
+     {
+      "say": {
+       "who": "Johannes",
+       "lines": [
+        "Kontorets dør er malet grøn mod gaden — malingen skræller i kanten, hvor reglerne er slået op og taget ned hundrede gange.",
+        "Døren har intet skilt om introduktioner. Reglen bor i praksis — og i den seddel, enken skriver."
+       ]
+      }
      }
     ]
    }
@@ -23392,7 +24839,7 @@ window.SPOR_CHAPTERS = [
    "kontoret": {
     "title": "Byfogedkontoret",
     "room": "office",
-    "worldWidth": 320,
+    "worldWidth": 420,
     "npcs": [
      {
       "id": "sekretaeren",
@@ -23415,6 +24862,14 @@ window.SPOR_CHAPTERS = [
        "Ti navne, tre datoer og en stjerne. Det er en god dags arbejde for et register.",
        "Originalen i Kongsberg er stadig den, der afgør tingene."
       ],
+      "chatter": [
+       [
+        "Afskrifter laves med egne øjne og andres hænder — aldrig omvendt. Sådan holder transskriptioner på at være afskrifter."
+       ],
+       [
+        "Peisen holder sviddet nede om efteråret. Blæk og koldt jern: kontorets to faste lugte."
+       ]
+      ],
       "react": [
        {
         "if": {
@@ -23422,6 +24877,14 @@ window.SPOR_CHAPTERS = [
         },
         "lines": [
          "Du er indført nu. Posten står åben for dig — og stjernen skal du også have set."
+        ]
+       },
+       {
+        "if": {
+         "flag": "posten-arkiveret"
+        },
+        "lines": [
+         "Afskritten ligger i registeret igen, som den skal. Enken har læst navnene — nu læser papiret dem, til Kongsberg kalder."
         ]
        }
       ]
@@ -23474,8 +24937,195 @@ window.SPOR_CHAPTERS = [
       ]
      },
      {
+      "id": "peisen-i-krogen",
+      "x": 45,
+      "kind": "ambience",
+      "label": "Peisen i krogen",
+      "prompt": "Se på peisen",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Peisen holder sviddet nede, og kurvet røg hænger i krogen — kontorets varme bor her, ikke i registeret.",
+          "Papir hader varme; voks hader den mere. Derfor står bordene nær vinduet, og peisen står alene."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kancelliluften",
+      "x": 70,
+      "kind": "ambience",
+      "label": "Kancelliluften",
+      "prompt": "Lyt til kontoret",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Blæk, koldt jern og svidet peistræk — kontorets faste blanding. Reglerne hænger i luften her, selv når de ikke hænger på skilt.",
+          "Et kontor, der skriver skift, lugter af både papir og afslutninger."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "vinduet-mod-fjorden",
+      "x": 120,
+      "kind": "vista",
+      "label": "Vinduet mod fjorden",
+      "prompt": "Se ud af vinduet",
+      "when": [
+       {
+        "if": {
+         "flag": "vindueslyset"
+        },
+        "prompt": "Lysvinkeln",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Lysvinkeln fra fjorden står stadig vinkelret på bordene — eftermiddagens undersøgelselys, som kildebehandling bruger den."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Fjorden ligger lavt og gråt under vinduet — netene på kajen, træerne på bakken, og i det sidste af eftermiddagslyset: en vinkel, der rammer bordpladerne skråt og læsbart.",
+          "Lysvinkeln huskes. Voks og tryk skal ses under den rigtige vinkel — det er en del af at læse."
+         ]
+        }
+       },
+       {
+        "flag": "vindueslyset"
+       }
+      ]
+     },
+     {
+      "id": "registerudskriften",
+      "x": 230,
+      "label": "Registerudskriften",
+      "prompt": "Bed om en afskrift af posten",
+      "when": [
+       {
+        "if": {
+         "noflag": "indfoert"
+        },
+        "prompt": "Posten kommer først",
+        "actions": [
+         {
+          "say": {
+           "who": "sekretaeren",
+           "lines": [
+            "Afskrifter laves ikke til gæster, før gæsten er indført. Visitsedlen først — så posten, så afskriften.",
+            "Reglerne er reglerne: introduktion, indførsel, kopiering. I den rækkefølge."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "has": "registerposten"
+        },
+        "prompt": "Afskriften er i lommen",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Afskriften ligger i lommen — ti navne i registerets egen stavemåde. Vis den til den, der er nævnt i den."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Sekretæren skriver posten av i sin egen hånd: ti navne, protokol 4b, side 528b, nr. 10790 — en afskrift på en løs seddel.",
+          "«Vis den til dem, der står i den,» sier han. «Og bring den tilbake. Registrets papir bor i arkivet — ikke i gæstens lomme.»"
+         ]
+        }
+       },
+       {
+        "give": "registerposten"
+       }
+      ]
+     },
+     {
+      "id": "protokol-ryggene",
+      "x": 260,
+      "kind": "ambience",
+      "label": "Protokolryggene på hylden",
+      "prompt": "Se på hylderækken",
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Protokolryggene står i række: 4a, 4b — registerbindene, som posten fra 1790 hører hjemme i. Ryggene bærer årgangene.",
+          "Hyldernes orden er kontorets hukommelse. En seddel mellem dem er fejl; en seddel bag dem er en anden historie."
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "registrets-omslag",
+      "x": 290,
+      "label": "Transskriptionens omslag",
+      "prompt": "Se på omslaget",
+      "when": [
+       {
+        "if": {
+         "noflag": "vindueslyset"
+        },
+        "prompt": "Aftrykket er mørkt",
+        "actions": [
+         {
+          "say": {
+           "who": "Johannes",
+           "lines": [
+            "Omslagets rundt aftryk er presset fladt og mørkt — et stempel uden læsbarhed, i den vinkel gæsten kommer fra.",
+            "Vinkel og lys hører til aflæsningen. Vinduet mod fjorden rammer bordene skråt — prøv omslaget dér."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "I vindueslyset træder aftrykket frem: depotets stempel med årstallet — trykt på omslaget i 2008, ikke skrevet i 1790.",
+          "Selv en afskrift har et omslag, og omslaget har proveniens. Materialetbeskrivelsen hører med til kilden — også når den er ny."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] Depotstempelet på transskriptionens omslag er scenesat furniture — transskriptionens egen materialbeskrivelse (2008) er dokumenteret, stempelet på spillets omslag er stemning."
+       }
+      ]
+     },
+     {
       "id": "kronologi-bordet",
-      "x": 250,
+      "x": 340,
       "label": "Datoerne",
       "prompt": "Læg datoerne i orden",
       "when": [
@@ -23507,6 +25157,107 @@ window.SPOR_CHAPTERS = [
        },
        {
         "puzzle": "kronologi"
+       }
+      ]
+     },
+     {
+      "id": "afleveringen",
+      "x": 390,
+      "label": "Afskriften afleveres",
+      "prompt": "Aflever afskriften til sekretæren",
+      "when": [
+       {
+        "if": {
+         "flag": "posten-arkiveret"
+        },
+        "prompt": "Afskriften er arkiveret",
+        "actions": [
+         {
+          "say": {
+           "who": "sekretaeren",
+           "lines": [
+            "Seddelen ligger i registeret igen — kopien bor i kontoret, navnene bor i journalen. Sådan deler en afskrift."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "lacks": "registerposten"
+        },
+        "prompt": "Afskriften findes først",
+        "actions": [
+         {
+          "say": {
+           "who": "sekretaeren",
+           "lines": [
+            "Der er ingenting at aflevere endnu. Afskriften skrives ved registerbordet — efter indførslen."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "if": {
+         "has": "registerposten",
+         "noflag": "posten-laest-af-enken"
+        },
+        "prompt": "Enken har ikke læst den endnu",
+        "actions": [
+         {
+          "say": {
+           "who": "sekretaeren",
+           "lines": [
+            "Posten vises til dem, der står i den — i registerets orden. Enken læser navnene først; seddelen går ikke i skuffen over en ubrugt visning.",
+            "Sådan er rækkefølgen: skrive, vise, aflevere."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Seddelen glider tilbage over bordet til sekretæren — viset, læst og færdigbehandlet. Registret lukker sin seddel igen.",
+          "Journalen beholder det, den så: ti navne i orden, to uden fornavn, en stjerne og tre datoer."
+         ]
+        }
+       },
+       {
+        "hand_over": {
+         "item": "registerposten",
+         "to": "sekretaeren",
+         "flag": "posten-arkiveret"
+        }
+       },
+       {
+        "note": "[DOKUMENTERET] Afskriften af posten (ti navne i registerets orden) vist til enken og afleveret tilbage til registret — sekvensen er spillets; postens indhold er uforandret."
+       }
+      ]
+     },
+     {
+      "id": "hyldernes-rummeligheden",
+      "x": 410,
+      "kind": "hidden",
+      "label": "Rummeligheden bag hylderne",
+      "prompt": "Se bag hylderne",
+      "collectible": true,
+      "actions": [
+       {
+        "say": {
+         "who": "Johannes",
+         "lines": [
+          "Bag protokolryggene: en tin-lysstage med gammel væge, skubbet bag bindene af en ryddelig hånd for længst.",
+          "Kontorer samler ting i rummeligheder. Denne stage lyser ikke sager — den lyser bare sit eget hjørne."
+         ]
+        }
+       },
+       {
+        "note": "[FORTOLKNING] Tin-lysstagen bag hylderne er scenesat stemningsfund — intet dokumenteret objekt."
        }
       ]
      },
@@ -23547,6 +25298,19 @@ window.SPOR_CHAPTERS = [
     ]
    }
   },
+  "landmarks": [
+   "havnen-med-netene",
+   "kirkespiret-paa-bakken",
+   "den-groenne-doeren"
+  ],
+  "hint": {
+   "nudge": [
+    "Efter indførslen: bed om afskriften ved registerbordet, vis den til enken på gaden, og aflever den tilbage til sekretæren. Omslaget aflæses i vindueslyset — og hylderne har en rummelighed."
+   ],
+   "help": [
+    "Gå ind med visitsedlen (enkens bord), få posten frem og match arvingerne og datoerne. Bed sekretæren skrive afskriften af registerposten, vis den til enken ved hendes bord, og aflever den tilbage til kontoret. Se omslagets aftryk i vindueslyset fra vinduet mod fjorden, og se bag protokolhylderne. Havnen, kirkespiret og den grønne dør bærer byens silhuet. Ola kjenner et rygt om markedet — lyt til kajen."
+   ]
+  },
   "final": {
    "x": 645,
    "label": "Vejen videre",
@@ -23555,10 +25319,13 @@ window.SPOR_CHAPTERS = [
     "kronologi",
     "register-bogen",
     "stjernen",
-    "enkens-bord"
+    "enkens-bord",
+    "registerudskriften",
+    "posten-for-enken",
+    "afleveringen"
    ],
    "lockedSay": [
-    "Sekretæren lukker registret: «Ti navne og tre datoer først, Johannes. Og stjernen — den skal du også have set.»"
+    "Sekretæren lukker registret: «Afskritten skrives, vises og afleveres først, Johannes. Og omslaget skal du have set i vindueslyset.»"
    ],
    "say": [
     "Fjorden ligger stille, og netene tørrer videre i efterårslyset.",
