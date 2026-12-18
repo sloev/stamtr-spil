@@ -842,7 +842,7 @@
       plinth: { kind: 'stone', h: 5 },
       roof: { kind: 'thatch', shape: 'hip', h: 34, c: '#8a7448', d: '#6a5634', l: '#b09a68', ridge: '#4a3e28', over: 7, sink: 3 },
       winStyle: { frame: '#2a2420', glass: '#1e1a16', cols: 2, rows: 1 },
-      win: [{ x: 6, y: 16, w: 8, h: 6, arch: true }, { x: 78, y: 16, w: 8, h: 6, arch: true }],
+      win: [{ x: 6, y: 14, w: 8, h: 6, arch: true }, { x: 78, y: 14, w: 8, h: 6, arch: true }],
       door: { x: 45, w: 30, h: 28, kind: 'gate', c: '#5a3e28', l: '#6a4c34', d: '#3a2818', frame: '#2a2420', ajar: true },
       dormers: [{ kind: 'hoist', x: 45, w: 16, h: 12, c: '#4a3426' }],
       smoke: false,
@@ -977,7 +977,7 @@
       plinth: { kind: 'stone', h: 5 },
       roof: { kind: 'thatch', shape: 'halfhip', h: 28, c: '#8a7448', d: '#6a5634', l: '#a89060', ridge: '#4a3e28' },
       winStyle: { frame: WHITE_FR, cols: 3, rows: 2 },
-      win: [{ x: 6, y: 13, w: 11, h: 10 }, { x: 22, y: 13, w: 11, h: 10 }, { x: 62, y: 13, w: 11, h: 10 }, { x: 76, y: 13, w: 11, h: 10 }],
+      win: [{ x: 6, y: 11, w: 11, h: 10 }, { x: 22, y: 11, w: 11, h: 10 }, { x: 62, y: 11, w: 11, h: 10 }, { x: 76, y: 11, w: 11, h: 10 }],
       door: { x: 47, w: 11, h: 23, kind: 'plank', c: '#4a5a6a', l: '#5a6a7a', frame: '#6a3e28' },
       chim: [{ x: 32, kind: 'brick', c: '#8a4434', d: '#6a3024', h: 7 }],
       front(ctx, V, x, wallY, wl) { bench(ctx, x + 60, wl, 12); bucket(ctx, x + 36, wl); breadOven(ctx, x + 90, wl, '#d8b468', '#a8884a'); woodpile(ctx, x + 102, wl, 14, 4); }
@@ -1037,7 +1037,7 @@
       plinth: { kind: 'stone', h: 5 },
       roof: { kind: 'thatch', shape: 'hip', h: 30, c: '#8a7448', d: '#6a5634', l: '#a8905c', ridge: '#4a3e28', over: 7, sink: 3 },
       winStyle: { frame: '#2e2820', glass: '#1e1a16', cols: 2, rows: 1 },
-      win: [{ x: 10, y: 14, w: 8, h: 6, arch: true }, { x: 78, y: 14, w: 8, h: 6, arch: true }],
+      win: [{ x: 10, y: 13, w: 8, h: 6, arch: true }, { x: 78, y: 13, w: 8, h: 6, arch: true }],
       door: { x: 48, w: 26, h: 26, kind: 'gate', c: '#4a3626', l: '#5e4a34', d: '#322518', frame: '#2e2820', arch: '#8a5a44' },
       dormers: [{ kind: 'hoist', x: 48, w: 14, h: 11, c: '#4a3626' }],
       smoke: false,
@@ -1069,7 +1069,7 @@
       plinth: { kind: 'stone', h: 4 },
       roof: { kind: 'felt', shape: 'halfhip', h: 18, c: '#4a4440', d: '#36322e', l: '#5a544e', over: 5 },
       winStyle: { frame: '#2c2620', cols: 2, rows: 1 },
-      win: [{ x: 8, y: 10, w: 10, h: 8, lit: true }, { x: 48, y: 10, w: 8, h: 8 }],
+      win: [{ x: 8, y: 7, w: 10, h: 8, lit: true }, { x: 48, y: 7, w: 8, h: 8 }],
       door: { x: 34, w: 24, h: 22, kind: 'gate', c: '#2e2820', l: '#3e362c', d: '#1e1a14', frame: '#2c2620', ajar: true },
       chim: [{ x: 58, kind: 'brick', c: '#8a4434', d: '#6a3024', h: 14, w: 5 }],
       smoke: true,
@@ -1099,7 +1099,7 @@
       plinth: { kind: 'stone', h: 5 },
       roof: { kind: 'thatch', shape: 'hip', h: 28, c: '#8a7448', d: '#6a5634', l: '#a8905c', ridge: '#4a3e28', over: 7, sink: 3 },
       winStyle: { frame: '#3e3226', glass: '#2a2620', cols: 2, rows: 1 },
-      win: [{ x: 12, y: 12, w: 8, h: 6, arch: true }, { x: 80, y: 12, w: 8, h: 6, arch: true }],
+      win: [{ x: 12, y: 11, w: 8, h: 6, arch: true }, { x: 80, y: 11, w: 8, h: 6, arch: true }],
       door: { x: 50, w: 24, h: 24, kind: 'gate', c: '#4a3a28', l: '#5e4e38', d: '#362a1c', frame: '#3e3226', ajar: true },
       dormers: [{ kind: 'hoist', x: 50, w: 14, h: 11, c: '#4a3a28' }],
       smoke: false
@@ -1128,7 +1128,7 @@
       plinth: { kind: 'stone', h: 5 },
       roof: { kind: 'thatch', shape: 'hip', h: 32, c: '#8a7448', d: '#6a5634', l: '#a8905c', ridge: '#4a3e28', over: 7, sink: 3 },
       winStyle: { frame: '#26201a', glass: '#1a1614', cols: 2, rows: 1 },
-      win: [{ x: 10, y: 14, w: 8, h: 6, arch: true }, { x: 80, y: 14, w: 8, h: 6, arch: true }],
+      win: [{ x: 10, y: 13, w: 8, h: 6, arch: true }, { x: 80, y: 13, w: 8, h: 6, arch: true }],
       door: { x: 49, w: 26, h: 26, kind: 'gate', c: '#3a2c20', l: '#4a3a2c', d: '#2a2016', frame: '#26201a', ajar: true },
       dormers: [{ kind: 'hoist', x: 49, w: 15, h: 12, c: '#3a2c20' }],
       smoke: false
@@ -3369,18 +3369,18 @@
     hen: {
       pal: { w: '#e8e0d0', W: '#b8ac98', r: '#c83a2a', k: '#1a1410', y: '#e0a030' },
       frames: {
-        idle: ['.....rr...', '....rww...', '....wwk...', '....wwy...', 'w...ww....', 'wW.wwwww..', '.Wwwwwwww.', '.WWwwwwww.', '..WWWWWw..', '...y..y...'],
-        walk: ['.....rr...', '....rww...', '....wwk...', '....wwy...', 'w...ww....', 'wW.wwwww..', '.Wwwwwwww.', '.WWwwwwww.', '..WWWWWw..', '..y....y..'],
-        peck: ['..........', '..........', '..........', 'w.....ww..', 'wW...wwww.', '.Wwwwwwwww', '.WWwwwwww.', '..WWWWww..', '...y..wwk.', '...y..wwy.']
+        idle: ['.....r..', '....wwky', 'w...wwr.', 'wW.wwww.', '.WWwwww.', '..WWWW..', '..y..y..'],
+        walk: ['.....r..', '....wwky', 'w...wwr.', 'wW.wwww.', '.WWwwww.', '..WWWW..', '.y....y.'],
+        peck: ['........', '........', 'w.......', 'wW.wwww.', '.WWwwwwr', '..WWWwwk', '..y..y.y']
       }
     },
     cat: {
       pal: { k: '#2a2430', K: '#3e3646', e: '#a8d04a' },
       frames: {
-        sit: ['.......kk.k.', '.......kkkkk', '.......kekkk', '.k.....KKkk.', 'kk...KKKKkk.', 'kk.KKKKKKkk.', '.kKKKKKKkk..', '..kkkkkkk...', '..k.k..k.k..'],
-        flick: ['.......kk.k.', '.k.....kkkkk', 'kk.....kekkk', 'kk....KKkk..', '.k..KKKKkk..', '...KKKKKkk..', '..KKKKKkk...', '..kkkkkkk...', '..k.k..k.k..'],
-        walk: ['...........k.', '..........kkk', '.k........kek', '.kk.....KKkkk', '..kkKKKKKKkk.', '..KKKKKKKKk..', '..kkkkkkkk...', '..k.k..k.k...', '..k.k..k.k...'],
-        walk2: ['...........k.', '..........kkk', '.k........kek', '.kk.....KKkkk', '..kkKKKKKKkk.', '..KKKKKKKKk..', '..kkkkkkkk...', '.k.k..k.k....', '.k..k..k..k..']
+        sit: ['.......k.k.', '.......kkk.', '.......kek.', '.k.....KKk.', 'kk..KKKKkk.', '.kKKKKKKkk.', '..kk.k.kk..'],
+        flick: ['.......k.k.', '.k.....kkk.', 'kk.....kek.', 'k......KKk.', '...KKKKKkk.', '..KKKKKKkk.', '..kk.k.kk..'],
+        walk: ['...........', '........k.k', '.k......kkk', 'k.......kek', '.kKKKKKKKk.', '..kkkkkkk..', '..k.k..k.k.'],
+        walk2: ['...........', '........k.k', '.k......kkk', 'k.......kek', '.kKKKKKKKk.', '..kkkkkkk..', '.k..k.k..k.']
       }
     },
     dog: {
@@ -3394,18 +3394,18 @@
     cow: {
       pal: { w: '#a85a3c', W: '#84442e', b: '#7a3a26', p: '#d89a8a', k: '#141010', h: '#e4dcc4' },  // red Danish dairy cow
       frames: {
-        idle: ['...............hh...', '..............hbb...', '..............bbkb..', 'w.............bbb...', 'w.............bppp..', 'w..wwwwwwwwwbbb.....', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwww.....', '.wwwwwwwppwwwww.....', '.wwwwwwwwwwwww......', '..ww.........ww.....', '..kk.........kk.....'],
-        walk: ['...............hh...', '..............hbb...', '..............bbkb..', 'w.............bbb...', 'w.............bppp..', 'w..wwwwwwwwwbbb.....', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwww.....', '.wwwwwwwppwwwww.....', '.wwwwwwwwwwwww......', '..ww.......ww.......', '...kk.......kk......'],
-        graze: ['....................', '....................', '....................', 'w...................', 'w..wwwwwwwwwbb......', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwbbb....', '.wwwwwwwppwwwbwk....', '.wwwwwwwwwwwwbbp....', '.wwwwwwwwwwwwwpp....', '..ww.........ww.....', '..kk.........kk.....'],
-        chew: ['...............hh...', '..............hbb...', '..............bbkb..', 'w.............bbb...', 'w..............bpp..', 'w..wwwwwwwwwbbb.....', 'wwbbwwwwwwwbbww.....', 'wwwbwwwwppwwwww.....', '.wwwwwwwppwwwww.....', '.wwwwwwwwwwwww......', '..ww.........ww.....', '..kk.........kk.....']
+        idle: ['.......................hh...hh', '........................bbbbb.', '.......................bbbbbb.', '...wwwwwwwwwwwwwwwwww.bbbbkbb.', '.wwwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbpppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.pppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwwwww.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'k..WW.ww......ppppWW.ww.......', 'k..WW.ww......ppppWW.ww.......', '...WW.ww......p..pWW.ww.......', '...WW.ww..........WW.ww.......', '...WW.ww..........WW.ww.......', '...kk.kk..........kk.kk.......'],
+        walk: ['.......................hh...hh', '........................bbbbb.', '.......................bbbbbb.', '...wwwwwwwwwwwwwwwwww.bbbbkbb.', '.wwwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbpppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.pppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwwwww.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'k..WW.ww......ppppWW.ww.......', 'k..WW.ww......ppppWW.ww.......', '..WW...ww.....p..WW...ww......', '..WW...ww........WW...ww......', '..WW...ww........WW...ww......', '..kk...kk........kk...kk......'],
+        graze: ['..............................', '..............................', '..............................', '...wwwwwwwwwwwwwwwwww.........', '.wwwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwwwwhhb.....', 'W.WWWWWWWWWWWWWWWWWWWWbbbbbb..', 'W.WWWWWWWWWWWWWWWWWWWWWbkbbb..', 'k..WW.ww......ppppWW.wwbbbbb..', 'k..WW.ww......ppppWW.wwbbbbb..', '...WW.ww......p..pWW.wwbbbbb..', '...WW.ww..........WW.ww..ppp..', '...WW.ww..........WW.ww..ppp..', '...kk.kk..........kk.kk.......'],
+        chew: ['.......................hh...hh', '........................bbbbb.', '.......................bbbbbb.', '...wwwwwwwwwwwwwwwwww.bbbbkbb.', '.wwwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbbbb.', 'W.wwwwwwwwwwwwwwwwwbbbbbbbpppp', 'W.wwwwwwwwwwwwwwwwwbbbbbb.bbbb', 'W.wwwwwwwwwwwwwwwwwbbbbbb.....', 'W.wwwwwwwwwwwwwwwwwbbbb.......', 'W.wwwwwwwwwwwwwwwwwwwww.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'W.WWWWWWWWWWWWWWWWWWWWW.......', 'k..WW.ww......ppppWW.ww.......', 'k..WW.ww......ppppWW.ww.......', '...WW.ww......p..pWW.ww.......', '...WW.ww..........WW.ww.......', '...WW.ww..........WW.ww.......', '...kk.kk..........kk.kk.......']
       }
     },
     sheep: {
       pal: { w: '#e8e2d0', W: '#c8c0a8', f: '#2e2824', k: '#0e0c0a' },
       frames: {
-        idle: ['..........ff..', '.wwwwwww..fkf.', 'wwwwwwwwwwwfff', 'wWwwwwwwwwwwf.', '.WWWWWWWWWW...', '..ff.....ff...', '..ff.....ff...'],
-        walk: ['..........ff..', '.wwwwwww..fkf.', 'wwwwwwwwwwwfff', 'wWwwwwwwwwwwf.', '.WWWWWWWWWW...', '...ff...ff....', '..ff......ff..'],
-        graze: ['..............', '.wwwwwww......', 'wwwwwwwwwwwf..', 'wWwwwwwwwwwwf.', '.WWWWWWWWWWfkf', '..ff.....ff.f.', '..ff.....ff...']
+        idle: ['..................', '..WwwWwwWwwWwffff.', '.wwwwwwwwwwwwwfkf.', 'wwwwwwwwwwwwwwffff', 'wwwwwwwwwwwwwwfff.', 'wwwwwwwwwwwwww....', '.wwwwwwwwwwwww....', '.WWWWWWWWWWWWW....', '...f.f....f.f.....', '...f.f....f.f.....', '...k.k....k.k.....'],
+        walk: ['..................', '..WwwWwwWwwWwffff.', '.wwwwwwwwwwwwwfkf.', 'wwwwwwwwwwwwwwffff', 'wwwwwwwwwwwwwwfff.', 'wwwwwwwwwwwwww....', '.wwwwwwwwwwwww....', '.WWWWWWWWWWWWW....', '...f.f....f.f.....', '..f...f....f......', '..k...k....k......'],
+        graze: ['..................', '..WwwWwwWwwWw.....', '.wwwwwwwwwwwww....', 'wwwwwwwwwwwwwww...', 'wwwwwwwwwwwwwfff..', 'wwwwwwwwwwwwwfff..', '.wwwwwwwwwwwwfff..', '.WWWWWWWWWWWWWfff.', '...f.f....f.f.fkf.', '...f.f....f.f.fff.', '...k.k....k.k.....']
       }
     },
     goose: {
@@ -3419,8 +3419,8 @@
     horse: {
       pal: { h: '#7a4a30', H: '#4e2e1e', m: '#2a1a12', k: '#0e0a08' },
       frames: {
-        idle: ['...........mm...', '..........mhhh..', 'H.........mhhhh.', 'H........mmhkhh.', 'H........mhhhhhh', 'H.......mhhhhhh.', 'HH..hhhhhhhhhh..', 'HHhhhhhhhhhhh...', '.Hhhhhhhhhhhh...', '..hhhhhhhhhh....', '..hh.......hh...', '..kk.......kk...'],
-        down: ['................', '................', 'H...............', 'H...............', 'HH....hhhhh.....', '.HHhhhhhhhhhh...', '.Hhhhhhhhhhhh...', '..hhhhhhhhhhhh..', '..hhhhhhhhhhhh..', '..hhhhhhhhhhhh..', '..hh.......hhhh.', '..kk.......hkkk.']
+        idle: ['.......................hh.....', '......................mhhhhh..', '....................mmhhhkhh..', '....................mmhhhhhh..', '....................mmhhhhhhhh', '....................mmhh.hhhhh', '....................mmhh.hhhHH', '....hhhhhhhhhhhhhhhhmmhh......', '.mmhhhhhhhhhhhhhhhhhmmhh......', '.mmhhhhhhhhhhhhhhhhhmmhh......', 'mm.hhhhhhhhhhhhhhhhhmmhh......', 'mm.hhhhhhhhhhhhhhhhhhhhh......', 'mm.hhhhhhhhhhhhhhhhhhhh.......', 'mm.hhhhhhhhhhhhhhhhhhhh.......', 'mm.HHHHHHHHHHHHHHHHHHHH.......', 'mm.HHHHHHHHHHHHHHHHHHHH.......', 'mm..HH.hh.........HH.hh.......', 'mm..HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....HH.hh.........HH.hh.......', '....kk.kk.........kk.kk.......'],
+        down: ['..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '....hhhhhhhhhhhhhhhhh.........', '.mmhhhhhhhhhhhhhhhhhhmmm......', '.mmhhhhhhhhhhhhhhhhhhhmmh.....', 'mm.hhhhhhhhhhhhhhhhhhhmmh.....', 'mm.hhhhhhhhhhhhhhhhhhhmmh.....', 'mm.hhhhhhhhhhhhhhhhhhhmmh.....', 'mm.hhhhhhhhhhhhhhhhhhhhhhhh...', 'mm.HHHHHHHHHHHHHHHHHHHHhhhh...', 'mm.HHHHHHHHHHHHHHHHHHHHhhhh...', 'mm..HH.hh.........HH.hhhhhh...', 'mm..HH.hh.........HH.hhhhhh...', '....HH.hh.........HH.hh.hhhhh.', '....HH.hh.........HH.hh.hkhhh.', '....HH.hh.........HH.hh.hhhhh.', '....HH.hh.........HH.hh.hhhHH.', '....HH.hh.........HH.hh....HH.', '....kk.kk.........kk.kk.......']
       }
     }
   };
@@ -3494,5 +3494,5 @@
     band(ctx, 0, V.wl - 8, V.w, 2, '#17101c');
   }
 
-  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, litFigure: litFigure, lightOf: lightOf, lampPass: lampPass, separateFigure: separateFigure, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
+  window.SPOR_ROOMS = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, grown: grown, buildings: B, footShadows: footShadows, critterSize: critterSize, litFigure: litFigure, lightOf: lightOf, lampPass: lampPass, separateFigure: separateFigure, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
 })();
