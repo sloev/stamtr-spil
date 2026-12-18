@@ -898,6 +898,27 @@
         fishLine(ctx, V, x + 116, wl, 22);
       }
     },
+    // Tønsberg 1790: the byfoged's office, a two-storey Norwegian timber
+    // town house — oxblood-painted panelling with white corner boards and
+    // frames, a steep tile roof, and worn steps up to the door (x 240).
+    tonsbergTrek: {
+      w: 92, h: 40,
+      wall: { kind: 'boards', c: '#7a3a2e', d: '#5e2c22', l: '#8e4838' },
+      plinth: { kind: 'granite', h: 6 },
+      roof: { kind: 'tile', shape: 'gable', h: 26, c: '#5a3a30', d: '#422a22', l: '#6e4a3c', moss: '#5a6a4a', over: 4 },
+      winStyle: { frame: WHITE_FR, cols: 2, rows: 3 },
+      win: [{ x: 8, y: 6, w: 10, h: 13 }, { x: 22, y: 6, w: 10, h: 13 }, { x: 41, y: 6, w: 10, h: 11 }, { x: 60, y: 6, w: 10, h: 13 }, { x: 74, y: 6, w: 10, h: 13 },
+        { x: 8, y: 24, w: 10, h: 12 }, { x: 22, y: 24, w: 10, h: 12 }, { x: 60, y: 24, w: 10, h: 12 }, { x: 74, y: 24, w: 10, h: 12 }],
+      door: { x: 44, w: 12, h: 22, kind: 'panel', c: '#2e4a5a', l: '#3e5e6e', frame: WHITE_FR, steps: 3 },
+      chim: [{ x: 30, kind: 'brick', c: '#6a4a3c', d: '#4c3428', h: 7 }, { x: 64, kind: 'brick', c: '#6a4a3c', d: '#4c3428', h: 7 }],
+      smoke: false,
+      front(ctx, V, x, wallY) {
+        band(ctx, x, wallY, 3, 40, WHITE_FR); band(ctx, x + 89, wallY, 3, 40, WHITE_FR);   // corner boards
+        band(ctx, x, wallY + 20, 36, 2, WHITE_FR); band(ctx, x + 52, wallY + 20, 40, 2, WHITE_FR);   // storey band, broken by the door
+        band(ctx, x, wallY, 92, 2, '#e8e2d2');       // eaves board
+        band(ctx, x + 39, wallY + 3, 14, 2, '#e8e2d2'); band(ctx, x + 44, wallY + 2, 5, 1, '#c8a040');   // crowned door pediment
+      }
+    },
     // Langø: a limewashed longhouse under a hipped thatch with an eyebrow
     // window, a tarred plinth, hollyhocks, a lower half-timbered dairy wing
     // and the milk churns on their stand by the lane.
@@ -1657,7 +1678,8 @@
       sky: ['#4e6a7e', '#6e8696', '#8ea2ae', '#b2c2c8', '#d8dede'],
       sea: true, seaC: '#3a5a70', seaHi: '#9ab4bc', foam: '#e2e8e6',
       ground: ['#6e6a60', '#5e5c52', '#4a4a42'], path: '#8a8272',
-      hillC: '#4a5248', cloud: '#e2e4e4', marks: ['galeas', 'bareTrees', 'hawthorn'] }
+      hillC: '#4a5248', cloud: '#e2e4e4', marks: ['galeas', 'bareTrees', 'hawthorn'],
+      coastB: 'tonsbergTrek', coastX: 196 }
   };
   // Far manor wing for the manor chapters (Vosnæsgaard, Herlufmagle).
   function manorFar(ctx, V) {
@@ -2250,7 +2272,7 @@
       const g = L.ground || ['#5e7a4a', '#527044', '#3e5a36'];
       ground(ctx, V, g[0], g[1], g[2], L.path || '#8a7c60', V.wl - 2);
       grassTufts(ctx, V, 61, L.tuftC || '#4e6a3e', L.tuftC2 || '#6a8a54', V.horizon + 4, V.wl - 10);
-      if (!L.noHouse) house(ctx, V, 420, B[L.coastB] || B.snogbaek);   // the court notice hangs by its door (x 470)
+      if (!L.noHouse) house(ctx, V, L.coastX || 420, B[L.coastB] || B.snogbaek);   // the court notice hangs by its door (x 470)
       // gulls
       for (let i = 0; i < 2; i++) {
         const cx = Math.round(90 + i * 150 + Math.sin(V.t * 0.9 + i * 3) * 20 - V.cam * 0.4);
