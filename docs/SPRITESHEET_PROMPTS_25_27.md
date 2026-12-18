@@ -12,7 +12,7 @@ same format as the earlier packs.
 |---|---|
 | 25 Revisionskontoret i Bangkok | Set-piece sheet `bangkok_2x2`; runtime `LOOKS[ch25]` (humid river palette, muddy river band, palms) + **new landmark painters** `templeSpires` and `tramPoles`; themed office reuses the louvred-window keys (`winKind: 'louvred'`, fan, palm pot) with a new cream/teak wall palette |
 | 26 Brevene fra 1657 | Set-piece sheet `moen_2x2`; runtime `LOOKS[ch26]` (Baltic palette) + **new landmark painter** `chalkCliffs`; reuses `fortressTowerFar` and `galeas`; interior stays the `parlour` code art |
-| 27 To årstalser | Set-piece sheet `tyrsting_2x2`; runtime `LOOKS[ch27]` (east-Jutland palette) + **new landmark painter** `lakeFar`; reuses `avenue` and `grainField`; interior stays the `storstue` code art |
+| 27 To sæt årstal | Set-piece sheet `tyrsting_2x2`; runtime `LOOKS[ch27]` (east-Jutland palette) + **new landmark painter** `lakeFar`; reuses `avenue` and `grainField`; interior stays the `storstue` code art |
 
 NPC bases stay on the existing set (`man`, `woman`, `elder`) with per-NPC
 `look` palettes — the same call as chapters 19, 21, 22 and 24. Critters stay

@@ -168,7 +168,7 @@ og originalbrevet fra 1782 er læst.
     "dialog": [
      "Frederik Ejler Gedde — født ca. 1652. Min far var Brostrup Gedde, som skrev sig til Dalsgaard og Vraagaard.",
      "Jeg var ca. 16 år, da min far døde i 1668. Det passer med værgeoplysningen — det var Linds pointe i 1913.",
-     "Stamtavlerne tog viceadmiralens navn og mine årstalser og lavede én mand af to. Det er nemmere end det lyder."
+     "Stamtavlerne tog viceadmiralens navn og mine årstal og lavede én mand af to. Det er nemmere end det lyder."
     ],
     "after": [
      "Hvor ligger Dalsgaard og Vraagaard? Protokollen siger kun navnene — resten står ikke skrevet endnu.",
@@ -527,7 +527,7 @@ og originalbrevet fra 1782 er læst.
     "type": "match",
     "title": "To mænd, ét navn",
     "brief": "Match hver Frederik Ejler til det, kilderne skriver om ham.",
-    "wrongFeedback": "Stamtavlerne lavede én mand af to — skill dem ad med faderskab og årstalser.",
+    "wrongFeedback": "Stamtavlerne lavede én mand af to — skill dem ad med faderskab og årstal.",
     "left": [
      { "id": "l1", "label": "Frederik Ejler Gedde (1641–1717)" },
      { "id": "l2", "label": "Frederik Ejler Gedde (ca. 1652–?)" }
