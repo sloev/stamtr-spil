@@ -2,6 +2,7 @@ import { churchFar, treeRow } from './buildings.js';
 import { lampPost } from './housekit.js';
 import { flicker } from './interiors.js';
 import { X, band, inView } from './pixels.js';
+import { hear } from './sounds.js';
 
 /* ---------- chapter looks: per-chapter scene identity ----------
    The shared painters (farm, street, coast...) keep their structure but
@@ -291,6 +292,7 @@ function mullock(ctx, V) {
 // ember-lit ragged tops and burning window mouths, so they read against the
 // night instead of sinking into it.
 function burntGables(ctx, V) {
+  for (const wx of [290, 370, 450]) hear(V, 'fire', wx, 30, 1.6);   // the fires still burning inside the row
   const x0 = X(V, 250);
   if (x0 > V.w || x0 < -260) return;
   const yb = V.wl - 2, fl = flicker(V, 7);

@@ -113,7 +113,7 @@ export function drawCard() {
   const totalPages = hasButtons ? 1 : Math.max(1, Math.ceil(S.card._wrapped.length / perPage));
   if (S.card._page >= totalPages) S.card._page = totalPages - 1;
   const page = S.card._wrapped.slice(S.card._page * perPage, S.card._page * perPage + perPage);
-  let ph = headerH + (hasButtons ? S.card.buttons.length * 19 + 14 : page.length * 15 + 28);
+  let ph = headerH + (hasButtons ? page.length * 15 + S.card.buttons.length * 19 + 14 : page.length * 15 + 28);
   ph = Math.min(ph + 2, S.LOGH - 10);
   const py = Math.max(8, Math.floor((S.LOGH - ph) / 2));
   panel(px, py, pw, Math.round(ph), '#14121e');

@@ -1,6 +1,7 @@
 import { LOOKS } from './looks.js';
 import { X, band, disc, inView, mod, poly } from './pixels.js';
 import { pixelText, pixelTextWidth } from './scenery.js';
+import { hear } from './sounds.js';
 
 /* ---------- interiors ---------- */
 // Interiors are painted in world coordinates like the outdoor rooms; V.ww is
@@ -114,6 +115,7 @@ function windowAt(ctx, V, wx, y, w, h, kind) {
   }
 }
 function wallClock(ctx, V, wx, y) {
+  hear(V, 'clock', wx, V.wl - y - 6);
   const x = X(V, wx);
   if (!inView(V, x - 6, 12)) return;
   band(ctx, x - 5, y, 11, 30, '#3a2418'); band(ctx, x - 4, y + 1, 9, 9, '#e8dcc0');
@@ -124,6 +126,7 @@ function wallClock(ctx, V, wx, y) {
   band(ctx, x + sw - 1, y + 22, 3, 3, '#e8c050');
 }
 function tileStove(ctx, V, wx) {
+  hear(V, 'stove', wx, 10);
   const x = X(V, wx) - 9, wl = V.wl;
   if (!inView(V, x, 18)) return;
   band(ctx, x + 6, 6, 6, wl - 50, '#2a2420');
@@ -138,6 +141,7 @@ function tileStove(ctx, V, wx) {
   glow(ctx, x + 9, wl - 6, 12 + f * 2, '#f2a03a', 0.12);
 }
 function ironStove(ctx, V, wx) {
+  hear(V, 'stove', wx, 16);
   const x = X(V, wx) - 8, wl = V.wl;
   if (!inView(V, x, 16)) return;
   band(ctx, x + 6, 6, 4, wl - 34, '#1e1c20');
@@ -464,6 +468,7 @@ export const INTERIORS = {
     for (let wx = 60; wx < V.ww; wx += 50) band(ctx, X(V, wx), 7, 3, 4, '#2e241c');  // ceiling joists
     doorway(ctx, V, 30, '#9aa2aa');
     // open hearth with a pot over the fire
+    hear(V, 'fire', 82, 18, 0.7);
     const hx = X(V, 82);
     if (inView(V, hx - 16, 32)) {
       band(ctx, hx - 14, wl - 54, 28, 8, '#8a5a44'); band(ctx, hx - 10, wl - 70, 20, 16, '#9a6a52');

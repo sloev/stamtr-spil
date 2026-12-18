@@ -135,12 +135,32 @@ docs/
     actors.js       NPC and animal life;  update.js  per-frame update
     hud.js          control bar, toast, cursor;  screens.js  title/select/cards
     play.js         the play screen;  journal.js  journal + menu
+  audio/          3D ambience (ES modules on Howler.js, vendor/)
+    engine.js       emitters with HRTF (binaural) panners, bed rings, muffle filter, master bus
+    sounds.js       SOUNDS: the catalogue (file, loudness, distance)
+    ambience.js     per scene: surveys painters for sound marks, picks beds, follows Johannes
+    sfx/            mono loops (tools/make_loop.py); CREDITS.md has sources + licence
+  vendor/         howler.min.js + howler.spatial.min.js (2.2.4, MIT)
   chapters/       research + game data per chapter (source of truth)
   sw.js           offline cache — must list every module (the smoke test checks)
 tools/
   build_chapters.py   the chapter pipeline (validate + generate, pure stdlib)
   smoke.js            headless test: renders every scene (pixel hashes) + plays every hotspot
 ```
+
+### Sound
+
+Every sound is placed in 3D and heard through an HRTF panner, so on headphones it
+is binaural: left/right, height and in front. The listener stands at Johannes'
+ears facing into the scene (screen left = left ear); 14 world px = 1 m. Painters
+mark what makes a sound with `hear(V, kind, wx, h)` from `rooms/sounds.js`
+(stoves, hearths, wall clocks, Copenhagen's fires); the ambience module paints
+each scene once on entry to collect the marks. Beds (birdsong, night, wind,
+shore) are four decorrelated copies of a loop in a slowly turning ring around
+the listener; indoors the outdoor bed carries on, low-passed and quieter. To add
+a sound: cut a loop with `python3 tools/make_loop.py SOURCE out.mp3`, add it to
+`audio/sounds.js`, credit it in `audio/CREDITS.md`, list it in `sw.js`, and call
+`hear()` where it is painted. Sound is atmosphere only; the menu has LYD TIL/FRA.
 
 Modules import what they use from each other; anything that changes at run time
 and is shared lives on `S` from `engine/state.js`. ES modules need a web server

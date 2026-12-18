@@ -2,7 +2,7 @@ import { S, tr } from './state.js';
 import { advanceDialog } from './dialog.js';
 import { FONT_BODY, FONT_HEAD, FONT_SMALL, button, panel, text, wrap } from './draw.js';
 import { hitButton } from './input.js';
-import { SAVE_KEY, loadSave } from './save.js';
+import { SAVE_KEY, loadSave, persist } from './save.js';
 import { KNAP, cond, itemDef } from './story.js';
 
 /* ================= journal & menu ================= */
@@ -15,6 +15,10 @@ export function toggleMenu() {
   const mb = [
     { label: tr('resume'), fn: () => { S.menuOpen = false; S.card = null; } }
   ];
+  mb.push({ label: S.save.sound === false ? tr('soundOff') : tr('soundOn'), fn: () => {
+      S.save.sound = S.save.sound === false;   // toggles; absent means on
+      persist(); S.menuOpen = false; toggleMenu();   // rebuild the card with the new label
+    } });
   mb.push({ label: tr('toStories'), fn: () => { S.menuOpen = false; S.card = null; S.mode = 'select'; S.game = null; S.toast = ''; } });
   mb.push({ label: S.resetArmed ? tr('resetConfirm') : tr('reset'), fn: () => {
       if (!S.resetArmed) { S.resetArmed = true; return; }

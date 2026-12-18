@@ -32,10 +32,15 @@ function determinism() {
 function checkOfflineList() {
   const path = require('path'), docs = path.join(__dirname, '..', 'docs');
   const sw = fs.readFileSync(path.join(docs, 'sw.js'), 'utf8'), missing = [];
-  for (const dir of ['engine', 'rooms', 'audio']) {
-    if (!fs.existsSync(path.join(docs, dir))) continue;
-    for (const f of fs.readdirSync(path.join(docs, dir))) if (!sw.includes(`'./${dir}/${f}'`)) missing.push(`${dir}/${f}`);
-  }
+  const walk = dir => {
+    if (!fs.existsSync(path.join(docs, dir))) return;
+    for (const f of fs.readdirSync(path.join(docs, dir), { withFileTypes: true })) {
+      const rel = `${dir}/${f.name}`;
+      if (f.isDirectory()) walk(rel);
+      else if (/\.(js|mp3)$/.test(f.name) && !sw.includes(`'./${rel}'`)) missing.push(rel);
+    }
+  };
+  ['engine', 'rooms', 'audio', 'vendor'].forEach(walk);
   return missing.map(f => 'sw.js ASSETS is missing ./' + f);
 }
 

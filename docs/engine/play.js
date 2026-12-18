@@ -13,7 +13,7 @@ import { drawCard } from './screens.js';
 import { cond, drawIcon, iconSize, levelDy, pendingReact, spotPrompt, spotShown, spotState } from './story.js';
 
 /* ================= draw: play ================= */
-function worldView() {
+export function worldView() {
   const wl = walkline();
   // "hide": {"part": condition} lets a chapter take a painted part away,
   // e.g. the ladder Johannes carried off.

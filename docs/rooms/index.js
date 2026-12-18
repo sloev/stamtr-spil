@@ -9,13 +9,14 @@ import { CUT, cutaway } from './cutaways.js';
 import { FX, paintTitle } from './fx.js';
 import { house, houseDoor, houseWindow, paintWall, plinth, roofRow } from './housekit.js';
 import { INTERIORS } from './interiors.js';
-import { footShadows, lampPass, lightOf, litFigure, separateFigure } from './light.js';
+import { footShadows, lampPass, lightOf, litFigure, separateFigure, skyOf } from './light.js';
+import { LOOKS } from './looks.js';
 import { ROOMS } from './outdoor.js';
 import { PROPS } from './props.js';
 
 for (const k of Object.keys(INTERIORS)) ROOMS[k] = CUT[k] ? cutaway(k, INTERIORS[k]) : INTERIORS[k];
 
-const API = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, litFigure: litFigure, lightOf: lightOf, lampPass: lampPass, separateFigure: separateFigure, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
+const API = { painters: ROOMS, props: PROPS, title: paintTitle, fx: FX, critter: critter, critters: CRIT, house: house, buildings: B, footShadows: footShadows, critterSize: critterSize, litFigure: litFigure, lightOf: lightOf, skyOf: skyOf, looks: LOOKS, lampPass: lampPass, separateFigure: separateFigure, kit: { wall: paintWall, window: houseWindow, door: houseDoor, roofRow: roofRow, plinth: plinth } };
 
 window.SPOR_ROOMS = API;   // for tools that drive the painters directly
 export default API;

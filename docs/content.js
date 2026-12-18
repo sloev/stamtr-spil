@@ -79,7 +79,10 @@ window.SPOR_UI = {
  "resume": "FORTSÆT",
  "toStories": "TIL HISTORIERNE",
  "chapterDone": "KAPITEL {n} · GENNEMFØRT",
- "finalText": "Familiens historier fortsætter. Nye kapitler skrives fra kilderne — kopiér docs/chapters/TEMPLATE.md og kør python3 tools/build_chapters.py."
+ "finalText": "Familiens historier fortsætter. Nye kapitler skrives fra kilderne — kopiér docs/chapters/TEMPLATE.md og kør python3 tools/build_chapters.py.",
+ "soundOn": "LYD: TIL",
+ "soundOff": "LYD: FRA",
+ "headphonesToast": "TIP: BRUG HØRETELEFONER — LYDEN ER I 3D"
 };
 // ===CHAPTERS:START===
 window.SPOR_CHAPTERS = [

@@ -30,11 +30,17 @@ const LIGHTS = {
   grey: { x: -0.15, y: 1, z: 0.55, shadow: '#262c3a', light: '#eceef0', str: 0.6 }
 };
 const ROOM_LIGHT = { farm: 'dusk', street: 'moon', coast: 'day', lango: 'day', nordenbro: 'grey', dalsgaard: 'dayR' };
-export function lightOf(V) {
+// The sky over a scene: 'dusk', 'day', 'dayR', 'moon', 'grey', a look's own
+// light object, or null indoors (the audio engine picks its ambience by it).
+export function skyOf(V) {
   if (!V.chapterId) return null;   // the title screen keeps its own look
   const L = LOOKS[V.chapterId] || {}, room = V.roomId || 'farm';
   if (L.light === false || !ROOM_LIGHT[room]) return null;   // indoors the sky's light doesn't reach
-  let S = L.light || (L.day ? (room === 'dalsgaard' ? 'dayR' : 'day') : L.night ? 'moon' : ROOM_LIGHT[room]);
+  return L.light || (L.day ? (room === 'dalsgaard' ? 'dayR' : 'day') : L.night ? 'moon' : ROOM_LIGHT[room]);
+}
+export function lightOf(V) {
+  let S = skyOf(V);
+  if (!S) return null;
   if (typeof S === 'string') S = LIGHTS[S];
   if (!S) return null;
   if (!S.v) {

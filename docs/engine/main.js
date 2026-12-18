@@ -16,6 +16,7 @@ import { resize, ui, worldCv } from './screen.js';
 import { drawBoot, drawCard, drawSelect, drawTitle } from './screens.js';
 import { give, lookAt } from './story.js';
 import { update } from './update.js';
+import * as ambience from '../audio/ambience.js';
 
 /* ================= main loop ================= */
 function draw() {
@@ -35,6 +36,7 @@ function frame(ts) {
   const dt = Math.min(0.05, (ts - S.lastTs) / 1000 || 0.016);
   S.lastTs = ts;
   update(dt);
+  ambience.update(dt);
   draw();
   requestAnimationFrame(frame);
 }
@@ -75,7 +77,8 @@ window.SPOR_DEBUG = {
   flag: (f) => { if (S.game) S.game.flags[f] = true; },
   level: () => (S.game ? { lvl: S.game.player.lvl, y: Math.round(S.game.player.y), climbing: !!S.game.climb } : null),
   goal: () => (S.game ? objectiveText() : ''),
-  lookAt: (id) => S.game && lookAt(id)
+  lookAt: (id) => S.game && lookAt(id),
+  audio: () => ambience.debug()
 };
 
 async function boot() {
