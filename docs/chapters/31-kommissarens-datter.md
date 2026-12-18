@@ -153,7 +153,7 @@ that uncertainty rather than inventing a resolution.
     },
     {
       "id": "ida",
-      "base": "woman",
+      "base": "maid",
       "name": "Pigen Ida",
       "x": 480,
       "look": { "hair": "#5a3a22", "cloth": "#6e6a5a", "accent": "#8a7a5a", "boot": "#3a2c22", "skin": "#e8b088" },

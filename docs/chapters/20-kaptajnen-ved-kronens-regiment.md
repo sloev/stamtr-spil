@@ -130,7 +130,7 @@ remains a working hypothesis. Both stay uafklaret in the research.
   "npcs": [
     {
       "id": "ove-samuel",
-      "base": "oldman",
+      "base": "soldier",
       "name": "Major Ove Samuel Gedde",
       "x": 420,
       "look": { "hair": "#8a8a8a", "cloth": "#3a4048", "accent": "#b03030", "boot": "#2a2622", "skin": "#e0b090" },
@@ -175,7 +175,7 @@ remains a working hypothesis. Both stay uafklaret in the research.
     },
     {
       "id": "krivaren",
-      "base": "man",
+      "base": "soldier",
       "name": "Regimentsskriveren",
       "x": 130,
       "look": { "hair": "#2e2a26", "cloth": "#4a4438", "accent": "#6a6a5a", "boot": "#2a2622", "skin": "#dcab8a" },

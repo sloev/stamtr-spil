@@ -264,7 +264,7 @@ has not yet been read.
     },
     {
       "id": "kannepigen",
-      "base": "woman",
+      "base": "maid",
       "name": "Kannepigen fra rækkerne",
       "x": 130,
       "look": {

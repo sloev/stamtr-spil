@@ -250,7 +250,7 @@ birthplace and parents remain unknown. Both questions stay open in this chapter.
     },
     {
       "id": "kirsten",
-      "base": "woman",
+      "base": "maid",
       "name": "Kirsten Marie Jørgensdatter",
       "x": 200,
       "look": {

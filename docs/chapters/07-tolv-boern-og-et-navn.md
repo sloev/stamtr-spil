@@ -273,7 +273,7 @@ and an Argentine death record.
     },
     {
       "id": "pigen-ved-broenden",
-      "base": "woman",
+      "base": "maid",
       "name": "Pigen ved brønden",
       "x": 385,
       "look": {

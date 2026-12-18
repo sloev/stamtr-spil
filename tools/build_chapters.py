@@ -62,7 +62,7 @@ NPC_KEYS = {"id", "base", "name", "x", "look", "dialog", "after", "routine", "re
 ALLOWED_ROUTINE_STEPS = {"walk", "wait", "anim", "face"}
 ALLOWED_ANIMS = {"work", "write", "reach"}
 ALLOWED_PUZZLE_TYPES = {"match", "order", "slot", "route"}
-ALLOWED_NPC_BASES = {"woman", "man", "elder", "oldman"}
+ALLOWED_NPC_BASES = {"woman", "man", "elder", "oldman", "soldier", "maid"}
 ALLOWED_PROPS = {"sign", "fence", "well", "cart", "table", "crate", "boat", "net",
                  "lampdesk", "drawers", "papers", "bush", "stones", "tree"}
 HONESTY_WORDS = ["uafklaret", "uopklaret", "forbliver åben", "forbliver uafklaret", "forbliver open"]
