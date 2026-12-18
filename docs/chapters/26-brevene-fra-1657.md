@@ -155,7 +155,7 @@ læst.
   "npcs": [
    {
     "id": "knud-giedde",
-    "base": "soldier",
+    "base": "officer",
     "name": "Knud Giedde",
     "x": 240,
     "look": { "hair": "#3a2c20", "cloth": "#4a5a6a", "accent": "#b03030", "boot": "#2a2622", "skin": "#e8b088" },
@@ -182,7 +182,7 @@ læst.
    },
    {
     "id": "christian-moen",
-    "base": "soldier",
+    "base": "officer",
     "name": "Christian Gedde, kommandant på Møn",
     "x": 430,
     "look": { "hair": "#8a8a8a", "cloth": "#3a4048", "accent": "#b03030", "boot": "#2a2622", "skin": "#e0b090" },
@@ -216,7 +216,7 @@ læst.
    },
    {
     "id": "charlotte",
-    "base": "woman",
+    "base": "lady",
     "name": "Charlotte von Geidem",
     "x": 550,
     "look": { "hair": "#2a2018", "cloth": "#5a4a6a", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e8b088" },

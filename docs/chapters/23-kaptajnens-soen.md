@@ -142,7 +142,7 @@ uafklaret in the research.
   "npcs": [
     {
       "id": "ove-frederik",
-      "base": "man",
+      "base": "jurist",
       "name": "Ove Frederik Christopher Gedde",
       "x": 280,
       "look": { "hair": "#3a3026", "cloth": "#2f3a44", "accent": "#c0b090", "boot": "#2a2622", "skin": "#e0b090" },
@@ -169,7 +169,7 @@ uafklaret in the research.
     },
     {
       "id": "charlotte",
-      "base": "woman",
+      "base": "frue",
       "name": "Charlotte Frederikke Christine Møller",
       "x": 450,
       "look": { "hair": "#4a3a2a", "cloth": "#6a4a5a", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e8b088" },
@@ -196,7 +196,7 @@ uafklaret in the research.
     },
     {
       "id": "skriveren",
-      "base": "man",
+      "base": "jurist",
       "name": "Tiendekommissionens skriver",
       "x": 140,
       "look": { "hair": "#2e2a26", "cloth": "#4a4438", "accent": "#6a6a5a", "boot": "#2a2622", "skin": "#dcab8a" },
@@ -243,7 +243,7 @@ uafklaret in the research.
     },
     {
       "id": "faestebonden",
-      "base": "man",
+      "base": "gentry",
       "name": "Fæstebonden på lod 3",
       "x": 150,
       "look": { "hair": "#1c1a18", "cloth": "#5e6156", "accent": "#c9b98a", "boot": "#2a2622", "skin": "#b98a68" },

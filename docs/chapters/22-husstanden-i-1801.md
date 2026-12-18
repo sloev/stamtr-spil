@@ -225,7 +225,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
     },
     {
       "id": "hans-christopher",
-      "base": "soldier",
+      "base": "officer",
       "name": "Generalmajor Hans Christopher Gedde",
       "x": 270,
       "look": { "hair": "#8a8a8a", "cloth": "#3a4048", "accent": "#b03030", "boot": "#2a2622", "skin": "#e0b090" },
@@ -252,7 +252,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
     },
     {
       "id": "oellegaard-fischer",
-      "base": "woman",
+      "base": "lady",
       "name": "Øllegaard Sophie Fischer",
       "x": 430,
       "look": { "hair": "#4a3a2a", "cloth": "#5a4a5a", "accent": "#d8c8a8", "boot": "#3a2c22", "skin": "#e8b088" },
@@ -312,7 +312,7 @@ fate after 1801 is unknown. All of it stays uafklaret in the research.
     },
     {
       "id": "oellegaard-elisabeth",
-      "base": "woman",
+      "base": "lady",
       "name": "Øllegaard Sophie Elisabeth Gedde",
       "x": 545,
       "look": { "hair": "#6a4a2a", "cloth": "#4a5a6a", "accent": "#c8b898", "boot": "#3a2c22", "skin": "#e8b088" },

@@ -196,7 +196,7 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
     },
     {
       "id": "den-aeldre-graver",
-      "base": "man",
+      "base": "worker",
       "name": "Den ældre graver ved skrampen",
       "x": 585,
       "look": {
@@ -213,7 +213,7 @@ Mathilde Fischer) remains uafklaret as an unverified second-hand line.
     },
     {
       "id": "den-unge-graver",
-      "base": "man",
+      "base": "worker",
       "name": "Den unge graver ved skrampen",
       "x": 612,
       "look": {

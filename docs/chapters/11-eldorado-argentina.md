@@ -210,7 +210,7 @@ him remains uafklaret until the municipal naming decision is found.
     },
     {
       "id": "ejler",
-      "base": "man",
+      "base": "tropic",
       "name": "Ejler Gedde",
       "x": 470,
       "look": {
@@ -950,7 +950,7 @@ him remains uafklaret until the municipal naming decision is found.
       "npcs": [
         {
           "id": "sti-settleren",
-          "base": "man",
+          "base": "tropic",
           "name": "Den unge fra lod 12",
           "x": 150,
           "look": {
