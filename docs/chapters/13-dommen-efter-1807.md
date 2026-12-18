@@ -132,7 +132,7 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
   "npcs": [
     {
       "id": "hans-christopher",
-      "base": "oldman",
+      "base": "soldier",
       "name": "Generalmajor Hans Christopher Gedde",
       "x": 210,
       "look": {
@@ -173,7 +173,7 @@ uafklaret. The commission archive in Rigsarkivet (Overkrigskommissionen
     },
     {
       "id": "bielefeldt",
-      "base": "man",
+      "base": "soldier",
       "name": "Generalmajor C. F. Bielefeldt",
       "x": 480,
       "look": {

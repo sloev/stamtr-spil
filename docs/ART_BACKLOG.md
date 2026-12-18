@@ -101,7 +101,15 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
    frames) was added in `tools/make_actors.py`, allowed in
    `build_chapters.py`, and those NPCs moved to it. `elder` now means an old
    woman only; the archivists and the women keep it.
-   **NPC base redesign.** The 3 bases (man/woman/elder) at 12×20 are clean
+   **[FIXED] New bases.** Two more bases in `tools/make_actors.py`:
+   `soldier` (black bicorne, high collar in the facing colour, white
+   crossbelt and buttons, trousers) for Bielefeldt, the regimental clerk,
+   Knud Giedde, Hans Christopher Gedde (ch13, ch22), Ove Samuel and
+   Christian Gedde of Møn; `maid` (headscarf and white apron) for the
+   water-carrier on St. Croix, the girl at the well, Hansine, Kirsten and
+   Ida. `dress()` lays the uniform and apron over the shared body, so all
+   six bases keep the same 18 frames.
+   **Larger frames (not done).** The bases at 12×20 are clean
    but generic; faces are 1-px eyes. A meaningful upgrade wants either
    larger frames (16×24 — requires engine frame-size plumbing,
    `atlas.json` meta and every dependent call checked) or 2-3 new bases

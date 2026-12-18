@@ -250,7 +250,7 @@ proof. Kresten's death year and place are also unfound.
     },
     {
       "id": "hansine",
-      "base": "woman",
+      "base": "maid",
       "name": "Hansine",
       "x": 420,
       "look": {

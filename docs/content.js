@@ -4191,7 +4191,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "hansine",
-    "base": "woman",
+    "base": "maid",
     "name": "Hansine",
     "x": 420,
     "look": {
@@ -5083,7 +5083,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "pigen-ved-broenden",
-    "base": "woman",
+    "base": "maid",
     "name": "Pigen ved brønden",
     "x": 385,
     "look": {
@@ -5707,7 +5707,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "kirsten",
-    "base": "woman",
+    "base": "maid",
     "name": "Kirsten Marie Jørgensdatter",
     "x": 200,
     "look": {
@@ -7106,7 +7106,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "kannepigen",
-    "base": "woman",
+    "base": "maid",
     "name": "Kannepigen fra rækkerne",
     "x": 130,
     "look": {
@@ -9463,7 +9463,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "hans-christopher",
-    "base": "oldman",
+    "base": "soldier",
     "name": "Generalmajor Hans Christopher Gedde",
     "x": 210,
     "look": {
@@ -9504,7 +9504,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "bielefeldt",
-    "base": "man",
+    "base": "soldier",
     "name": "Generalmajor C. F. Bielefeldt",
     "x": 480,
     "look": {
@@ -13040,7 +13040,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "ove-samuel",
-    "base": "oldman",
+    "base": "soldier",
     "name": "Major Ove Samuel Gedde",
     "x": 420,
     "look": {
@@ -13122,7 +13122,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "krivaren",
-    "base": "man",
+    "base": "soldier",
     "name": "Regimentsskriveren",
     "x": 130,
     "look": {
@@ -14083,7 +14083,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "hans-christopher",
-    "base": "oldman",
+    "base": "soldier",
     "name": "Generalmajor Hans Christopher Gedde",
     "x": 270,
     "look": {
@@ -16516,7 +16516,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "knud-giedde",
-    "base": "man",
+    "base": "soldier",
     "name": "Knud Giedde",
     "x": 240,
     "look": {
@@ -16558,7 +16558,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "christian-moen",
-    "base": "oldman",
+    "base": "soldier",
     "name": "Christian Gedde, kommandant på Møn",
     "x": 430,
     "look": {
@@ -19964,7 +19964,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "ida",
-    "base": "woman",
+    "base": "maid",
     "name": "Pigen Ida",
     "x": 480,
     "look": {
