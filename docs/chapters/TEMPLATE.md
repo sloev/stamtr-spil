@@ -152,7 +152,10 @@ Documented facts used in this chapter:
   Uden rutine tripper NPC'en lidt omkring sin plads. Alle stopper og vender sig mod
   Johannes, når han kommer tæt på.
 - `final.requires` må også nævne hotspot-id'er, der skal være set.
-- **base** — NPC-krop: `man`, `woman`, `elder` (gammel kone), `oldman`, `soldier`, `maid`.
+- **base** — NPC-krop: `man`, `woman`, `elder` (gammel kone), `oldman`, `soldier`, `maid`, og
+  periodedragter `officer` (ca. 1800), `gentry` (forpagter 1790'erne), `lady` (herregårdskvinde
+  1790'erne), `foged` (høj hat, lang frakke), `jurist` (høj hat, kjole), `frue` (1840'erne,
+  klokkeskørt), `printer` (skjorteærmer og vest), `worker` (kasket, halstørklæde), `tropic` (solhat).
 - **look.wear** — hvad NPC'en bærer: `beard`, `moustache`, `spectacles`, `hat`, `shawl`,
   `pipe`, `cane`, fx `"wear": ["beard", "cane"]`. Uden `wear` får hver NPC et fast
   standardvalg ud fra sit id; `[]` betyder intet ekstra.

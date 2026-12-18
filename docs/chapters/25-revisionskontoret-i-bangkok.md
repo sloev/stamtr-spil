@@ -199,7 +199,7 @@ spørgsmål forbliver åbne, indtil handelsregistret og *Danmarksposten* august
    },
    {
     "id": "oluf",
-    "base": "man",
+    "base": "tropic",
     "name": "Oluf Christian Kleist Gedde",
     "x": 500,
     "look": { "hair": "#2a2018", "cloth": "#4a5a6a", "accent": "#c8b060", "boot": "#2a2622", "skin": "#e2a882" },

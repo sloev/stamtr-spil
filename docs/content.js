@@ -4046,7 +4046,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "kresten",
-    "base": "man",
+    "base": "worker",
     "name": "Kresten",
     "x": 150,
     "look": {
@@ -5583,7 +5583,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "claus",
-    "base": "oldman",
+    "base": "gentry",
     "name": "Claus Gaardsted",
     "x": 440,
     "look": {
@@ -6965,7 +6965,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "eduard",
-    "base": "man",
+    "base": "tropic",
     "name": "Eduard Gedde",
     "x": 300,
     "look": {
@@ -7021,7 +7021,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "wilson",
-    "base": "man",
+    "base": "tropic",
     "name": "Entomolog C. E. Wilson",
     "x": 550,
     "look": {
@@ -7117,7 +7117,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "markarbejderen",
-    "base": "man",
+    "base": "worker",
     "name": "Markarbejderen",
     "x": 210,
     "look": {
@@ -7810,7 +7810,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "ejler",
-    "base": "man",
+    "base": "tropic",
     "name": "Ejler Gedde",
     "x": 470,
     "look": {
@@ -8550,7 +8550,7 @@ window.SPOR_CHAPTERS = [
     "npcs": [
      {
       "id": "sti-settleren",
-      "base": "man",
+      "base": "tropic",
       "name": "Den unge fra lod 12",
       "x": 150,
       "look": {
@@ -8949,7 +8949,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "den-aeldre-graver",
-    "base": "man",
+    "base": "worker",
     "name": "Den ældre graver ved skrampen",
     "x": 585,
     "look": {
@@ -8966,7 +8966,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "den-unge-graver",
-    "base": "man",
+    "base": "worker",
     "name": "Den unge graver ved skrampen",
     "x": 612,
     "look": {
@@ -9459,7 +9459,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "hans-christopher",
-    "base": "soldier",
+    "base": "officer",
     "name": "Generalmajor Hans Christopher Gedde",
     "x": 210,
     "look": {
@@ -9504,7 +9504,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "bielefeldt",
-    "base": "soldier",
+    "base": "officer",
     "name": "Generalmajor C. F. Bielefeldt",
     "x": 480,
     "look": {
@@ -11682,7 +11682,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "joergen-anton",
-    "base": "man",
+    "base": "printer",
     "name": "Jørgen Anton Jørgensen",
     "x": 430,
     "look": {
@@ -11790,7 +11790,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "aage",
-    "base": "man",
+    "base": "printer",
     "name": "Aage Evald Oskar Jørgensen",
     "x": 540,
     "look": {
@@ -12280,7 +12280,7 @@ window.SPOR_CHAPTERS = [
     "npcs": [
      {
       "id": "laerlingen-poul",
-      "base": "man",
+      "base": "printer",
       "name": "Lærlingen Poul",
       "x": 120,
       "look": {
@@ -12700,7 +12700,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "rasmus-foged",
-    "base": "oldman",
+    "base": "foged",
     "name": "Rasmus Jensen Rousing",
     "x": 320,
     "look": {
@@ -12749,7 +12749,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "anders-rousing",
-    "base": "man",
+    "base": "foged",
     "name": "Anders Rasmussen Rousing",
     "x": 470,
     "look": {
@@ -12845,7 +12845,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "karlen-mads",
-    "base": "man",
+    "base": "worker",
     "name": "Karlen Mads",
     "x": 265,
     "look": {
@@ -15289,7 +15289,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "ove-samuel",
-    "base": "soldier",
+    "base": "officer",
     "name": "Major Ove Samuel Gedde",
     "x": 420,
     "look": {
@@ -15335,7 +15335,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "frederikke-louise",
-    "base": "woman",
+    "base": "lady",
     "name": "Frederikke Louise Dorthea von Kleist",
     "x": 540,
     "look": {
@@ -16823,7 +16823,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "hans-christopher",
-    "base": "soldier",
+    "base": "officer",
     "name": "Generalmajor Hans Christopher Gedde",
     "x": 270,
     "look": {
@@ -16869,7 +16869,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "oellegaard-fischer",
-    "base": "woman",
+    "base": "lady",
     "name": "Øllegaard Sophie Fischer",
     "x": 430,
     "look": {
@@ -16963,7 +16963,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "oellegaard-elisabeth",
-    "base": "woman",
+    "base": "lady",
     "name": "Øllegaard Sophie Elisabeth Gedde",
     "x": 545,
     "look": {
@@ -17907,7 +17907,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "ove-frederik",
-    "base": "man",
+    "base": "jurist",
     "name": "Ove Frederik Christopher Gedde",
     "x": 280,
     "look": {
@@ -17952,7 +17952,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "charlotte",
-    "base": "woman",
+    "base": "frue",
     "name": "Charlotte Frederikke Christine Møller",
     "x": 450,
     "look": {
@@ -17997,7 +17997,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "skriveren",
-    "base": "man",
+    "base": "jurist",
     "name": "Tiendekommissionens skriver",
     "x": 140,
     "look": {
@@ -18070,7 +18070,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "faestebonden",
-    "base": "man",
+    "base": "gentry",
     "name": "Fæstebonden på lod 3",
     "x": 150,
     "look": {
@@ -19697,7 +19697,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "oluf",
-    "base": "man",
+    "base": "tropic",
     "name": "Oluf Christian Kleist Gedde",
     "x": 500,
     "look": {
@@ -20821,7 +20821,7 @@ window.SPOR_CHAPTERS = [
   "npcs": [
    {
     "id": "knud-giedde",
-    "base": "soldier",
+    "base": "officer",
     "name": "Knud Giedde",
     "x": 240,
     "look": {
@@ -20871,7 +20871,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "christian-moen",
-    "base": "soldier",
+    "base": "officer",
     "name": "Christian Gedde, kommandant på Møn",
     "x": 430,
     "look": {
@@ -20923,7 +20923,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "charlotte",
-    "base": "woman",
+    "base": "lady",
     "name": "Charlotte von Geidem",
     "x": 550,
     "look": {
@@ -26607,7 +26607,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "skriveren",
-    "base": "man",
+    "base": "jurist",
     "name": "Herredsfogedens skriver",
     "x": 480,
     "look": {
@@ -26646,7 +26646,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "herredsfogeden",
-    "base": "oldman",
+    "base": "foged",
     "name": "Herredsfogeden",
     "x": 550,
     "look": {
@@ -26676,7 +26676,7 @@ window.SPOR_CHAPTERS = [
    },
    {
     "id": "karlen-mikkel",
-    "base": "man",
+    "base": "worker",
     "name": "Karlen Mikkel",
     "x": 170,
     "look": {
@@ -28113,7 +28113,7 @@ window.SPOR_CHAPTERS = [
     "npcs": [
      {
       "id": "sekretaeren",
-      "base": "man",
+      "base": "jurist",
       "name": "Sekretæren ved byfogeden",
       "x": 90,
       "look": {

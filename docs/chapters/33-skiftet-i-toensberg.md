@@ -381,7 +381,7 @@ until protokol 4b, side 528b is read.
       "npcs": [
         {
           "id": "sekretaeren",
-          "base": "man",
+          "base": "jurist",
           "name": "Sekretæren ved byfogeden",
           "x": 90,
           "look": { "hair": "#8a8478", "cloth": "#3a3a48", "accent": "#5a5a68", "boot": "#2a2a30", "skin": "#e8b088" },

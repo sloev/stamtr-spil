@@ -154,7 +154,12 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
    journal/UI board was removed in the repo tidy-up and is still in git
    history if its frame/icon references are wanted. Readability must not
    regress.
-5. **[DEFERRED, separate task] NPC prompt sheets.** The runtime now has
+5. **[FIXED] NPC prompt sheets.** The nine period designs are now 16x24 bases in
+   `tools/make_actors.py` and used by the NPCs they were drawn for (see
+   `assets/spritesheets/npc/README.md`). NPCs also carry `look.wear` (beards,
+   hats, shawls, canes, spectacles, pipes). Animals redrawn to scale
+   (`tools/make_critters.py`); `tools/proportions_check.js` guards the scale.
+   Earlier note: The runtime now has
    six procedural bases (man, woman, elder, oldman, soldier, maid) that
    cover every NPC; wiring the sheets is only worth it together with the
    larger-frame upgrade in item 1. Original note: `assets/spritesheets/npc/` (user-provided
