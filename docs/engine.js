@@ -891,7 +891,8 @@
     return {
       n, x: n.x, home: n.x, face: n.face || -1, moving: false, talk: false, walkDist: 0,
       anim: null, step: -1, until: T + 1 + Math.random() * 2, target: null,
-      blinkAt: T + 1 + Math.random() * 3, seed: Math.random() * 6, cols: npcColors(n)
+      blinkAt: T + 1 + Math.random() * 3, seed: Math.random() * 6, cols: npcColors(n),
+      frames: SPR.dressed ? SPR.dressed(n.base, SPR.wearFor(n)) : null
     };
   }
   function nextStep(a) {
@@ -1423,8 +1424,8 @@
     for (const s of game.spots) {
       if (s.type !== 'npc') continue;
       const a = s.actor, base = SPR.bases[a.n.base] || SPR.bases.man, f = actorFrame(a);
-      const fm = base.frames[f];
-      drawLit(V, a.x - cam - (fm.w >> 1), wl - fm.h, fm.w, fm.h, (ax, ay) => drawSpriteMap(base.frames[f], a.cols, f, ax, ay, a.face < 0));
+      const frs = a.frames || base.frames, fm = frs[f];
+      drawLit(V, a.x - cam - (fm.w >> 1), wl - fm.h, fm.w, fm.h, (ax, ay) => drawSpriteMap(fm, a.cols, f, ax, ay, a.face < 0));
     }
     // player — sprite-sheet atlas first, compiled pixel maps as fallback
     const IX = johannes.idx || { idle: 0, blink: 6, reach: 5, walk: SPR.johannes.walkFrames };

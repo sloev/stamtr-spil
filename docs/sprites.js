@@ -3155,3 +3155,59 @@
     compile
   };
 })();
+
+/* ==== WEAR — things NPCs carry or wear over their base body ====
+   look.wear in the chapter data lists them, e.g. "wear": ["beard", "cane"];
+   without it each NPC gets a steady default from its id and base, so people
+   who share a base still look different. [] means nothing extra.
+   Coordinates are for the 16x24 frames (head rows 0-9, eye row 5, mouth
+   row 7, torso rows 10-16); bent-knee frames sit 1 px lower. */
+(function () {
+  const S = window.SPOR_SPRITES;
+  const WEAR = {
+    beard: [[7, 7, 'h'], [8, 7, 'h'], [9, 7, 'h'], [10, 7, 'h'], [11, 7, 'h'], [6, 8, 'h'], [7, 8, 'h'], [8, 8, 'h'], [9, 8, 'h'], [10, 8, 'h'], [11, 8, 'h'], [7, 9, 'h'], [8, 9, 'h'], [9, 9, 'h'], [10, 9, 'h']],
+    moustache: [[10, 7, 'h'], [11, 7, 'h'], [12, 7, 'h']],
+    spectacles: [[10, 5, 'w'], [12, 5, 'w']],
+    hat: [[5, 0, 'e'], [6, 0, 'e'], [7, 0, 'e'], [8, 0, 'e'], [9, 0, 'e'], [10, 0, 'e'], [11, 0, 'e'],
+          [5, 1, 'e'], [6, 1, 'e'], [7, 1, 'e'], [8, 1, 'e'], [9, 1, 'e'], [10, 1, 'e'], [11, 1, 'e'],
+          [3, 2, 'e'], [4, 2, 'e'], [5, 2, 'e'], [6, 2, 'e'], [7, 2, 'e'], [8, 2, 'e'], [9, 2, 'e'], [10, 2, 'e'], [11, 2, 'e'], [12, 2, 'e'], [13, 2, 'e'], [4, 0, '.'], [12, 0, '.'], [4, 1, '.'], [12, 1, '.']],
+    shawl: [[4, 10, 'a'], [5, 10, 'a'], [6, 10, 'a'], [7, 10, 'a'], [8, 10, 'a'], [9, 10, 'a'], [10, 10, 'a'], [11, 10, 'a'],
+            [4, 11, 'a'], [5, 11, 'a'], [6, 11, 'a'], [7, 11, 'a'], [8, 11, 'a'], [9, 11, 'a'], [10, 11, 'a'], [11, 11, 'a'],
+            [5, 12, 'a'], [6, 12, 'a'], [7, 12, 'a'], [8, 12, 'a'], [9, 12, 'a'], [10, 12, 'a'], [6, 13, 'a'], [7, 13, 'a'], [8, 13, 'a']],
+    cane: [[12, 16, 'b'], [13, 16, 'b'], [13, 17, 'b'], [13, 18, 'b'], [13, 19, 'b'], [13, 20, 'b'], [13, 21, 'b'], [13, 22, 'b'], [13, 23, 'b']],
+    pipe: [[13, 7, 'b'], [14, 7, 'b'], [14, 6, 'b']]
+  };
+  const ORDER = ['shawl', 'beard', 'moustache', 'spectacles', 'hat', 'pipe', 'cane'];
+  const DEFAULTS = {
+    oldman: [['beard'], ['moustache'], ['beard', 'cane'], ['moustache', 'spectacles'], ['hat', 'moustache'], ['beard', 'spectacles']],
+    man: [[], ['moustache'], ['pipe'], ['hat'], ['beard'], ['moustache', 'pipe']],
+    elder: [['shawl'], ['shawl', 'cane'], []],
+    woman: [[], ['shawl'], []],
+    soldier: [[], ['moustache']],
+    maid: [[]]
+  };
+  function hash(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  S.wearFor = function (n) {
+    const lk = n.look || {};
+    if (Array.isArray(lk.wear)) return lk.wear.filter(w => WEAR[w]);
+    const opts = DEFAULTS[n.base] || DEFAULTS.man;
+    return opts[hash(String(n.id || n.name || '')) % opts.length];
+  };
+  const cache = {};
+  S.dressed = function (baseName, wear) {
+    const base = S.bases[baseName] || S.bases.man;
+    if (!wear || !wear.length) return base.frames;
+    const key = baseName + ':' + wear.slice().sort().join(',');
+    if (cache[key]) return cache[key];
+    const list = ORDER.filter(w => wear.indexOf(w) >= 0);
+    return (cache[key] = base.frames.map(f => {
+      const rows = f.rows.map(r => r.split(''));
+      const yo = /^\.+$/.test(f.rows[0]) ? 1 : 0;   // bent knees: the whole body is 1 px lower
+      for (const w of list) for (const [x, y, c] of WEAR[w]) {
+        const yy = y + (w === 'cane' ? 0 : yo);
+        if (yy < rows.length && x < rows[0].length) rows[yy][x] = c;
+      }
+      return S.compile(rows.map(r => r.join('')));
+    }));
+  };
+})();

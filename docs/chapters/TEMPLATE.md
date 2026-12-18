@@ -152,6 +152,10 @@ Documented facts used in this chapter:
   Uden rutine tripper NPC'en lidt omkring sin plads. Alle stopper og vender sig mod
   Johannes, når han kommer tæt på.
 - `final.requires` må også nævne hotspot-id'er, der skal være set.
+- **base** — NPC-krop: `man`, `woman`, `elder` (gammel kone), `oldman`, `soldier`, `maid`.
+- **look.wear** — hvad NPC'en bærer: `beard`, `moustache`, `spectacles`, `hat`, `shawl`,
+  `pipe`, `cane`, fx `"wear": ["beard", "cane"]`. Uden `wear` får hver NPC et fast
+  standardvalg ud fra sit id; `[]` betyder intet ekstra.
 
 ## Eventyr-felter (valgfrie)
 
