@@ -15,7 +15,7 @@ letter (`.` = transparent). `tools/import_sheet.py` converts a generated PNG
 into those maps:
 
 ```
-python3 tools/import_sheet.py sheet.png --cell 12x20 --grid 6x3 --palette npc \
+python3 tools/import_sheet.py sheet.png --cell 16x24 --grid 6x3 --palette npc \
     --names idle,blink,breathe,w0,w1,w2,w3,w4,w5,w6,w7,talkA,talkB,workA,workB,writeA,writeB,reach \
     --preview /tmp/check.png
 ```
@@ -112,10 +112,10 @@ straight
 
 Style: hard pixel edges, no anti-aliasing, no gradients, no outline thicker
 than one game pixel, light from upper left, muted historical look, readable as
-a silhouette at 12x20. No text, no shadows on the ground.
+a silhouette at 16x24. No text, no shadows on the ground.
 ```
 
-Import: `--cell 12x20 --grid 6x3 --palette npc`. In the chapter `look`,
+Import: `--cell 16x24 --grid 6x3 --palette npc`. In the chapter `look`,
 `accent` sets the collar (already `#b8342c` for both generals), `boot` the hat
 and boots.
 
@@ -154,10 +154,10 @@ row 3: 13 talking, hand raised | 14 working, arms down (hoe at the ground)
 height | 17 writing, hand moved 1px | 18 reaching forward
 
 Style: hard pixel edges, no anti-aliasing, no gradients, light from upper
-left, muted historical look, readable as a silhouette at 12x20. No text.
+left, muted historical look, readable as a silhouette at 16x24. No text.
 ```
 
-Import: `--cell 12x20 --grid 6x3 --palette npc`. Set `accent` to a straw or
+Import: `--cell 16x24 --grid 6x3 --palette npc`. Set `accent` to a straw or
 khaki colour in each `look` (ch10/11 already use `#c9b98a`, which fits).
 
 ## 3 — NPC base `gentry` (Danish tenant farmer / gentleman, 1790s)
@@ -188,7 +188,7 @@ hand raised | working, arms down (pointing stick at a field) | working, arms
 up | writing at desk height | writing, hand moved 1px | reaching forward.
 
 Style: hard pixel edges, no anti-aliasing, no gradients, light upper left,
-muted palette, readable silhouette at 12x20. No text.
+muted palette, readable silhouette at 16x24. No text.
 ```
 
 ## 4 — NPC base `lady` (Danish farm/manor woman, 1790s)
@@ -219,7 +219,7 @@ talking, mouth open. Row 3: talking, hand raised | working arms down
 height | writing, hand moved 1px | reaching forward.
 
 Style: hard pixel edges, no anti-aliasing, no gradients, light upper left,
-muted palette, readable silhouette at 12x20. No text.
+muted palette, readable silhouette at 16x24. No text.
 ```
 
 ## 5 — Critters: horse, mule, goat, mongoose, toucan, gull

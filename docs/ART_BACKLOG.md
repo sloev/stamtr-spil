@@ -109,14 +109,18 @@ cycle indices and `validate()` rules untouched; `atlas.json` and
    water-carrier on St. Croix, the girl at the well, Hansine, Kirsten and
    Ida. `dress()` lays the uniform and apron over the shared body, so all
    six bases keep the same 18 frames.
-   **Larger frames (not done).** The bases at 12×20 are clean
-   but generic; faces are 1-px eyes. A meaningful upgrade wants either
-   larger frames (16×24 — requires engine frame-size plumbing,
-   `atlas.json` meta and every dependent call checked) or 2-3 new bases
-   (soldat with high collar and cap, arbepige with apron) plus per-chapter
-   `base` fields in the chapter markdown and `build_chapters.py`
-   validation. Palette variety already carries a lot; do bases before
-   touching frame size.
+   **[FIXED] Larger frames.** The whole cast moved from 12×20 to 16×24
+   (December 2026): Johannes (`tools/make_atlas.py`) and the six NPC bases
+   (`tools/make_actors.py`) were redrawn with a 10-row head (ear, eye,
+   nose, mouth in a new skin-shade colour `m`, which the engine derives from
+   each NPC's skin), a 7-row torso and 7-row legs; the walk cycle, frame
+   order and animation contract are unchanged. The engine takes figure size
+   from the sprite data (`AT.fw/fh`, NPC frame size) instead of 12/20.
+   Buildings: `house()` grows any building whose door is under 28 px
+   (wall and door gain the difference, windows keep their place relative to
+   eaves and sill, lean-tos grow too). Mark painters with doors people use
+   (printshop, shackRow, thatchRow, the yellow barn, the mill) were raised by
+   hand. Interiors already had the headroom.
 2. **Critter maps redrawn [FIXED].** The seven runtime animals in
    `CRIT` (rooms.js) were blobs: single-px combs, no eyes, stick legs.
    Every frame was redrawn facing right with real anatomy — hen (comb,

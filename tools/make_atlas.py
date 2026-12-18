@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SPOR character atlas generator.
 
-Single source of truth for the player sprite (Johannes, 12x20, side view
+Single source of truth for the player sprite (Johannes, 16x24, side view
 facing right). Emits, from the frame definitions below:
   - docs/atlas.json   (frame rects + pixel maps + palette + anims, with the
                        sprite sheet PNG embedded as a data URI)
@@ -9,10 +9,10 @@ facing right). Emits, from the frame definitions below:
   - patches the ATLAS blocks inside docs/sprites.js (frames + colours)
 
 Design rules (checked by validate() below):
-  - every frame is exactly 12x20 and uses only palette characters
+  - every frame is exactly 16x24 and uses only palette characters
   - no transparent holes inside the head (face is solid skin)
   - both legs use the trouser colours (near 't', far 'T'); shoes 'o'
-  - every leg pixel run ends in a shoe; at least one shoe touches row 19
+  - every leg pixel run ends in a shoe; at least one shoe touches row 23
 
 Walk cycle (8 frames, frame advance is distance-synced in the engine):
   contact A, down A, pass A, up A, contact B, down B, pass B, up B.
@@ -35,12 +35,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DOCS = os.path.join(ROOT, 'docs')
 SHOTS = os.path.join(ROOT, 'shots')
 
-FW, FH = 12, 20
+FW, FH = 16, 24
 
 # Johannes palette. sprites.js gets the same colours (patched below).
 PALETTE = {
     'h': (46, 32, 24, 255),      # hair
     's': (232, 176, 136, 255),   # skin
+    'm': (192, 132, 100, 255),   # skin shade: ear, mouth
     'e': (26, 20, 16, 255),      # eye
     'c': (61, 81, 102, 255),     # coat
     'C': (44, 60, 76, 255),      # coat shadow / near arm
@@ -50,104 +51,116 @@ PALETTE = {
     'o': (20, 20, 28, 255),      # shoes
 }
 
-# ---- head (rows 0-7) -----------------------------------------------------------
+# ---- head (rows 0-9) -----------------------------------------------------------
 HEAD = [
-    '...hhhhh....',
-    '...hhhhhh...',
-    '..hhhhhhhh..',
-    '..hhhsssss..',
-    '..hhsssess..',
-    '..hhsssssss.',   # nose
-    '..hhsssss...',   # fuller hair falling past the ear
-    '...aaaaaa...',   # scarf
+    '.....hhhhh......',
+    '....hhhhhhhh....',
+    '...hhhhhhhhhh...',
+    '...hhhhhhhsss...',   # fringe swept to the front
+    '...hhhhssssss...',
+    '...hhhmsssses...',   # ear, eye
+    '...hhhssssssss..',   # nose
+    '...hhhsssssms...',   # mouth
+    '....hhssssss....',   # chin, hair falling past the ear
+    '.....aaaaaaa....',   # scarf
 ]
-BLINK_ROW4 = '..hhssssss..'  # eye closed
+HEAD_ROWS = len(HEAD)
+BLINK_ROW = 5
+BLINK = '...hhhmsssssm...'  # eye closed
 
-# The scarf tail hangs just below the neck (torso rows 1-2, front chest) —
-# a short flap with a tapered tip, so it reads as clothing, not a slab.
+# The scarf tail hangs just below the neck (torso rows 1-2, front chest).
 def with_tail(rows):
     out = []
     for i, r in enumerate(rows):
-        if i == 1 and len(r) == 12 and r[8:10] == 'cc':
-            r = r[:8] + 'aa' + r[10:]
-        elif i == 2 and len(r) == 12 and r[9] == 'c':
-            r = r[:9] + 'a' + r[10:]
+        if i == 1 and r[10:12] == 'cc':
+            r = r[:10] + 'aa' + r[12:]
+        elif i == 2 and r[11] == 'c':
+            r = r[:11] + 'a' + r[12:]
         out.append(r)
     return out
 
-# ---- torso (rows 8-13) with the near arm in different swing positions -------------
+# ---- torso (rows 10-16) with the near arm in different swing positions ----------
 TORSO_MID = with_tail([
-    '..cccccccc..',
-    '..cccCCccc..',
-    '..cccCCccc..',
-    '..cccCCccc..',
-    '..cccCCccc..',
-    '..cccssccc..',   # hand at the hip
+    '....cccccccc....',
+    '....cccCCccc....',
+    '....cccCCccc....',
+    '....cccCCccc....',
+    '....cccCCccc....',
+    '....cccCCccc....',
+    '....cccssccc....',   # hand at the hip
 ])
 TORSO_FWD = with_tail([
-    '..cccccccc..',
-    '..cccCCccc..',
-    '..ccccCCcc..',
-    '..cccccCCc..',
-    '..ccccccCss.',   # hand swung forward
-    '..cccccccc..',
+    '....cccccccc....',
+    '....cccCCccc....',
+    '....ccccCCcc....',
+    '....cccccCCc....',
+    '....ccccccCC....',
+    '....cccccccCss..',   # hand swung forward
+    '....cccccccc....',
 ])
 TORSO_BACK = with_tail([
-    '..cccccccc..',
-    '..cccCCccc..',
-    '..ccCCcccc..',
-    '..cCCccccc..',
-    '.ssccccccc..',   # hand swung back
-    '..cccccccc..',
+    '....cccccccc....',
+    '....cccCCccc....',
+    '....ccCCcccc....',
+    '....cCCccccc....',
+    '...CCccccccc....',
+    '..sscccccccc....',   # hand swung back
+    '....cccccccc....',
 ])
 TORSO_REACH = [
-    '..cccccccc..',
-    '..ccccCCCss.',   # arm stretched out to touch/take
-    '..cccccccc..',
-    '..cccccccc..',
-    '..cccccccc..',
-    '..cccccccc..',
+    '....cccccccc....',
+    '....cccccCCCCss.',   # arm stretched out to touch/take
+    '....cccccccc....',
+    '....cccccccc....',
+    '....cccccccc....',
+    '....cccccccc....',
+    '....cccccccc....',
 ]
 
-# ---- legs: 6 rows (rows 14-19) or 5 rows (rows 15-19, body lowered) ----------------
+# ---- legs: 7 rows (17-23) or 6 rows (18-23, body lowered) ------------------------
 IDLE_LEGS = [
-    '....TTtt....',
-    '....TTtt....',
-    '....TTtt....',
-    '....TTtt....',
-    '....TTtt....',
-    '....ooooo...',
+    '......TTtt......',
+    '......TTtt......',
+    '......TTtt......',
+    '......TTtt......',
+    '......TTtt......',
+    '......TTtt......',
+    '......ooooo.....',
 ]
 CONTACT = [  # near leg strikes forward, far leg trails
-    '....TTtt....',
-    '...TT..tt...',
-    '...TT..tt...',
-    '..TT....tt..',
-    '..TT....tt..',
-    '..oo....ooo.',
+    '......TTtt......',
+    '.....TT..tt.....',
+    '.....TT..tt.....',
+    '....TT....tt....',
+    '....TT....tt....',
+    '...TT......tt...',
+    '...oo......ooo..',
 ]
-DOWN = [  # 5 rows: weight on the near leg, far heel lifting
-    '....TTtt....',
-    '...TT.tt....',
-    '..TT..tt....',
-    '.oo...tt....',
-    '......ooo...',
+DOWN = [  # 6 rows: weight on the near leg, far heel lifting
+    '......TTtt......',
+    '.....TT.tt......',
+    '....TT..tt......',
+    '...TT...tt......',
+    '..oo....tt......',
+    '........ooo.....',
 ]
 PASS = [  # near leg straight under the body, far foot passing, lifted
-    '....TTtt....',
-    '....TTtt....',
-    '....TTtt....',
-    '....TTtt....',
-    '....oott....',
-    '......ooo...',
+    '......TTtt......',
+    '......TTtt......',
+    '......TTtt......',
+    '......TTtt......',
+    '......TTtt......',
+    '......oott......',
+    '........ooo.....',
 ]
 UP = [  # near leg pushes off behind, far leg swings forward, foot still lifted
-    '....ttTT....',
-    '...tt..TT...',
-    '...tt..TT...',
-    '..tt....TT..',
-    '..tt....ooo.',
-    '..oo........',
+    '......ttTT......',
+    '.....tt..TT.....',
+    '.....tt..TT.....',
+    '....tt....TT....',
+    '....tt....TT....',
+    '...tt.....ooo...',
+    '...oo...........',
 ]
 
 
@@ -160,9 +173,9 @@ def swap_legs(rows):
 def frame(torso, legs, blink=False):
     head = list(HEAD)
     if blink:
-        head[4] = BLINK_ROW4
+        head[BLINK_ROW] = BLINK
     body = head + list(torso)
-    if len(legs) == 5:            # bent knees: whole body 1 px lower
+    if len(legs) == 6:            # bent knees: whole body 1 px lower
         rows = ['.' * FW] + body + list(legs)
     else:
         rows = body + list(legs)
@@ -195,7 +208,7 @@ def validate():
                 assert ch == '.' or ch in PALETTE, (name, ch)
         # head rows: no transparent pixel between the first and last opaque pixel
         top = next(i for i, r in enumerate(rows) if r.strip('.'))
-        for r in rows[top:top + 8]:
+        for r in rows[top:top + HEAD_ROWS]:
             inner = r.strip('.')
             assert '.' not in inner, (name, 'hole in head row', r)
         # every leg column run must end in a shoe pixel directly below or diagonal
@@ -259,7 +272,7 @@ def patch_sprites():
         for i, (name, rows) in enumerate(FRAMES))
     block = (
         '  /* ==== ATLAS:BEGIN — generated by tools/make_atlas.py; do not hand-edit ==== */\n'
-        '  // Johannes: 12 wide x 20 tall, side view facing right.\n'
+        '  // Johannes: 16 wide x 24 tall, side view facing right.\n'
         '  // frames: 0 idle, 1 blink, 2..9 walk cycle, 10 reach\n'
         '  const JOHANNES = [\n%s\n  ];\n'
         '  /* ==== ATLAS:END ==== */' % js_frames)

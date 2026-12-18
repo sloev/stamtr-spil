@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SPOR NPC actor generator (side view, 12x20, facing right — flipped for left).
+"""SPOR NPC actor generator (side view, 16x24, facing right — flipped for left).
 
 Every NPC base (man, woman, elder = old woman, oldman, soldier, maid) shares one frame layout so the engine can
 animate any of them the same way:
@@ -10,7 +10,7 @@ animate any of them the same way:
   15 writeA 16 writeB (hand at desk height)   17 reach
 
 Palette characters (colours are per NPC, from `look` in the chapter data):
-  h hair, s skin, e eye/mouth, c cloth, C cloth shade/near arm, d far leg
+  h hair, s skin, m skin shade (engine darkens s), e eye/mouth, c cloth, C cloth shade/near arm, d far leg
   (engine darkens C), a accent (cap/headscarf), b boots/tool, w glasses glint.
 
 Outputs:
@@ -31,70 +31,88 @@ import make_atlas as J  # Johannes' torso/leg poses are reused  # noqa: E402
 
 ROOT = J.ROOT
 DOCS, SHOTS = J.DOCS, J.SHOTS
-FW, FH = 12, 20
+FW, FH = 16, 24
+HEAD_ROWS = 10
 
 HEADS = {
     'man': [
-        '....aaaa....',
-        '...aaaaaa...',
-        '..aaaaaaaaa.',   # cap with a brim to the front
-        '..hhhsssss..',
-        '..hhsssess..',
-        '..hhsssssss.',
-        '...hsssss...',
-        '...cccccc...',
+        '.....aaaaa......',
+        '....aaaaaaa.....',
+        '...aaaaaaaaaaa..',   # cap with a brim to the front
+        '...hhhssssss....',
+        '...hhhhssssss...',
+        '...hhhmsssses...',
+        '...hhhssssssss..',
+        '...hhhsssssms...',
+        '....hhssssss....',
+        '.....ccccccc....',
     ],
     'woman': [
-        '....aaaa....',
-        '...aaaaaa...',
-        '..aaaaaaaa..',   # headscarf
-        '..aaahssss..',
-        '..aasssess..',
-        '..aasssssss.',
-        '...asssss...',
-        '...cccccc...',
+        '.....aaaaa......',
+        '....aaaaaaa.....',
+        '...aaaaaaaaa....',   # headscarf
+        '...aaaahhsss....',
+        '...aaasssssss...',
+        '...aaassssses...',
+        '...aaassssssss..',
+        '...aaasssssms...',
+        '....aassssss....',
+        '.....ccccccc....',
     ],
     'elder': [
-        '....hhhh....',
-        '..hhhhhhh...',
-        '.hhhhhhhhh..',   # hair bun at the back
-        '.hhhhsssss..',
-        '..hhsswewss.',   # glasses: glint-eye-glint
-        '..hhsssssss.',
-        '...hsssss...',
-        '...cccccc...',
+        '.....hhhhh......',
+        '.hhhhhhhhhhh....',   # hair bun at the back
+        '.hhhhhhhhhhhh...',
+        '..hhhhhhhssss...',
+        '...hhhhssssss...',
+        '...hhhmssswew...',   # spectacles
+        '...hhhssssssss..',
+        '...hhhsssssms...',
+        '....hhssssss....',
+        '.....ccccccc....',
     ],
     'oldman': [
-        '...hhhh.....',
-        '..hhhhsss...',   # grey hair round a balding crown
-        '..hhhsssss..',
-        '..hhhsssss..',
-        '..hhsssess..',
-        '..hhhssssss.',
-        '...hhhsss...',   # grey side-whiskers along the jaw
-        '...cccccc...',
+        '.....sssss......',
+        '....sssssss.....',   # bald crown
+        '...hhssssssss...',
+        '...hhhsssssss...',
+        '...hhhhssssss...',
+        '...hhhmsssses...',
+        '...hhhssssssss..',
+        '...hhhhhsssms...',   # side-whiskers
+        '....hhhhssss....',
+        '.....ccccccc....',
     ],
     'soldier': [
-        '...eeee.....',
-        '..eeeeee....',
-        '.eeeeeeeeee.',   # black bicorne worn athwart: a wide flat brim
-        '..hhhsssss..',
-        '..hhsssess..',
-        '..hhsssssss.',
-        '...hsssss...',
-        '...caaaac...',   # high standing collar in the facing colour
+        '....eeeeeee.....',
+        '...eeeeeeeee....',   # black bicorne
+        '..eeeeeeeeeee...',
+        '...hhhssssss....',
+        '...hhhhssssss...',
+        '...hhhmsssses...',
+        '...hhhssssssss..',
+        '...hhhsssssms...',
+        '....hhssssss....',
+        '.....aaaaaaa....',   # high collar in the facing colour
     ],
 }
 HEADS['maid'] = HEADS['woman']   # a working woman: the headscarf, plus an apron below
+EYE_ROW = 5
 
 TORSO = {
     'mid': J.TORSO_MID, 'fwd': J.TORSO_FWD, 'back': J.TORSO_BACK, 'reach': J.TORSO_REACH,
-    'breathe': ['..cccccccc..', '..cccCCcccc.', '..cccCCcccc.', '..cccCCccc..', '..cccCCccc..', '..cccssccc..'],
-    'talk': ['..cccccccc..', '..cccCCccc..', '..cccCCCCss.', '..cccccccc..', '..cccccccc..', '..cccccccc..'],
-    'workA': ['..cccccccc..', '..cccCCccc..', '..cccCCccc..', '..ccccCCcc..', '..cccccCss..', '..cccccccbb.'],
-    'workB': ['..ccccccssb.', '..cccccCCc..', '..cccccccc..', '..cccccccc..', '..cccccccc..', '..cccccccc..'],
-    'writeA': ['..cccccccc..', '..cccCCccc..', '..cccCCccc..', '..cccCCCCss.', '..cccccccc..', '..cccccccc..'],
-    'writeB': ['..cccccccc..', '..cccCCccc..', '..cccCCccc..', '..cccCCCss..', '..cccccccc..', '..cccccccc..'],
+    'breathe': J.with_tail(['....cccccccc....', '....cccCCcccc...', '....cccCCcccc...', '....cccCCccc....',
+                            '....cccCCccc....', '....cccCCccc....', '....cccssccc....']),
+    'talk': J.with_tail(['....cccccccc....', '....cccCCccc....', '....cccCCCCCss..', '....cccccccc....',
+                         '....cccccccc....', '....cccccccc....', '....cccccccc....']),
+    'workA': J.with_tail(['....cccccccc....', '....cccCCccc....', '....cccCCccc....', '....ccccCCcc....',
+                          '....cccccCCc....', '....ccccccCss...', '....ccccccccbb..']),
+    'workB': ['....ccccccssbb..', '....ccccccCC....', '....cccccCCc....', '....cccccccc....',
+              '....cccccccc....', '....cccccccc....', '....cccccccc....'],
+    'writeA': J.with_tail(['....cccccccc....', '....cccCCccc....', '....cccCCccc....', '....cccCCCCCss..',
+                           '....cccccccc....', '....cccccccc....', '....cccccccc....']),
+    'writeB': J.with_tail(['....cccccccc....', '....cccCCccc....', '....cccCCccc....', '....cccCCCCss...',
+                           '....cccccccc....', '....cccccccc....', '....cccccccc....']),
 }
 
 
@@ -110,11 +128,16 @@ LEGS = {
     'passB': trousers(J.swap_legs(J.PASS)), 'upB': trousers(J.swap_legs(J.UP)),
 }
 SKIRT = {
-    'idle': ['..cccccccc..', '..cccccccc..', '..ccccccccc.', '.cccccccccc.', '.cccccccccc.', '...bb.bbb...'],
-    'contact': ['..cccccccc..', '..ccccccccc.', '.cccccccccc.', '.ccccccccccc', '.cccccccccc.', '.bb.....bbb.'],
-    'down': ['..cccccccc..', '..cccccccc..', '.ccccccccc..', '.cccccccccc.', '..bb..bbb...'],
-    'pass': ['..cccccccc..', '..cccccccc..', '..ccccccccc.', '..ccccccccc.', '..cccccccc..', '....bbbbb...'],
-    'up': ['..cccccccc..', '..cccccccc..', '.ccccccccc..', 'cccccccccc..', '.cccccccccc.', '..bb....bbb.'],
+    'idle': ['....cccccccc....', '....cccccccc....', '....ccccccccc...', '...cccccccccc...',
+             '...cccccccccc...', '...cccccccccc...', '.....bb..bbb....'],
+    'contact': ['....cccccccc....', '....ccccccccc...', '...cccccccccc...', '...ccccccccccc..',
+                '..cccccccccccc..', '..cccccccccccc..', '..bb......bbb...'],
+    'down': ['....cccccccc....', '....ccccccccc...', '...cccccccccc...', '...ccccccccccc..',
+             '...ccccccccccc..', '...bb...bbb.....'],
+    'pass': ['....cccccccc....', '....cccccccc....', '....ccccccccc...', '....ccccccccc...',
+             '....ccccccccc...', '....ccccccccc...', '......bbbbb.....'],
+    'up': ['....cccccccc....', '....cccccccc....', '...ccccccccc....', '..cccccccccc....',
+           '..ccccccccccc...', '..cccccccccccc..', '...bb.....bbb...'],
 }
 SKIRT.update({'contactB': SKIRT['contact'], 'downB': SKIRT['down'], 'passB': SKIRT['pass'], 'upB': SKIRT['up']})
 LOWER = {'man': LEGS, 'woman': SKIRT, 'elder': SKIRT, 'oldman': LEGS, 'soldier': LEGS, 'maid': SKIRT}
@@ -124,18 +147,18 @@ def dress(base, rows):
     """Clothing laid over the shared body: the soldier's white crossbelt and
     buttons, the maid's white apron down the front."""
     rows = [list(r) for r in rows]
-    top = 8 if ''.join(rows[0]).strip('.') else 9   # first torso row (a 5-row lower body shifts everything down one)
+    top = HEAD_ROWS if ''.join(rows[0]).strip('.') else HEAD_ROWS + 1   # first torso row (a 6-row lower body shifts everything down one)
     if base == 'soldier':
-        for i in range(6):   # a crossbelt from the near shoulder down to the hip
-            y, x = top + i, 3 + i
+        for i in range(7):   # a crossbelt from the near shoulder down to the hip
+            y, x = top + i, 4 + i
             if rows[y][x] == 'c':
                 rows[y][x] = 'w'
-        for y in (top + 1, top + 3):   # bright buttons down the front
-            if rows[y][8] == 'c':
-                rows[y][8] = 'w'
+        for y in (top + 1, top + 3, top + 5):   # bright buttons down the front
+            if rows[y][10] == 'c':
+                rows[y][10] = 'w'
     if base == 'maid':
-        for y in range(top + 2, FH - 1):   # the apron: from the waist to above the hem, on the front of the body
-            for x in (6, 7, 8):
+        for y in range(top + 3, FH - 1):   # the apron: from the waist to above the hem, on the front of the body
+            for x in (8, 9, 10):
                 if rows[y][x] == 'c':
                     rows[y][x] = 'w'
     return [''.join(r) for r in rows]
@@ -147,16 +170,16 @@ WALK = [('back', 'contact'), ('mid', 'down'), ('mid', 'pass'), ('fwd', 'up'),
 def head(base, blink=False, mouth=False):
     rows = list(HEADS[base])
     if blink:
-        rows[4] = rows[4].replace('e', 's')
-    if mouth and rows[6][7] == 's':
-        rows[6] = rows[6][:7] + 'e' + rows[6][8:]
+        rows[EYE_ROW] = rows[EYE_ROW].replace('e', 'm')
+    if mouth:   # open mouth: the shade pixel becomes dark
+        rows[7] = rows[7].replace('m', 'e')
     return rows
 
 
 def frame(base, torso, lower, blink=False, mouth=False):
     legs = LOWER[base][lower]
     body = head(base, blink, mouth) + list(TORSO[torso])
-    rows = (['.' * FW] + body if len(legs) == 5 else body) + list(legs)
+    rows = (['.' * FW] + body if len(legs) == 6 else body) + list(legs)
     assert len(rows) == FH, (base, torso, lower, len(rows))
     for r in rows:
         assert len(r) == FW, (base, r)
@@ -180,7 +203,7 @@ def frames_for(base):
 
 
 IDX = "{ idle: 0, blink: 1, breathe: 2, walk: [3, 4, 5, 6, 7, 8, 9, 10], talk: [11, 12], work: [13, 14], write: [15, 16], reach: 17 }"
-CHARS = set('hseCcdabw')
+CHARS = set('hsmeCcdabw')
 
 
 def validate(base, frames):
@@ -189,12 +212,12 @@ def validate(base, frames):
             for ch in r:
                 assert ch == '.' or ch in CHARS, (base, name, ch)
         top = next(i for i, r in enumerate(rows) if r.strip('.'))
-        for r in rows[top:top + 8]:
+        for r in rows[top:top + HEAD_ROWS]:
             assert '.' not in r.strip('.'), (base, name, 'hole in head', r)
         assert 'b' in rows[FH - 1], (base, name, 'no foot on the ground')
         for y in range(FH - 1):
             for x in range(FW):
-                if rows[y][x] in 'Cd' and y >= 14 and rows[y + 1][x] not in 'Cdb':
+                if rows[y][x] in 'Cd' and y >= HEAD_ROWS + 7 and rows[y + 1][x] not in 'Cdb':
                     near = [rows[y + 1][xx] for xx in (x - 1, x + 1) if 0 <= xx < FW]
                     assert any(n in 'Cdb' for n in near), (base, name, 'leg ends in the air', x, y)
 
@@ -225,7 +248,7 @@ def render(rows, pal):
         for x, ch in enumerate(r):
             if ch == '.':
                 continue
-            col = darken(pal['C']) if ch == 'd' else rgb(pal[ch])
+            col = darken(pal['C']) if ch == 'd' else darken(pal['s'], 0.82) if ch == 'm' else rgb(pal[ch])
             px[x, y] = col + (255,)
     return img
 
@@ -263,7 +286,7 @@ def patch_sprites(all_frames):
                           for i, (name, rows) in enumerate(frames))
         consts.append('  const ACTOR_%s = [\n%s\n  ];' % (base.upper(), body))
     block = ('  /* ==== ACTORS:BEGIN — generated by tools/make_actors.py; do not hand-edit ==== */\n'
-             '  // NPC bases: 12x20 side view facing right. Shared frame layout, see ACTOR_IDX.\n'
+             '  // NPC bases: 16x24 side view facing right. Shared frame layout, see ACTOR_IDX.\n'
              + '\n'.join(consts) + '\n'
              '  const ACTOR_IDX = %s;\n'
              '  /* ==== ACTORS:END ==== */' % IDX)
