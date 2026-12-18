@@ -1453,7 +1453,7 @@
           }
       }
       // the pool: on the ground (an ellipse) and up the legs of anyone in it
-      const rx = L.pool, ry = L.win ? 3 : 7, gy = wl + 1, up = L.win ? 10 : 24;
+      const rx = L.pool, ry = L.win ? 3 : 7, gy = wl + 1, up = L.up || (L.win ? 10 : 24);
       for (let y = Math.max(0, gy - up - y0); y < Math.min(H, gy + ry - y0); y++)
         for (let x = Math.max(0, Math.floor(L.x - rx - x0)); x < Math.min(W, L.x + rx - x0); x++) {
           const yy = y + y0, dy = yy > gy ? (yy - gy) / ry : (gy - yy) / up, q = Math.hypot((x + x0 - L.x) / rx, dy);
@@ -1803,23 +1803,48 @@
     }
     band(ctx, px - pw / 2, yb - 13, pw, 1, '#b0a494');
   }
+  // Copenhagen after the bombardment: three roofless gables with the fires
+  // still burning inside. Backlit by the glow of the fires behind them, with
+  // ember-lit ragged tops and burning window mouths, so they read against the
+  // night instead of sinking into it.
   function burntGables(ctx, V) {
     const x0 = X(V, 250);
     if (x0 > V.w || x0 < -260) return;
-    for (let i = 0; i < 3; i++) {
-      const x = x0 + i * 78, yb = V.wl - 2, w = 58, h = 44 - (i % 2) * 6;
-      band(ctx, x, yb - h, w, h, i === 1 ? '#26221e' : '#3a332c');
-      // roofless ragged gable
-      for (let c = 0; c <= w / 2; c++) band(ctx, x + c, yb - h - Math.max(0, 10 - c * 2), 1, 2, '#1e1a16');
-      for (let c = 0; c <= w / 2; c++) band(ctx, x + w - 1 - c, yb - h - Math.max(0, 10 - c * 2), 1, 2, '#1e1a16');
-      // soot stains and empty window mouths
-      band(ctx, x + 4, yb - h + 8, 3, 6, '#0e0c0a'); band(ctx, x + w - 12, yb - h + 10, 4, 7, '#0e0c0a');
-      for (let k = 0; k < 6; k++) band(ctx, x + 6 + V.noise(i * 9 + k) * (w - 12), yb - h + 2 + k * 3, 2, 1, '#16120e');
+    const yb = V.wl - 2, fl = flicker(V, 7);
+    // the glow of the fires behind the row: stepped bands rising off the ground
+    const glowC = ['#33222e', '#46262c', '#5e2e28'], gw = 78 * 3 + 10;
+    for (let c = 0; c < gw; c += 2) {   // a ragged plume of firelight, highest where the fires are
+      const u = c / gw, hgt = Math.round((34 + 26 * Math.sin(u * Math.PI)) * (0.85 + 0.15 * Math.sin(c * 0.31 + V.t * 1.3)) + V.noise(c * 1.7) * 6);
+      for (let b = 0; b < 3; b++) { const hh = Math.round(hgt * [1, 0.72, 0.48][b]); band(ctx, x0 - 14 + c, yb - hh, 2, hh, glowC[b]); }
     }
-    // smoke still rising
+    for (let i = 0; i < 3; i++) {
+      const x = x0 + i * 78, w = 58, h = 44 - (i % 2) * 6;
+      const wall = i === 1 ? '#3e322c' : '#4a3c32', dark = '#2a221e';
+      band(ctx, x, yb - h, w, h, wall);
+      for (let r = 2; r < h; r += 3) band(ctx, x, yb - h + r, w, 1, dark);   // brick courses
+      // roofless ragged gable, its broken top edge lit by the fire behind
+      for (let c = 0; c <= w / 2; c++) {
+        const t = yb - h - Math.max(0, 10 - c * 2) - (V.noise(i * 31 + c) > 0.7 ? 1 : 0);
+        band(ctx, x + c, t, 1, yb - h - t + 2, wall); band(ctx, x + w - 1 - c, t, 1, yb - h - t + 2, wall);
+        const ember = V.noise(i * 17 + c * 3) > 0.45 ? '#e07a3a' : '#a8482a';
+        band(ctx, x + c, t, 1, 1, ember); band(ctx, x + w - 1 - c, t, 1, 1, V.noise(i * 13 + c) > 0.5 ? '#e07a3a' : '#a8482a');
+      }
+      // window mouths with the fire still in them
+      [[4, 8, 3, 6], [w - 12, 10, 4, 7], [w / 2 - 2, 14, 4, 8]].forEach(([dx, dy, ww, hh], k) => {
+        band(ctx, x + dx - 1, yb - h + dy - 1, ww + 2, hh + 2, '#1a1412');
+        band(ctx, x + dx, yb - h + dy + (hh >> 1), ww, hh - (hh >> 1), fl > 0.5 ? '#e88a3a' : '#c8642e');
+        band(ctx, x + dx, yb - h + dy, ww, hh >> 1, '#6a2a20');
+      });
+      for (let k = 0; k < 6; k++) band(ctx, x + 6 + V.noise(i * 9 + k) * (w - 12), yb - h + 2 + k * 3, 2, 1, '#221a14');   // soot
+      // embers glowing in the rubble at its foot
+      for (let k = 0; k < 5; k++) band(ctx, x + 4 + Math.floor(V.noise(i * 7 + k) * (w - 8)), yb - 1, 2, 1, (k + Math.floor(V.t * 3)) % 3 ? '#a8482a' : '#f0a040');
+      if (V.lamps) V.lamps.push({ x: x + w / 2, y: yb, r: 0, pool: w / 2 + 8, up: 8 });   // the embers light the street in front
+    }
+    // smoke still rising, lit from below
     for (let k = 0; k < 5; k++) {
       const sx = x0 + 78 + 20 + Math.sin(V.t * 0.6 + k) * 3, sy = V.wl - 54 - k * 9;
-      band(ctx, sx, sy, 3, 3, k % 2 ? '#3e3a44' : '#4a4652');
+      band(ctx, sx, sy, 3, 3, k % 2 ? '#4a3e44' : '#5a4a4e');
+      band(ctx, sx, sy + 2, 3, 1, '#7a4a3a');
     }
   }
   function rampartCannon(ctx, V) {
